@@ -1,0 +1,104 @@
+name: Sync Olympus Skill Library to Zeus Proxy
+
+on:
+  workflow_run:
+    workflows: ["Skill Library CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+# The source job can read its own private repository. Write access to Zeus is
+# granted only via a separate fine-grained token scoped to zeus-proxy.
+permissions:
+  contents: read
+
+concurrency:
+  group: olympus-skill-sync-to-zeus-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Require a repo-scoped cross-repository write token
+        env:
+          ZEUS_PROXY_SYNC_TOKEN: ${{ secrets.ZEUS_PROXY_SYNC_TOKEN }}
+        run: |
+          if [ -z "$ZEUS_PROXY_SYNC_TOKEN" ]; then
+            echo "::error::Set the ZEUS_PROXY_SYNC_TOKEN Actions secret in the skill repository (Contents: read/write ONLY for zeus-proxy)."
+            exit 1
+          fi
+
+      - name: Checkout exact tested skill source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 1
+
+      - name: Skip superseded source commits
+        id: source
+        shell: bash
+        run: |
+          git fetch origin main --depth=1
+          EXPECTED="$(git rev-parse HEAD)"
+          CURRENT="$(git rev-parse refs/remotes/origin/main)"
+          if [ "$EXPECTED" != "$CURRENT" ]; then
+            echo "::notice::A newer skill main commit exists; its CI run will sync the latest source."
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout Zeus Proxy without touching Netlify
+        if: steps.source.outputs.current == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: barbozafelipe2-sketch/zeus-proxy
+          ref: main
+          path: zeus-proxy
+          token: ${{ secrets.ZEUS_PROXY_SYNC_TOKEN }}
+          persist-credentials: true
+
+      - name: Prepare Node
+        if: steps.source.outputs.current == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Zeus dependencies without lifecycle scripts
+        if: steps.source.outputs.current == 'true'
+        working-directory: zeus-proxy
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Validate and synchronize only pinned skill reference metadata
+        if: steps.source.outputs.current == 'true'
+        working-directory: zeus-proxy
+        run: |
+          node scripts/sync-skill-library.mjs --source=.. --write
+          node scripts/sync-skill-library.mjs --source=.. --check
+          node --test scripts/sync-skill-library.test.mjs tests/skill-library-integration.test.mjs
+          npm run release:check
+          npm run build
+
+      - name: Commit validated snapshot to Zeus main (no force, no Netlify deploy)
+        if: steps.source.outputs.current == 'true'
+        working-directory: zeus-proxy
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --check
+          if git diff --quiet -- docs/olympus-skill-library-catalog.v1.json docs/olympus-skill-library-provenance.v1.json; then
+            echo "Snapshot already matches source; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/olympus-skill-library-catalog.v1.json docs/olympus-skill-library-provenance.v1.json
+          git commit -m "chore(skills): sync verified Olympus skill catalog [skip netlify]" \
+            -m "Source: barbozafelipe2-sketch/skill@${{ github.event.workflow_run.head_sha || github.sha }}. Read-only pinned metadata; no skill execution."
+          git fetch origin main
+          # Refuse to overwrite others' work. Rebase only this two-file snapshot.
+          git rebase origin/main
+          git push origin HEAD:main

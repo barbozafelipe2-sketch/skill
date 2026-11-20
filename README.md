@@ -51,3 +51,13 @@ A única fonte de verdade é `catalogo.json` + `skills/`. No build, a distribui�
 - **Quarentena:** `agent-payment-x402` está presente na árvore/catálogo, mas é marcado como `experimental` no instalador e excluído da instalação padrão. `cloud-sync` não está catalogada.
 - **Privacidade:** este repositório contém material interno do Olympus (série Zeus Proxy, cânone de Olympus Adventures e Blue Blood) e exemplos com contexto pessoal. **Mantenha o repositório privado.** Nenhuma credencial ou segredo foi incluído (varredura automática em 2026-11-20).
 - **Skills de terceiros (GitHub):** mantêm autoria e licenças dos repositórios de origem, registrados no campo `source` do `catalogo.json`.
+
+## Sincronização com Zeus Proxy
+
+O workflow [`Sync Olympus Skill Library to Zeus Proxy`](.github/workflows/sync-zeus-proxy.yml) usa o resultado **aprovado** do `Skill Library CI` na `main` para manter o catálogo `catalogo.json` sincronizado com o Zeus Proxy, sem executar skills e sem usar a Netlify.
+
+Antes de funcionar, configurar o secret `ZEUS_PROXY_SYNC_TOKEN` em **Settings → Secrets and variables → Actions** deste repositório. O token deve ter permissão `Contents: read/write` **apenas** no repositório privado `barbozafelipe2-sketch/zeus-proxy`. Sem ele, o workflow **falha fechado** e nenhuma sincronização ocorre.
+
+A Action faz checkout da versão de `skill` aprovada pelo CI, valida catálogo e arquivos `SKILL.md` com o script de segurança mantido no Zeus, executa os testes de integração, e envia somente os dois arquivos de snapshot (`catalog.v1.json` e `provenance.v1.json`) para a `main` do Zeus, sem force-push e com `[skip netlify]`.
+
+**Limites:** isso atualiza o catálogo e o commit fixado usado para leitura dos documentos; não autoriza a execução de skills nem ativa o download de conteúdo privado na Netlify. Consulta ao conteúdo completo pelo Zeus requer uma sessão R0 verificada e a credencial read-only `SKILL_LIBRARY_GITHUB_READ_TOKEN` configurada separadamente no servidor. Confira [o runbook no Zeus Proxy](https://github.com/barbozafelipe2-sketch/zeus-proxy/blob/main/docs/OLYMPUS_SKILL_LIBRARY_AUTO_SYNC_2026-11-20.md).
