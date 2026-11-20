@@ -1,0 +1,6 @@
+# Imported from GitHub: tt-a1i/archify — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "archify-tuning"
+title: "archify-tuning"
+description: "Improve Archify diagram accuracy, visual quality and complete authoring speed with fewer repairs. Use for generation experiments or evaluating changes to layout, routing, diagnostics, authoring instructions and acceptance rules against actual diagrams and agent traces."
+category: GitHub import
+include_in_prompt: false

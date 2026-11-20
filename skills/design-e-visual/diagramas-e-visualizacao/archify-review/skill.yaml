@@ -1,0 +1,6 @@
+# Imported from GitHub: tt-a1i/archify — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "archify-review"
+title: "archify-review"
+description: "Review Archify issues, PRs, or code through value, cost, and impact to support evidence-based maintenance decisions. Use for issue triage, change reviews, and code quality assessments."
+category: GitHub import
+include_in_prompt: false
