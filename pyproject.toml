@@ -16,6 +16,7 @@ olyskill = "skill_library.cli:main"
 
 [tool.setuptools]
 include-package-data = true
+packages = ["skill_library"]
 
 [tool.setuptools.package-data]
 skill_library = ["catalog.json", "skills/*/SKILL.md"]
