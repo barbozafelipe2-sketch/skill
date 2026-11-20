@@ -1,0 +1,5 @@
+name: radar-skill-factory
+title: SKILL-HERMES-RADAR-FACTORY-001 — Fábrica de Skills do Radar (criadores + escritores → skills)
+description: Pipeline of 7 stages that turns monitored creators' videos/posts and famous writers' works into formal, verified skills — Sources (tiered Radar backfill by views + approved writers roster) → Filter (Chapter-0 funnel patterns + 3-question test, fast reject into rejeitados.md) → Analysis (item-by-item, claim vs demonstration) → Research (primary-source verification, costs and limits) → Potential (0–3 score against Felipe's fronts; below 2 stays a library summary) → Formation (all items on the same theme merge into ONE SKILL MODE skill; empty themes never become skills) → Destination (install in custom-skills, upload to Conhecimento Compartilhado, queue for the GitHub repo sync). Every formed skill is born DOCUMENTED and only becomes TESTED after running on a real task with evidence.
+category: Knowledge
+include_in_prompt: false

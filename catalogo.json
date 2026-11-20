@@ -3898,5 +3898,15 @@
   "group": "CUSTOM",
   "original_name": "leitura-de-rotulos-e-registro-alimentar",
   "path": "skills/vida-viagens-e-casa/saude-e-fitness/leitura-de-rotulos-e-registro-alimentar"
+ },
+ {
+  "name": "radar-skill-factory",
+  "title": "SKILL-HERMES-RADAR-FACTORY-001 — Fábrica de Skills do Radar (criadores + escritores → skills verificadas)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "radar-skill-factory",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/radar-skill-factory"
  }
 ]
