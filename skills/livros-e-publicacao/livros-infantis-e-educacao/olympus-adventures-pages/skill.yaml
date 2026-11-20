@@ -1,0 +1,27 @@
+name: olympus_adventures_pages
+title: Olympus Adventures Pages
+description: Produce Olympus Adventures workbook pages that follow the approved canon, use exact vector counts, and pass a page QC check before delivery.
+category: Creation
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:b955c8ec
+  - message:6665b6b5-dd1f-4010-9259-4f3a0ef9ac12
+  - assistant-msg-c796814e
+  - assistant-msg-80f56fb1
+  - assistant-msg-f40aeb35
+  - assistant-msg-e1a8d118
+  - assistant-msg-8e50ea84
+  - message:2776e2fc
+  - assistant-msg-27ad68e4
+  measurement:
+    proxy_metric_id: recurring_failure_rate
+    success_criterion: Zero user corrections on Olympus Adventures pages citing canon over brief conflicts, wrong exact counts, or Workbook uploads without authorisation in the 14 days after install, with at least one page produced in that window.
+    window_days: 14
+  needs_review: false
+  rationale: 'On 2026-11-11 the user corrected the method directly in message:b955c8ec, asking Muse to analyse the approved pages instead of following the prompt, and asked in message:6665b6b5-dd1f-4010-9259-4f3a0ef9ac12 why its version never wins. The assistant analysis found Muse read briefs literally while winners read intent, breaking the template one detail at a time, and extracted a de facto canon in assistant-msg-c796814e. The corrected canon was recorded in assistant-msg-80f56fb1 as governing from P03 on, and P04, P05 and P09 were then selected, with P09 approved without reservations. The same evidence shows the production method that worked: vector overlays for exact counts such as the 12 compartment lantern, editable text and vector sources, per page QC, local only delivery under the Workbook rule in message:2776e2fc, and registration of selections. No existing skill covers this method, confirmed by muse.skill_search across children''s book production, exact count vector QC, and reel vetting, and the inventory lists zero active learned skills. The deterministic repeated handoff suppression candidates were rejected because trigger cadence is pipeline policy outside this loop''s managed documents, and the five terminal tool failures carry no detail attributing them to a missing instruction, so no proposal is made from them. This single skill preserves the corrected method for future pages instead of relearning it each session. Repair pass: removed the Google Drive and Google Docs links from Available connectors, as neither connector doc reciprocates the link, leaving only the template''s two closing bullets.'
+  review_after: 2026-11-25T23:53:11.035859+00:00
+  reviewed_at: 2026-11-11T23:53:11.035859+00:00
+  run_id: sirun_45c5356005aa4612bc08ce0fa0ae78ea
