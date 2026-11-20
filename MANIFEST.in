@@ -1,0 +1,8 @@
+include README.md
+include SECURITY.md
+include catalogo.json
+include setup.py
+recursive-include skills *
+recursive-include docs *.md
+prune incubator
+prune skill_library/skills

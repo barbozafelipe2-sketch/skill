@@ -1,7 +1,8 @@
 # Fontes incorporadas
 
-- 184 entradas: 182 manuais numerados e 2 skills de Hermes.
-- Fonte de cada item: URL e ID no `skill_library/catalog.json`.
-- Não foram importados backups redundantes ou ZIPs executáveis como SKILL.md.
-- Uso interno em repositório privado; licenças e conteúdo pessoal exigem análise antes de qualquer publicação/monetização.
-- Etiqueta DOCUMENTED não é certificação operacional.
+- Fonte única das skills: `catalogo.json` e diretórios `skills/<categoria>/<subcategoria>/<id>/`.
+- O build gera o manifesto SHA-256 `skill_library/catalog.json` **dentro do wheel**, a partir do catálogo canônico; o arquivo legado de 184 entradas em checkout não é utilizado.
+- A pasta de distribuição inclui `SKILL.md` e arquivos auxiliares da skill.
+- Repositório interno e privado: licenças e conteúdo pessoal exigem revisão antes de publicação.
+- `DOCUMENTED` é documentação, não certificação operacional.
+- `agent-payment-x402` é experimental/quarentenado e não entra na instalação padrão; `cloud-sync` não está catalogada.

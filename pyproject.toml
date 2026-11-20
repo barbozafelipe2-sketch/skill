@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "olympus-skill-library"
-version = "0.1.0"
+version = "0.2.0"
 description = "Biblioteca instalável e curada de skills de agentes Olympus"
 requires-python = ">=3.10"
 readme = "README.md"
@@ -15,8 +15,8 @@ authors = [{name = "Olympus Skills"}]
 olyskill = "skill_library.cli:main"
 
 [tool.setuptools]
-include-package-data = true
+include-package-data = false
 packages = ["skill_library"]
 
 [tool.setuptools.package-data]
-skill_library = ["catalog.json", "skills/*/SKILL.md"]
+skill_library = ["catalog.json", "catalogo.json", "skills/**/*"]

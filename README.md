@@ -1,6 +1,6 @@
 # skill — Biblioteca Única de Skills do Olympus
 
-Repositório único e instalável com **todas as skills de Felipe Barboza Cavalcante (Olympus)**: **391 skills únicas**, deduplicadas e organizadas por categoria/subcategoria em `skills/<categoria>/<subcategoria>/<skill>/SKILL.md`.
+Repositório privado, com pacote Python instalável contendo **391 skills catalogadas** (390 habilitadas na instalação padrão; 1 em quarentena), deduplicadas e organizadas por categoria/subcategoria em `skills/<categoria>/<subcategoria>/<skill>/SKILL.md`.
 
 Fontes consolidadas: Skills Library (SL), Conhecimento Compartilhado (CC — séries Manual Olympus, Zeus Proxy, REF, KAIROS, pacotes ETAPA), Radar de Criadores (RAD), skills de sistema do Muse, skills customizadas Hermes e as skills públicas mais populares do GitHub (via auditoria Top-200 de 2026-11-20).
 
@@ -8,19 +8,25 @@ Fontes consolidadas: Skills Library (SL), Conhecimento Compartilhado (CC — sé
 
 O índice máquina-legível está em [`catalogo.json`](catalogo.json) (nome, categoria, subcategoria, fonte, caminho).
 
-## Como instalar
+## Instalação (pacote Python 0.2.0)
 
-### Claude Code / agentes compatíveis com SKILL.md
+Repositório **privado**; o clone requer acesso autorizado ao GitHub.
+
 ```bash
-git clone <este-repo>
-cp -r skill/skills/<categoria>/<subcategoria>/<skill> ~/.claude/skills/
+git clone git@github.com:barbozafelipe2-sketch/skill.git
+cd skill
+python -m pip install .
+olyskill verify                   # 391 skills catalogadas e assets
+olyskill search anatomia
+olyskill show anatomia-funcional-exercicios
+olyskill install anatomia-funcional-exercicios --target ~/.agents/skills
+olyskill install all --dry-run     # 390 elegíveis; uma quarentenada
+olyskill install all               # instalação explícita, sem execução de scripts
 ```
 
-### Muse (Hermes)
-Copie a pasta da skill para `~/workspace/custom-skills/` — ela passa a ser descoberta pela busca de skills do Muse.
+Para outro agente, selecione as skills pelo catálogo e copie o diretório instalado. O instalador copia também `references/`, `scripts/` e demais assets, mas **nunca executa código de terceiros**. `--replace` só atualiza arquivos reconhecidos e não editados localmente.
 
-### ChatGPT, Gemini, Grok e outras IAs (Athena, Artemis, Poseidon, Hades)
-Skills são arquivos Markdown (`SKILL.md`). Para usar em outra IA: (1) abra o `SKILL.md` da skill desejada; (2) carregue o conteúdo como conhecimento/instrução da conversa ou do projeto (Projects no ChatGPT, Gems no Gemini, instruções do sistema onde houver); (3) uma skill por tarefa, para não misturar procedimentos. Arquivos auxiliares na mesma pasta (`references/`, `scripts/`) acompanham a skill quando existirem.
+A única fonte de verdade é `catalogo.json` + `skills/`. No build, a distribuição gera um manifesto SHA-256 e inclui as 391 skills. O catálogo anterior de 184 é legado e não é mais usado. `agent-payment-x402` permanece visível, mas em quarentena: só pode ser instalado com `--include-experimental` explícito. `cloud-sync` não está no catálogo.
 
 ## Índice por categoria
 
@@ -42,6 +48,6 @@ Skills são arquivos Markdown (`SKILL.md`). Para usar em outra IA: (1) abra o `S
 
 - **Deduplicação:** as 100 cópias idênticas dos manuais SL-001–100 dentro da pasta Conhecimento Compartilhado foram unificadas — a cópia canônica é a da Skills Library.
 - **Fora do repositório (não são skills ou foram substituídas):** 130 backups pré-auditoria (SKILL-CC-BKP-*), 3 versões iniciais arquivadas (SKILL-CC-ARQ-*), 2 cards de pasta, 1 teste de upload, índices (SL-000, REF-21) e o MANIFEST original. Nada foi apagado das bibliotecas locais — apenas não entra no repositório.
-- **Pendentes:** `agent-payment-x402` e `cloud-sync` (GitHub) foram colocados em quarentena pela revisão de segurança da instalação de 2026-11-20 e não estão neste repositório.
+- **Quarentena:** `agent-payment-x402` está presente na árvore/catálogo, mas é marcado como `experimental` no instalador e excluído da instalação padrão. `cloud-sync` não está catalogada.
 - **Privacidade:** este repositório contém material interno do Olympus (série Zeus Proxy, cânone de Olympus Adventures e Blue Blood) e exemplos com contexto pessoal. **Mantenha o repositório privado.** Nenhuma credencial ou segredo foi incluído (varredura automática em 2026-11-20).
 - **Skills de terceiros (GitHub):** mantêm autoria e licenças dos repositórios de origem, registrados no campo `source` do `catalogo.json`.
