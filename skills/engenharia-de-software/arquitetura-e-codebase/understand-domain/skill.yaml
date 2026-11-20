@@ -1,0 +1,6 @@
+# Imported from GitHub: Egonex-AI/Understand-Anything — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "understand-domain"
+title: "understand-domain"
+description: "Extract business domain knowledge from a codebase and generate an interactive domain flow graph. Works standalone (lightweight scan) or derives from an existing /understand knowledge graph."
+category: GitHub import
+include_in_prompt: false

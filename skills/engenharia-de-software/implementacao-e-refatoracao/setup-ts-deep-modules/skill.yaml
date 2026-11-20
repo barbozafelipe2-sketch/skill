@@ -1,0 +1,6 @@
+# Imported from GitHub: mattpocock/skills — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "setup-ts-deep-modules"
+title: "setup-ts-deep-modules"
+description: "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked."
+category: GitHub import
+include_in_prompt: false

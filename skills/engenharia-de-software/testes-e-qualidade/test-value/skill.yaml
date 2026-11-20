@@ -1,0 +1,6 @@
+# Imported from GitHub: tt-a1i/archify — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "test-value"
+title: "test-value"
+description: "Improve test value and feedback cost when auditing slow, flaky, redundant or brittle tests; choosing tests during implementation; or reviewing test changes before a commit or PR. Keep ordinary implementation and pre-commit use scoped to the affected behavior, not a repository-wide audit."
+category: GitHub import
+include_in_prompt: false

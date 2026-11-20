@@ -1,0 +1,6 @@
+# Imported from GitHub: mattpocock/skills — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "software-factory"
+title: "software-factory"
+description: "Shared language for designing a software factory: the tasks it runs and the services it plugs into."
+category: GitHub import
+include_in_prompt: false

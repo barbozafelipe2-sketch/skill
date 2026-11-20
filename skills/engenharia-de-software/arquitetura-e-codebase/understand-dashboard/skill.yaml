@@ -1,0 +1,6 @@
+# Imported from GitHub: Egonex-AI/Understand-Anything — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "understand-dashboard"
+title: "understand-dashboard"
+description: "Launch the interactive web dashboard to visualize a codebase's knowledge graph"
+category: GitHub import
+include_in_prompt: false

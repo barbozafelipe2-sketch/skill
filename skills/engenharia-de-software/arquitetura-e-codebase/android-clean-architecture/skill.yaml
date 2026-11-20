@@ -1,0 +1,6 @@
+# Imported from GitHub: affaan-m/ECC — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "android-clean-architecture"
+title: "android-clean-architecture"
+description: "Clean Architecture patterns for Android and Kotlin Multiplatform projects \u2014 module structure, dependency rules, UseCases, Repositories, and data layer patterns. Use when structuring modules, layers, or data flow in an Android or KMP project."
+category: GitHub import
+include_in_prompt: false

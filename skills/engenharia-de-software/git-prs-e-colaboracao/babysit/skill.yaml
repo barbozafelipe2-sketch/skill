@@ -1,0 +1,6 @@
+# Imported from GitHub: thedotmack/claude-mem — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "babysit"
+title: "babysit"
+description: "Watch a pull request or review cycle until it is ready to merge. Use when asked to babysit, monitor, or keep checking PR comments, reviews, and CI until all actionable issues are resolved."
+category: GitHub import
+include_in_prompt: false

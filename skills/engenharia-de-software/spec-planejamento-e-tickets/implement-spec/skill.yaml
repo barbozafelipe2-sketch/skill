@@ -1,0 +1,6 @@
+# Imported from GitHub: mattpocock/skills — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "implement-spec"
+title: "implement-spec"
+description: "Implement the result of /to-spec and /to-tickets in code."
+category: GitHub import
+include_in_prompt: false

@@ -1,0 +1,6 @@
+# Imported from GitHub: mattpocock/skills — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "triage"
+title: "triage"
+description: "Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs."
+category: GitHub import
+include_in_prompt: false

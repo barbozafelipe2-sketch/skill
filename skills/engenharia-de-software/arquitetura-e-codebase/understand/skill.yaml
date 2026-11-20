@@ -1,0 +1,6 @@
+# Imported from GitHub: Egonex-AI/Understand-Anything — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "understand"
+title: "understand"
+description: "Analyze a codebase to produce an interactive knowledge graph for understanding architecture, components, and relationships"
+category: GitHub import
+include_in_prompt: false

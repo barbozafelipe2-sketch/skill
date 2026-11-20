@@ -1,0 +1,6 @@
+# Imported from GitHub: DietrichGebert/ponytail — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "ponytail-gain"
+title: "ponytail-gain"
+description: "Show ponytail's measured savings (code, cost, speed) from the benchmark. One-shot display. Use for /ponytail-gain, \"what does ponytail save\", \"ponytail impact\"."
+category: GitHub import
+include_in_prompt: false

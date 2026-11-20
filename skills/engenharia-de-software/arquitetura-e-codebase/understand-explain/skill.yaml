@@ -1,0 +1,6 @@
+# Imported from GitHub: Egonex-AI/Understand-Anything — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "understand-explain"
+title: "understand-explain"
+description: "Use when you need a deep-dive explanation of a specific file, function, or module in the codebase"
+category: GitHub import
+include_in_prompt: false

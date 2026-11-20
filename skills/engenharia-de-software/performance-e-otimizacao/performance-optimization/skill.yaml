@@ -1,0 +1,6 @@
+# Imported from GitHub: addyosmani/agent-skills — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "performance-optimization"
+title: "performance-optimization"
+description: "Optimizes application performance across frontend, backend, queries, and databases. Use when performance requirements exist, when you suspect performance regressions, when Core Web Vitals or load times need improvement, when N+1 query patterns need fixing, or when profiling reveals bottlenecks."
+category: GitHub import
+include_in_prompt: false

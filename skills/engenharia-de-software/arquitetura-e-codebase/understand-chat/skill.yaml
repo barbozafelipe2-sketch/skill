@@ -1,0 +1,6 @@
+# Imported from GitHub: Egonex-AI/Understand-Anything — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "understand-chat"
+title: "understand-chat"
+description: "Use when you need to ask questions about a codebase or understand code using a knowledge graph"
+category: GitHub import
+include_in_prompt: false

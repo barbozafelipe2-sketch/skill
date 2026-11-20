@@ -1,0 +1,6 @@
+# Imported from GitHub: Egonex-AI/Understand-Anything — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "understand-onboard"
+title: "understand-onboard"
+description: "Use when you need to generate an onboarding guide for new team members joining a project"
+category: GitHub import
+include_in_prompt: false
