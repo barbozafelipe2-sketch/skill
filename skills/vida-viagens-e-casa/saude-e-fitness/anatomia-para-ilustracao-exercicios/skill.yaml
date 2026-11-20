@@ -1,0 +1,5 @@
+name: anatomia-para-ilustracao-exercicios
+title: SKILL-HERMES-COACH-003 — Anatomia para Ilustração de Exercícios
+description: Turns an exercise plus its target muscles (from COACH-001) into a structured visual brief for anatomically faithful exercise illustrations: single movement phase, body position, joint angles in plain language, highlighted primary muscles, camera angle that exposes the target, and a negative spec of typical generator errors (extra limbs, swapped grip, wrong movement plane). Labels are always a later editable layer, never generated inside the image. Audits the generated image against the brief before approval.
+category: Saúde e Fitness
+include_in_prompt: false

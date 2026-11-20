@@ -1,0 +1,5 @@
+name: refeicoes-substituicoes-preferencias
+title: SKILL-HERMES-COACH-007 — Refeições, Substituições e Preferências
+description: Suggests meal combinations and substitutions that honor only what the user stated — preferences, restrictions, food culture, budget and routine — swapping by function (protein source, energy base, vegetable, fat) rather than food-by-food. Declared allergy is a hard constraint (the allergen never appears); ambiguous medical restrictions are clarified or referred, never interpreted; budget and real prep time shape every suggestion. Educational suggestions, not a prescribed menu.
+category: Saúde e Fitness
+include_in_prompt: false

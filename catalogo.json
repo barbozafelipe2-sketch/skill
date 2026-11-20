@@ -3818,5 +3818,85 @@
   "group": "GH",
   "original_name": "agent-payment-x402",
   "path": "skills/ia-e-agentes/arquitetura-e-orquestracao/agent-payment-x402"
+ },
+ {
+  "name": "anatomia-funcional-exercicios",
+  "title": "SKILL-HERMES-COACH-001 — Anatomia Funcional para Exercícios",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "saude-e-fitness",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "anatomia-funcional-exercicios",
+  "path": "skills/vida-viagens-e-casa/saude-e-fitness/anatomia-funcional-exercicios"
+ },
+ {
+  "name": "mapa-musculo-exercicio-objetivo",
+  "title": "SKILL-HERMES-COACH-002 — Mapa Músculo–Exercício–Objetivo",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "saude-e-fitness",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "mapa-musculo-exercicio-objetivo",
+  "path": "skills/vida-viagens-e-casa/saude-e-fitness/mapa-musculo-exercicio-objetivo"
+ },
+ {
+  "name": "anatomia-para-ilustracao-exercicios",
+  "title": "SKILL-HERMES-COACH-003 — Anatomia para Ilustração de Exercícios",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "saude-e-fitness",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "anatomia-para-ilustracao-exercicios",
+  "path": "skills/vida-viagens-e-casa/saude-e-fitness/anatomia-para-ilustracao-exercicios"
+ },
+ {
+  "name": "fisiologia-do-exercicio-coach",
+  "title": "SKILL-HERMES-COACH-004 — Fisiologia do Exercício para o Coach",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "saude-e-fitness",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "fisiologia-do-exercicio-coach",
+  "path": "skills/vida-viagens-e-casa/saude-e-fitness/fisiologia-do-exercicio-coach"
+ },
+ {
+  "name": "nutricao-baseada-em-evidencias",
+  "title": "SKILL-HERMES-COACH-005 — Nutrição Baseada em Evidências",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "saude-e-fitness",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "nutricao-baseada-em-evidencias",
+  "path": "skills/vida-viagens-e-casa/saude-e-fitness/nutricao-baseada-em-evidencias"
+ },
+ {
+  "name": "proteinas-energia-macronutrientes",
+  "title": "SKILL-HERMES-COACH-006 — Proteínas, Energia e Macronutrientes",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "saude-e-fitness",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "proteinas-energia-macronutrientes",
+  "path": "skills/vida-viagens-e-casa/saude-e-fitness/proteinas-energia-macronutrientes"
+ },
+ {
+  "name": "refeicoes-substituicoes-preferencias",
+  "title": "SKILL-HERMES-COACH-007 — Refeições, Substituições e Preferências",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "saude-e-fitness",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "refeicoes-substituicoes-preferencias",
+  "path": "skills/vida-viagens-e-casa/saude-e-fitness/refeicoes-substituicoes-preferencias"
+ },
+ {
+  "name": "leitura-de-rotulos-e-registro-alimentar",
+  "title": "SKILL-HERMES-COACH-008 — Leitura de Rótulos e Registro Alimentar",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "saude-e-fitness",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "leitura-de-rotulos-e-registro-alimentar",
+  "path": "skills/vida-viagens-e-casa/saude-e-fitness/leitura-de-rotulos-e-registro-alimentar"
  }
 ]

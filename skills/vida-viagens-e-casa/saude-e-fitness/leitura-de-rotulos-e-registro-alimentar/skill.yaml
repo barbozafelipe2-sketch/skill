@@ -1,0 +1,5 @@
+name: leitura-de-rotulos-e-registro-alimentar
+title: SKILL-HERMES-COACH-008 — Leitura de Rótulos e Registro Alimentar
+description: Extracts nutrition-label values as they are — serving size, servings per container, nutrients per serving and per 100 g — with visible arithmetic for conversions, and logs user-reported food records faithfully. Missing, illegible or unreported values stay declared as unknown/estimated; partial-day coverage is always stated; discrepancies between label, composition tables and apps are flagged, never silently resolved. Uncertainty is data, not a defect.
+category: Saúde e Fitness
+include_in_prompt: false
