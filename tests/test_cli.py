@@ -9,7 +9,7 @@ from skill_library import cli
 
 class CliTests(unittest.TestCase):
     def test_empty_catalog(self):
-        self.assertEqual(cli.catalog(), [])  # updated when import finishes
+        self.assertGreaterEqual(len(cli.catalog()), 1)
 
     def test_validate_all_empty(self):
         self.assertEqual(cli.validate_all([]), 0)

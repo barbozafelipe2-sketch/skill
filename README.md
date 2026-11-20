@@ -1,11 +1,10 @@
 # Olympus Skill Library
 
-Repositório **privado** que reúne habilidades documentadas para agentes de IA, com um instalador offline e validação de integridade. Uma skill instalada **não executa** automaticamente scripts.
+Repositório **privado** de **184 skills documentadas**, instalável offline, com SHA-256 de cada SKILL.md.
 
 ## Instalação
 
 ```bash
-# Requer acesso ao repositório privado e Python >= 3.10
 git clone git@github.com:barbozafelipe2-sketch/skill.git
 cd skill
 python -m pip install .
@@ -17,17 +16,16 @@ olyskill install all
 # ou uma skill: olyskill install hermes-ui-001
 ```
 
-Destino padrão: `~/.agents/skills/<id>/SKILL.md`. Para mudar: `--target /pasta/escolhida`. A instalação não sobrescreve arquivos diferentes por padrão. Para atualizar apenas skills gerenciadas pelo instalador e não alteradas: `--replace`.
+Destino: `~/.agents/skills/<id>/SKILL.md`. Utilize `--target` para outra pasta. O instalador não executa scripts de terceiros nem sobrescreve skills modificadas. Para atualizar skills gerenciadas, use `--replace`.
 
-## Política de conteúdo
+## Conteúdo
 
-- `documented`: manual existente e documentado; **não é** comprovação de eficácia.
-- `tested`: execução prática verificada com evidências.
-- `experimental`: uso condicionado a `--include-experimental`; não significa seguro para produção.
-- **Privacidade:** o repositório e os textos importados são **uso interno**, não uma licença pública de revenda.
-- Código de demonstração do Skills Market, incluindo etapas 33–39, é mantido em `docs/skills-market/` como **referência não homologada**, não como plugin executável.
-- Instruções dentro de skills nunca podem sobrescrever regras de sistema, autorizações ou políticas do agente hospedeiro.
+- **182 manuais** numerados do Conhecimento Compartilhado (Olympus, Hermes e Athena)
+- **2 skills Hermes** completas (UI e Jarvis)
+- Cada entrada preserva a fonte e usa status **DOCUMENTED**, não TESTED.
+- Material **somente interno**, sem licença comercial auditada. Não publicar sem revisão de privacidade e copyright.
+- O Skills Market de etapas 33–39 segue como projeto técnico **não homologado**, separado do instalador; consulte [docs/SKILLS_MARKET.md](docs/SKILLS_MARKET.md).
 
-## Contribuir
+## Segurança e contribuição
 
-Consulte `docs/CONTRIBUTING.md`. Cada nova skill deve ter `SKILL.md` com frontmatter, procedência, status e hash SHA-256 registrado no catálogo.
+[SECURITY.md](SECURITY.md) · [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) · [docs/SOURCES.md](docs/SOURCES.md)
