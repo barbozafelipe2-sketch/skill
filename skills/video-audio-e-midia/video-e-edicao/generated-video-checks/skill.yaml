@@ -1,0 +1,24 @@
+name: generated_video_checks
+title: Generated Video Feasibility and Frame Check
+description: Produce generated videos outside a series canon by testing feasibility before building, checking frames against the requested actions, and naming any limit before delivery.
+category: Creation
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 110bf667-9eae-4ad2-865e-948a8d308587
+  - 3ec580f9-d351-4a56-b8f0-dcb7dedeb857
+  - 7a1d69ea-7754-47cd-ba99-084330465c10
+  - assistant-msg-96334191-bc1d-4b3a-9b83-ddb3251e60b1
+  - assistant-msg-d0b1c613-feb1-4e29-b9d3-b505ecf9515e
+  - assistant-msg-9e605c94-815a-44f9-b8ed-d7e472a6ab89
+  measurement:
+    proxy_metric_id: recurring_failure_rate
+    success_criterion: Zero user corrections on generated video deliveries outside Olympus Adventures canon tests citing out of sync panels, a wrong gesture, a voice that does not match the mouth, or a capability claimed before building that the tool cannot do, in the 14 days after install, with at least one generated video produced in that window.
+    window_days: 14
+  needs_review: false
+  rationale: On 2026-11-17 the user requested a Higgsfield style synchronized split screen video in 110bf667-9eae-4ad2-865e-948a8d308587 and Muse delivered it claiming success. The user corrected it in detail in 3ec580f9-d351-4a56-b8f0-dcb7dedeb857 and gave the verdict in 7a1d69ea-7754-47cd-ba99-084330465c10 that the voice was horrible and out of rhythm, the finger snap read as a pinched Italian gesture rather than a snap, the top person was not perfectly synced, and the bottom voice did not come from his mouth. Muse admitted in assistant-msg-96334191-bc1d-4b3a-9b83-ddb3251e60b1 that the defects were visible in frames it had itself extracted and delivered anyway, and that perfect sync is impossible with independent generated panels and should have been said before building. It then stated the underlying limit in assistant-msg-d0b1c613-feb1-4e29-b9d3-b505ecf9515e that it cannot lip sync a generated actor to supplied audio because the generator accepts text and image rather than audio. When the user asked how to improve prompt interpretation, Muse set its own rules in assistant-msg-9e605c94-815a-44f9-b8ed-d7e472a6ab89 to repeat the request back in three lines before building, treat capability keywords as feasibility risks, and check frame by frame against the request verbs rather than aesthetics. Skill search for video generation, lip sync capability and generated video quality checks returned only olympus_adventures_animation, which is scoped to Olympus Adventures canon, and avatar_dance_videos, which covers dancing videos for the Muse avatar and an exact requested count. No general skill covers feasibility testing and frame checking for generated video, so this proposal codifies the admitted rules as a new general skill without touching olympus_adventures_animation, which is still inside its measurement window to 2026-12-01. The other candidates were rejected. The deterministic repeated handoff suppression findings are pipeline trigger policy outside this loop managed documents, the memory recurring failures carry no detail in the packet tying them to a missing instruction, the two failed command-center-comments-hourly cron runs b8703a4d-cce3-4b3b-a233-54d604ce5a6c and d5f88b16-76c5-4cb9-909d-1a7f6f023bfc follow the loss of the Command Center Space whose reconstruction is pending the user decision rather than a reusable method, and the 96 terminal tool failures carry no detail attributing them to a missing instruction.
+  review_after: 2026-12-02T01:23:01.102791+00:00
+  reviewed_at: 2026-11-18T01:23:01.102791+00:00
+  run_id: sirun_0977ba0827444a26abf3a365ab3f54a6

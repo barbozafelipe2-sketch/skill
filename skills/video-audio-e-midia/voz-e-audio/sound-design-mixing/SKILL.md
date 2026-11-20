@@ -1,0 +1,64 @@
+# SKILL-SL-014 — Sound Design & Mixing
+
+- **ID:** SKILL-SL-014
+- **Fonte:** Skills Library (Hermes) — manual local `Sound Design & Mixing`
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Objetivo
+Mix narration-led videos so the voice stays intelligible on a phone speaker while a single continuous ambient bed and matched audio crossfades make stitched clips play as one recording, finished with a measured BS.1770 loudness pass (Blue Blood recipe: loudnorm I=-16 LUFS, TP=-1.5, LRA=11).
+
+## Quando usar (gatilho)
+- Assembling an episode or Short from separately generated clips with patchwork native audio.
+- Mixing cloned-voice narration over plates/stills (Blue Blood) or a read-aloud workbook video (Olympus Adventures).
+- Producing a language version of an existing mix.
+- Final loudness normalization before delivery.
+
+## Entradas
+- Cleaned narration and its unprocessed master (archived before mixing).
+- One ambient bed source fitting the pictured place, with reuse rights/terms recorded.
+- The picture edit with its transition points (dissolves and hard cuts) and durations.
+- Per-clip native audio to inspect.
+
+## Procedimento
+1. Prepare the narration: trim silences, remove mistakes, keep one consistent recording chain per language so episodes match. Archive an unprocessed narration master before any bed, effects or loudness pass. Quality check: listen to the cleaned narration alone, end to end — any audible edit (clipped breath, changed room tone, jump in energy) is fixed here, not buried under the bed.
+2. Lay the narration on the timeline first and cut picture to it, not the other way round. Session layout: VOX (narration) · BED (continuous ambience) · SFX (deliberate spots only) · PRINT (normalized master).
+3. Build one ambient bed for the whole piece at a level clearly under the voice. Decision point: choose the bed by scene function/place, not mood alone — if it introduces sounds the picture contradicts, choose a more neutral bed. Loop/extend it cleanly and check loop points on headphones, then on a phone speaker.
+4. Join every clip's audio with a crossfade matched to the picture dissolve (0.5 seconds in the Blue Blood recipe). Where the picture hard-cuts, check for clicks and apply only a very short smoothing fade where needed.
+5. Spot-check generated clips' own audio: synthesized ambience can carry artifacts, phantom voices or abrupt changes. Decide per clip — keep, replace, or mute — and record the decision in the session notes (per-clip native-audio log) so later language versions make the same choice.
+6. Add deliberate spot effects only where the narration or picture names the event, timed to their cause and not lingering across a scene change.
+7. Balance in stages: narration alone at target character first, then bed underneath, then spot effects. Quality check: raise the bed slowly under a representative passage until it is felt, then back it off until every consonant survives on a phone speaker; note the relationship for reuse.
+8. Normalize the finished mix with a loudness pass (FFmpeg loudnorm): measure integrated loudness and true peak first (BS.1770, never peak meters), then apply (Blue Blood recipe: I=-16, TP=-1.5, LRA=11). Keep the measurement result with the project. Loudness is the last technical pass — any later change means re-measure and re-print.
+9. Final QC: full listen-through on phone speaker and headphones, beginning to end, listening specifically at every join; plus a low-volume pass. Join test: solo the audio, close your eyes, and count the cuts — if you can count them, the bed or crossfades are wrong.
+
+## Saídas
+- A normalized print master with measured loudness/true-peak values saved with the project.
+- Archived stems (narration, bed, spot effects kept separate) and session notes including the per-clip native-audio log and mix sign-off card.
+
+## Ferramentas/permissões
+- FFmpeg loudnorm and acrossfade filters.
+- Standards: ITU-R BS.1770; EBU R 128 / Tech 3341 metering practice; YouTube Help audio loudness normalization documentation.
+
+## Limites
+- Voice first: if a listener on a phone speaker cannot follow every word without effort, the mix has failed.
+- Never normalize by peak level, and never let music/ambience sit at narration level.
+- Do not trust generated clips' audio without listening; do not re-record one narration segment with a different chain/room and paste it in.
+- Silence is a decision: preserve performed pauses (a reveal, a question, a child's turn to respond); trim only technical dead air.
+- The bed's job is continuity and place, not manufacturing emotion the narration has not earned.
+- Each language version needs its own balance pass (voice-to-bed relationship and join checks redone per language); reuse only the session structure, bed and loudness target.
+- Children's read-aloud needs a quieter, simpler sound world and stricter consonant clarity; dramatic spot effects do not compete with the words.
+
+## Critério de pronto/teste
+- Narration cleaned and consistent across the whole piece
+- Unprocessed narration master archived before mixing
+- Narration edits inaudible when listened to alone
+- One continuous ambient bed under the full sequence
+- Bed loop points checked; bed fits the picture
+- Bed level verified under narration on a phone speaker
+- Audio crossfades matched to every picture dissolve
+- Hard cuts checked for clicks and given smoothing only where needed
+- Generated clips' native audio inspected for artifacts, decision recorded per clip
+- Spot effects timed to their named cause, none lingering across a scene change
+- Integrated loudness measured with BS.1770, not peak meters
+- True-peak ceiling respected in the loudness pass; measurement saved with the project
+- Full listen-through on phone and headphones, plus quiet QC

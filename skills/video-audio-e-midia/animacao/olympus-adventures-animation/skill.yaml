@@ -1,0 +1,26 @@
+name: olympus_adventures_animation
+title: Olympus Adventures Animation
+description: Produce Olympus Adventures animated Shorts and episode tests that follow the approved canon, pass a frame check before delivery, and name any deviation Muse finds.
+category: Creation
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 3d5b8b7a-0a40-4f8d-acdf-c9ea2aa31487
+  - 2cd0665d-4c41-4273-a0a4-bc6d737d9f78
+  - assistant-msg-fc838b43
+  - assistant-msg-3f0866dd
+  - assistant-msg-12b2c1b6
+  - assistant-msg-13dbda13
+  - assistant-msg-d8dab9a5
+  - assistant-msg-3db45a1e
+  measurement:
+    proxy_metric_id: recurring_failure_rate
+    success_criterion: Zero user corrections on Olympus Adventures animated Shorts or episode tests citing a back view emblem, a wrong lantern grid, a wrong exact count or a wrong lantern state in the 14 days after install, with at least one animated test produced in that window.
+    window_days: 14
+  needs_review: false
+  rationale: On 2026-11-16 the animated Olympus Adventures tests failed the same canon checks twice in one day. The Count the Stars Short (assistant-msg-fc838b43) shipped with a lantern background that was not the official 3 by 4 grid, and the user then corrected a back view in 3d5b8b7a-0a40-4f8d-acdf-c9ea2aa31487, noting the lightning belongs only on the front of the shirt. After a claimed fix (assistant-msg-3f0866dd) the user still reported the bolt on the back in 2cd0665d-4c41-4273-a0a4-bc6d737d9f78, and Muse fell back on frame checks at named seconds and a resend under a new file name to beat cache (assistant-msg-12b2c1b6). The 2 minute Episode 1 test (assistant-msg-13dbda13, assistant-msg-d8dab9a5) again disclosed the lantern grid reading 3 by 5 instead of 3 by 4 and a first star touching a building edge. Reading the current files shows why this keeps happening. The managed olympus_adventures_pages skill covers static pages, building counts as editable vectors and checking a page before delivery, and it already holds the back view rule and the 12 compartment grid, but it has no scene list, no frame sampling and no resend step for generated clips. The olympus_adventures_instagram skill covers narrated Reels from workbook art, not generated animated scenes. Skill search for video production and canon consistency returned only those two skills as relevant. This new skill moves the page method into animation, with a pre-generation scene list, approved art or an overlay for the lantern, a frame check before delivery, named deviations and a cache safe resend. It does not update olympus_adventures_pages, which is still inside its measurement window to 2026-11-25. The other candidates were rejected. The Blue Blood degree correction was a single task, the grocery list seeding followed an explicit user request for example items before he reversed it, and the 77 terminal tool failures in the packet carry no detail attributing them to a missing instruction.
+  review_after: 2026-12-01T00:15:33.512982+00:00
+  reviewed_at: 2026-11-17T00:15:33.512982+00:00
+  run_id: sirun_996d8d27bac3423babb74615a3c921ca
