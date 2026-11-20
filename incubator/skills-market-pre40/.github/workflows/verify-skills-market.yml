@@ -1,0 +1,36 @@
+name: Skills Market pre-40 safety checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: skills-pre40-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    name: Python 3.13 original + integrated + independent references
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned direct dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-stage33.txt
+      - name: Confirm provenance and preserved source
+        run: python scripts/check_original_files.py
+      - name: Run integration and regression tests
+        working-directory: skill_trust_step33
+        run: python -m unittest discover -p 'test_*.py' -q
+      - name: Run independent reference regressions
+        working-directory: candidate_34_39_reference
+        run: python -W error -m unittest discover -s tests -q
+      - name: Ensure no bytecode syntax errors
+        run: python -m compileall -q skill_trust_step33 candidate_34_39_reference scripts
+      - name: Check no default production release flag
+        run: python scripts/check_release_block.py

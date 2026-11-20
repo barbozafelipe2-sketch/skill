@@ -1,0 +1,22 @@
+{
+  "project": "skills-market",
+  "plan": "40 stages",
+  "stage_40_started": false,
+  "stage_33_original_verified": true,
+  "stage_33_original_sha256": "28c1a0d90cd647a0da091578f1d3a13dec7c35ec0d8c88f81d8259e60672e076",
+  "original_files_preserved": 91,
+  "internal_auth_demonstrated": true,
+  "external_oidc_verified": false,
+  "local_https_staging_demonstrated": true,
+  "external_destination_verified": false,
+  "sqlite_multi_process_demonstrated": true,
+  "multi_host_db_verified": false,
+  "local_backup_restore_demonstrated": true,
+  "external_staging_restore_verified": false,
+  "github_ci_executed": false,
+  "host_repository_identified": false,
+  "deploy_executed": false,
+  "independent_security_review": false,
+  "release_status": "BLOCKED",
+  "release_approval": false
+}

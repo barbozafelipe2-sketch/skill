@@ -1,0 +1,4 @@
+# Reproducible direct dependencies of the original stage33 suite, observed locally.
+# Transitively locked dependencies/hashes must be added for a production supply chain.
+cryptography==46.0.4
+jsonschema==4.26.0

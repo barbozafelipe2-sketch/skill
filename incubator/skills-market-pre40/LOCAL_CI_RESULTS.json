@@ -1,0 +1,28 @@
+{
+  "integrity": {
+    "exit_code": 0,
+    "seconds": 0.974,
+    "output_tail": "PASS: stage33 source SHA256 + CRC + 91/91 byte-for-byte files preserved\n"
+  },
+  "stage33_integrated": {
+    "exit_code": 0,
+    "seconds": 75.182,
+    "output_tail": "----------------------------------------------------------------------\nRan 271 tests in 72.671s\n\nOK\n"
+  },
+  "reference": {
+    "exit_code": 0,
+    "seconds": 31.064,
+    "output_tail": "----------------------------------------------------------------------\nRan 213 tests in 29.920s\n\nOK\n"
+  },
+  "compile": {
+    "exit_code": 0,
+    "seconds": 0.942,
+    "output_tail": ""
+  },
+  "release_blocked": {
+    "exit_code": 0,
+    "seconds": 0.913,
+    "output_tail": "PASS: production release gate remains BLOCKED_EXTERNAL_VALIDATION\n"
+  },
+  "all_passed": true
+}

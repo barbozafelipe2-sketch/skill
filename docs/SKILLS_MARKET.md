@@ -1,7 +1,3 @@
-# Skills Market: integração técnica em desenvolvimento
+# Skills Market — código de referência, não produto
 
-Os pacotes de arquitetura e segurança das etapas 33–39 e a versão V3 de integração foram executados **localmente** com o código original. Não são uma skill instalável e não devem ser executados automaticamente neste repositório.
-
-Evidência reportada: `271/271` testes da integração e `213/213` dos módulos comparativos, mais controles de procedência. Pendente: OIDC/IAM real, Postgres/multihost, staging, receptor HTTPS externo e CI remoto da implementação.
-
-O projeto desta biblioteca pode ser instalado isoladamente. Isso **não homologa** os módulos de segurança do Marketplace. Nenhum commit deste repositório altera o Zeus Proxy pessoal.
+O projeto Skills Market (etapas 33–39 e saneamento pré-40) está disponível em [incubator/skills-market-pre40](../incubator/skills-market-pre40/README.md) **somente para consulta técnica interna**. Esse diretório não faz parte do catálogo de 184 skills e **não pode ser instalado com `olyskill`**. A etapa 40/40 permanece não iniciada; autorização de release e testes de staging reais continuam pendentes.

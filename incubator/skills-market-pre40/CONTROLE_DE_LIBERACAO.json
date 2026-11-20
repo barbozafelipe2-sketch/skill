@@ -1,0 +1,22 @@
+{
+  "plan_total": 40,
+  "stage_40_started": false,
+  "stage_33_source_recovered": true,
+  "stage_33_sha256": "28c1a0d90cd647a0da091578f1d3a13dec7c35ec0d8c88f81d8259e60672e076",
+  "original_cases_passed": 208,
+  "original_plus_bridge_cases_passed": 271,
+  "independent_reference_cases_passed": 213,
+  "stage_33_original_files_preserved": 91,
+  "live_https_receiver_verified": false,
+  "multihost_verified": false,
+  "production_auth_verified": false,
+  "staging_rollback_verified": false,
+  "independent_security_review_passed": false,
+  "github_committed": false,
+  "deployed": false,
+  "release_gate": "BLOCKED_EXTERNAL_VALIDATION",
+  "local_https_staging_verified": true,
+  "same_host_multiprocess_verified": true,
+  "local_staging_backup_restore_verified": true,
+  "github_ci_executed": false
+}
