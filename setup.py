@@ -18,10 +18,50 @@ ROOT = Path(__file__).resolve().parent
 class BuildCanonicalSkills(BaseBuildPy):
     def run(self):
         super().run()
-        from skill_library.cli import catalog, validate_all
+        # Isolated PEP 517 builds cannot import the source package reliably.
+        # Build the immutable manifest directly from the canonical source files.
+        import hashlib
+        import re
 
-        entries = catalog()
-        validate_all(entries)
+        records = json.loads((ROOT / "catalogo.json").read_text(encoding="utf-8"))
+        if not isinstance(records, list):
+            raise RuntimeError("Canonical catalog must be a list")
+        entries = []
+        seen_ids, seen_paths = set(), set()
+        for original in records:
+            slug, path = original.get("name"), original.get("path")
+            if not isinstance(slug, str) or not re.fullmatch(r"[a-z][a-z0-9-]{1,80}", slug):
+                raise RuntimeError(f"Invalid skill id: {slug}")
+            if not isinstance(path, str) or "\\" in path:
+                raise RuntimeError(f"Invalid skill path: {path}")
+            parts = path.split("/")
+            if (len(parts) != 4 or parts[0] != "skills" or parts[-1] != slug
+                    or any(not re.fullmatch(r"[a-z][a-z0-9-]{1,80}", p) for p in parts[1:])):
+                raise RuntimeError(f"Unsafe skill path: {path}")
+            if slug in seen_ids or path in seen_paths:
+                raise RuntimeError(f"Duplicate skill: {slug}")
+            seen_ids.add(slug)
+            seen_paths.add(path)
+            md = ROOT.joinpath(*parts, "SKILL.md")
+            if not md.is_file() or md.is_symlink():
+                raise RuntimeError(f"Missing/unsafe SKILL.md: {slug}")
+            data = md.read_bytes()
+            if not 50 <= len(data) <= 3_000_000:
+                raise RuntimeError(f"Invalid SKILL.md size: {slug}")
+            entries.append({
+                "id": slug, "title": original.get("title") or slug,
+                "description": original.get("title") or slug,
+                "category": original.get("category"), "subcategory": original.get("subcategory"),
+                "source": original.get("source"), "path": path,
+                "kind": "skill", "visibility": "internal",
+                "status": "experimental" if slug in {"agent-payment-x402", "cloud-sync"} else "documented",
+                "sha256": hashlib.sha256(data).hexdigest(),
+            })
+        actual = {p.parent.relative_to(ROOT).as_posix()
+                  for p in (ROOT / "skills").rglob("SKILL.md")
+                  if "/templates/" not in p.as_posix()}
+        if actual != seen_paths:
+            raise RuntimeError("Canonical catalog does not match skill files")
         dst = Path(self.build_lib) / "skill_library"
         dst.mkdir(parents=True, exist_ok=True)
         skills_dest = dst / "skills"
