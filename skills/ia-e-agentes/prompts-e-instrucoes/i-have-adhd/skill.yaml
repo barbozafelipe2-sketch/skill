@@ -1,0 +1,6 @@
+# Imported from GitHub: ayghri/i-have-adhd — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "i-have-adhd"
+title: "i-have-adhd"
+description: "Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays on until \"stop adhd mode\"."
+category: GitHub import
+include_in_prompt: false

@@ -1,0 +1,6 @@
+# Imported from GitHub: affaan-m/ECC — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "agentic-os"
+title: "agentic-os"
+description: "Build persistent multi-agent operating systems on Claude Code. Covers kernel architecture, specialist agents, slash commands, file-based memory, scheduled automation, and state management without external databases. Use when building a persistent multi-agent system on Claude Code with its own memory, commands, and scheduling."
+category: GitHub import
+include_in_prompt: false

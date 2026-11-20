@@ -1,0 +1,6 @@
+# Imported from GitHub: thedotmack/claude-mem — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "childhood"
+title: "childhood"
+description: "Babysit a shipped release after merge, publication, or deployment. Verify published packages, production behavior, installed plugins, and late CI or user reports until the observation window is clean; use babysit for PR readiness before release."
+category: GitHub import
+include_in_prompt: false

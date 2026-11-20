@@ -1,0 +1,6 @@
+# Imported from GitHub: mattpocock/skills — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "claude-handoff"
+title: "claude-handoff"
+description: "Hand the current conversation off to a fresh background agent that picks up the work immediately."
+category: GitHub import
+include_in_prompt: false

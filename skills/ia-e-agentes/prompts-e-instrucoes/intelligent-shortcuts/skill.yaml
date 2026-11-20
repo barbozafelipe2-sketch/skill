@@ -1,0 +1,5 @@
+name: intelligent_shortcuts
+title: Intelligent Shortcuts
+description: Apply Felipe's 73 response modes in every conversation, obeying explicit slash commands and silently inferring the right mode from context when none is given.
+category: "Work and knowledge"
+include_in_prompt: true
