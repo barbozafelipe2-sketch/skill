@@ -1,0 +1,3822 @@
+[
+ {
+  "name": "share-ideas",
+  "title": "Share ideas",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "aprendizado-e-ensino",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "share-ideas",
+  "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/share-ideas"
+ },
+ {
+  "name": "data-analysis",
+  "title": "SKILL-SL-074 — Data Analysis",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "documentos-e-dados",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-074-data-analysis",
+  "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/data-analysis"
+ },
+ {
+  "name": "documents",
+  "title": "Documents",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "documentos-e-dados",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "documents",
+  "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/documents"
+ },
+ {
+  "name": "file-hosting",
+  "title": "File Hosting",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "documentos-e-dados",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "file-hosting",
+  "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/file-hosting"
+ },
+ {
+  "name": "knowledge-organization",
+  "title": "Notes",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "documentos-e-dados",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "knowledge-organization",
+  "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/knowledge-organization"
+ },
+ {
+  "name": "media-library",
+  "title": "Media Library",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "documentos-e-dados",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "media-library",
+  "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/media-library"
+ },
+ {
+  "name": "muse-db",
+  "title": "Database inspection with `muse.db`",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "documentos-e-dados",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "muse_db",
+  "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/muse-db"
+ },
+ {
+  "name": "spreadsheets-dashboards",
+  "title": "SKILL-SL-073 — Spreadsheets & Dashboards",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "documentos-e-dados",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-073-spreadsheets-dashboards",
+  "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/spreadsheets-dashboards"
+ },
+ {
+  "name": "xlsx",
+  "title": "SKILL-CC-035 — xlsx",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "documentos-e-dados",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-035-xlsx",
+  "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/xlsx"
+ },
+ {
+  "name": "source-verification-fact-checking",
+  "title": "SKILL-SL-010 — Source Verification & Fact-Checking",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "pesquisa-e-investigacao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-010-source-verification-fact-checking",
+  "path": "skills/conhecimento-e-pesquisa/pesquisa-e-investigacao/source-verification-fact-checking"
+ },
+ {
+  "name": "wide-research",
+  "title": "Wide Research",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "pesquisa-e-investigacao",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "wide-research",
+  "path": "skills/conhecimento-e-pesquisa/pesquisa-e-investigacao/wide-research"
+ },
+ {
+  "name": "yeknal-research-analysis",
+  "title": "SKILL-CC-004 — yeknal-research-analysis",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "pesquisa-e-investigacao",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-004-yeknal-research-analysis",
+  "path": "skills/conhecimento-e-pesquisa/pesquisa-e-investigacao/yeknal-research-analysis"
+ },
+ {
+  "name": "algorithmic-art",
+  "title": "SKILL-CC-017 — algorithmic-art",
+  "category": "design-e-visual",
+  "subcategory": "design-grafico-e-marca",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-017-algorithmic-art",
+  "path": "skills/design-e-visual/design-grafico-e-marca/algorithmic-art"
+ },
+ {
+  "name": "brand-identity",
+  "title": "SKILL-SL-066 — Brand Identity",
+  "category": "design-e-visual",
+  "subcategory": "design-grafico-e-marca",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-066-brand-identity",
+  "path": "skills/design-e-visual/design-grafico-e-marca/brand-identity"
+ },
+ {
+  "name": "canvas-design",
+  "title": "SKILL-CC-016 — canvas-design",
+  "category": "design-e-visual",
+  "subcategory": "design-grafico-e-marca",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-016-canvas-design",
+  "path": "skills/design-e-visual/design-grafico-e-marca/canvas-design"
+ },
+ {
+  "name": "color-theory",
+  "title": "SKILL-SL-068 — Color Theory",
+  "category": "design-e-visual",
+  "subcategory": "design-grafico-e-marca",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-068-color-theory",
+  "path": "skills/design-e-visual/design-grafico-e-marca/color-theory"
+ },
+ {
+  "name": "design-e-branding-contraste-tipografia-e-tokens-apolo",
+  "title": "SKILL-CC-REF-12 — Design e Branding: contraste, tipografia e tokens (Apolo)",
+  "category": "design-e-visual",
+  "subcategory": "design-grafico-e-marca",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-12-design-e-branding-contraste-tipografia-e-tokens-apolo",
+  "path": "skills/design-e-visual/design-grafico-e-marca/design-e-branding-contraste-tipografia-e-tokens-apolo"
+ },
+ {
+  "name": "design-for-print",
+  "title": "SKILL-SL-072 — Design for Print",
+  "category": "design-e-visual",
+  "subcategory": "design-grafico-e-marca",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-072-design-for-print",
+  "path": "skills/design-e-visual/design-grafico-e-marca/design-for-print"
+ },
+ {
+  "name": "illustration-direction",
+  "title": "SKILL-SL-070 — Illustration Direction",
+  "category": "design-e-visual",
+  "subcategory": "design-grafico-e-marca",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-070-illustration-direction",
+  "path": "skills/design-e-visual/design-grafico-e-marca/illustration-direction"
+ },
+ {
+  "name": "layout-composition",
+  "title": "SKILL-SL-069 — Layout & Composition",
+  "category": "design-e-visual",
+  "subcategory": "design-grafico-e-marca",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-069-layout-composition",
+  "path": "skills/design-e-visual/design-grafico-e-marca/layout-composition"
+ },
+ {
+  "name": "logo-systems",
+  "title": "SKILL-SL-071 — Logo Systems",
+  "category": "design-e-visual",
+  "subcategory": "design-grafico-e-marca",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-071-logo-systems",
+  "path": "skills/design-e-visual/design-grafico-e-marca/logo-systems"
+ },
+ {
+  "name": "thumbnail-design",
+  "title": "SKILL-SL-019 — Thumbnail Design",
+  "category": "design-e-visual",
+  "subcategory": "design-grafico-e-marca",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-019-thumbnail-design",
+  "path": "skills/design-e-visual/design-grafico-e-marca/thumbnail-design"
+ },
+ {
+  "name": "typography",
+  "title": "SKILL-SL-067 — Typography",
+  "category": "design-e-visual",
+  "subcategory": "design-grafico-e-marca",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-067-typography",
+  "path": "skills/design-e-visual/design-grafico-e-marca/typography"
+ },
+ {
+  "name": "archify",
+  "title": "Archify",
+  "category": "design-e-visual",
+  "subcategory": "diagramas-e-visualizacao",
+  "source": "github:tt-a1i/archify",
+  "group": "GH",
+  "original_name": "archify",
+  "path": "skills/design-e-visual/diagramas-e-visualizacao/archify"
+ },
+ {
+  "name": "archify-review",
+  "title": "Archify Review",
+  "category": "design-e-visual",
+  "subcategory": "diagramas-e-visualizacao",
+  "source": "github:tt-a1i/archify",
+  "group": "GH",
+  "original_name": "archify-review",
+  "path": "skills/design-e-visual/diagramas-e-visualizacao/archify-review"
+ },
+ {
+  "name": "archify-tuning",
+  "title": "Archify Tuning",
+  "category": "design-e-visual",
+  "subcategory": "diagramas-e-visualizacao",
+  "source": "github:tt-a1i/archify",
+  "group": "GH",
+  "original_name": "archify-tuning",
+  "path": "skills/design-e-visual/diagramas-e-visualizacao/archify-tuning"
+ },
+ {
+  "name": "diagram-design",
+  "title": "",
+  "category": "design-e-visual",
+  "subcategory": "diagramas-e-visualizacao",
+  "source": "github:cathrynlavery/diagram-design",
+  "group": "GH",
+  "original_name": "diagram-design",
+  "path": "skills/design-e-visual/diagramas-e-visualizacao/diagram-design"
+ },
+ {
+  "name": "ai-image-direction-character-consistency",
+  "title": "SKILL-SL-005 — AI Image Direction & Character Consistency",
+  "category": "design-e-visual",
+  "subcategory": "imagem-e-direcao-visual",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-005-ai-image-direction-character-consistency",
+  "path": "skills/design-e-visual/imagem-e-direcao-visual/ai-image-direction-character-consistency"
+ },
+ {
+  "name": "image-search",
+  "title": "Image Search",
+  "category": "design-e-visual",
+  "subcategory": "imagem-e-direcao-visual",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "image-search",
+  "path": "skills/design-e-visual/imagem-e-direcao-visual/image-search"
+ },
+ {
+  "name": "imagegen",
+  "title": "SKILL-CC-015 — imagegen",
+  "category": "design-e-visual",
+  "subcategory": "imagem-e-direcao-visual",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-015-imagegen",
+  "path": "skills/design-e-visual/imagem-e-direcao-visual/imagegen"
+ },
+ {
+  "name": "smb-product-shots",
+  "title": "Product shots",
+  "category": "design-e-visual",
+  "subcategory": "imagem-e-direcao-visual",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "smb-product-shots",
+  "path": "skills/design-e-visual/imagem-e-direcao-visual/smb-product-shots"
+ },
+ {
+  "name": "design-is",
+  "title": "Design Is",
+  "category": "design-e-visual",
+  "subcategory": "ui-ux-e-frontend",
+  "source": "github:thedotmack/claude-mem",
+  "group": "GH",
+  "original_name": "design-is",
+  "path": "skills/design-e-visual/ui-ux-e-frontend/design-is"
+ },
+ {
+  "name": "form-design",
+  "title": "Form Design",
+  "category": "design-e-visual",
+  "subcategory": "ui-ux-e-frontend",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "form-design",
+  "path": "skills/design-e-visual/ui-ux-e-frontend/form-design"
+ },
+ {
+  "name": "frontend-design",
+  "title": "SKILL-CC-009 — frontend-design",
+  "category": "design-e-visual",
+  "subcategory": "ui-ux-e-frontend",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-009-frontend-design",
+  "path": "skills/design-e-visual/ui-ux-e-frontend/frontend-design"
+ },
+ {
+  "name": "android-clean-architecture",
+  "title": "Android Clean Architecture",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "github:affaan-m/ECC",
+  "group": "GH",
+  "original_name": "android-clean-architecture",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/android-clean-architecture"
+ },
+ {
+  "name": "change-impact",
+  "title": "Change Impact Analysis",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "github:affaan-m/ECC",
+  "group": "GH",
+  "original_name": "change-impact",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/change-impact"
+ },
+ {
+  "name": "documentation-and-adrs",
+  "title": "Documentation and ADRs",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "github:addyosmani/agent-skills",
+  "group": "GH",
+  "original_name": "documentation-and-adrs",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/documentation-and-adrs"
+ },
+ {
+  "name": "improve-codebase-architecture",
+  "title": "SKILL-CC-008 — improve-codebase-architecture",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-008-improve-codebase-architecture",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/improve-codebase-architecture"
+ },
+ {
+  "name": "pathfinder",
+  "title": "Pathfinder",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "github:thedotmack/claude-mem",
+  "group": "GH",
+  "original_name": "pathfinder",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/pathfinder"
+ },
+ {
+  "name": "understand",
+  "title": "/understand",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "github:Egonex-AI/Understand-Anything",
+  "group": "GH",
+  "original_name": "understand",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/understand"
+ },
+ {
+  "name": "understand-chat",
+  "title": "/understand-chat",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "github:Egonex-AI/Understand-Anything",
+  "group": "GH",
+  "original_name": "understand-chat",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/understand-chat"
+ },
+ {
+  "name": "understand-dashboard",
+  "title": "/understand-dashboard",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "github:Egonex-AI/Understand-Anything",
+  "group": "GH",
+  "original_name": "understand-dashboard",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/understand-dashboard"
+ },
+ {
+  "name": "understand-diff",
+  "title": "/understand-diff",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "github:Egonex-AI/Understand-Anything",
+  "group": "GH",
+  "original_name": "understand-diff",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/understand-diff"
+ },
+ {
+  "name": "understand-domain",
+  "title": "/understand-domain",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "github:Egonex-AI/Understand-Anything",
+  "group": "GH",
+  "original_name": "understand-domain",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/understand-domain"
+ },
+ {
+  "name": "understand-explain",
+  "title": "/understand-explain",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "github:Egonex-AI/Understand-Anything",
+  "group": "GH",
+  "original_name": "understand-explain",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/understand-explain"
+ },
+ {
+  "name": "understand-figma",
+  "title": "/understand-figma",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "github:Egonex-AI/Understand-Anything",
+  "group": "GH",
+  "original_name": "understand-figma",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/understand-figma"
+ },
+ {
+  "name": "understand-knowledge",
+  "title": "/understand-knowledge",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "github:Egonex-AI/Understand-Anything",
+  "group": "GH",
+  "original_name": "understand-knowledge",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/understand-knowledge"
+ },
+ {
+  "name": "understand-onboard",
+  "title": "/understand-onboard",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "github:Egonex-AI/Understand-Anything",
+  "group": "GH",
+  "original_name": "understand-onboard",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/understand-onboard"
+ },
+ {
+  "name": "deployment-verification",
+  "title": "SKILL-CC-037 — deployment-verification",
+  "category": "engenharia-de-software",
+  "subcategory": "deployment-e-verificacao",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-037-deployment-verification",
+  "path": "skills/engenharia-de-software/deployment-e-verificacao/deployment-verification"
+ },
+ {
+  "name": "babysit",
+  "title": "Babysit PR",
+  "category": "engenharia-de-software",
+  "subcategory": "git-prs-e-colaboracao",
+  "source": "github:thedotmack/claude-mem",
+  "group": "GH",
+  "original_name": "babysit",
+  "path": "skills/engenharia-de-software/git-prs-e-colaboracao/babysit"
+ },
+ {
+  "name": "git-github-workflow",
+  "title": "SKILL-SL-080 — Git & GitHub Workflow",
+  "category": "engenharia-de-software",
+  "subcategory": "git-prs-e-colaboracao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-080-git-github-workflow",
+  "path": "skills/engenharia-de-software/git-prs-e-colaboracao/git-github-workflow"
+ },
+ {
+  "name": "oh-my-issues",
+  "title": "oh-my-issues",
+  "category": "engenharia-de-software",
+  "subcategory": "git-prs-e-colaboracao",
+  "source": "github:thedotmack/claude-mem",
+  "group": "GH",
+  "original_name": "oh-my-issues",
+  "path": "skills/engenharia-de-software/git-prs-e-colaboracao/oh-my-issues"
+ },
+ {
+  "name": "retro",
+  "title": "retro",
+  "category": "engenharia-de-software",
+  "subcategory": "git-prs-e-colaboracao",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "retro",
+  "path": "skills/engenharia-de-software/git-prs-e-colaboracao/retro"
+ },
+ {
+  "name": "using-git-worktrees",
+  "title": "Using Git Worktrees",
+  "category": "engenharia-de-software",
+  "subcategory": "git-prs-e-colaboracao",
+  "source": "github:obra/superpowers",
+  "group": "GH",
+  "original_name": "using-git-worktrees",
+  "path": "skills/engenharia-de-software/git-prs-e-colaboracao/using-git-worktrees"
+ },
+ {
+  "name": "angular-developer",
+  "title": "Angular Developer Guidelines",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "github:affaan-m/ECC",
+  "group": "GH",
+  "original_name": "angular-developer",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/angular-developer"
+ },
+ {
+  "name": "apis-integrations",
+  "title": "SKILL-SL-077 — APIs & Integrations",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-077-apis-integrations",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/apis-integrations"
+ },
+ {
+  "name": "bun-runtime",
+  "title": "Bun Runtime",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "github:affaan-m/ECC",
+  "group": "GH",
+  "original_name": "bun-runtime",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/bun-runtime"
+ },
+ {
+  "name": "coding-praticas-de-entrega-web-apolo",
+  "title": "SKILL-CC-REF-06 — Coding: práticas de entrega web (Apolo)",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-06-coding-praticas-de-entrega-web-apolo",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/coding-praticas-de-entrega-web-apolo"
+ },
+ {
+  "name": "deprecation-and-migration",
+  "title": "Deprecation and Migration",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "github:addyosmani/agent-skills",
+  "group": "GH",
+  "original_name": "deprecation-and-migration",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/deprecation-and-migration"
+ },
+ {
+  "name": "javascript-for-automation",
+  "title": "SKILL-SL-075 — JavaScript for Automation",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-075-javascript-for-automation",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/javascript-for-automation"
+ },
+ {
+  "name": "ponytail",
+  "title": "Ponytail",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "github:DietrichGebert/ponytail",
+  "group": "GH",
+  "original_name": "ponytail",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/ponytail"
+ },
+ {
+  "name": "ponytail-gain",
+  "title": "Ponytail Gain",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "github:DietrichGebert/ponytail",
+  "group": "GH",
+  "original_name": "ponytail-gain",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/ponytail-gain"
+ },
+ {
+  "name": "python-for-automation",
+  "title": "SKILL-SL-076 — Python for Automation",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-076-python-for-automation",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/python-for-automation"
+ },
+ {
+  "name": "setup-ts-deep-modules",
+  "title": "Setup TS Deep Modules",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "setup-ts-deep-modules",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/setup-ts-deep-modules"
+ },
+ {
+  "name": "software-factory",
+  "title": "software-factory",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "software-factory",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/software-factory"
+ },
+ {
+  "name": "source-driven-development",
+  "title": "Source-Driven Development",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "github:addyosmani/agent-skills",
+  "group": "GH",
+  "original_name": "source-driven-development",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/source-driven-development"
+ },
+ {
+  "name": "supabase-databases",
+  "title": "SKILL-SL-078 — Supabase & Databases",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-078-supabase-databases",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/supabase-databases"
+ },
+ {
+  "name": "web-apps-pwas",
+  "title": "SKILL-SL-079 — Web Apps & PWAs",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-079-web-apps-pwas",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/web-apps-pwas"
+ },
+ {
+  "name": "wizard",
+  "title": "Wizard",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "wizard",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/wizard"
+ },
+ {
+  "name": "performance-optimization",
+  "title": "Performance Optimization",
+  "category": "engenharia-de-software",
+  "subcategory": "performance-e-otimizacao",
+  "source": "github:addyosmani/agent-skills",
+  "group": "GH",
+  "original_name": "performance-optimization",
+  "path": "skills/engenharia-de-software/performance-e-otimizacao/performance-optimization"
+ },
+ {
+  "name": "dependency-vulnerability-scan",
+  "title": "SKILL-CC-031 — dependency-vulnerability-scan",
+  "category": "engenharia-de-software",
+  "subcategory": "seguranca",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-031-dependency-vulnerability-scan",
+  "path": "skills/engenharia-de-software/seguranca/dependency-vulnerability-scan"
+ },
+ {
+  "name": "permission-boundaries",
+  "title": "SKILL-CC-033 — permission-boundaries",
+  "category": "engenharia-de-software",
+  "subcategory": "seguranca",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-033-permission-boundaries",
+  "path": "skills/engenharia-de-software/seguranca/permission-boundaries"
+ },
+ {
+  "name": "prompt-injection-defense",
+  "title": "SKILL-CC-032 — prompt-injection-defense",
+  "category": "engenharia-de-software",
+  "subcategory": "seguranca",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-032-prompt-injection-defense",
+  "path": "skills/engenharia-de-software/seguranca/prompt-injection-defense"
+ },
+ {
+  "name": "secret-scanning",
+  "title": "SKILL-CC-030 — secret-scanning",
+  "category": "engenharia-de-software",
+  "subcategory": "seguranca",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-030-secret-scanning",
+  "path": "skills/engenharia-de-software/seguranca/secret-scanning"
+ },
+ {
+  "name": "security-audit",
+  "title": "SKILL-CC-029 — security-audit",
+  "category": "engenharia-de-software",
+  "subcategory": "seguranca",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-029-security-audit",
+  "path": "skills/engenharia-de-software/seguranca/security-audit"
+ },
+ {
+  "name": "constraint-driven-development",
+  "title": "Constraint-Driven Development",
+  "category": "engenharia-de-software",
+  "subcategory": "spec-planejamento-e-tickets",
+  "source": "github:addyosmani/agent-skills",
+  "group": "GH",
+  "original_name": "constraint-driven-development",
+  "path": "skills/engenharia-de-software/spec-planejamento-e-tickets/constraint-driven-development"
+ },
+ {
+  "name": "grilling",
+  "title": "grilling",
+  "category": "engenharia-de-software",
+  "subcategory": "spec-planejamento-e-tickets",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "grilling",
+  "path": "skills/engenharia-de-software/spec-planejamento-e-tickets/grilling"
+ },
+ {
+  "name": "implement-spec",
+  "title": "implement-spec",
+  "category": "engenharia-de-software",
+  "subcategory": "spec-planejamento-e-tickets",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "implement-spec",
+  "path": "skills/engenharia-de-software/spec-planejamento-e-tickets/implement-spec"
+ },
+ {
+  "name": "interview-me",
+  "title": "Interview Me",
+  "category": "engenharia-de-software",
+  "subcategory": "spec-planejamento-e-tickets",
+  "source": "github:addyosmani/agent-skills",
+  "group": "GH",
+  "original_name": "interview-me",
+  "path": "skills/engenharia-de-software/spec-planejamento-e-tickets/interview-me"
+ },
+ {
+  "name": "spec-driven-development",
+  "title": "Spec-Driven Development",
+  "category": "engenharia-de-software",
+  "subcategory": "spec-planejamento-e-tickets",
+  "source": "github:addyosmani/agent-skills",
+  "group": "GH",
+  "original_name": "spec-driven-development",
+  "path": "skills/engenharia-de-software/spec-planejamento-e-tickets/spec-driven-development"
+ },
+ {
+  "name": "to-questionnaire",
+  "title": "<Questionnaire title>",
+  "category": "engenharia-de-software",
+  "subcategory": "spec-planejamento-e-tickets",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "to-questionnaire",
+  "path": "skills/engenharia-de-software/spec-planejamento-e-tickets/to-questionnaire"
+ },
+ {
+  "name": "to-spec",
+  "title": "to-spec",
+  "category": "engenharia-de-software",
+  "subcategory": "spec-planejamento-e-tickets",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "to-spec",
+  "path": "skills/engenharia-de-software/spec-planejamento-e-tickets/to-spec"
+ },
+ {
+  "name": "to-tickets",
+  "title": "To Tickets",
+  "category": "engenharia-de-software",
+  "subcategory": "spec-planejamento-e-tickets",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "to-tickets",
+  "path": "skills/engenharia-de-software/spec-planejamento-e-tickets/to-tickets"
+ },
+ {
+  "name": "triage",
+  "title": "Triage",
+  "category": "engenharia-de-software",
+  "subcategory": "spec-planejamento-e-tickets",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "triage",
+  "path": "skills/engenharia-de-software/spec-planejamento-e-tickets/triage"
+ },
+ {
+  "name": "wayfinder",
+  "title": "wayfinder",
+  "category": "engenharia-de-software",
+  "subcategory": "spec-planejamento-e-tickets",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "wayfinder",
+  "path": "skills/engenharia-de-software/spec-planejamento-e-tickets/wayfinder"
+ },
+ {
+  "name": "writing-fragments",
+  "title": "Working title",
+  "category": "engenharia-de-software",
+  "subcategory": "spec-planejamento-e-tickets",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "writing-fragments",
+  "path": "skills/engenharia-de-software/spec-planejamento-e-tickets/writing-fragments"
+ },
+ {
+  "name": "api-testing",
+  "title": "SKILL-CC-011 — api-testing",
+  "category": "engenharia-de-software",
+  "subcategory": "testes-e-qualidade",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-011-api-testing",
+  "path": "skills/engenharia-de-software/testes-e-qualidade/api-testing"
+ },
+ {
+  "name": "diagnosing-bugs",
+  "title": "SKILL-CC-006 — diagnosing-bugs",
+  "category": "engenharia-de-software",
+  "subcategory": "testes-e-qualidade",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-006-diagnosing-bugs",
+  "path": "skills/engenharia-de-software/testes-e-qualidade/diagnosing-bugs"
+ },
+ {
+  "name": "doubt-driven-development",
+  "title": "Doubt-Driven Development",
+  "category": "engenharia-de-software",
+  "subcategory": "testes-e-qualidade",
+  "source": "github:addyosmani/agent-skills",
+  "group": "GH",
+  "original_name": "doubt-driven-development",
+  "path": "skills/engenharia-de-software/testes-e-qualidade/doubt-driven-development"
+ },
+ {
+  "name": "setup-pre-commit",
+  "title": "Setup Pre-Commit Hooks",
+  "category": "engenharia-de-software",
+  "subcategory": "testes-e-qualidade",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "setup-pre-commit",
+  "path": "skills/engenharia-de-software/testes-e-qualidade/setup-pre-commit"
+ },
+ {
+  "name": "tdd",
+  "title": "SKILL-CC-007 — tdd",
+  "category": "engenharia-de-software",
+  "subcategory": "testes-e-qualidade",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-007-tdd",
+  "path": "skills/engenharia-de-software/testes-e-qualidade/tdd"
+ },
+ {
+  "name": "test-value",
+  "title": "Test Value",
+  "category": "engenharia-de-software",
+  "subcategory": "testes-e-qualidade",
+  "source": "github:tt-a1i/archify",
+  "group": "GH",
+  "original_name": "test-value",
+  "path": "skills/engenharia-de-software/testes-e-qualidade/test-value"
+ },
+ {
+  "name": "webapp-testing",
+  "title": "SKILL-CC-012 — webapp-testing",
+  "category": "engenharia-de-software",
+  "subcategory": "testes-e-qualidade",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-012-webapp-testing",
+  "path": "skills/engenharia-de-software/testes-e-qualidade/webapp-testing"
+ },
+ {
+  "name": "aviation-careers-part-91-135",
+  "title": "SKILL-SL-088 — Aviation Careers Part 91/135",
+  "category": "financas",
+  "subcategory": "aviacao-e-carreira",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-088-aviation-careers-part-91-135",
+  "path": "skills/financas/aviacao-e-carreira/aviation-careers-part-91-135"
+ },
+ {
+  "name": "faa-certification-path",
+  "title": "SKILL-SL-089 — FAA Certification Path",
+  "category": "financas",
+  "subcategory": "aviacao-e-carreira",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-089-faa-certification-path",
+  "path": "skills/financas/aviacao-e-carreira/faa-certification-path"
+ },
+ {
+  "name": "flight-school-financing",
+  "title": "SKILL-SL-090 — Flight School Financing",
+  "category": "financas",
+  "subcategory": "aviacao-e-carreira",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-090-flight-school-financing",
+  "path": "skills/financas/aviacao-e-carreira/flight-school-financing"
+ },
+ {
+  "name": "interviewing-networking",
+  "title": "SKILL-SL-091 — Interviewing & Networking",
+  "category": "financas",
+  "subcategory": "aviacao-e-carreira",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-091-interviewing-networking",
+  "path": "skills/financas/aviacao-e-carreira/interviewing-networking"
+ },
+ {
+  "name": "business-finance",
+  "title": "Bookkeeping and Invoicing",
+  "category": "financas",
+  "subcategory": "credito-e-orcamento",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "business-finance",
+  "path": "skills/financas/credito-e-orcamento/business-finance"
+ },
+ {
+  "name": "credit-cards-utilization",
+  "title": "SKILL-SL-082 — Credit Cards & Utilization",
+  "category": "financas",
+  "subcategory": "credito-e-orcamento",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-082-credit-cards-utilization",
+  "path": "skills/financas/credito-e-orcamento/credit-cards-utilization"
+ },
+ {
+  "name": "credit-repair-us",
+  "title": "SKILL-SL-081 — Credit Repair (US)",
+  "category": "financas",
+  "subcategory": "credito-e-orcamento",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-081-credit-repair-us",
+  "path": "skills/financas/credito-e-orcamento/credit-repair-us"
+ },
+ {
+  "name": "financas-e-credito-orcamento-juros-e-credito-apolo",
+  "title": "SKILL-CC-REF-15 — Finanças e Crédito: orçamento, juros e crédito (Apolo)",
+  "category": "financas",
+  "subcategory": "credito-e-orcamento",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-15-financas-e-credito-orcamento-juros-e-credito-apolo",
+  "path": "skills/financas/credito-e-orcamento/financas-e-credito-orcamento-juros-e-credito-apolo"
+ },
+ {
+  "name": "financial-planning",
+  "title": "Financial Planning",
+  "category": "financas",
+  "subcategory": "credito-e-orcamento",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "financial-planning",
+  "path": "skills/financas/credito-e-orcamento/financial-planning"
+ },
+ {
+  "name": "mortgage-comparison",
+  "title": "Mortgage Comparison",
+  "category": "financas",
+  "subcategory": "credito-e-orcamento",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "mortgage-comparison",
+  "path": "skills/financas/credito-e-orcamento/mortgage-comparison"
+ },
+ {
+  "name": "personal-budgeting",
+  "title": "SKILL-SL-083 — Personal Budgeting",
+  "category": "financas",
+  "subcategory": "credito-e-orcamento",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-083-personal-budgeting",
+  "path": "skills/financas/credito-e-orcamento/personal-budgeting"
+ },
+ {
+  "name": "student-loans-education-financing",
+  "title": "SKILL-SL-084 — Student Loans & Education Financing",
+  "category": "financas",
+  "subcategory": "credito-e-orcamento",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-084-student-loans-education-financing",
+  "path": "skills/financas/credito-e-orcamento/student-loans-education-financing"
+ },
+ {
+  "name": "us-taxes-for-individuals",
+  "title": "SKILL-SL-085 — US Taxes for Individuals",
+  "category": "financas",
+  "subcategory": "credito-e-orcamento",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-085-us-taxes-for-individuals",
+  "path": "skills/financas/credito-e-orcamento/us-taxes-for-individuals"
+ },
+ {
+  "name": "financial-modeling",
+  "title": "SKILL-CC-034 — financial-modeling",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-034-financial-modeling",
+  "path": "skills/financas/investimentos-e-mercado/financial-modeling"
+ },
+ {
+  "name": "kairos-backtest-exploratorio-01-s-p-1928-2025-athena",
+  "title": "SKILL-CC-KAI-25 — KAIROS — Backtest Exploratório 01 S&P 1928-2025",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-25-kairos-backtest-exploratorio-01-s-p-1928-2025-athena",
+  "path": "skills/financas/investimentos-e-mercado/kairos-backtest-exploratorio-01-s-p-1928-2025-athena"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-02-25-athen",
+  "title": "SKILL-CC-KAI-01 — Base histórica e extremos anuais do S&P 500 (KAIROS, Etapa 02/25)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-01-kairos-buffett-x-historia-da-bolsa-pesquisa-02-25-athen",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-02-25-athen"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-03-25-athen",
+  "title": "SKILL-CC-KAI-02 — Auditoria de inflação, dividendos e juros: retorno nominal vs. real (KAIROS, Etapa 03/25)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-02-kairos-buffett-x-historia-da-bolsa-pesquisa-03-25-athen",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-03-25-athen"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-04-25-athen",
+  "title": "SKILL-CC-KAI-03 — Distribuição estatística dos retornos anuais do S&P 500 (KAIROS, Etapa 04/25)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-03-kairos-buffett-x-historia-da-bolsa-pesquisa-04-25-athen",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-04-25-athen"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-05-25-retor",
+  "title": "SKILL-CC-KAI-04 — Auditoria de retornos reais e compostos (Real Return & Compounding Audit) (KAIROS, Etapa 05/25)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-04-kairos-buffett-x-historia-da-bolsa-pesquisa-05-25-retor",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-05-25-retor"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-06-25-crise",
+  "title": "SKILL-CC-KAI-05 — Auditoria de crises, drawdowns e recuperação (Drawdown & Recovery Audit) (KAIROS, Etapa 06/25)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-05-kairos-buffett-x-historia-da-bolsa-pesquisa-06-25-crise",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-06-25-crise"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-07-25-ciclo",
+  "title": "SKILL-CC-KAI-06 — Ciclos de mercado: sequências anuais e classificador multidimensional de regimes (KAIROS, Etapa 07/25)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-06-kairos-buffett-x-historia-da-bolsa-pesquisa-07-25-ciclo",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-07-25-ciclo"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-08-25-indus",
+  "title": "SKILL-CC-KAI-07 — Industry Decade Attribution (Indústrias Vencedoras por Década)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-07-kairos-buffett-x-historia-da-bolsa-pesquisa-08-25-indus",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-08-25-indus"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-09-25-class",
+  "title": "SKILL-CC-KAI-08 — Cross-Asset Regime Comparison (Ações, Títulos, Ouro e Caixa)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-08-kairos-buffett-x-historia-da-bolsa-pesquisa-09-25-class",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-09-25-class"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-10-25-estab",
+  "title": "SKILL-CC-KAI-09 — Temporal Pattern Stability Audit (Estabilidade Temporal de Padrões Estatísticos)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-09-kairos-buffett-x-historia-da-bolsa-pesquisa-10-25-estab",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-10-25-estab"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-11-25-benja",
+  "title": "SKILL-CC-KAI-10 — Graham Fundamental Discipline (Princípios Verificáveis de Benjamin Graham)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-10-kairos-buffett-x-historia-da-bolsa-pesquisa-11-25-benja",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-11-25-benja"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-12-25-hagst",
+  "title": "SKILL-CC-KAI-11 — Business Quality & Capital Allocation Audit (Hagstrom, os 12 Princípios)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-11-kairos-buffett-x-historia-da-bolsa-pesquisa-12-25-hagst",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-12-25-hagst"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-13-25-essay",
+  "title": "SKILL-CC-KAI-12 — Owner-Oriented Capital Allocation Audit (Essays de Buffett: Governança e Alocação de Capital)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-12-kairos-buffett-x-historia-da-bolsa-pesquisa-13-25-essay",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-13-25-essay"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-14-25-berks",
+  "title": "SKILL-CC-KAI-13 — Auditoria de Performance Relativa Berkshire vs S&P 500 (Benchmark Relative Performance Audit)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-13-kairos-buffett-x-historia-da-bolsa-pesquisa-14-25-berks",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-14-25-berks"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-15-25-falha",
+  "title": "SKILL-CC-KAI-14 — Auditoria de Value Traps e Falhas de Tese (Value Trap & Thesis Failure Audit)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-14-kairos-buffett-x-historia-da-bolsa-pesquisa-15-25-falha",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-15-25-falha"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-16-25-selec",
+  "title": "SKILL-CC-KAI-15 — Seleção de Ações Point-in-Time Sem Hindsight (Point-in-Time Equity Selection Gate)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-15-kairos-buffett-x-historia-da-bolsa-pesquisa-16-25-selec",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-16-25-selec"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-17-25-valua",
+  "title": "SKILL-CC-KAI-16 — Valuation e Margem de Segurança com Gate de Backtest (Margin of Safety Backtest Gate)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-16-kairos-buffett-x-historia-da-bolsa-pesquisa-17-25-valua",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-17-25-valua"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-18-25-quali",
+  "title": "SKILL-CC-KAI-17 — Auditoria de Qualidade Financeira e Solvência (Financial Quality & Solvency Audit)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-17-kairos-buffett-x-historia-da-bolsa-pesquisa-18-25-quali",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-18-25-quali"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-19-25-conce",
+  "title": "SKILL-CC-KAI-18 — Auditoria de Concentração, Diversificação e Risco de Carteira (Portfolio Concentration & Risk Audit)",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-18-kairos-buffett-x-historia-da-bolsa-pesquisa-19-25-conce",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-19-25-conce"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-20-25-walk",
+  "title": "SKILL-CC-KAI-19 — KAIROS Buffett x História da Bolsa — Walk-Forward e Holdout",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-19-kairos-buffett-x-historia-da-bolsa-pesquisa-20-25-walk",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-20-25-walk"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-21-25-taxon",
+  "title": "SKILL-CC-KAI-20 — KAIROS Buffett x História da Bolsa — Taxonomia de Erros e Acertos",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-20-kairos-buffett-x-historia-da-bolsa-pesquisa-21-25-taxon",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-21-25-taxon"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-22-25-evide",
+  "title": "SKILL-CC-KAI-21 — KAIROS Buffett x História da Bolsa — Evidência e Confiança",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-21-kairos-buffett-x-historia-da-bolsa-pesquisa-22-25-evide",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-22-25-evide"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-23-25-bibli",
+  "title": "SKILL-CC-KAI-22 — KAIROS Buffett x História da Bolsa — Biblioteca de Padrões e Limitações",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-22-kairos-buffett-x-historia-da-bolsa-pesquisa-23-25-bibli",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-23-25-bibli"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-24-25-manua",
+  "title": "SKILL-CC-KAI-23 — KAIROS Buffett x História da Bolsa — Manual Operacional e Skill Reutilizável",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-23-kairos-buffett-x-historia-da-bolsa-pesquisa-24-25-manua",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-24-25-manua"
+ },
+ {
+  "name": "kairos-buffett-x-historia-da-bolsa-pesquisa-25-25-audit",
+  "title": "SKILL-CC-KAI-24 — KAIROS Buffett x História da Bolsa — Auditoria Final e Gates de Integração",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-24-kairos-buffett-x-historia-da-bolsa-pesquisa-25-25-audit",
+  "path": "skills/financas/investimentos-e-mercado/kairos-buffett-x-historia-da-bolsa-pesquisa-25-25-audit"
+ },
+ {
+  "name": "kairos-implementacao-skills-deterministicas-01-athena",
+  "title": "SKILL-CC-KAI-26 — KAIROS — Implementação Skills Determinísticas 01",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-26-kairos-implementacao-skills-deterministicas-01-athena",
+  "path": "skills/financas/investimentos-e-mercado/kairos-implementacao-skills-deterministicas-01-athena"
+ },
+ {
+  "name": "kairos-plano-de-agregacao-historica-e-inteligencia-de-n",
+  "title": "SKILL-CC-KAI-27 — KAIROS — Plano de Agregação Histórica e Inteligência de Notícias",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-27-kairos-plano-de-agregacao-historica-e-inteligencia-de-n",
+  "path": "skills/financas/investimentos-e-mercado/kairos-plano-de-agregacao-historica-e-inteligencia-de-n"
+ },
+ {
+  "name": "kairos-reconciliacao-01-fontes-s-p-e-cpi-athena",
+  "title": "SKILL-CC-KAI-28 — KAIROS — Reconciliação 01 Fontes S&P e CPI",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-28-kairos-reconciliacao-01-fontes-s-p-e-cpi-athena",
+  "path": "skills/financas/investimentos-e-mercado/kairos-reconciliacao-01-fontes-s-p-e-cpi-athena"
+ },
+ {
+  "name": "quant-research",
+  "title": "SKILL-CC-005 — quant-research",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-005-quant-research",
+  "path": "skills/financas/investimentos-e-mercado/quant-research"
+ },
+ {
+  "name": "real-estate-investing-basics",
+  "title": "SKILL-SL-087 — Real Estate Investing Basics",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-087-real-estate-investing-basics",
+  "path": "skills/financas/investimentos-e-mercado/real-estate-investing-basics"
+ },
+ {
+  "name": "skill-de-replay-causal-e-auditoria-antivazamento-athena",
+  "title": "SKILL-CC-KAI-29 — Skill de Replay Causal e Auditoria Antivazamento",
+  "category": "financas",
+  "subcategory": "investimentos-e-mercado",
+  "source": "zip:conhecimento",
+  "group": "CC-KAI",
+  "original_name": "SKILL-CC-KAI-29-skill-de-replay-causal-e-auditoria-antivazamento-athena",
+  "path": "skills/financas/investimentos-e-mercado/skill-de-replay-causal-e-auditoria-antivazamento-athena"
+ },
+ {
+  "name": "agent-browser",
+  "title": "SKILL-CC-002 — agent-browser",
+  "category": "ia-e-agentes",
+  "subcategory": "arquitetura-e-orquestracao",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-002-agent-browser",
+  "path": "skills/ia-e-agentes/arquitetura-e-orquestracao/agent-browser"
+ },
+ {
+  "name": "agent-sort",
+  "title": "Agent Sort",
+  "category": "ia-e-agentes",
+  "subcategory": "arquitetura-e-orquestracao",
+  "source": "github:affaan-m/ECC",
+  "group": "GH",
+  "original_name": "agent-sort",
+  "path": "skills/ia-e-agentes/arquitetura-e-orquestracao/agent-sort"
+ },
+ {
+  "name": "agentic-os",
+  "title": "Agentic OS",
+  "category": "ia-e-agentes",
+  "subcategory": "arquitetura-e-orquestracao",
+  "source": "github:affaan-m/ECC",
+  "group": "GH",
+  "original_name": "agentic-os",
+  "path": "skills/ia-e-agentes/arquitetura-e-orquestracao/agentic-os"
+ },
+ {
+  "name": "ai-agent-architecture",
+  "title": "SKILL-SL-002 — AI Agent Architecture",
+  "category": "ia-e-agentes",
+  "subcategory": "arquitetura-e-orquestracao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-002-ai-agent-architecture",
+  "path": "skills/ia-e-agentes/arquitetura-e-orquestracao/ai-agent-architecture"
+ },
+ {
+  "name": "custom-connector-setup",
+  "title": "Custom Connectors and MCPs",
+  "category": "ia-e-agentes",
+  "subcategory": "arquitetura-e-orquestracao",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "custom-connector-setup",
+  "path": "skills/ia-e-agentes/arquitetura-e-orquestracao/custom-connector-setup"
+ },
+ {
+  "name": "delegation-agent-teams",
+  "title": "SKILL-SL-051 — Delegation & Agent Teams",
+  "category": "ia-e-agentes",
+  "subcategory": "arquitetura-e-orquestracao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-051-delegation-agent-teams",
+  "path": "skills/ia-e-agentes/arquitetura-e-orquestracao/delegation-agent-teams"
+ },
+ {
+  "name": "mcp-tool-integration",
+  "title": "SKILL-SL-003 — MCP & Tool Integration",
+  "category": "ia-e-agentes",
+  "subcategory": "arquitetura-e-orquestracao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-003-mcp-tool-integration",
+  "path": "skills/ia-e-agentes/arquitetura-e-orquestracao/mcp-tool-integration"
+ },
+ {
+  "name": "workflow-orchestration",
+  "title": "SKILL-CC-036 — workflow-orchestration",
+  "category": "ia-e-agentes",
+  "subcategory": "arquitetura-e-orquestracao",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-036-workflow-orchestration",
+  "path": "skills/ia-e-agentes/arquitetura-e-orquestracao/workflow-orchestration"
+ },
+ {
+  "name": "animation-production-workflows",
+  "title": "SKILL-SL-018 — Animation Production Workflows",
+  "category": "ia-e-agentes",
+  "subcategory": "automacao-e-workflows",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-018-animation-production-workflows",
+  "path": "skills/ia-e-agentes/automacao-e-workflows/animation-production-workflows"
+ },
+ {
+  "name": "automacao-e-workflows",
+  "title": "SKILL-RAD-03 — Automação e workflows: n8n de workflow a automação vendável, com camada avançada",
+  "category": "ia-e-agentes",
+  "subcategory": "automacao-e-workflows",
+  "source": "zip:radar",
+  "group": "RAD",
+  "original_name": "SKILL-RAD-03-automacao-e-workflows",
+  "path": "skills/ia-e-agentes/automacao-e-workflows/automacao-e-workflows"
+ },
+ {
+  "name": "automacao-principios-e-padroes-apolo",
+  "title": "SKILL-CC-REF-05 — Automação: princípios e padrões (Apolo)",
+  "category": "ia-e-agentes",
+  "subcategory": "automacao-e-workflows",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-05-automacao-principios-e-padroes-apolo",
+  "path": "skills/ia-e-agentes/automacao-e-workflows/automacao-principios-e-padroes-apolo"
+ },
+ {
+  "name": "automation-workflows-apis-webhooks",
+  "title": "SKILL-SL-008 — Automation Workflows (APIs & Webhooks)",
+  "category": "ia-e-agentes",
+  "subcategory": "automacao-e-workflows",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-008-automation-workflows-apis-webhooks",
+  "path": "skills/ia-e-agentes/automacao-e-workflows/automation-workflows-apis-webhooks"
+ },
+ {
+  "name": "conditional-workflow-engine",
+  "title": "SKILL-CC-058 — Conditional Workflow Engine (Motor de Fluxos Condicionais)",
+  "category": "ia-e-agentes",
+  "subcategory": "automacao-e-workflows",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-058-conditional-workflow-engine",
+  "path": "skills/ia-e-agentes/automacao-e-workflows/conditional-workflow-engine"
+ },
+ {
+  "name": "cross-platform-automation",
+  "title": "SKILL-CC-059 — Cross-Platform Automation (Automação Entre Plataformas)",
+  "category": "ia-e-agentes",
+  "subcategory": "automacao-e-workflows",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-059-cross-platform-automation",
+  "path": "skills/ia-e-agentes/automacao-e-workflows/cross-platform-automation"
+ },
+ {
+  "name": "event-trigger-automation",
+  "title": "SKILL-CC-056 — event-trigger-automation",
+  "category": "ia-e-agentes",
+  "subcategory": "automacao-e-workflows",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-056-event-trigger-automation",
+  "path": "skills/ia-e-agentes/automacao-e-workflows/event-trigger-automation"
+ },
+ {
+  "name": "scheduled-task-automation",
+  "title": "SKILL-CC-057 — Scheduled Task Automation (Automação de Tarefas Agendadas)",
+  "category": "ia-e-agentes",
+  "subcategory": "automacao-e-workflows",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-057-scheduled-task-automation",
+  "path": "skills/ia-e-agentes/automacao-e-workflows/scheduled-task-automation"
+ },
+ {
+  "name": "self-healing-automation",
+  "title": "SKILL-CC-060 — Self-Healing Automation (Automação de Autorrecuperação)",
+  "category": "ia-e-agentes",
+  "subcategory": "automacao-e-workflows",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-060-self-healing-automation",
+  "path": "skills/ia-e-agentes/automacao-e-workflows/self-healing-automation"
+ },
+ {
+  "name": "agent-memory-testing",
+  "title": "SKILL-CC-003 — agent-memory-testing",
+  "category": "ia-e-agentes",
+  "subcategory": "memoria-e-contexto",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-003-agent-memory-testing",
+  "path": "skills/ia-e-agentes/memoria-e-contexto/agent-memory-testing"
+ },
+ {
+  "name": "childhood",
+  "title": "Childhood",
+  "category": "ia-e-agentes",
+  "subcategory": "memoria-e-contexto",
+  "source": "github:thedotmack/claude-mem",
+  "group": "GH",
+  "original_name": "childhood",
+  "path": "skills/ia-e-agentes/memoria-e-contexto/childhood"
+ },
+ {
+  "name": "claude-handoff",
+  "title": "claude-handoff",
+  "category": "ia-e-agentes",
+  "subcategory": "memoria-e-contexto",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "claude-handoff",
+  "path": "skills/ia-e-agentes/memoria-e-contexto/claude-handoff"
+ },
+ {
+  "name": "economia-atual-contexto-e-dados-apolo",
+  "title": "SKILL-CC-REF-03 — Economia atual: contexto e dados (Apolo)",
+  "category": "ia-e-agentes",
+  "subcategory": "memoria-e-contexto",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-03-economia-atual-contexto-e-dados-apolo",
+  "path": "skills/ia-e-agentes/memoria-e-contexto/economia-atual-contexto-e-dados-apolo"
+ },
+ {
+  "name": "forget",
+  "title": "Forgetting Personal Information",
+  "category": "ia-e-agentes",
+  "subcategory": "memoria-e-contexto",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "forget",
+  "path": "skills/ia-e-agentes/memoria-e-contexto/forget"
+ },
+ {
+  "name": "knowledge-retrieval",
+  "title": "SKILL-CC-038 — knowledge-retrieval",
+  "category": "ia-e-agentes",
+  "subcategory": "memoria-e-contexto",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-038-knowledge-retrieval",
+  "path": "skills/ia-e-agentes/memoria-e-contexto/knowledge-retrieval"
+ },
+ {
+  "name": "learning-methods-memory",
+  "title": "SKILL-SL-092 — Learning Methods & Memory",
+  "category": "ia-e-agentes",
+  "subcategory": "memoria-e-contexto",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-092-learning-methods-memory",
+  "path": "skills/ia-e-agentes/memoria-e-contexto/learning-methods-memory"
+ },
+ {
+  "name": "claude-api",
+  "title": "Building LLM-Powered Applications with Claude",
+  "category": "ia-e-agentes",
+  "subcategory": "modelos-e-avaliacao",
+  "source": "github:anthropics/skills",
+  "group": "GH",
+  "original_name": "claude-api",
+  "path": "skills/ia-e-agentes/modelos-e-avaliacao/claude-api"
+ },
+ {
+  "name": "ferramentas-e-novidades-de-ia",
+  "title": "SKILL-RAD-09 — Ferramentas e novidades de IA: categoria de monitoramento (sem métodos admitidos ainda)",
+  "category": "ia-e-agentes",
+  "subcategory": "modelos-e-avaliacao",
+  "source": "zip:radar",
+  "group": "RAD",
+  "original_name": "SKILL-RAD-09-ferramentas-e-novidades-de-ia",
+  "path": "skills/ia-e-agentes/modelos-e-avaliacao/ferramentas-e-novidades-de-ia"
+ },
+ {
+  "name": "fundamentos-de-ia-e-llms",
+  "title": "SKILL-RAD-07 — Fundamentos de IA e LLMs: modelo mental de rede neural e mapa do pipeline de um LLM",
+  "category": "ia-e-agentes",
+  "subcategory": "modelos-e-avaliacao",
+  "source": "zip:radar",
+  "group": "RAD",
+  "original_name": "SKILL-RAD-07-fundamentos-de-ia-e-llms",
+  "path": "skills/ia-e-agentes/modelos-e-avaliacao/fundamentos-de-ia-e-llms"
+ },
+ {
+  "name": "ia-e-agentes-avaliacao-e-limites-apolo",
+  "title": "SKILL-CC-REF-07 — IA e agentes: avaliação e limites (Apolo)",
+  "category": "ia-e-agentes",
+  "subcategory": "modelos-e-avaliacao",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-07-ia-e-agentes-avaliacao-e-limites-apolo",
+  "path": "skills/ia-e-agentes/modelos-e-avaliacao/ia-e-agentes-avaliacao-e-limites-apolo"
+ },
+ {
+  "name": "model-evaluation-routing",
+  "title": "SKILL-SL-007 — Model Evaluation & Routing",
+  "category": "ia-e-agentes",
+  "subcategory": "modelos-e-avaliacao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-007-model-evaluation-routing",
+  "path": "skills/ia-e-agentes/modelos-e-avaliacao/model-evaluation-routing"
+ },
+ {
+  "name": "ask-matt",
+  "title": "Ask Matt",
+  "category": "ia-e-agentes",
+  "subcategory": "prompts-e-instrucoes",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "ask-matt",
+  "path": "skills/ia-e-agentes/prompts-e-instrucoes/ask-matt"
+ },
+ {
+  "name": "discernment-nudge",
+  "title": "Discernment nudge",
+  "category": "ia-e-agentes",
+  "subcategory": "prompts-e-instrucoes",
+  "source": "github:anthropics/skills",
+  "group": "GH",
+  "original_name": "discernment-nudge",
+  "path": "skills/ia-e-agentes/prompts-e-instrucoes/discernment-nudge"
+ },
+ {
+  "name": "i-have-adhd",
+  "title": "i-have-adhd",
+  "category": "ia-e-agentes",
+  "subcategory": "prompts-e-instrucoes",
+  "source": "github:ayghri/i-have-adhd",
+  "group": "GH",
+  "original_name": "i-have-adhd",
+  "path": "skills/ia-e-agentes/prompts-e-instrucoes/i-have-adhd"
+ },
+ {
+  "name": "intelligent-shortcuts",
+  "title": "Intelligent Shortcuts",
+  "category": "ia-e-agentes",
+  "subcategory": "prompts-e-instrucoes",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "intelligent_shortcuts",
+  "path": "skills/ia-e-agentes/prompts-e-instrucoes/intelligent-shortcuts"
+ },
+ {
+  "name": "prompt-engineering",
+  "title": "SKILL-SL-001 — Prompt Engineering",
+  "category": "ia-e-agentes",
+  "subcategory": "prompts-e-instrucoes",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-001-prompt-engineering",
+  "path": "skills/ia-e-agentes/prompts-e-instrucoes/prompt-engineering"
+ },
+ {
+  "name": "prompts-e-engenharia-de-prompt",
+  "title": "SKILL-RAD-02 — Prompts e engenharia de prompt: atalhos inteligentes com \"/\" e inferência de modo",
+  "category": "ia-e-agentes",
+  "subcategory": "prompts-e-instrucoes",
+  "source": "zip:radar",
+  "group": "RAD",
+  "original_name": "SKILL-RAD-02-prompts-e-engenharia-de-prompt",
+  "path": "skills/ia-e-agentes/prompts-e-instrucoes/prompts-e-engenharia-de-prompt"
+ },
+ {
+  "name": "book-editing-continuity",
+  "title": "SKILL-SL-033 — Book Editing & Continuity",
+  "category": "livros-e-publicacao",
+  "subcategory": "escrita-e-storytelling",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-033-book-editing-continuity",
+  "path": "skills/livros-e-publicacao/escrita-e-storytelling/book-editing-continuity"
+ },
+ {
+  "name": "children-s-storytelling",
+  "title": "SKILL-SL-030 — Children's Storytelling",
+  "category": "livros-e-publicacao",
+  "subcategory": "escrita-e-storytelling",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-030-children-s-storytelling",
+  "path": "skills/livros-e-publicacao/escrita-e-storytelling/children-s-storytelling"
+ },
+ {
+  "name": "portuguese-style-grammar",
+  "title": "SKILL-SL-034 — Portuguese Style & Grammar",
+  "category": "livros-e-publicacao",
+  "subcategory": "escrita-e-storytelling",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-034-portuguese-style-grammar",
+  "path": "skills/livros-e-publicacao/escrita-e-storytelling/portuguese-style-grammar"
+ },
+ {
+  "name": "sci-fi-worldbuilding",
+  "title": "SKILL-SL-031 — Sci-Fi Worldbuilding",
+  "category": "livros-e-publicacao",
+  "subcategory": "escrita-e-storytelling",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-031-sci-fi-worldbuilding",
+  "path": "skills/livros-e-publicacao/escrita-e-storytelling/sci-fi-worldbuilding"
+ },
+ {
+  "name": "screenwriting-for-shorts",
+  "title": "SKILL-SL-032 — Screenwriting for Shorts",
+  "category": "livros-e-publicacao",
+  "subcategory": "escrita-e-storytelling",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-032-screenwriting-for-shorts",
+  "path": "skills/livros-e-publicacao/escrita-e-storytelling/screenwriting-for-shorts"
+ },
+ {
+  "name": "story-structure",
+  "title": "SKILL-SL-029 — Story Structure",
+  "category": "livros-e-publicacao",
+  "subcategory": "escrita-e-storytelling",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-029-story-structure",
+  "path": "skills/livros-e-publicacao/escrita-e-storytelling/story-structure"
+ },
+ {
+  "name": "answer-keys-assessment",
+  "title": "SKILL-SL-100 — Answer Keys & Assessment",
+  "category": "livros-e-publicacao",
+  "subcategory": "livros-infantis-e-educacao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-100-answer-keys-assessment",
+  "path": "skills/livros-e-publicacao/livros-infantis-e-educacao/answer-keys-assessment"
+ },
+ {
+  "name": "bilingual-education-pt-en",
+  "title": "SKILL-SL-097 — Bilingual Education PT–EN",
+  "category": "livros-e-publicacao",
+  "subcategory": "livros-infantis-e-educacao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-097-bilingual-education-pt-en",
+  "path": "skills/livros-e-publicacao/livros-infantis-e-educacao/bilingual-education-pt-en"
+ },
+ {
+  "name": "children-s-workbook-design",
+  "title": "SKILL-SL-039 — Children's Workbook Design",
+  "category": "livros-e-publicacao",
+  "subcategory": "livros-infantis-e-educacao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-039-children-s-workbook-design",
+  "path": "skills/livros-e-publicacao/livros-infantis-e-educacao/children-s-workbook-design"
+ },
+ {
+  "name": "curriculum-design",
+  "title": "SKILL-SL-099 — Curriculum Design",
+  "category": "livros-e-publicacao",
+  "subcategory": "livros-infantis-e-educacao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-099-curriculum-design",
+  "path": "skills/livros-e-publicacao/livros-infantis-e-educacao/curriculum-design"
+ },
+ {
+  "name": "early-literacy-ages-4-7",
+  "title": "SKILL-SL-095 — Early Literacy Ages 4–7",
+  "category": "livros-e-publicacao",
+  "subcategory": "livros-infantis-e-educacao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-095-early-literacy-ages-4-7",
+  "path": "skills/livros-e-publicacao/livros-infantis-e-educacao/early-literacy-ages-4-7"
+ },
+ {
+  "name": "early-math-ages-4-7",
+  "title": "SKILL-SL-096 — Early Math Ages 4–7",
+  "category": "livros-e-publicacao",
+  "subcategory": "livros-infantis-e-educacao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-096-early-math-ages-4-7",
+  "path": "skills/livros-e-publicacao/livros-infantis-e-educacao/early-math-ages-4-7"
+ },
+ {
+  "name": "educational-game-design",
+  "title": "SKILL-SL-098 — Educational Game Design",
+  "category": "livros-e-publicacao",
+  "subcategory": "livros-infantis-e-educacao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-098-educational-game-design",
+  "path": "skills/livros-e-publicacao/livros-infantis-e-educacao/educational-game-design"
+ },
+ {
+  "name": "long-distance-parenting-activities",
+  "title": "SKILL-SL-093 — Long-Distance Parenting Activities",
+  "category": "livros-e-publicacao",
+  "subcategory": "livros-infantis-e-educacao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-093-long-distance-parenting-activities",
+  "path": "skills/livros-e-publicacao/livros-infantis-e-educacao/long-distance-parenting-activities"
+ },
+ {
+  "name": "olympus-adventures-pages",
+  "title": "Olympus Adventures Pages",
+  "category": "livros-e-publicacao",
+  "subcategory": "livros-infantis-e-educacao",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "olympus_adventures_pages",
+  "path": "skills/livros-e-publicacao/livros-infantis-e-educacao/olympus-adventures-pages"
+ },
+ {
+  "name": "book-cover-design",
+  "title": "SKILL-SL-040 — Book Cover Design",
+  "category": "livros-e-publicacao",
+  "subcategory": "publicacao-e-formatos",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-040-book-cover-design",
+  "path": "skills/livros-e-publicacao/publicacao-e-formatos/book-cover-design"
+ },
+ {
+  "name": "english-for-publishing",
+  "title": "SKILL-SL-035 — English for Publishing",
+  "category": "livros-e-publicacao",
+  "subcategory": "publicacao-e-formatos",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-035-english-for-publishing",
+  "path": "skills/livros-e-publicacao/publicacao-e-formatos/english-for-publishing"
+ },
+ {
+  "name": "isbn-copyright-ai-disclosure",
+  "title": "SKILL-SL-041 — ISBN, Copyright & AI Disclosure",
+  "category": "livros-e-publicacao",
+  "subcategory": "publicacao-e-formatos",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-041-isbn-copyright-ai-disclosure",
+  "path": "skills/livros-e-publicacao/publicacao-e-formatos/isbn-copyright-ai-disclosure"
+ },
+ {
+  "name": "kdp-publishing",
+  "title": "SKILL-SL-037 — KDP Publishing",
+  "category": "livros-e-publicacao",
+  "subcategory": "publicacao-e-formatos",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-037-kdp-publishing",
+  "path": "skills/livros-e-publicacao/publicacao-e-formatos/kdp-publishing"
+ },
+ {
+  "name": "print-on-demand-bookvault-lulu",
+  "title": "SKILL-SL-038 — Print-on-Demand (BookVault & Lulu)",
+  "category": "livros-e-publicacao",
+  "subcategory": "publicacao-e-formatos",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-038-print-on-demand-bookvault-lulu",
+  "path": "skills/livros-e-publicacao/publicacao-e-formatos/print-on-demand-bookvault-lulu"
+ },
+ {
+  "name": "spanish-localization",
+  "title": "SKILL-SL-036 — Spanish Localization",
+  "category": "livros-e-publicacao",
+  "subcategory": "publicacao-e-formatos",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-036-spanish-localization",
+  "path": "skills/livros-e-publicacao/publicacao-e-formatos/spanish-localization"
+ },
+ {
+  "name": "ads-operacao-de-midia-paga-apolo",
+  "title": "SKILL-CC-REF-02 — Ads: operação de mídia paga (Apolo)",
+  "category": "marketing-e-crescimento",
+  "subcategory": "ads-e-midia-paga",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-02-ads-operacao-de-midia-paga-apolo",
+  "path": "skills/marketing-e-crescimento/ads-e-midia-paga/ads-operacao-de-midia-paga-apolo"
+ },
+ {
+  "name": "advertising-campaigns",
+  "title": "Advertising Campaigns",
+  "category": "marketing-e-crescimento",
+  "subcategory": "ads-e-midia-paga",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "advertising-campaigns",
+  "path": "skills/marketing-e-crescimento/ads-e-midia-paga/advertising-campaigns"
+ },
+ {
+  "name": "attribution",
+  "title": "Attribution",
+  "category": "marketing-e-crescimento",
+  "subcategory": "ads-e-midia-paga",
+  "source": "github:coreyhaines31/marketingskills",
+  "group": "GH",
+  "original_name": "attribution",
+  "path": "skills/marketing-e-crescimento/ads-e-midia-paga/attribution"
+ },
+ {
+  "name": "google-youtube-ads",
+  "title": "SKILL-SL-055 — Google & YouTube Ads",
+  "category": "marketing-e-crescimento",
+  "subcategory": "ads-e-midia-paga",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-055-google-youtube-ads",
+  "path": "skills/marketing-e-crescimento/ads-e-midia-paga/google-youtube-ads"
+ },
+ {
+  "name": "meta-ads",
+  "title": "SKILL-SL-054 — Meta Ads",
+  "category": "marketing-e-crescimento",
+  "subcategory": "ads-e-midia-paga",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-054-meta-ads",
+  "path": "skills/marketing-e-crescimento/ads-e-midia-paga/meta-ads"
+ },
+ {
+  "name": "paid-ads",
+  "title": "SKILL-CC-023 — paid-ads",
+  "category": "marketing-e-crescimento",
+  "subcategory": "ads-e-midia-paga",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-023-paid-ads",
+  "path": "skills/marketing-e-crescimento/ads-e-midia-paga/paid-ads"
+ },
+ {
+  "name": "product-feed-optimization",
+  "title": "SKILL-CC-055 — product-feed-optimization",
+  "category": "marketing-e-crescimento",
+  "subcategory": "ads-e-midia-paga",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-055-product-feed-optimization",
+  "path": "skills/marketing-e-crescimento/ads-e-midia-paga/product-feed-optimization"
+ },
+ {
+  "name": "ab-testing",
+  "title": "A/B Test Setup",
+  "category": "marketing-e-crescimento",
+  "subcategory": "copywriting-e-conversao",
+  "source": "github:coreyhaines31/marketingskills",
+  "group": "GH",
+  "original_name": "ab-testing",
+  "path": "skills/marketing-e-crescimento/copywriting-e-conversao/ab-testing"
+ },
+ {
+  "name": "conversion-copywriting",
+  "title": "SKILL-SL-059 — Conversion Copywriting",
+  "category": "marketing-e-crescimento",
+  "subcategory": "copywriting-e-conversao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-059-conversion-copywriting",
+  "path": "skills/marketing-e-crescimento/copywriting-e-conversao/conversion-copywriting"
+ },
+ {
+  "name": "copywriting",
+  "title": "SKILL-CC-022 — copywriting",
+  "category": "marketing-e-crescimento",
+  "subcategory": "copywriting-e-conversao",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-022-copywriting",
+  "path": "skills/marketing-e-crescimento/copywriting-e-conversao/copywriting"
+ },
+ {
+  "name": "copywriting-fundamentals",
+  "title": "SKILL-SL-028 — Copywriting Fundamentals",
+  "category": "marketing-e-crescimento",
+  "subcategory": "copywriting-e-conversao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-028-copywriting-fundamentals",
+  "path": "skills/marketing-e-crescimento/copywriting-e-conversao/copywriting-fundamentals"
+ },
+ {
+  "name": "page-cro",
+  "title": "SKILL-CC-024 — page-cro",
+  "category": "marketing-e-crescimento",
+  "subcategory": "copywriting-e-conversao",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-024-page-cro",
+  "path": "skills/marketing-e-crescimento/copywriting-e-conversao/page-cro"
+ },
+ {
+  "name": "churn-prevention",
+  "title": "SKILL-CC-028 — churn-prevention",
+  "category": "marketing-e-crescimento",
+  "subcategory": "email-e-retencao",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-028-churn-prevention",
+  "path": "skills/marketing-e-crescimento/email-e-retencao/churn-prevention"
+ },
+ {
+  "name": "email-management",
+  "title": "Email",
+  "category": "marketing-e-crescimento",
+  "subcategory": "email-e-retencao",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "email-management",
+  "path": "skills/marketing-e-crescimento/email-e-retencao/email-management"
+ },
+ {
+  "name": "email-marketing",
+  "title": "SKILL-SL-053 — Email Marketing",
+  "category": "marketing-e-crescimento",
+  "subcategory": "email-e-retencao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-053-email-marketing",
+  "path": "skills/marketing-e-crescimento/email-e-retencao/email-marketing"
+ },
+ {
+  "name": "analytics-tracking",
+  "title": "SKILL-CC-027 — analytics-tracking",
+  "category": "marketing-e-crescimento",
+  "subcategory": "pesquisa-e-estrategia",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-027-analytics-tracking",
+  "path": "skills/marketing-e-crescimento/pesquisa-e-estrategia/analytics-tracking"
+ },
+ {
+  "name": "aso",
+  "title": "ASO Audit",
+  "category": "marketing-e-crescimento",
+  "subcategory": "pesquisa-e-estrategia",
+  "source": "github:coreyhaines31/marketingskills",
+  "group": "GH",
+  "original_name": "aso",
+  "path": "skills/marketing-e-crescimento/pesquisa-e-estrategia/aso"
+ },
+ {
+  "name": "competitor-profiling",
+  "title": "SKILL-CC-020 — competitor-profiling",
+  "category": "marketing-e-crescimento",
+  "subcategory": "pesquisa-e-estrategia",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-020-competitor-profiling",
+  "path": "skills/marketing-e-crescimento/pesquisa-e-estrategia/competitor-profiling"
+ },
+ {
+  "name": "customer-research",
+  "title": "SKILL-CC-019 — customer-research",
+  "category": "marketing-e-crescimento",
+  "subcategory": "pesquisa-e-estrategia",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-019-customer-research",
+  "path": "skills/marketing-e-crescimento/pesquisa-e-estrategia/customer-research"
+ },
+ {
+  "name": "o-que-nao-seguir",
+  "title": "SKILL-RAD-00 — O que NÃO seguir (conhecimento negativo): reconhecer e vetar padrões de funil",
+  "category": "marketing-e-crescimento",
+  "subcategory": "pesquisa-e-estrategia",
+  "source": "zip:radar",
+  "group": "RAD",
+  "original_name": "SKILL-RAD-00-o-que-nao-seguir",
+  "path": "skills/marketing-e-crescimento/pesquisa-e-estrategia/o-que-nao-seguir"
+ },
+ {
+  "name": "product-positioning",
+  "title": "SKILL-CC-051 — product-positioning",
+  "category": "marketing-e-crescimento",
+  "subcategory": "pesquisa-e-estrategia",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-051-product-positioning",
+  "path": "skills/marketing-e-crescimento/pesquisa-e-estrategia/product-positioning"
+ },
+ {
+  "name": "product-research",
+  "title": "SKILL-SL-065 — Product Research",
+  "category": "marketing-e-crescimento",
+  "subcategory": "pesquisa-e-estrategia",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-065-product-research",
+  "path": "skills/marketing-e-crescimento/pesquisa-e-estrategia/product-research"
+ },
+ {
+  "name": "radar-de-criadores-aprendizados",
+  "title": "SKILL-CC-REF-20 — Radar de Criadores: aprendizados (Hermes)",
+  "category": "marketing-e-crescimento",
+  "subcategory": "pesquisa-e-estrategia",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-20-radar-de-criadores-aprendizados",
+  "path": "skills/marketing-e-crescimento/pesquisa-e-estrategia/radar-de-criadores-aprendizados"
+ },
+ {
+  "name": "ai-content-pipelines",
+  "title": "SKILL-SL-009 — AI Content Pipelines",
+  "category": "marketing-e-crescimento",
+  "subcategory": "seo-e-conteudo",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-009-ai-content-pipelines",
+  "path": "skills/marketing-e-crescimento/seo-e-conteudo/ai-content-pipelines"
+ },
+ {
+  "name": "directory-submissions",
+  "title": "Directory Submissions",
+  "category": "marketing-e-crescimento",
+  "subcategory": "seo-e-conteudo",
+  "source": "github:coreyhaines31/marketingskills",
+  "group": "GH",
+  "original_name": "directory-submissions",
+  "path": "skills/marketing-e-crescimento/seo-e-conteudo/directory-submissions"
+ },
+ {
+  "name": "programmatic-seo",
+  "title": "SKILL-CC-026 — programmatic-seo",
+  "category": "marketing-e-crescimento",
+  "subcategory": "seo-e-conteudo",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-026-programmatic-seo",
+  "path": "skills/marketing-e-crescimento/seo-e-conteudo/programmatic-seo"
+ },
+ {
+  "name": "seo-e-descoberta-busca-e-ia-apolo",
+  "title": "SKILL-CC-REF-10 — SEO e descoberta: busca e IA (Apolo)",
+  "category": "marketing-e-crescimento",
+  "subcategory": "seo-e-conteudo",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-10-seo-e-descoberta-busca-e-ia-apolo",
+  "path": "skills/marketing-e-crescimento/seo-e-conteudo/seo-e-descoberta-busca-e-ia-apolo"
+ },
+ {
+  "name": "seo-fundamentals",
+  "title": "SKILL-SL-056 — SEO Fundamentals",
+  "category": "marketing-e-crescimento",
+  "subcategory": "seo-e-conteudo",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-056-seo-fundamentals",
+  "path": "skills/marketing-e-crescimento/seo-e-conteudo/seo-fundamentals"
+ },
+ {
+  "name": "community-management",
+  "title": "SKILL-SL-024 — Community Management",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-024-community-management",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/community-management"
+ },
+ {
+  "name": "content-calendars",
+  "title": "SKILL-SL-023 — Content Calendars",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-023-content-calendars",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/content-calendars"
+ },
+ {
+  "name": "content-repurposing",
+  "title": "SKILL-CC-040 — content-repurposing",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-040-content-repurposing",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/content-repurposing"
+ },
+ {
+  "name": "cross-platform-repurposing",
+  "title": "SKILL-SL-026 — Cross-Platform Repurposing",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-026-cross-platform-repurposing",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/cross-platform-repurposing"
+ },
+ {
+  "name": "faceless-channel-operations",
+  "title": "SKILL-SL-017 — Faceless Channel Operations",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-017-faceless-channel-operations",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/faceless-channel-operations"
+ },
+ {
+  "name": "instagram-growth",
+  "title": "SKILL-SL-020 — Instagram Growth",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-020-instagram-growth",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/instagram-growth"
+ },
+ {
+  "name": "olympus-adventures-instagram",
+  "title": "Olympus Adventures Instagram",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "olympus_adventures_instagram",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/olympus-adventures-instagram"
+ },
+ {
+  "name": "personal-branding",
+  "title": "SKILL-SL-027 — Personal Branding",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-027-personal-branding",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/personal-branding"
+ },
+ {
+  "name": "social-analytics-insights",
+  "title": "SKILL-SL-025 — Social Analytics & Insights",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-025-social-analytics-insights",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/social-analytics-insights"
+ },
+ {
+  "name": "social-community-management",
+  "title": "SKILL-CC-044 — social-community-management",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-044-social-community-management",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/social-community-management"
+ },
+ {
+  "name": "social-content-calendar",
+  "title": "SKILL-CC-042 — social-content-calendar",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-042-social-content-calendar",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/social-content-calendar"
+ },
+ {
+  "name": "social-content-performance",
+  "title": "Social Content Performance",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "social-content-performance",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/social-content-performance"
+ },
+ {
+  "name": "social-manual-do-social-media-manager",
+  "title": "SKILL-CC-REF-22 — Manual do Social Media Manager (Hermes)",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-22-social-manual-do-social-media-manager",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/social-manual-do-social-media-manager"
+ },
+ {
+  "name": "social-media-auditoria-e-correcoes-apolo",
+  "title": "SKILL-CC-REF-01 — Social Media: auditoria e correções (Apolo)",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-01-social-media-auditoria-e-correcoes-apolo",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/social-media-auditoria-e-correcoes-apolo"
+ },
+ {
+  "name": "social-performance-analysis",
+  "title": "SKILL-CC-045 — social-performance-analysis",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-045-social-performance-analysis",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/social-performance-analysis"
+ },
+ {
+  "name": "social-publishing--sys",
+  "title": "Social Publishing",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "social-publishing",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/social-publishing--sys"
+ },
+ {
+  "name": "social-trend-intelligence",
+  "title": "SKILL-CC-041 — social-trend-intelligence",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-041-social-trend-intelligence",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/social-trend-intelligence"
+ },
+ {
+  "name": "tiktok-strategy",
+  "title": "SKILL-SL-022 — TikTok Strategy",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-022-tiktok-strategy",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/tiktok-strategy"
+ },
+ {
+  "name": "youtube-channel-optimization",
+  "title": "SKILL-CC-049 — youtube-channel-optimization",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-049-youtube-channel-optimization",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/youtube-channel-optimization"
+ },
+ {
+  "name": "youtube-channel-strategy",
+  "title": "SKILL-SL-016 — YouTube Channel Strategy",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-016-youtube-channel-strategy",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/youtube-channel-strategy"
+ },
+ {
+  "name": "youtube-retention-analysis",
+  "title": "SKILL-CC-050 — youtube-retention-analysis",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-050-youtube-retention-analysis",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/youtube-retention-analysis"
+ },
+ {
+  "name": "youtube-scriptwriting",
+  "title": "SKILL-CC-047 — youtube-scriptwriting",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-047-youtube-scriptwriting",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/youtube-scriptwriting"
+ },
+ {
+  "name": "youtube-shorts-strategy",
+  "title": "SKILL-SL-021 — YouTube Shorts Strategy",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-021-youtube-shorts-strategy",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/youtube-shorts-strategy"
+ },
+ {
+  "name": "youtube-thumbnail-optimization",
+  "title": "SKILL-CC-048 — youtube-thumbnail-optimization",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-048-youtube-thumbnail-optimization",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/youtube-thumbnail-optimization"
+ },
+ {
+  "name": "youtube-topic-research",
+  "title": "SKILL-CC-046 — youtube-topic-research",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-046-youtube-topic-research",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/youtube-topic-research"
+ },
+ {
+  "name": "amazon-marketplace-selling",
+  "title": "SKILL-SL-063 — Amazon Marketplace Selling",
+  "category": "negocios-e-operacoes",
+  "subcategory": "ecommerce-e-marketplaces",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-063-amazon-marketplace-selling",
+  "path": "skills/negocios-e-operacoes/ecommerce-e-marketplaces/amazon-marketplace-selling"
+ },
+ {
+  "name": "digital-products",
+  "title": "SKILL-SL-047 — Digital Products",
+  "category": "negocios-e-operacoes",
+  "subcategory": "ecommerce-e-marketplaces",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-047-digital-products",
+  "path": "skills/negocios-e-operacoes/ecommerce-e-marketplaces/digital-products"
+ },
+ {
+  "name": "dropshipping-logistics",
+  "title": "SKILL-SL-064 — Dropshipping Logistics",
+  "category": "negocios-e-operacoes",
+  "subcategory": "ecommerce-e-marketplaces",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-064-dropshipping-logistics",
+  "path": "skills/negocios-e-operacoes/ecommerce-e-marketplaces/dropshipping-logistics"
+ },
+ {
+  "name": "ecommerce-e-produtos-digitais-checkout-e-pos-venda-apol",
+  "title": "SKILL-CC-REF-11 — E-commerce e produtos digitais: checkout e pós-venda (Apolo)",
+  "category": "negocios-e-operacoes",
+  "subcategory": "ecommerce-e-marketplaces",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-11-ecommerce-e-produtos-digitais-checkout-e-pos-venda-apol",
+  "path": "skills/negocios-e-operacoes/ecommerce-e-marketplaces/ecommerce-e-produtos-digitais-checkout-e-pos-venda-apol"
+ },
+ {
+  "name": "etsy-selling",
+  "title": "SKILL-SL-061 — Etsy Selling",
+  "category": "negocios-e-operacoes",
+  "subcategory": "ecommerce-e-marketplaces",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-061-etsy-selling",
+  "path": "skills/negocios-e-operacoes/ecommerce-e-marketplaces/etsy-selling"
+ },
+ {
+  "name": "print-on-demand-products",
+  "title": "SKILL-SL-062 — Print-on-Demand Products",
+  "category": "negocios-e-operacoes",
+  "subcategory": "ecommerce-e-marketplaces",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-062-print-on-demand-products",
+  "path": "skills/negocios-e-operacoes/ecommerce-e-marketplaces/print-on-demand-products"
+ },
+ {
+  "name": "shopify-operations",
+  "title": "SKILL-SL-060 — Shopify Operations",
+  "category": "negocios-e-operacoes",
+  "subcategory": "ecommerce-e-marketplaces",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-060-shopify-operations",
+  "path": "skills/negocios-e-operacoes/ecommerce-e-marketplaces/shopify-operations"
+ },
+ {
+  "name": "business-models",
+  "title": "SKILL-SL-044 — Business Models",
+  "category": "negocios-e-operacoes",
+  "subcategory": "modelos-e-validacao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-044-business-models",
+  "path": "skills/negocios-e-operacoes/modelos-e-validacao/business-models"
+ },
+ {
+  "name": "lean-validation",
+  "title": "SKILL-SL-049 — Lean Validation",
+  "category": "negocios-e-operacoes",
+  "subcategory": "modelos-e-validacao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-049-lean-validation",
+  "path": "skills/negocios-e-operacoes/modelos-e-validacao/lean-validation"
+ },
+ {
+  "name": "negocios-com-ia-e-agencias-de-automacao",
+  "title": "SKILL-RAD-06 — Negócios com IA e agências de automação: modelo AAA e Personal Agent Arbitrage",
+  "category": "negocios-e-operacoes",
+  "subcategory": "modelos-e-validacao",
+  "source": "zip:radar",
+  "group": "RAD",
+  "original_name": "SKILL-RAD-06-negocios-com-ia-e-agencias-de-automacao",
+  "path": "skills/negocios-e-operacoes/modelos-e-validacao/negocios-com-ia-e-agencias-de-automacao"
+ },
+ {
+  "name": "pricing-strategy",
+  "title": "SKILL-SL-048 — Pricing Strategy",
+  "category": "negocios-e-operacoes",
+  "subcategory": "modelos-e-validacao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-048-pricing-strategy",
+  "path": "skills/negocios-e-operacoes/modelos-e-validacao/pricing-strategy"
+ },
+ {
+  "name": "subscriptions-memberships",
+  "title": "SKILL-SL-046 — Subscriptions & Memberships",
+  "category": "negocios-e-operacoes",
+  "subcategory": "modelos-e-validacao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-046-subscriptions-memberships",
+  "path": "skills/negocios-e-operacoes/modelos-e-validacao/subscriptions-memberships"
+ },
+ {
+  "name": "unit-economics",
+  "title": "SKILL-SL-045 — Unit Economics",
+  "category": "negocios-e-operacoes",
+  "subcategory": "modelos-e-validacao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-045-unit-economics",
+  "path": "skills/negocios-e-operacoes/modelos-e-validacao/unit-economics"
+ },
+ {
+  "name": "operacoes-e-produtividade-processos-e-rotina-apolo",
+  "title": "SKILL-CC-REF-16 — Operações e Produtividade: processos e rotina (Apolo)",
+  "category": "negocios-e-operacoes",
+  "subcategory": "operacoes-e-produtividade",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-16-operacoes-e-produtividade-processos-e-rotina-apolo",
+  "path": "skills/negocios-e-operacoes/operacoes-e-produtividade/operacoes-e-produtividade-processos-e-rotina-apolo"
+ },
+ {
+  "name": "operations-sops",
+  "title": "SKILL-SL-050 — Operations & SOPs",
+  "category": "negocios-e-operacoes",
+  "subcategory": "operacoes-e-produtividade",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-050-operations-sops",
+  "path": "skills/negocios-e-operacoes/operacoes-e-produtividade/operations-sops"
+ },
+ {
+  "name": "produtividade-e-ia-no-trabalho",
+  "title": "SKILL-RAD-08 — Produtividade e IA no trabalho: categoria de monitoramento (sem métodos admitidos ainda)",
+  "category": "negocios-e-operacoes",
+  "subcategory": "operacoes-e-produtividade",
+  "source": "zip:radar",
+  "group": "RAD",
+  "original_name": "SKILL-RAD-08-produtividade-e-ia-no-trabalho",
+  "path": "skills/negocios-e-operacoes/operacoes-e-produtividade/produtividade-e-ia-no-trabalho"
+ },
+ {
+  "name": "store-operations",
+  "title": "Store Operations",
+  "category": "negocios-e-operacoes",
+  "subcategory": "operacoes-e-produtividade",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "store-operations",
+  "path": "skills/negocios-e-operacoes/operacoes-e-produtividade/store-operations"
+ },
+ {
+  "name": "task-management",
+  "title": "Task Management",
+  "category": "negocios-e-operacoes",
+  "subcategory": "operacoes-e-produtividade",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "task-management",
+  "path": "skills/negocios-e-operacoes/operacoes-e-produtividade/task-management"
+ },
+ {
+  "name": "florida-real-estate-licensing",
+  "title": "SKILL-SL-086 — Florida Real Estate Licensing",
+  "category": "negocios-e-operacoes",
+  "subcategory": "servicos-locais-e-imoveis",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-086-florida-real-estate-licensing",
+  "path": "skills/negocios-e-operacoes/servicos-locais-e-imoveis/florida-real-estate-licensing"
+ },
+ {
+  "name": "affiliate-marketing",
+  "title": "SKILL-SL-058 — Affiliate Marketing",
+  "category": "negocios-e-operacoes",
+  "subcategory": "vendas-e-receita",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-058-affiliate-marketing",
+  "path": "skills/negocios-e-operacoes/vendas-e-receita/affiliate-marketing"
+ },
+ {
+  "name": "affiliate-partnerships",
+  "title": "SKILL-CC-054 — affiliate-partnerships",
+  "category": "negocios-e-operacoes",
+  "subcategory": "vendas-e-receita",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-054-affiliate-partnerships",
+  "path": "skills/negocios-e-operacoes/vendas-e-receita/affiliate-partnerships"
+ },
+ {
+  "name": "book-marketing-launches",
+  "title": "SKILL-SL-043 — Book Marketing & Launches",
+  "category": "negocios-e-operacoes",
+  "subcategory": "vendas-e-receita",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-043-book-marketing-launches",
+  "path": "skills/negocios-e-operacoes/vendas-e-receita/book-marketing-launches"
+ },
+ {
+  "name": "launch-campaigns",
+  "title": "SKILL-SL-057 — Launch Campaigns",
+  "category": "negocios-e-operacoes",
+  "subcategory": "vendas-e-receita",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-057-launch-campaigns",
+  "path": "skills/negocios-e-operacoes/vendas-e-receita/launch-campaigns"
+ },
+ {
+  "name": "product-demo-creator",
+  "title": "SKILL-CC-053 — product-demo-creator",
+  "category": "negocios-e-operacoes",
+  "subcategory": "vendas-e-receita",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-053-product-demo-creator",
+  "path": "skills/negocios-e-operacoes/vendas-e-receita/product-demo-creator"
+ },
+ {
+  "name": "product-launch-planning",
+  "title": "SKILL-CC-052 — product-launch-planning",
+  "category": "negocios-e-operacoes",
+  "subcategory": "vendas-e-receita",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-052-product-launch-planning",
+  "path": "skills/negocios-e-operacoes/vendas-e-receita/product-launch-planning"
+ },
+ {
+  "name": "sales-funnels",
+  "title": "SKILL-SL-052 — Sales Funnels",
+  "category": "negocios-e-operacoes",
+  "subcategory": "vendas-e-receita",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-052-sales-funnels",
+  "path": "skills/negocios-e-operacoes/vendas-e-receita/sales-funnels"
+ },
+ {
+  "name": "vendas-e-funis-etapas-follow-up-e-crm-apolo",
+  "title": "SKILL-CC-REF-14 — Vendas e Funis: etapas, follow-up e CRM (Apolo)",
+  "category": "negocios-e-operacoes",
+  "subcategory": "vendas-e-receita",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-14-vendas-e-funis-etapas-follow-up-e-crm-apolo",
+  "path": "skills/negocios-e-operacoes/vendas-e-receita/vendas-e-funis-etapas-follow-up-e-crm-apolo"
+ },
+ {
+  "name": "find-skills",
+  "title": "SKILL-CC-001 — find-skills",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-001-find-skills",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/find-skills"
+ },
+ {
+  "name": "skill-admission-gateway-etapa-15",
+  "title": "SKILL-CC-PKG-15 — Admission Gateway v0.1 (Etapa 15)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-15-skill-admission-gateway-etapa-15",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-admission-gateway-etapa-15"
+ },
+ {
+  "name": "skill-budget-etapa-18",
+  "title": "SKILL-CC-PKG-18 — Orçamento transacional SQLite (Etapa 18)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-18-skill-budget-etapa-18",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-budget-etapa-18"
+ },
+ {
+  "name": "skill-budget-pipeline-etapa-19",
+  "title": "SKILL-CC-PKG-19 — Integração E2E do orçamento (Etapa 19)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-19-skill-budget-pipeline-etapa-19",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-budget-pipeline-etapa-19"
+ },
+ {
+  "name": "skill-catalog-etapa-20",
+  "title": "SKILL-CC-PKG-20 — Skill Catalog manifest-only (Etapa 20)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-20-skill-catalog-etapa-20",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-catalog-etapa-20"
+ },
+ {
+  "name": "skill-catalog-fencing-etapa-23",
+  "title": "SKILL-CC-PKG-23 — Leases recuperáveis e fencing de catálogo (Etapa 23)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-23-skill-catalog-fencing-etapa-23",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-catalog-fencing-etapa-23"
+ },
+ {
+  "name": "skill-catalog-pinning-etapa-22",
+  "title": "SKILL-CC-PKG-22 — Catálogo com pinning local (Etapa 22)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-22-skill-catalog-pinning-etapa-22",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-catalog-pinning-etapa-22"
+ },
+ {
+  "name": "skill-catalog-pipeline-etapa-21",
+  "title": "SKILL-CC-PKG-21 — Catalog-gated pipeline (Etapa 21)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-21-skill-catalog-pipeline-etapa-21",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-catalog-pipeline-etapa-21"
+ },
+ {
+  "name": "skill-contract-v0-1-etapa-06",
+  "title": "SKILL-CC-PKG-06 — Skill Contract v0.1 (Etapa 6)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-06-skill-contract-v0-1-etapa-06",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-contract-v0-1-etapa-06"
+ },
+ {
+  "name": "skill-controlled-executor-etapa-12",
+  "title": "SKILL-CC-PKG-12 — Controlled Local Skill Executor (Etapa 12)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-12-skill-controlled-executor-etapa-12",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-controlled-executor-etapa-12"
+ },
+ {
+  "name": "skill-execution-contract-etapa-10",
+  "title": "SKILL-CC-PKG-10 — Skill Execution Contract and Homologation Gate (Step 10)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-10-skill-execution-contract-etapa-10",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-execution-contract-etapa-10"
+ },
+ {
+  "name": "skill-executor-etapa-11",
+  "title": "SKILL-CC-PKG-11 — Skill Executor Durable Local Operation Store (Step 11)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-11-skill-executor-etapa-11",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-executor-etapa-11"
+ },
+ {
+  "name": "skill-integrated-executor-etapa-14",
+  "title": "SKILL-CC-PKG-14 — Skill Integrated Executor (Etapa 14)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-14-skill-integrated-executor-etapa-14",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-integrated-executor-etapa-14"
+ },
+ {
+  "name": "skill-isolation-etapa-13",
+  "title": "SKILL-CC-PKG-13 — Skill Isolation: Executor em Subprocesso com Limites (Etapa 13)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-13-skill-isolation-etapa-13",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-isolation-etapa-13"
+ },
+ {
+  "name": "skill-lease-control-etapa-28",
+  "title": "SKILL-CC-PKG-28 — Skill Lease Control: Renovação de Leases e Cancelamento Cooperativo (Etapa 28)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-28-skill-lease-control-etapa-28",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-lease-control-etapa-28"
+ },
+ {
+  "name": "skill-observability-etapa-17",
+  "title": "SKILL-CC-PKG-17 — Skill Observability: Auditoria Transacional e Métricas Locais (Etapa 17)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-17-skill-observability-etapa-17",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-observability-etapa-17"
+ },
+ {
+  "name": "skill-persistent-trust-etapa-33",
+  "title": "SKILL-CC-PKG-33 — Skill Persistent Trust: Confiança Persistente e Revogação Transacional (Etapa 33)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-33-skill-persistent-trust-etapa-33",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-persistent-trust-etapa-33"
+ },
+ {
+  "name": "skill-pipeline-e2e-etapa-16",
+  "title": "SKILL-CC-PKG-16 — Skill Pipeline Ponta a Ponta Local (Etapa 16)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-16-skill-pipeline-e2e-etapa-16",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-pipeline-e2e-etapa-16"
+ },
+ {
+  "name": "skill-policy-engine-etapa-09",
+  "title": "SKILL-CC-PKG-09 — Skill Policy Engine (Etapa 09)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-09-skill-policy-engine-etapa-09",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-policy-engine-etapa-09"
+ },
+ {
+  "name": "skill-recovery-etapa-26",
+  "title": "SKILL-CC-PKG-26 — Skill Recovery: RecoveryManager (Etapa 26)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-26-skill-recovery-etapa-26",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-recovery-etapa-26"
+ },
+ {
+  "name": "skill-registry-etapa-08",
+  "title": "SKILL-CC-PKG-08 — Skill Registry local e imutável (Etapa 08)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-08-skill-registry-etapa-08",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-registry-etapa-08"
+ },
+ {
+  "name": "skill-signed-catalog-etapa-31",
+  "title": "SKILL-CC-PKG-31 — SignedCatalog: catálogo SQLite com pacotes assinados (Etapa 31)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-31-skill-signed-catalog-etapa-31",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-signed-catalog-etapa-31"
+ },
+ {
+  "name": "skill-signed-package-etapa-30",
+  "title": "SKILL-CC-PKG-30 — Signed Skill Package Ed25519 (Etapa 30)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-30-skill-signed-package-etapa-30",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-signed-package-etapa-30"
+ },
+ {
+  "name": "skill-signed-pipeline-etapa-32",
+  "title": "SKILL-CC-PKG-32 — Signed Unified Pipeline (Etapa 32)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-32-skill-signed-pipeline-etapa-32",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-signed-pipeline-etapa-32"
+ },
+ {
+  "name": "skill-supervised-worker-etapa-29",
+  "title": "SKILL-CC-PKG-29 — SupervisedWorker com heartbeat e cancelamento (Etapas 28–29)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-29-skill-supervised-worker-etapa-29",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-supervised-worker-etapa-29"
+ },
+ {
+  "name": "skill-supervisor-etapa-27",
+  "title": "SKILL-CC-PKG-27 — Supervisor operacional local (Etapa 27)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-27-skill-supervisor-etapa-27",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-supervisor-etapa-27"
+ },
+ {
+  "name": "skill-unified-transaction-etapa-24",
+  "title": "SKILL-CC-PKG-24 — Unified Transactional Admission (Step 24)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-24-skill-unified-transaction-etapa-24",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-unified-transaction-etapa-24"
+ },
+ {
+  "name": "skill-unified-worker-etapa-25",
+  "title": "SKILL-CC-PKG-25 — Unified Worker com claim transacional (Etapa 25)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-25-skill-unified-worker-etapa-25",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-unified-worker-etapa-25"
+ },
+ {
+  "name": "skill-validator-etapa-07",
+  "title": "SKILL-CC-PKG-07 — Validador do Skill Contract v0.1 (Etapa 07)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "zip:conhecimento",
+  "group": "CC-PKG",
+  "original_name": "SKILL-CC-PKG-07-skill-validator-etapa-07",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/skill-validator-etapa-07"
+ },
+ {
+  "name": "skill-hermes-jarvis-001",
+  "title": "SKILL-HERMES-JARVIS-001 — Jarvis Pessoal por Agentes: Síntese, Manual e Aplicações",
+  "category": "olympus-e-projetos",
+  "subcategory": "interfaces-e-agentes-pessoais",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "skill_hermes_jarvis_001",
+  "path": "skills/olympus-e-projetos/interfaces-e-agentes-pessoais/skill-hermes-jarvis-001"
+ },
+ {
+  "name": "skill-hermes-ui-001",
+  "title": "SKILL-HERMES-UI-001 — Design de Interfaces Nível Awwwards Executado por Agentes",
+  "category": "olympus-e-projetos",
+  "subcategory": "interfaces-e-agentes-pessoais",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "skill_hermes_ui_001",
+  "path": "skills/olympus-e-projetos/interfaces-e-agentes-pessoais/skill-hermes-ui-001"
+ },
+ {
+  "name": "muse-early-access",
+  "title": "Muse early access",
+  "category": "olympus-e-projetos",
+  "subcategory": "muse-e-produto",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "muse-early-access",
+  "path": "skills/olympus-e-projetos/muse-e-produto/muse-early-access"
+ },
+ {
+  "name": "muse-feedback",
+  "title": "Muse feedback",
+  "category": "olympus-e-projetos",
+  "subcategory": "muse-e-produto",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "muse-feedback",
+  "path": "skills/olympus-e-projetos/muse-e-produto/muse-feedback"
+ },
+ {
+  "name": "self-awareness",
+  "title": "Self-Awareness",
+  "category": "olympus-e-projetos",
+  "subcategory": "muse-e-produto",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "self-awareness",
+  "path": "skills/olympus-e-projetos/muse-e-produto/self-awareness"
+ },
+ {
+  "name": "subscription-status",
+  "title": "Subscription Status",
+  "category": "olympus-e-projetos",
+  "subcategory": "muse-e-produto",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "subscription-status",
+  "path": "skills/olympus-e-projetos/muse-e-produto/subscription-status"
+ },
+ {
+  "name": "contribuicoes-transversais-athena-16-blocos-2026-11-14",
+  "title": "SKILL-CC-REF-17 — Contribuições Transversais da Athena: 16 blocos (2026-11-14)",
+  "category": "olympus-e-projetos",
+  "subcategory": "sistema-olympus",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-17-contribuicoes-transversais-athena-16-blocos-2026-11-14",
+  "path": "skills/olympus-e-projetos/sistema-olympus/contribuicoes-transversais-athena-16-blocos-2026-11-14"
+ },
+ {
+  "name": "olympus-system-skill-manual-de-instalacao-e-60-competen",
+  "title": "SKILL-CC-REF-19 — Olympus System Skill: Manual de Instalação e 60 Competências v0.1 (Athena)",
+  "category": "olympus-e-projetos",
+  "subcategory": "sistema-olympus",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-19-olympus-system-skill-manual-de-instalacao-e-60-competen",
+  "path": "skills/olympus-e-projetos/sistema-olympus/olympus-system-skill-manual-de-instalacao-e-60-competen"
+ },
+ {
+  "name": "zeus-skill-forge-manual-matriz-das-60-skills-athena",
+  "title": "SKILL-CC-REF-18 — Zeus Skill Forge: Manual Matriz das 60 Skills (Athena)",
+  "category": "olympus-e-projetos",
+  "subcategory": "sistema-olympus",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-18-zeus-skill-forge-manual-matriz-das-60-skills-athena",
+  "path": "skills/olympus-e-projetos/sistema-olympus/zeus-skill-forge-manual-matriz-das-60-skills-athena"
+ },
+ {
+  "name": "zeus-proxy-automacao-externa-e-whatsapp",
+  "title": "SKILL-CC-182 — Zeus Proxy — Automação externa e WhatsApp",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-182-zeus-proxy-automacao-externa-e-whatsapp",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-automacao-externa-e-whatsapp"
+ },
+ {
+  "name": "zeus-proxy-biblioteca-de-artefatos",
+  "title": "SKILL-CC-172 — Zeus Proxy — Biblioteca de artefatos",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-172-zeus-proxy-biblioteca-de-artefatos",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-biblioteca-de-artefatos"
+ },
+ {
+  "name": "zeus-proxy-code-agent-com-aprovacao",
+  "title": "SKILL-CC-165 — Zeus Proxy — Code Agent com aprovação",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-165-zeus-proxy-code-agent-com-aprovacao",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-code-agent-com-aprovacao"
+ },
+ {
+  "name": "zeus-proxy-continuidade-de-projetos",
+  "title": "SKILL-CC-167 — Zeus Proxy — Continuidade de projetos",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-167-zeus-proxy-continuidade-de-projetos",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-continuidade-de-projetos"
+ },
+ {
+  "name": "zeus-proxy-coordenacao-poseidon-text-voice",
+  "title": "SKILL-CC-161 — Zeus Proxy — Coordenação Poseidon Text/Voice",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-161-zeus-proxy-coordenacao-poseidon-text-voice",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-coordenacao-poseidon-text-voice"
+ },
+ {
+  "name": "zeus-proxy-delegacao-verificada-para-especialistas",
+  "title": "SKILL-CC-164 — Zeus Proxy — Delegação verificada para especialistas",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-164-zeus-proxy-delegacao-verificada-para-especialistas",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-delegacao-verificada-para-especialistas"
+ },
+ {
+  "name": "zeus-proxy-drive-com-publicacao-aprovada",
+  "title": "SKILL-CC-171 — Zeus Proxy — Drive com publicação aprovada",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-171-zeus-proxy-drive-com-publicacao-aprovada",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-drive-com-publicacao-aprovada"
+ },
+ {
+  "name": "zeus-proxy-evidencias-de-execucao",
+  "title": "SKILL-CC-173 — Zeus Proxy — Evidências de execução",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-173-zeus-proxy-evidencias-de-execucao",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-evidencias-de-execucao"
+ },
+ {
+  "name": "zeus-proxy-filas-e-recuperacao-de-trabalhos",
+  "title": "SKILL-CC-176 — Zeus Proxy — Filas e recuperação de trabalhos",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-176-zeus-proxy-filas-e-recuperacao-de-trabalhos",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-filas-e-recuperacao-de-trabalhos"
+ },
+ {
+  "name": "zeus-proxy-google-oauth-somente-leitura",
+  "title": "SKILL-CC-170 — Zeus Proxy — Google OAuth somente leitura",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-170-zeus-proxy-google-oauth-somente-leitura",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-google-oauth-somente-leitura"
+ },
+ {
+  "name": "zeus-proxy-governanca-dos-realms-e-catalogo-canonico",
+  "title": "SKILL-CC-162 — Zeus Proxy — Governança dos Realms e catálogo canônico",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-162-zeus-proxy-governanca-dos-realms-e-catalogo-canonico",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-governanca-dos-realms-e-catalogo-canonico"
+ },
+ {
+  "name": "zeus-proxy-live-talk-e-comandos-de-voz",
+  "title": "SKILL-CC-169 — Zeus Proxy — Live Talk e comandos de voz",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-169-zeus-proxy-live-talk-e-comandos-de-voz",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-live-talk-e-comandos-de-voz"
+ },
+ {
+  "name": "zeus-proxy-memoria-versionada",
+  "title": "SKILL-CC-168 — Zeus Proxy — Memória versionada",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-168-zeus-proxy-memoria-versionada",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-memoria-versionada"
+ },
+ {
+  "name": "zeus-proxy-mural-e-missoes-duraveis",
+  "title": "SKILL-CC-180 — Zeus Proxy — Mural e missões duráveis",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-180-zeus-proxy-mural-e-missoes-duraveis",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-mural-e-missoes-duraveis"
+ },
+ {
+  "name": "zeus-proxy-protecao-de-orcamento-e-quotas",
+  "title": "SKILL-CC-177 — Zeus Proxy — Proteção de orçamento e quotas",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-177-zeus-proxy-protecao-de-orcamento-e-quotas",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-protecao-de-orcamento-e-quotas"
+ },
+ {
+  "name": "zeus-proxy-roteamento-multimodelo-via-gateway",
+  "title": "SKILL-CC-163 — Zeus Proxy — Roteamento multimodelo via Gateway",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-163-zeus-proxy-roteamento-multimodelo-via-gateway",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-roteamento-multimodelo-via-gateway"
+ },
+ {
+  "name": "zeus-proxy-sandbox-github-actions-offline",
+  "title": "SKILL-CC-166 — Zeus Proxy — Sandbox GitHub Actions offline",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-166-zeus-proxy-sandbox-github-actions-offline",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-sandbox-github-actions-offline"
+ },
+ {
+  "name": "zeus-proxy-sessao-de-proprietario-e-isolamento",
+  "title": "SKILL-CC-181 — Zeus Proxy — Sessão de proprietário e isolamento",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-181-zeus-proxy-sessao-de-proprietario-e-isolamento",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-sessao-de-proprietario-e-isolamento"
+ },
+ {
+  "name": "zeus-proxy-skill-forge-governado",
+  "title": "SKILL-CC-179 — Zeus Proxy — Skill Forge governado",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-179-zeus-proxy-skill-forge-governado",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-skill-forge-governado"
+ },
+ {
+  "name": "zeus-proxy-system-doctor-e-release-gates",
+  "title": "SKILL-CC-178 — Zeus Proxy — System Doctor e release gates",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-178-zeus-proxy-system-doctor-e-release-gates",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-system-doctor-e-release-gates"
+ },
+ {
+  "name": "zeus-proxy-telemetria-de-provedores-e-custos",
+  "title": "SKILL-CC-175 — Zeus Proxy — Telemetria de provedores e custos",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-175-zeus-proxy-telemetria-de-provedores-e-custos",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-telemetria-de-provedores-e-custos"
+ },
+ {
+  "name": "zeus-proxy-trace-lab-t1-t2",
+  "title": "SKILL-CC-174 — Zeus Proxy — Trace Lab T1 T2",
+  "category": "olympus-e-projetos",
+  "subcategory": "zeus-proxy",
+  "source": "zip:conhecimento",
+  "group": "CC-161-182",
+  "original_name": "SKILL-CC-174-zeus-proxy-trace-lab-t1-t2",
+  "path": "skills/olympus-e-projetos/zeus-proxy/zeus-proxy-trace-lab-t1-t2"
+ },
+ {
+  "name": "device-data",
+  "title": "Device Data",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "casa-e-dispositivos",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "device-data",
+  "path": "skills/vida-viagens-e-casa/casa-e-dispositivos/device-data"
+ },
+ {
+  "name": "home-control",
+  "title": "Home Control",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "casa-e-dispositivos",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "home-control",
+  "path": "skills/vida-viagens-e-casa/casa-e-dispositivos/home-control"
+ },
+ {
+  "name": "home-search",
+  "title": "Home Search",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "casa-e-dispositivos",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "home-search",
+  "path": "skills/vida-viagens-e-casa/casa-e-dispositivos/home-search"
+ },
+ {
+  "name": "groceries",
+  "title": "Grocery and Food Delivery",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "compras-e-alimentacao",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "groceries",
+  "path": "skills/vida-viagens-e-casa/compras-e-alimentacao/groceries"
+ },
+ {
+  "name": "live-page-checks",
+  "title": "Price and Stock Checks",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "compras-e-alimentacao",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "live-page-checks",
+  "path": "skills/vida-viagens-e-casa/compras-e-alimentacao/live-page-checks"
+ },
+ {
+  "name": "marketplaces",
+  "title": "Marketplaces",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "compras-e-alimentacao",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "marketplaces",
+  "path": "skills/vida-viagens-e-casa/compras-e-alimentacao/marketplaces"
+ },
+ {
+  "name": "remember-products",
+  "title": "Remember Products",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "compras-e-alimentacao",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "remember-products",
+  "path": "skills/vida-viagens-e-casa/compras-e-alimentacao/remember-products"
+ },
+ {
+  "name": "shopping",
+  "title": "Shopping",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "compras-e-alimentacao",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "shopping",
+  "path": "skills/vida-viagens-e-casa/compras-e-alimentacao/shopping"
+ },
+ {
+  "name": "style-tryon",
+  "title": "Style Try-on",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "compras-e-alimentacao",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "style-tryon",
+  "path": "skills/vida-viagens-e-casa/compras-e-alimentacao/style-tryon"
+ },
+ {
+  "name": "customer-outreach",
+  "title": "Customer Outreach",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "comunicacao-e-rotina",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "customer-outreach",
+  "path": "skills/vida-viagens-e-casa/comunicacao-e-rotina/customer-outreach"
+ },
+ {
+  "name": "goals",
+  "title": "Goals guidance assets",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "comunicacao-e-rotina",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "goals",
+  "path": "skills/vida-viagens-e-casa/comunicacao-e-rotina/goals"
+ },
+ {
+  "name": "meeting-follow-up",
+  "title": "Meeting Notes and Follow-ups",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "comunicacao-e-rotina",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "meeting-follow-up",
+  "path": "skills/vida-viagens-e-casa/comunicacao-e-rotina/meeting-follow-up"
+ },
+ {
+  "name": "messaging",
+  "title": "Messaging Other People",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "comunicacao-e-rotina",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "messaging",
+  "path": "skills/vida-viagens-e-casa/comunicacao-e-rotina/messaging"
+ },
+ {
+  "name": "scheduling",
+  "title": "Scheduling",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "comunicacao-e-rotina",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "scheduling",
+  "path": "skills/vida-viagens-e-casa/comunicacao-e-rotina/scheduling"
+ },
+ {
+  "name": "translation",
+  "title": "Translation",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "comunicacao-e-rotina",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "translation",
+  "path": "skills/vida-viagens-e-casa/comunicacao-e-rotina/translation"
+ },
+ {
+  "name": "fitness-tracking",
+  "title": "Fitness Tracking",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "saude-e-fitness",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "fitness-tracking",
+  "path": "skills/vida-viagens-e-casa/saude-e-fitness/fitness-tracking"
+ },
+ {
+  "name": "health-fitness-programming",
+  "title": "SKILL-SL-094 — Health & Fitness Programming",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "saude-e-fitness",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-094-health-fitness-programming",
+  "path": "skills/vida-viagens-e-casa/saude-e-fitness/health-fitness-programming"
+ },
+ {
+  "name": "health-review",
+  "title": "Health Review and Visit Preparation",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "saude-e-fitness",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "health-review",
+  "path": "skills/vida-viagens-e-casa/saude-e-fitness/health-review"
+ },
+ {
+  "name": "wearables-comms",
+  "title": "Calls and Texts from Glasses",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "saude-e-fitness",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "wearables-comms",
+  "path": "skills/vida-viagens-e-casa/saude-e-fitness/wearables-comms"
+ },
+ {
+  "name": "workout-planning",
+  "title": "Workout Planning",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "saude-e-fitness",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "workout-planning",
+  "path": "skills/vida-viagens-e-casa/saude-e-fitness/workout-planning"
+ },
+ {
+  "name": "event-tickets",
+  "title": "Event Tickets",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "viagens-e-hospedagem",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "event-tickets",
+  "path": "skills/vida-viagens-e-casa/viagens-e-hospedagem/event-tickets"
+ },
+ {
+  "name": "flight-booking",
+  "title": "Flight Booking",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "viagens-e-hospedagem",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "flight-booking",
+  "path": "skills/vida-viagens-e-casa/viagens-e-hospedagem/flight-booking"
+ },
+ {
+  "name": "flight-tracking",
+  "title": "Flight Tracking",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "viagens-e-hospedagem",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "flight-tracking",
+  "path": "skills/vida-viagens-e-casa/viagens-e-hospedagem/flight-tracking"
+ },
+ {
+  "name": "hotel-booking",
+  "title": "Hotel Booking",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "viagens-e-hospedagem",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "hotel-booking",
+  "path": "skills/vida-viagens-e-casa/viagens-e-hospedagem/hotel-booking"
+ },
+ {
+  "name": "place-discovery",
+  "title": "Place Discovery",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "viagens-e-hospedagem",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "place-discovery",
+  "path": "skills/vida-viagens-e-casa/viagens-e-hospedagem/place-discovery"
+ },
+ {
+  "name": "restaurant-reservations",
+  "title": "Restaurant Reservations",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "viagens-e-hospedagem",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "restaurant-reservations",
+  "path": "skills/vida-viagens-e-casa/viagens-e-hospedagem/restaurant-reservations"
+ },
+ {
+  "name": "trip-planning",
+  "title": "Trip Planning",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "viagens-e-hospedagem",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "trip-planning",
+  "path": "skills/vida-viagens-e-casa/viagens-e-hospedagem/trip-planning"
+ },
+ {
+  "name": "trip-transport",
+  "title": "Trip Transport",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "viagens-e-hospedagem",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "trip-transport",
+  "path": "skills/vida-viagens-e-casa/viagens-e-hospedagem/trip-transport"
+ },
+ {
+  "name": "olympus-adventures-animation",
+  "title": "Olympus Adventures Animation",
+  "category": "video-audio-e-midia",
+  "subcategory": "animacao",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "olympus_adventures_animation",
+  "path": "skills/video-audio-e-midia/animacao/olympus-adventures-animation"
+ },
+ {
+  "name": "ai-video-generation-direction",
+  "title": "SKILL-SL-004 — AI Video Generation Direction",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-004-ai-video-generation-direction",
+  "path": "skills/video-audio-e-midia/video-e-edicao/ai-video-generation-direction"
+ },
+ {
+  "name": "avatar-dance-videos",
+  "title": "Avatar Dance Videos",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "avatar-dance-videos",
+  "path": "skills/video-audio-e-midia/video-e-edicao/avatar-dance-videos"
+ },
+ {
+  "name": "color-grading",
+  "title": "SKILL-SL-013 — Color Grading",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-013-color-grading",
+  "path": "skills/video-audio-e-midia/video-e-edicao/color-grading"
+ },
+ {
+  "name": "ffmpeg",
+  "title": "SKILL-CC-014 — ffmpeg",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-014-ffmpeg",
+  "path": "skills/video-audio-e-midia/video-e-edicao/ffmpeg"
+ },
+ {
+  "name": "generated-video-checks",
+  "title": "Generated Video Feasibility and Frame Check",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "generated_video_checks",
+  "path": "skills/video-audio-e-midia/video-e-edicao/generated-video-checks"
+ },
+ {
+  "name": "hyperframes",
+  "title": "SKILL-CC-018 — hyperframes",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-018-hyperframes",
+  "path": "skills/video-audio-e-midia/video-e-edicao/hyperframes"
+ },
+ {
+  "name": "ken-burns-photo-animation",
+  "title": "SKILL-SL-012 — Ken Burns & Photo Animation",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-012-ken-burns-photo-animation",
+  "path": "skills/video-audio-e-midia/video-e-edicao/ken-burns-photo-animation"
+ },
+ {
+  "name": "remotion-best-practices",
+  "title": "SKILL-CC-013 — remotion-best-practices",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "zip:conhecimento",
+  "group": "CC-001-060",
+  "original_name": "SKILL-CC-013-remotion-best-practices",
+  "path": "skills/video-audio-e-midia/video-e-edicao/remotion-best-practices"
+ },
+ {
+  "name": "short-form-video-editing",
+  "title": "SKILL-SL-011 — Short-Form Video Editing",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-011-short-form-video-editing",
+  "path": "skills/video-audio-e-midia/video-e-edicao/short-form-video-editing"
+ },
+ {
+  "name": "subtitles-localization",
+  "title": "SKILL-SL-015 — Subtitles & Localization",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-015-subtitles-localization",
+  "path": "skills/video-audio-e-midia/video-e-edicao/subtitles-localization"
+ },
+ {
+  "name": "video-e-audiovisual-roteiro-producao-e-formatos-apolo",
+  "title": "SKILL-CC-REF-08 — Vídeo e audiovisual: roteiro, produção e formatos (Apolo)",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "zip:conhecimento",
+  "group": "CC-REF",
+  "original_name": "SKILL-CC-REF-08-video-e-audiovisual-roteiro-producao-e-formatos-apolo",
+  "path": "skills/video-audio-e-midia/video-e-edicao/video-e-audiovisual-roteiro-producao-e-formatos-apolo"
+ },
+ {
+  "name": "audiobook-production",
+  "title": "SKILL-SL-042 — Audiobook Production",
+  "category": "video-audio-e-midia",
+  "subcategory": "voz-e-audio",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-042-audiobook-production",
+  "path": "skills/video-audio-e-midia/voz-e-audio/audiobook-production"
+ },
+ {
+  "name": "generate-podcast",
+  "title": "Podcast Production",
+  "category": "video-audio-e-midia",
+  "subcategory": "voz-e-audio",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "generate_podcast",
+  "path": "skills/video-audio-e-midia/voz-e-audio/generate-podcast"
+ },
+ {
+  "name": "music-discovery",
+  "title": "Music",
+  "category": "video-audio-e-midia",
+  "subcategory": "voz-e-audio",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "music-discovery",
+  "path": "skills/video-audio-e-midia/voz-e-audio/music-discovery"
+ },
+ {
+  "name": "sound-design-mixing",
+  "title": "SKILL-SL-014 — Sound Design & Mixing",
+  "category": "video-audio-e-midia",
+  "subcategory": "voz-e-audio",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-014-sound-design-mixing",
+  "path": "skills/video-audio-e-midia/voz-e-audio/sound-design-mixing"
+ },
+ {
+  "name": "spoken-audio",
+  "title": "Spoken Audio",
+  "category": "video-audio-e-midia",
+  "subcategory": "voz-e-audio",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "spoken-audio",
+  "path": "skills/video-audio-e-midia/voz-e-audio/spoken-audio"
+ },
+ {
+  "name": "transcribe-recordings",
+  "title": "Transcribe Recordings",
+  "category": "video-audio-e-midia",
+  "subcategory": "voz-e-audio",
+  "source": "system",
+  "group": "SYS",
+  "original_name": "transcribe-recordings",
+  "path": "skills/video-audio-e-midia/voz-e-audio/transcribe-recordings"
+ },
+ {
+  "name": "voice-cloning-tts-production",
+  "title": "SKILL-SL-006 — Voice Cloning & TTS Production",
+  "category": "video-audio-e-midia",
+  "subcategory": "voz-e-audio",
+  "source": "zip:skills-library",
+  "group": "SL",
+  "original_name": "SKILL-SL-006-voice-cloning-tts-production",
+  "path": "skills/video-audio-e-midia/voz-e-audio/voice-cloning-tts-production"
+ },
+ {
+  "name": "agent-payment-x402",
+  "title": "Agent Payment X402",
+  "category": "ia-e-agentes",
+  "subcategory": "arquitetura-e-orquestracao",
+  "source": "github:affaan-m/ECC",
+  "group": "GH",
+  "original_name": "agent-payment-x402",
+  "path": "skills/ia-e-agentes/arquitetura-e-orquestracao/agent-payment-x402"
+ }
+]

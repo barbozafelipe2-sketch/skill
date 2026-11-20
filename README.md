@@ -1,31 +1,47 @@
-# Olympus Skill Library
+# skill — Biblioteca Única de Skills do Olympus
 
-Repositório **privado** de **184 skills documentadas**, instalável offline, com SHA-256 de cada SKILL.md.
+Repositório único e instalável com **todas as skills de Felipe Barboza Cavalcante (Olympus)**: **382 skills únicas**, deduplicadas e organizadas por categoria/subcategoria em `skills/<categoria>/<subcategoria>/<skill>/SKILL.md`.
 
-## Instalação
+Fontes consolidadas: Skills Library (SL), Conhecimento Compartilhado (CC — séries Manual Olympus, Zeus Proxy, REF, KAIROS, pacotes ETAPA), Radar de Criadores (RAD), skills de sistema do Muse, skills customizadas Hermes e as skills públicas mais populares do GitHub (via auditoria Top-200 de 2026-11-20).
 
+**Status de todas: DOCUMENTED** — conhecimento documentado no Protocolo Olympus; skill só vira capacidade certificada após teste com evidência.
+
+O índice máquina-legível está em [`catalogo.json`](catalogo.json) (nome, categoria, subcategoria, fonte, caminho).
+
+## Como instalar
+
+### Claude Code / agentes compatíveis com SKILL.md
 ```bash
-git clone git@github.com:barbozafelipe2-sketch/skill.git
-cd skill
-python -m pip install .
-olyskill verify
-olyskill list
-olyskill search design
-olyskill install all --dry-run
-olyskill install all
-# ou uma skill: olyskill install hermes-ui-001
+git clone <este-repo>
+cp -r skill/skills/<categoria>/<subcategoria>/<skill> ~/.claude/skills/
 ```
 
-Destino: `~/.agents/skills/<id>/SKILL.md`. Utilize `--target` para outra pasta. O instalador não executa scripts de terceiros nem sobrescreve skills modificadas. Para atualizar skills gerenciadas, use `--replace`.
+### Muse (Hermes)
+Copie a pasta da skill para `~/workspace/custom-skills/` — ela passa a ser descoberta pela busca de skills do Muse.
 
-## Conteúdo
+### ChatGPT, Gemini, Grok e outras IAs (Athena, Artemis, Poseidon, Hades)
+Skills são arquivos Markdown (`SKILL.md`). Para usar em outra IA: (1) abra o `SKILL.md` da skill desejada; (2) carregue o conteúdo como conhecimento/instrução da conversa ou do projeto (Projects no ChatGPT, Gems no Gemini, instruções do sistema onde houver); (3) uma skill por tarefa, para não misturar procedimentos. Arquivos auxiliares na mesma pasta (`references/`, `scripts/`) acompanham a skill quando existirem.
 
-- **182 manuais** numerados do Conhecimento Compartilhado (Olympus, Hermes e Athena)
-- **2 skills Hermes** completas (UI e Jarvis)
-- Cada entrada preserva a fonte e usa status **DOCUMENTED**, não TESTED.
-- Material **somente interno**, sem licença comercial auditada. Não publicar sem revisão de privacidade e copyright.
-- O Skills Market de etapas 33–39 segue como projeto técnico **não homologado**, separado do instalador; consulte [docs/SKILLS_MARKET.md](docs/SKILLS_MARKET.md).
+## Índice por categoria
 
-## Segurança e contribuição
+| Categoria | Skills | Subcategorias |
+|---|---:|---|
+| Engenharia de Software (`engenharia-de-software`) | 69 | arquitetura-e-codebase (14), deployment-e-verificacao (1), git-prs-e-colaboracao (5), implementacao-e-refatoracao (22), performance-e-otimizacao (1), seguranca (5), spec-planejamento-e-tickets (14), testes-e-qualidade (7) |
+| Olympus & Projetos (`olympus-e-projetos`) | 62 | infraestrutura-de-skills (31), interfaces-e-agentes-pessoais (2), muse-e-produto (4), sistema-olympus (3), zeus-proxy (22) |
+| Marketing & Crescimento (`marketing-e-crescimento`) | 58 | ads-e-midia-paga (7), copywriting-e-conversao (6), email-e-retencao (4), pesquisa-e-estrategia (9), seo-e-conteudo (5), social-media-e-canais (27) |
+| Finanças (`financas`) | 45 | aviacao-e-carreira (4), credito-e-orcamento (9), investimentos-e-mercado (32) |
+| IA & Agentes (`ia-e-agentes`) | 42 | arquitetura-e-orquestracao (9), automacao-e-workflows (10), memoria-e-contexto (8), modelos-e-avaliacao (6), prompts-e-instrucoes (9) |
+| Negócios & Operações (`negocios-e-operacoes`) | 32 | ecommerce-e-marketplaces (7), modelos-e-validacao (9), operacoes-e-produtividade (6), servicos-locais-e-imoveis (2), vendas-e-receita (8) |
+| Vida, Viagens & Casa (`vida-viagens-e-casa`) | 28 | casa-e-dispositivos (3), compras-e-alimentacao (6), comunicacao-e-rotina (6), saude-e-fitness (5), viagens-e-hospedagem (8) |
+| Design & Visual (`design-e-visual`) | 25 | design-grafico-e-marca (12), diagramas-e-visualizacao (4), imagem-e-direcao-visual (5), ui-ux-e-frontend (4) |
+| Livros & Publicação (`livros-e-publicacao`) | 22 | escrita-e-storytelling (6), livros-infantis-e-educacao (10), publicacao-e-formatos (6) |
+| Vídeo, Áudio & Mídia (`video-audio-e-midia`) | 20 | animacao (1), video-e-edicao (12), voz-e-audio (7) |
+| Conhecimento & Pesquisa (`conhecimento-e-pesquisa`) | 15 | aprendizado-e-ensino (3), documentos-e-dados (8), pesquisa-e-investigacao (4) |
 
-[SECURITY.md](SECURITY.md) · [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) · [docs/SOURCES.md](docs/SOURCES.md)
+## Notas de curadoria
+
+- **Deduplicação:** as 100 cópias idênticas dos manuais SL-001–100 dentro da pasta Conhecimento Compartilhado foram unificadas — a cópia canônica é a da Skills Library.
+- **Fora do repositório (não são skills ou foram substituídas):** 130 backups pré-auditoria (SKILL-CC-BKP-*), 3 versões iniciais arquivadas (SKILL-CC-ARQ-*), 2 cards de pasta, 1 teste de upload, índices (SL-000, REF-21) e o MANIFEST original. Nada foi apagado das bibliotecas locais — apenas não entra no repositório.
+- **Pendentes:** `agent-payment-x402` e `cloud-sync` (GitHub) foram colocados em quarentena pela revisão de segurança da instalação de 2026-11-20 e não estão neste repositório.
+- **Privacidade:** este repositório contém material interno do Olympus (série Zeus Proxy, cânone de Olympus Adventures e Blue Blood) e exemplos com contexto pessoal. **Mantenha o repositório privado.** Nenhuma credencial ou segredo foi incluído (varredura automática em 2026-11-20).
+- **Skills de terceiros (GitHub):** mantêm autoria e licenças dos repositórios de origem, registrados no campo `source` do `catalogo.json`.
