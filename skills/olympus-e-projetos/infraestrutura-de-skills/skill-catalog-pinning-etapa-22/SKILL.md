@@ -1,0 +1,43 @@
+# SKILL-CC-PKG-22 — Catálogo com pinning local (Etapa 22)
+
+- **ID:** SKILL-CC-PKG-22
+- **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_CATALOG_PINNING_ETAPA_22.zip` (pacote .zip já-skill)
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Objetivo
+Capacita a fixar (pinning) a versão ativa de uma skill durante a execução: a etapa 22 adiciona `execution_leases` ao catálogo SQLite e exige verificação atômica da versão ativada + criação do lease via `BEGIN IMMEDIATE` antes do subprocesso, bloqueando activate/deactivate da skill enquanto houver execução ativa no mesmo realm/tenant e conferindo o SHA-256 do arquivo executado.
+
+## Quando usar (gatilho)
+- Para fechar a janela de corrida da etapa 21 entre a validação do catálogo e o início do subprocesso.
+- Quando activate/deactivate precisa ser impedido enquanto uma execução daquela skill está em curso num realm/tenant.
+
+## Entradas
+- Todo o pipeline da etapa 21 (`CatalogPipeline`, `BudgetStore`, catálogo, módulos confiáveis, `trusted_identity`).
+- Arquivo Python autorizado da skill, cujo SHA-256 o executor calcula ao inicializar e reverifica antes de executar.
+
+## Procedimento
+1. Extrair o pacote, ler o `README.md` de `skill_catalog_pinning_step22/` e montar o pipeline como na etapa 21.
+2. Antes do subprocesso, adquirir o lease: verificação atômica da versão ativada + criação do registro em `execution_leases` na mesma transação `BEGIN IMMEDIATE`.
+3. Durante o lease, `activate` e `deactivate` daquela skill no mesmo realm/tenant são rejeitados.
+4. O executor calcula o SHA-256 do arquivo Python autorizado na inicialização e o verifica novamente antes da execução; divergência impede executar.
+5. Liberar o lease em `finally`, em qualquer desfecho da execução.
+6. Manter também as verificações de versão e dependências do pipeline da etapa 21 — o pinning se soma a elas, não as substitui.
+
+## Saídas
+- Execuções que rodam exatamente a versão e o arquivo verificados, com o catálogo impedido de mudar a ativação durante a execução.
+- Lease liberado ao fim da execução normal ou de exceção Python comum.
+
+## Ferramentas/permissões
+- Python, SQLite (`BEGIN IMMEDIATE`), SHA-256, subprocessos locais; suíte do pacote inclui `test_pinning.py` e `test_catalog_pipeline.py`.
+
+## Limites
+- Origem é um pacote de código já-skill, ETAPA 22 de um pipeline de 40 etapas; pacote cumulativo do pipeline. Não é seguro para código desconhecido, não implementa assinatura de desenvolvedor nem publicação comercial.
+- Um crash abrupto do processo durante a execução pode deixar um lease sem expiração no catálogo, exigindo recuperação por fencing/heartbeat ainda não implementada nesta etapa (vem na etapa 23); exceção Python comum libera o lease.
+- Catálogo e fila continuam em arquivos SQLite distintos, sem transação atômica entre os dois; o bloqueio vale para mutações feitas por esta API, não para acesso SQL administrativo direto.
+- O SHA-256 protege contra alteração acidental de arquivo — **não** é assinatura digital, atestado de origem ou isolamento de código hostil.
+- O catálogo de módulos do executor segue mutável e compartilhado entre threads; a concorrência de submissões no mesmo objeto não foi corrigida.
+
+## Critério de pronto/teste
+- `python -m unittest discover -p 'test_*.py' -q` na pasta do pacote, com a suíte aprovada incluindo `test_pinning.py`.
+- Tentar `activate`/`deactivate` com execução ativa no mesmo realm/tenant deve ser rejeitado; alterar o arquivo após a inicialização deve ser detectado pela reverificação de SHA-256.

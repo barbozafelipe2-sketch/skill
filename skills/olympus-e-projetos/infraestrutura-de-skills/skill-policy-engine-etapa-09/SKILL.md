@@ -1,0 +1,44 @@
+# SKILL-CC-PKG-09 — Skill Policy Engine (Etapa 09)
+
+- **ID:** SKILL-CC-PKG-09
+- **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_POLICY_ENGINE_ETAPA_09.zip` (pacote .zip já-skill)
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Objetivo
+Capacita decidir, de forma fail-closed e puramente local, se uma skill descrita por manifesto do contrato v0.1 pode ser autorizada para um principal num realm/tenant, com escopos, limites de custo/timeout/retries e aprovação vinculada ao payload — sem executar nada: `policy.py` expõe `authorize(manifest, principal, request, approval=None) -> Decision(allowed, reasons)`.
+
+## Quando usar (gatilho)
+- Antes de qualquer execução de skill, como ponto de decisão de autorização (etapa 09/40 do pipeline).
+- Quando é preciso negar por manifesto inválido, identidade não verificada, escopo ausente, realm/tenant incompatível ou limites excedidos.
+- Quando um efeito externo exige aprovação positiva vinculada a sujeito, realm, tenant, skill, versão, operação e SHA-256 do payload.
+
+## Entradas
+- Manifesto válido contra `skill_contract_v01/skill-manifest.schema.json` (validado por `validate_manifest.py`).
+- `Principal` (subject, verified, realm `personal`/`commercial`, tenant_id, scopes), `Request` (realm, tenant, payload, operation_id, custo estimado, timeout, retries) e, se houver efeito externo, `Approval` — todos autenticados pelo host, fora de banda.
+- Python 3.11+ e pacote `jsonschema`.
+
+## Procedimento
+1. Instalar a dependência: `python -m pip install jsonschema`, a partir da pasta `skill_policy_step09/`.
+2. Validar o manifesto com `validate(manifest)`; se houver erros, retornar `Decision(False, ('invalid_manifest',))`.
+3. Montar `Principal`, `Request` e `Approval` somente a partir de identidade/aprovação autenticadas pelo host — objetos Python não são credenciais.
+4. Chamar `authorize(...)`: ela acumula razões de negação — `unverified_identity`, `invalid_realm`, `missing_tenant`, `realm_or_tenant_mismatch`, `missing_scope`, `cost_limit`, `timeout_limit`, retries fora dos `limits` do manifesto e `approval_required`/aprovação não vinculada (hash canônico do payload via `canonical_hash`).
+5. Tratar `allowed=True` apenas como decisão local: o executor deve revalidar contexto e autorização imediatamente antes de cada efeito externo.
+6. Rodar a suíte: `python -m unittest discover -s . -p 'test_policy.py' -v`.
+
+## Saídas
+- `Decision(allowed: bool, reasons: tuple[str, ...])` — decisão e motivos de negação, sem emissão de token nem execução.
+
+## Ferramentas/permissões
+- Python 3.11+, `jsonschema`; arquivos do pacote: `policy.py`, `validate_manifest.py`, `test_policy.py` e `skill_contract_v01/` (schema, exemplo e README do contrato v0.1).
+
+## Limites
+- Origem é um pacote de código já-skill — ETAPA 09 de um pipeline de 40 etapas — não uma skill isolada pronta para produção; a leitura evidenciou um componente de decisão local, implementado e testado localmente, não integrado nem implantado.
+- NÃO verifica assinatura de tokens, origem da sessão nem identidade do aprovador; identidade/aprovações forjadas pelo chamador não são detectáveis aqui.
+- `Decision(allowed=True)` não concede autorização de infraestrutura.
+- Sem contador de orçamento persistente, concorrência, rate limit ou enforcement real de custo; validação de payload contra `input_schema` e de resultado contra `output_schema` fica para o executor.
+- Nenhum endpoint, banco, segredo, provedor de IA ou sistema pessoal/comercial conectado.
+
+## Critério de pronto/teste
+- `test_policy.py` passa integralmente.
+- Casos adversos negam como esperado: manifesto inválido, identidade não verificada, realm/tenant divergente, escopo faltante, custo/timeout/retries acima do manifesto e efeito externo sem aprovação vinculada ao SHA-256 do payload.

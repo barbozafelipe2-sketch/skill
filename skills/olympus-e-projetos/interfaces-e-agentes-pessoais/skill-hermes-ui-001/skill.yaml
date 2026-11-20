@@ -1,0 +1,5 @@
+name: skill_hermes_ui_001
+title: SKILL-HERMES-UI-001 — Design de Interfaces Nível Awwwards por Agentes
+description: Complete course and procedure for an agent to design and build web interfaces at Awwwards/reference level — real-content inventory, grayscale wireframe, single-reference art direction, image-to-image mockup with client approval gate, engine-rendered 3D hero (Spline/image-to-3D/Three.js+GLSL), faithful image-to-code recreation, real data and states, and QC with a ≥90% similarity score and independent audit. Consult before any UI/design build for Felipe; his settled design rules are law.
+category: Creation
+include_in_prompt: false

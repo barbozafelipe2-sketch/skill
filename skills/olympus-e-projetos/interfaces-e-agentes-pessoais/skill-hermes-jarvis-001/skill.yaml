@@ -1,0 +1,5 @@
+name: skill_hermes_jarvis_001
+title: SKILL-HERMES-JARVIS-001 — Jarvis Pessoal por Agentes
+description: Synthesized architecture, build manual and real applications for a personal voice assistant (Jarvis) built by agents — best of OpenJarvis (Stanford), isair/jarvis and ethanplusai/jarvis with every divergence resolved into a single decision, plus Priler, sukeesh and microsoft/JARVIS lessons. Covers the 10-layer architecture, security laws (taint gate, secret scrubbing, redaction, human gates), a 7-phase build manual, and applications mapped to Felipe's Olympus. Consult before designing or building any voice-assistant/Jarvis work for Felipe.
+category: Creation
+include_in_prompt: false
