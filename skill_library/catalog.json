@@ -1,1 +1,109 @@
-{"schema_version":1,"skills":[]}
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "id": "manual-001-find-skills",
+      "kind": "skill",
+      "status": "documented",
+      "visibility": "internal",
+      "title": "find-skills",
+      "description": "Manual interno Olympus: find-skills. Status DOCUMENTED; direitos comerciais não verificados.",
+      "source_url": "https://drive.google.com/file/d/1JbB5PWFYobSuf1FK_U-zRD1crhUUApwaPQKlu__mN1o/view",
+      "source_id": "1JbB5PWFYobSuf1FK_U-zRD1crhUUApwaPQKlu__mN1o",
+      "provenance": "manual",
+      "license": "internal-review-required",
+      "sha256": "d5e0f924a9b67e1b69cc24a2f145fb193650c1e48f54726c51c2d74e92c4a283"
+    },
+    {
+      "id": "manual-002-agent-browser",
+      "kind": "skill",
+      "status": "documented",
+      "visibility": "internal",
+      "title": "agent-browser",
+      "description": "Manual interno Olympus: agent-browser. Status DOCUMENTED; direitos comerciais não verificados.",
+      "source_url": "https://drive.google.com/file/d/1Ypmcnj59VEo2L8maNIo48ZmAZ1xWT3yn7bkbBVWevb4/view",
+      "source_id": "1Ypmcnj59VEo2L8maNIo48ZmAZ1xWT3yn7bkbBVWevb4",
+      "provenance": "manual",
+      "license": "internal-review-required",
+      "sha256": "1d96b70aa60e78d10271f1475740b8a3176c8845881f73347d612b4687aa4557"
+    },
+    {
+      "id": "manual-003-agent-memory-testing",
+      "kind": "skill",
+      "status": "documented",
+      "visibility": "internal",
+      "title": "agent-memory-testing",
+      "description": "Manual interno Olympus: agent-memory-testing. Status DOCUMENTED; direitos comerciais não verificados.",
+      "source_url": "https://drive.google.com/file/d/1Bywf5klG8iwREhUIYw_bdLPSCJQ-HK3VnGUm7mTOL2U/view",
+      "source_id": "1Bywf5klG8iwREhUIYw_bdLPSCJQ-HK3VnGUm7mTOL2U",
+      "provenance": "manual",
+      "license": "internal-review-required",
+      "sha256": "bfcc6705333e763a1c455f9604f1865b78016f3d7ea8a48f75491629ed2f7d96"
+    },
+    {
+      "id": "manual-004-yeknal-research-analysis",
+      "kind": "skill",
+      "status": "documented",
+      "visibility": "internal",
+      "title": "yeknal-research-analysis",
+      "description": "Manual interno Olympus: yeknal-research-analysis. Status DOCUMENTED; direitos comerciais não verificados.",
+      "source_url": "https://drive.google.com/file/d/1hwmEwGeGUf42REkTdwjdDWgVU1X43tjC84bsEoKuv2s/view",
+      "source_id": "1hwmEwGeGUf42REkTdwjdDWgVU1X43tjC84bsEoKuv2s",
+      "provenance": "manual",
+      "license": "internal-review-required",
+      "sha256": "ba492d3a848db450d924469069cc262aac3d83ac5c6024f5131caeb2da7684a2"
+    },
+    {
+      "id": "manual-005-quant-research",
+      "kind": "skill",
+      "status": "documented",
+      "visibility": "internal",
+      "title": "quant-research",
+      "description": "Manual interno Olympus: quant-research. Status DOCUMENTED; direitos comerciais não verificados.",
+      "source_url": "https://drive.google.com/file/d/1OyRbQqw2UCikm3zdP5xP9dnGEP9dOsDNhRVMKGTOUdM/view",
+      "source_id": "1OyRbQqw2UCikm3zdP5xP9dnGEP9dOsDNhRVMKGTOUdM",
+      "provenance": "manual",
+      "license": "internal-review-required",
+      "sha256": "4ec5fa497966b45a295eade53cfc75e11724ed9fae404dea2ab939164dd10864"
+    },
+    {
+      "id": "manual-006-diagnosing-bugs",
+      "kind": "skill",
+      "status": "documented",
+      "visibility": "internal",
+      "title": "diagnosing-bugs",
+      "description": "Manual interno Olympus: diagnosing-bugs. Status DOCUMENTED; direitos comerciais não verificados.",
+      "source_url": "https://drive.google.com/file/d/1lcZSxBCwKnuOJeg0IGDyL3kEzHh76RbimKNy3ONnAEo/view",
+      "source_id": "1lcZSxBCwKnuOJeg0IGDyL3kEzHh76RbimKNy3ONnAEo",
+      "provenance": "manual",
+      "license": "internal-review-required",
+      "sha256": "22b40be3390da394eb542bcb9b0ebe400db9d305bb389378f1467d1f45dbfe1d"
+    },
+    {
+      "id": "manual-007-tdd",
+      "kind": "skill",
+      "status": "documented",
+      "visibility": "internal",
+      "title": "tdd",
+      "description": "Manual interno Olympus: tdd. Status DOCUMENTED; direitos comerciais não verificados.",
+      "source_url": "https://drive.google.com/file/d/1NFnYTCRTvsM6xlSXF8IF_pQ9LAZ-m9nRm5z-LdHmRbk/view",
+      "source_id": "1NFnYTCRTvsM6xlSXF8IF_pQ9LAZ-m9nRm5z-LdHmRbk",
+      "provenance": "manual",
+      "license": "internal-review-required",
+      "sha256": "41adc94f675bf42af6e5fb8a257ae949f6b5cfeb9a6a1cca2b553741169850e8"
+    },
+    {
+      "id": "manual-008-improve-codebase-architecture",
+      "kind": "skill",
+      "status": "documented",
+      "visibility": "internal",
+      "title": "improve-codebase-architecture",
+      "description": "Manual interno Olympus: improve-codebase-architecture. Status DOCUMENTED; direitos comerciais não verificados.",
+      "source_url": "https://drive.google.com/file/d/1qhs0bLaWw-0GZIg0a9YPBSp6rQpJN8oAEk_tB-5D044/view",
+      "source_id": "1qhs0bLaWw-0GZIg0a9YPBSp6rQpJN8oAEk_tB-5D044",
+      "provenance": "manual",
+      "license": "internal-review-required",
+      "sha256": "80a9007e02118d97fe8208245b5958d29fd91243a7368b1929f722853afa3d16"
+    }
+  ]
+}
