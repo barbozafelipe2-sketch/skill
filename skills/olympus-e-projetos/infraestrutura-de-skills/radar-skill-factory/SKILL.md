@@ -1,7 +1,7 @@
 # SKILL-HERMES-RADAR-FACTORY-001 — Fábrica de Skills do Radar (criadores + escritores → skills verificadas)
 
 - **ID:** SKILL-HERMES-RADAR-FACTORY-001
-- **Versão:** 1.0 (2026-11-20)
+- **Versão:** 1.1 (2026-11-20 — regras do Felipe: input diário de cada fonte na Factory; selo APROVADO na Library ao ficar disponível)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED após a primeira skill formada por este pipeline ser executada numa tarefa real com evidência registrada)
 - **Fonte:** Radar de Criadores do Felipe (32 canais, biblioteca temática caps. 0–11, regras de backfill aprovadas em 2026-11-17) + pedido do Felipe de 2026-11-20 ("aquilo tem que funcionar como uma fábrica de skill… os influencers fornecem o tema, a gente analisa, pesquisa, desenvolve, vê potencial, pode se juntar a outros vídeos pra formar uma skill") + trilha de escritores aprovada por ele.
 - **Documento de referência:** `~/workspace/radar-de-criadores/fabrica-de-skills.md` (auditoria 2026-11-20 + roster de escritores).
@@ -26,6 +26,7 @@ Transformar conteúdo bruto — vídeos/posts de criadores monitorados e obras d
 1. Criadores: respeitar as camadas e a ordem permanente do Felipe — backfill **por views, do mais assistido pro menos**, em lotes de 5 canais por rodada; vídeos novos entram em paralelo, auditados um a um.
 2. Escritores: processar obra a obra do roster aprovado, no máximo 1 autor por rodada, salvo ordem contrária do Felipe.
 3. Registrar a captação em `backfill-progress.json` (criadores) ou na fila da Parte 3 de `fabrica-de-skills.md` (escritores) **antes** de analisar — nada é analisado duas vezes.
+4. **Input diário de cada fonte (regra do Felipe, 2026-11-20):** a fábrica não espera o Felipe mandar link nem depende só do monitor noturno — **todo dia, cada fonte ativa** (criadores por camada + escritores aprovados) **recebe uma passada de captação**, e o que for aproveitável dela naquele dia entra no pipeline (Etapa 2 em diante). Fonte sem nada aproveitável no dia gera só o registro da passada (nada forçado, nada inventado) — capítulo vazio nunca vira skill (Etapa 6.3 continua valendo).
 
 ### Etapa 2 — FILTRO (rejeitar rápido, rejeitar barato)
 Aplicar, nesta ordem, o filtro do Capítulo 0 da biblioteca:
@@ -70,6 +71,10 @@ Abaixo de 2 **não vira skill** — vira resumo. Isso é o que mantém a bibliot
 2. **Arquivar** no Conhecimento Compartilhado (Drive, pasta `1KP9HZwebWJiWWIB3LT50Ghif9tVyiDJw`) seguindo a nomenclatura da pasta (`SKILL_HERMES — <nome>.md` / `SKILL-RAD-<nn> — …` conforme a origem).
 3. **Enfileirar** pro sync diário GitHub↔Drive (cron `skills-github-drive-daily-sync`), que a leva ao repositório `barbozafelipe2-sketch/skill` na taxonomia do `catalogo.json`.
 4. Registrar o nascimento no `backfill-progress.json`/biblioteca e, quando relevante, no log diário de memória.
+
+### Selo da Library — APROVADO (regra do Felipe, 2026-11-20)
+- Quando uma skill formada é **instalada e fica disponível na Skill Library** (`~/workspace/custom-skills/` + árvore do repositório + entrada no `catalogo.json`), a Library a marca **APROVADO**. É o selo de disponibilidade: a skill passou pela fábrica, foi aceita e está na prateleira pra uso.
+- APROVADO **não** substitui os estados de evidência abaixo: uma skill pode estar APROVADA (disponível) e ainda DOCUMENTED (não testada). Os dois selos coexistem na ficha/catálogo e nunca se confundem.
 
 ### Promoção de estado (DOCUMENTED → TESTED → VERIFIED)
 - **TESTED:** a skill foi executada numa tarefa real do Felipe e o resultado foi conferido por ele ou por evidência objetiva (arquivo, link, releitura). Registrar na ficha: data, tarefa, evidência.
