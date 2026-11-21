@@ -1,0 +1,5 @@
+name: auditoria-de-imprimibilidade
+title: SKILL-HERMES-3D-004 — Auditoria de Imprimibilidade
+description: Decides before printing whether a model is printable in the target process, with a clear verdict (printable / printable with changes / not printable) and itemized findings: mesh integrity, unit and scale, wall thickness vs. process minimums, minimum feature size, overhangs, bridges and resin islands/suction areas, plus a recommended orientation. Geometric audit only, not a slicing simulation; measurements not actually run are declared unverified.
+category: Design & Visual
+include_in_prompt: false

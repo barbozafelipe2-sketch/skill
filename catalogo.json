@@ -4299,5 +4299,115 @@
   "original_name": "radar-skill-factory",
   "path": "skills/olympus-e-projetos/infraestrutura-de-skills/radar-skill-factory",
   "library_status": "aprovado"
+ },
+ {
+  "name": "cad-parametrico",
+  "title": "SKILL-HERMES-3D-001 — CAD Paramétrico",
+  "category": "design-e-visual",
+  "subcategory": "modelagem-e-impressao-3d",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "cad-parametrico",
+  "path": "skills/design-e-visual/modelagem-e-impressao-3d/cad-parametrico",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "geracao-procedural-3d",
+  "title": "SKILL-HERMES-3D-002 — Geração Procedural 3D (Blender/OpenSCAD)",
+  "category": "design-e-visual",
+  "subcategory": "modelagem-e-impressao-3d",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "geracao-procedural-3d",
+  "path": "skills/design-e-visual/modelagem-e-impressao-3d/geracao-procedural-3d",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "reparo-de-malhas-3d",
+  "title": "SKILL-HERMES-3D-003 — Reparo de Malhas 3D",
+  "category": "design-e-visual",
+  "subcategory": "modelagem-e-impressao-3d",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "reparo-de-malhas-3d",
+  "path": "skills/design-e-visual/modelagem-e-impressao-3d/reparo-de-malhas-3d",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "auditoria-de-imprimibilidade",
+  "title": "SKILL-HERMES-3D-004 — Auditoria de Imprimibilidade",
+  "category": "design-e-visual",
+  "subcategory": "modelagem-e-impressao-3d",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "auditoria-de-imprimibilidade",
+  "path": "skills/design-e-visual/modelagem-e-impressao-3d/auditoria-de-imprimibilidade",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "preparacao-fdm",
+  "title": "SKILL-HERMES-3D-005 — Preparação para Impressão FDM",
+  "category": "design-e-visual",
+  "subcategory": "modelagem-e-impressao-3d",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "preparacao-fdm",
+  "path": "skills/design-e-visual/modelagem-e-impressao-3d/preparacao-fdm",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "preparacao-resina",
+  "title": "SKILL-HERMES-3D-006 — Preparação para Impressão em Resina",
+  "category": "design-e-visual",
+  "subcategory": "modelagem-e-impressao-3d",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "preparacao-resina",
+  "path": "skills/design-e-visual/modelagem-e-impressao-3d/preparacao-resina",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "conversao-de-formatos-3d",
+  "title": "SKILL-HERMES-3D-007 — Conversão de Formatos 3D (STL/OBJ/3MF/STEP)",
+  "category": "design-e-visual",
+  "subcategory": "modelagem-e-impressao-3d",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "conversao-de-formatos-3d",
+  "path": "skills/design-e-visual/modelagem-e-impressao-3d/conversao-de-formatos-3d",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "tolerancias-e-ajustes-3d",
+  "title": "SKILL-HERMES-3D-008 — Tolerâncias e Ajustes 3D",
+  "category": "design-e-visual",
+  "subcategory": "modelagem-e-impressao-3d",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "tolerancias-e-ajustes-3d",
+  "path": "skills/design-e-visual/modelagem-e-impressao-3d/tolerancias-e-ajustes-3d",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "pecas-e-montagens-3d",
+  "title": "SKILL-HERMES-3D-009 — Peças e Montagens 3D",
+  "category": "design-e-visual",
+  "subcategory": "modelagem-e-impressao-3d",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "pecas-e-montagens-3d",
+  "path": "skills/design-e-visual/modelagem-e-impressao-3d/pecas-e-montagens-3d",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "diagnostico-de-falhas-de-impressao",
+  "title": "SKILL-HERMES-3D-010 — Diagnóstico de Falhas de Impressão 3D",
+  "category": "design-e-visual",
+  "subcategory": "modelagem-e-impressao-3d",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "diagnostico-de-falhas-de-impressao",
+  "path": "skills/design-e-visual/modelagem-e-impressao-3d/diagnostico-de-falhas-de-impressao",
+  "library_status": "aprovado"
  }
 ]

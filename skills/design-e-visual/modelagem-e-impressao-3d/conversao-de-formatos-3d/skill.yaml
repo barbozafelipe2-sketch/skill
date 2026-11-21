@@ -1,0 +1,5 @@
+name: conversao-de-formatos-3d
+title: SKILL-HERMES-3D-007 — Conversão de Formatos 3D (STL/OBJ/3MF/STEP)
+description: Converts models between STL, OBJ, 3MF, STEP and neighbours without silent loss: states what each format can carry (STL/OBJ have no units; 3MF declares units; STEP preserves true B-rep solids), infers and declares scale factors from the bounding box, checks Z-up vs. Y-up, sets tessellation tolerances for CAD-to-mesh, and flags mesh-to-STEP as reconstruction, never recovery of the parametric original.
+category: Design & Visual
+include_in_prompt: false

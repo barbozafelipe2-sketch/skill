@@ -1,0 +1,47 @@
+# SKILL-HERMES-3D-003 — Reparo de Malhas 3D
+
+- **ID:** SKILL-HERMES-3D-003
+- **Fonte:** Proposta Athena nº 23 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Objetivo
+Diagnosticar e corrigir os defeitos de malha que impedem ou estragam uma impressão — furos, arestas não-manifold, normais invertidas, autointerseções, faces degeneradas e geometria interna — devolvendo uma malha fechada (watertight), manifold e com volume válido, **sem alterar a forma pretendida além do declarado**.
+
+## Quando usar (gatilho)
+- O fatiador acusa erro, ignora partes ou gera camadas estranhas num arquivo STL/OBJ/3MF.
+- O modelo veio de scan, download ou conversão e nunca foi validado.
+- A auditoria de imprimibilidade (SKILL-HERMES-3D-004) reprovou a malha.
+
+## Entradas
+- Arquivo da malha (STL/OBJ/3MF/PLY) e sua origem (scan, CAD, download, conversão).
+- Finalidade: impressão FDM, impressão em resina ou apenas visual — o rigor do reparo muda.
+- Tolerância geométrica aceitável (quanto a forma pode desviar do original, em mm).
+
+## Procedimento
+1. **Diagnostique antes de tocar:** conte vértices/faces e meça — arestas não-manifold, arestas de borda (furos), faces degeneradas (área ~0), vértices duplicados, componentes soltos, normais inconsistentes, volume (negativo = normais invertidas). Registre os números: eles são o "antes" do relatório.
+2. **Preserve o original:** trabalhe sempre sobre cópia; o arquivo de entrada nunca é sobrescrito.
+3. **Ordem de reparo (do barato ao invasivo):** (a) fundir vértices duplicados por distância pequena e declarada; (b) remover faces degeneradas e duplicadas; (c) recalcular normais para fora; (d) fechar furos pequenos por triangulação plana; (e) furos grandes ou topologia quebrada → remesh/reconstrução da região; (f) autointerseções → operação booleana de união consigo mesma (voxel remesh como último recurso).
+4. **Remesh voxel é último recurso, não padrão:** ele resolve quase tudo, mas destrói detalhe fino e muda a superfície — declare a resolução do voxel usada e o desvio esperado.
+5. **Remova geometria interna** (faces dentro do sólido) e componentes soltos que não fazem parte da peça.
+6. **Revalide do zero:** repita a contagem do passo 1. Pronto = zero arestas não-manifold, zero furos, volume positivo e coerente com a caixa envolvente.
+7. **Confira a forma:** caixa envolvente e dimensões-chave iguais às do original dentro da tolerância declarada; desvio maior exige aprovação explícita antes de seguir.
+
+## Saídas
+- Malha reparada (cópia, nunca sobre o original) + relatório antes/depois com as contagens e as operações aplicadas.
+- Quando não houver ferramenta de malha conectada: diagnóstico especificado e roteiro de reparo executável (MeshLab/Blender/3D Builder), com os parâmetros de cada operação.
+
+## Ferramentas/permissões
+**Executar o reparo e validar o binário exige ferramenta de malha conectada (Blender, MeshLab, Netfabb-class ou biblioteca equivalente) — sem ela, esta skill entrega diagnóstico e roteiro, não arquivo reparado verificado.** Nunca sobrescreve o arquivo original do usuário.
+
+## Limites
+- Reparo muda geometria: fundir vértices e remesh deslocam superfície; a tolerância usada é sempre declarada no relatório.
+- Malha de scan com ruído pesado pode não ter reparo fiel — nesses casos a resposta honesta é reconstruir (SKILL-HERMES-3D-001/002), não "consertar".
+- Watertight ≠ imprimível: malha fechada ainda pode ter parede fina demais ou overhang impossível (quem decide é a SKILL-HERMES-3D-004).
+- STL não guarda unidade: confirme mm antes de medir qualquer coisa (ver SKILL-HERMES-3D-007).
+
+## Critério de pronto/teste
+- Relatório antes/depois com contagens de defeitos; depois = zero não-manifold, zero furos, volume > 0.
+- Caixa envolvente e dimensões-chave dentro da tolerância declarada vs. original.
+- Arquivo original intacto; reparo entregue como cópia identificada.
+- Nenhuma operação invasiva (remesh voxel, reconstrução) aplicada sem estar declarada no relatório.

@@ -1,0 +1,48 @@
+# SKILL-HERMES-3D-008 — Tolerâncias e Ajustes 3D
+
+- **ID:** SKILL-HERMES-3D-008
+- **Fonte:** Proposta Athena nº 28 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Objetivo
+Fazer peças impressas **encaixarem de verdade** — nem soldadas de tanta interferência, nem dançando de folga — definindo por interface o tipo de ajuste (folga, transição, interferência), a compensação numérica por processo/material e o cupom de teste que valida o número antes da peça final.
+
+## Quando usar (gatilho)
+- Duas peças impressas precisam encaixar (tampa/caixa, eixo/furo, pino/soquete).
+- Peça impressa recebe hardware: parafuso, porca, rolamento, ímã, inserto de rosca.
+- Um encaixe anterior ficou apertado/frouxo e é preciso corrigir com número, não com lixa e sorte.
+
+## Entradas
+- Par de superfícies da interface e função do encaixe (fixo, removível, giratório, deslizante).
+- Processo (FDM/resina), material e orientação de impressão de cada lado da interface.
+- Dimensões nominais do projeto (vindas da SKILL-HERMES-3D-001) e hardware envolvido (medido com paquímetro, não "de cabeça").
+
+## Procedimento
+1. **Classifique cada interface:** folga (monta e desmonta à mão), transição (monta com pressão leve), interferência (só monta com força/prensa e não sai). Uma interface, uma classe — nunca "mais ou menos".
+2. **Aplique a compensação base do processo (ponto de partida, a validar no passo 5):**
+   - **FDM:** furos imprimem **menores** que o nominal — compense +0,2 a +0,4 mm no diâmetro; folga entre peças móveis 0,2–0,3 mm por lado; encaixe fixo removível 0,1–0,15 mm por lado; interferência leve 0,05–0,1 mm.
+   - **Resina:** mais precisa em XY — folga móvel 0,1–0,2 mm por lado; mas a peça é frágil: interferência em resina padrão trinca, prefira folga + trava mecânica.
+3. **Some os efeitos conhecidos:** pé-de-elefante (primeiras camadas alargam ~0,1–0,3 mm — chanfre a base ou compense), encolhimento do material (PLA ~0,2%, PETG ~0,3%, ABS/ASA ~0,5–0,8% — em peça de 100 mm isso é até 0,8 mm, não é detalhe), costura do fatiador sobre a superfície do encaixe.
+4. **Hardware com número medido:** rolamento 608 tem 22,00 mm externos — o alojamento se projeta a partir da medida real do lote, não do catálogo; inserto de rosca pede furo pelo datasheet do inserto; rosca impressa direta só ≥ M5 e com folga generosa (ou use porca cativa).
+5. **Cupom de teste antes da peça final:** imprima um gabarito com a mesma interface em degraus (ex.: furos de −0,1 a +0,5 mm em passos de 0,1) no mesmo material/orientação; monte o hardware real; **registre o valor vencedor** — ele vira o parâmetro do projeto.
+6. **Congele o número:** a compensação validada volta para a tabela de parâmetros do modelo (SKILL-HERMES-3D-001) com data, material e máquina — compensação sem contexto não se reaproveita.
+
+## Saídas
+- Tabela de interfaces: classe de ajuste, folga/interferência por lado, compensações aplicadas e sua origem (base da skill × cupom validado).
+- Especificação do cupom de teste quando a interface é nova ou crítica.
+
+## Ferramentas/permissões
+Nenhuma ferramenta externa para especificar. **Validar ajuste exige imprimir e medir o cupom (impressora + paquímetro) — sem isso, os valores desta skill são pontos de partida documentados, não garantias.** Não altera o modelo do usuário; devolve os números para ele aplicar.
+
+## Limites
+- Compensação é **por máquina + material + orientação**: o número que funcionou em PLA na horizontal não vale para PETG na vertical. Reuso sem revalidar é a causa nº 1 de encaixe errado "do nada".
+- FDM tem precisão típica de ±0,1–0,3 mm; projeto que exige ±0,02 mm não é trabalho para FDM — diga isso e indique usinagem.
+- Encolhimento percentual pune peça grande: acima de ~80 mm, a compensação percentual domina a folga fixa.
+- Medida de hardware "de catálogo" sem paquímetro invalida o passo 4 — rolamento e ímã variam por lote.
+
+## Critério de pronto/teste
+- Toda interface tem classe e valor por lado declarados — nenhuma "folga padrão" genérica.
+- Efeitos (pé-de-elefante, encolhimento, costura) considerados ou declarados irrelevantes com motivo.
+- Interface nova/crítica tem cupom especificado (ou impresso, com vencedor registrado).
+- Valores validados retornam ao modelo com contexto (data, material, máquina, orientação).

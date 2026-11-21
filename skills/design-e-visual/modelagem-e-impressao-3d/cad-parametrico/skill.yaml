@@ -1,0 +1,5 @@
+name: cad-parametrico
+title: SKILL-HERMES-3D-001 — CAD Paramétrico
+description: Designs functional parts as editable parametric models: named parameter tables, fully constrained sketches, and a feature order (base, additive, subtractive, holes, fillets last) that survives dimension changes. Declares per-interface fit intent and designs for the target process (FDM, resin, machining). Exports STEP plus STL/3MF with unit and bounding-box checks. Specification skill: creating or validating the binary model file needs a connected CAD tool.
+category: Design & Visual
+include_in_prompt: false

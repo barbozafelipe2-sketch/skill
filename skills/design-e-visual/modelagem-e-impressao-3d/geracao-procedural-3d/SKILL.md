@@ -1,0 +1,49 @@
+# SKILL-HERMES-3D-002 — Geração Procedural 3D (Blender/OpenSCAD)
+
+- **ID:** SKILL-HERMES-3D-002
+- **Fonte:** Proposta Athena nº 22 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Objetivo
+Gerar geometria 3D por código — OpenSCAD para peças mecânicas paramétricas e Blender Python (bpy) para formas orgânicas, arranjos e variantes em lote — de modo reprodutível: mesmos parâmetros + mesma semente = mesmo modelo, e cada variante sai de um parâmetro, não de edição manual.
+
+## Quando usar (gatilho)
+- A peça é família de variantes (tamanhos, furos, textos, padrões repetidos).
+- A forma é definida por regra/matemática: roscas, engrenagens, vasos por revolução, relevos a partir de imagem, grades e treliças.
+- É preciso regenerar o mesmo modelo com medidas novas sem abrir um CAD gráfico.
+
+## Entradas
+- Descrição da forma e das dimensões governantes (mm).
+- Lista de parâmetros que devem variar e seus intervalos.
+- Destino do modelo: impressão (malha fechada) ou visual (malha pode ser aberta).
+- Semente fixa quando houver aleatoriedade (textura, distribuição), para reprodutibilidade.
+
+## Procedimento
+1. **Escolha o motor pela forma:** peça mecânica/medida exata → OpenSCAD; forma orgânica, array artístico, texto/relevo sobre superfície → Blender Python. Declare a escolha e o motivo.
+2. **Parâmetros no topo do arquivo**, nomeados e comentados com unidade (mm) e faixa válida. Nenhum número estrutural enterrado no meio do código.
+3. **OpenSCAD:** módulos por subpeça (`module`), operações booleanas na ordem base → soma → subtração; `$fn` declarado por curva (rascunho 32–48, final 96–200 em furos críticos); evite `minkowski()` em geometria complexa (custo explode) — prefira `offset()`/`hull()` quando bastarem.
+4. **Blender Python:** script idempotente (limpa a cena ou usa coleção própria no início), unidades da cena em métrico e escala 1,0 = 1 mm declarada na exportação; modificadores aplicados antes de exportar para impressão.
+5. **Determinismo:** fixe a semente de qualquer `random`/ruído e registre-a no cabeçalho do arquivo gerado.
+6. **Validação do código:** o script deve rodar de ponta a ponta sem erro e produzir malha com a caixa envolvente pretendida; confira volume > 0 e, para impressão, malha fechada (ver SKILL-HERMES-3D-003).
+7. **Exporte** STL/3MF a partir do script (nunca edite o binário à mão — corrija o código e reexporte).
+
+## Saídas
+- Código-fonte completo e comentado (`.scad` ou `.py`) com bloco de parâmetros e semente.
+- Tabela de variantes geradas (parâmetros → arquivo) quando houver lote.
+- Quando o motor estiver conectado: os binários exportados e conferidos; quando não, o código pronto para execução + instrução de renderização.
+
+## Ferramentas/permissões
+**Executar o código e gerar/validar binários exige OpenSCAD ou Blender instalados/conectados — sem eles, esta skill entrega código-fonte textual correto e revisado, não modelo renderizado nem binário verificado.** Escrita apenas nos arquivos do projeto indicado; nenhum script roda em segundo plano sem instrução.
+
+## Limites
+- Código correto não garante malha imprimível: booleanas podem gerar geometria não-manifold — a saída passa pela auditoria (SKILL-HERMES-3D-004) antes de imprimir.
+- OpenSCAD é CSG puro: sem filetes orgânicos reais; Blender é malha: sem precisão de CAD para interfaces críticas (use SKILL-HERMES-3D-001 nesses casos).
+- `$fn` alto e `minkowski()` multiplicam o tempo de render; declare o custo esperado em geometrias pesadas.
+- Escala do Blender é armadilha recorrente: 1 unidade ≠ 1 mm por padrão em toda exportação — conferir a caixa envolvente é obrigatório, não opcional.
+
+## Critério de pronto/teste
+- Script executa sem erro do início ao fim, em execução limpa.
+- Parâmetros todos no topo, com unidade e faixa; semente registrada se houver aleatoriedade.
+- Caixa envolvente do resultado confere com o pretendido (±0,1 mm).
+- Para impressão: malha fechada e sem arestas não-manifold (verificado ou declarado como pendente de verificação com ferramenta).

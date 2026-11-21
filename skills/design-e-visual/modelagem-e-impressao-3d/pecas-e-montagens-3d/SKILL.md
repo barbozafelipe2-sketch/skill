@@ -1,0 +1,52 @@
+# SKILL-HERMES-3D-009 — Peças e Montagens 3D
+
+- **ID:** SKILL-HERMES-3D-009
+- **Fonte:** Proposta Athena nº 29 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Objetivo
+Dividir um objeto grande ou complexo em peças imprimíveis e projetar as juntas entre elas — alinhamento, fixação e ordem de montagem — para que o conjunto monte **uma única vez, certo**, sem força bruta, sem cola em tudo e sem descobrir no fim que a última peça não entra.
+
+## Quando usar (gatilho)
+- O objeto excede o volume útil da impressora em algum eixo.
+- Regiões da mesma peça pedem orientações de impressão incompatíveis (dividir resolve).
+- O objeto tem partes móveis, substituíveis ou de materiais diferentes.
+
+## Entradas
+- Modelo/objeto completo e volume útil da impressora alvo.
+- Requisitos do conjunto: rigidez, desmontabilidade, acabamento (junta pode aparecer?), partes móveis.
+- Hardware disponível (parafusos, insertos, ímãs, pinos) e tolerâncias validadas (SKILL-HERMES-3D-008).
+
+## Procedimento
+1. **Corte por função, não por grade:** divida nas fronteiras naturais (mudança de orientação ideal, de material ou de função). Corte cego em grade igual só quando não há fronteira natural — e declare o custo em juntas visíveis.
+2. **Folga de máquina:** cada peça deve caber no volume útil com margem (≥ 5 mm por eixo) **na orientação em que será impressa**, não na orientação de exibição.
+3. **Projete a junta por requisito:**
+   - **Alinhamento sempre mecânico:** pino/guia, espiga, meia-madeira ou lábio de encaixe — nunca "alinha no olho e cola". Duas referências de alinhamento por junta no mínimo.
+   - **Fixa e desmontável:** parafuso + inserto de rosca ou porca cativa; ímãs para tampa sem carga (com polaridade marcada no projeto!).
+   - **Fixa permanente:** cola com superfície de contato generosa e textura; solda por fricção/solvente só no material compatível.
+   - **Móvel:** eixo/pino com folga da SKILL-HERMES-3D-008 e batente definido — movimento sem batente vira quebra.
+4. **Some as tolerâncias da cadeia:** cada junta adiciona seu erro; em 3+ peças em série, o erro acumulado se calcula e se absorve numa junta "folgada de propósito" (a última), nunca distribuído na sorte.
+5. **Ordem de montagem:** monte do centro para fora / da estrutura para a pele; verifique que cada passo é fisicamente possível (a peça N entra depois da N−1 sem desmontar nada) e que ferramenta alcança cada parafuso.
+6. **Lista de peças e hardware (BOM):** cada peça com nome, orientação, processo e quantidade; cada item de hardware com medida real. Marque no nome do arquivo a posição (ex.: `base_esq`, `tampa_v2`).
+7. **Teste de montagem a seco** antes de cola/acabamento: monta tudo, confere alinhamento e função, só então fixa.
+
+## Saídas
+- Plano de divisão: mapa de cortes com justificativa por corte.
+- Especificação de cada junta (tipo, alinhamento, fixação, folga) + BOM de hardware.
+- Sequência de montagem numerada e verificada quanto à possibilidade física.
+
+## Ferramentas/permissões
+Planejamento e especificação sem ferramenta externa. **Dividir o arquivo e gerar as peças exige ferramenta de malha/CAD conectada — sem ela, esta skill entrega o plano de corte executável, não os arquivos divididos.** Não modifica o modelo original; as peças derivam dele.
+
+## Limites
+- Junta é sempre o ponto fraco: conjunto dividido nunca iguala a resistência da peça única na direção da junta — declare a direção fraca.
+- Erro de tolerância **acumula** em cadeia; ignorar o passo 4 é a causa clássica de "a última peça não fecha".
+- Ímã sem polaridade registrada no projeto monta invertido metade das vezes — não é azar, é falta de especificação.
+- Cola estrutural em PLA/PETG tem limite baixo; junta sob carga pede fixação mecânica, não adesivo e esperança.
+
+## Critério de pronto/teste
+- Toda peça cabe no volume útil na sua orientação de impressão, com margem declarada.
+- Toda junta tem alinhamento mecânico (≥ 2 referências) e fixação definida — nenhuma junta "cola e alinha no olho".
+- Cadeia de tolerâncias calculada com junta de absorção identificada.
+- Sequência de montagem passa no teste de possibilidade passo a passo; BOM completa com medidas reais.

@@ -1,0 +1,5 @@
+name: tolerancias-e-ajustes-3d
+title: SKILL-HERMES-3D-008 — Tolerâncias e Ajustes 3D
+description: Makes printed parts actually fit: classifies every interface (clearance, transition, interference), applies per-process compensation starting values (FDM holes print small, resin is precise but brittle), accounts for elephant foot, seam and material shrinkage, measures real hardware with calipers, and validates the number on a stepped test coupon before the final part. Values are per machine+material+orientation and are starting points until a coupon proves them.
+category: Design & Visual
+include_in_prompt: false

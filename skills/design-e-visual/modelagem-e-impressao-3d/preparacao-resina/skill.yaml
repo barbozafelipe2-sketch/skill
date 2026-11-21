@@ -1,0 +1,5 @@
+name: preparacao-resina
+title: SKILL-HERMES-3D-006 — Preparação para Impressão em Resina
+description: Prepares models for MSLA/DLP resin printing: anti-suction orientation, hollowing with mandatory drain and vent holes, island checks, supports by class, exposure starting ranges labelled as calibrate-first, and the full wash-and-cure sequence. PPE and ventilation for uncured resin are step one of the procedure, not a footnote. Slicing and island validation need a connected resin slicer; otherwise it delivers the executable preparation sheet.
+category: Design & Visual
+include_in_prompt: false
