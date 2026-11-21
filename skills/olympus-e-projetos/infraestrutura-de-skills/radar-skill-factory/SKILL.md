@@ -75,6 +75,7 @@ Abaixo de 2 **não vira skill** — vira resumo. Isso é o que mantém a bibliot
 ### Selo da Library — APROVADO (regra do Felipe, 2026-11-20)
 - Quando uma skill formada é **instalada e fica disponível na Skill Library** (`~/workspace/custom-skills/` + árvore do repositório + entrada no `catalogo.json`), a Library a marca **APROVADO**. É o selo de disponibilidade: a skill passou pela fábrica, foi aceita e está na prateleira pra uso.
 - APROVADO **não** substitui os estados de evidência abaixo: uma skill pode estar APROVADA (disponível) e ainda DOCUMENTED (não testada). Os dois selos coexistem na ficha/catálogo e nunca se confundem.
+- **APROVADO dispara a sincronização completa no mesmo ciclo (regra do Felipe, 2026-11-20):** ao entrar na Library, a skill tem o arquivo atualizado/criado no **Conhecimento Compartilhado (Drive)** e o **push no GitHub** (`barbozafelipe2-sketch/skill`) — é a Etapa 7 aplicada sem exceção. Uma skill só conta como "na Library" quando os quatro lugares conferem: Factory → Library (selo) → Drive → GitHub.
 
 ### Promoção de estado (DOCUMENTED → TESTED → VERIFIED)
 - **TESTED:** a skill foi executada numa tarefa real do Felipe e o resultado foi conferido por ele ou por evidência objetiva (arquivo, link, releitura). Registrar na ficha: data, tarefa, evidência.
