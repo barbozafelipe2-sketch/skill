@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-002
 - **Fonte:** Skills Library (Hermes) — manual local `AI Agent Architecture`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a projetar, avaliar e auditar sistemas de agentes — distinguindo workflow de loop de agente, definindo contratos de ferramentas, estado, orçamentos e gates de aprovação — para que o agente falhe visivelmente, pare dentro do orçamento e deixe rastro auditável.
 
 ## Quando usar (gatilho)
@@ -14,11 +14,22 @@ Capacita a projetar, avaliar e auditar sistemas de agentes — distinguindo work
 - Ao adicionar delegação/subagentes, ferramentas ou gates a um sistema existente.
 - Após falha em produção, troca de modelo/prompt/ferramentas, para re-testar contra o conjunto de avaliação.
 
+## Quando NÃO usar
+- Para construir agente quando os passos podem ser escritos antes e não ramificam por julgamento do modelo — isso é workflow fixo, não agente.
+- Para substituir guardrails por segurança em nível de prompt — "pedir gentilmente" não substitui remover capacidade ou bloquear a ferramenta.
+- Para escalar multi-agente antes de um agente único falhar demonstradamente em coordenação.
+- Para tratar organizações multi-agente "zero-human" como produtores confiáveis validados — são experimentos demonstrados.
+
 ## Entradas
 - Tarefa a executar e a decisão que genuinamente exige modelo em runtime.
 - Ferramentas disponíveis/necessárias e seus efeitos colaterais.
 - Definição de "done", limites de passos/custo/tempo e lista de ações irreversíveis.
 - Lojas de estado disponíveis (arquivos/DB) e requisitos de identidade/permissões (contas, escopos, ambientes).
+
+## Saídas
+- Design one-pager do agente/workflow (classe, loop, ferramentas, estado, guardrails, kill switch, logs).
+- Tabela de classificação de ferramentas e configuração de gates/orçamentos.
+- Conjunto de avaliação executado com resultados comparados e manual do operador.
 
 ## Procedimento
 1. Classifique a tarefa: one-shot, workflow fixo ou loop aberto de agente. Se os passos podem ser escritos antes e não ramificam por julgamento do modelo, construa workflow; agente só se a ramificação é o trabalho. Nomeie a única decisão que exige modelo em runtime — se não houver, não há agente.
@@ -32,21 +43,16 @@ Capacita a projetar, avaliar e auditar sistemas de agentes — distinguindo work
 9. Teste contra o conjunto de avaliação: rode as tarefas fixas com resultados conhecidos após cada mudança relevante (prompt, ferramentas, modelo, guardrails), incluindo ao menos um caso adversarial (saída malformada, instruções contraditórias em conteúdo recuperado, pedido que deve bater em gate).
 10. Escreva o manual do operador: como iniciar, monitorar, pausar, matar e recuperar o sistema (inclusive limpeza/rollback após parada com ações parciais) — operável sem ler código.
 
-## Saídas
-- Design one-pager do agente/workflow (classe, loop, ferramentas, estado, guardrails, kill switch, logs).
-- Tabela de classificação de ferramentas e configuração de gates/orçamentos.
-- Conjunto de avaliação executado com resultados comparados e manual do operador.
-
 ## Ferramentas/permissões
 nenhuma ferramenta específica — conhecimento procedimental (o manual cita, como fontes, documentação de tool use/agent SDKs e a especificação MCP)
 
-## Limites
+## Limites e riscos
 - Segurança em nível de prompt ("pedir gentilmente para não fazer") não substitui remover capacidade ou bloquear a ferramenta.
 - Organizações multi-agente em larga escala / "zero-human companies" são experimentos demonstrados, não produtores confiáveis validados; viés de LLM-julgador e custo de coordenação são preocupações documentadas.
 - Padrões de orquestração (chaining, routing, parallelization, orchestrator–worker, evaluator–optimizer) só devem subir de degrau quando a falha específica do padrão mais simples justificar.
 - Resumos de contexto podem descartar silenciosamente uma restrição — manter restrições duras em bloco persistente recarregado verbatim.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Condição de saída escrita em uma frase
 - Saídas de falha definidas (orçamento, timeout, erro irrecuperável, rejeição humana)
 - Orçamento imposto por código, não por gentileza do prompt
@@ -71,10 +77,10 @@ Texto preservado da skill fundida:
 
 - **ID:** SKILL-RAD-01
 - **Fonte:** Radar de Criadores — biblioteca temática, capítulo 1 — Agentes, Claude Code e MCP
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacitar a construir agentes de IA e a trabalhar com Claude Code de forma estruturada: montar um primeiro agente no n8n (LLM + ferramentas + memória), operar o Claude Code de ponta a ponta (CLAUDE.md, skills, sub-agentes, worktrees, MCP), desenhar a arquitetura de um agente pessoal com memória em markdown e voz, e escalar corretamente quando o vibe coding com agentes trava — pela Regra das 8 tentativas.
 
 ## Quando usar (gatilho)
@@ -106,14 +112,17 @@ Capacitar a construir agentes de IA e a trabalhar com Claude Code de forma estru
 ## Ferramentas/permissões
 n8n (nó AI Agent, chat trigger, memória), Claude Code (CLAUDE.md, pasta `.claude`, hooks, slash commands, MCP, skills, sub-agentes, git worktrees), Windsurf AI, Three.js/React Three Fiber, pipeline de voz STT > LLM > TTS, Google Agenda e Gmail — conforme citados nos vídeos do capítulo.
 
-## Limites
+## Limites e riscos
 - Conclusão honesta registrada no capítulo: 100% vibe coding não se sustenta em projeto real — a Regra das 8 existe porque o vibe coding puro quebra.
 - O curso de Claude Code de Nick Saraev é topo de funil da comunidade paga dele (Maker School), mas o capítulo registra o conteúdo técnico como real e completo.
 - O tutorial passo a passo do SAGITARIUS fica no curso pago do autor; o capítulo extrai a arquitetura descrita abertamente na legenda e demonstrada em tela, não o passo a passo.
 - Cada MCP conectado ao Claude Code consome tokens de contexto — adotar sem avaliar o custo degrada a gestão de contexto.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Agente no n8n responde no chat usando a ferramenta plugada e mantém contexto pela memória.
 - Trabalho paralelo roda em worktrees isoladas sem conflito, com skills convertidas em sub-agentes reutilizáveis.
 - Falha repetida foi escalada na 8ª tentativa com instrução técnica derivada da leitura do código — não com o 9º prompt vago.
 
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
