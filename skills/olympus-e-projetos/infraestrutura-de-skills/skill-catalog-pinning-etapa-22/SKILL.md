@@ -1,8 +1,8 @@
 # SKILL-CC-PKG-22 — Catálogo com pinning local (Etapa 22)
 
 - **ID:** SKILL-CC-PKG-22
-- **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_CATALOG_PINNING_ETAPA_22.zip` (pacote .zip já-skill)
-- **Versão:** 1.0.1
+- **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_CATALOG_PINNING_ETAPA_22.zip` (pacote .zip já-skill) Conteúdo do pacote também versionado neste repo, na subpasta `pacote/` desta skill (descompactado do .zip e trazido do Drive em 2026-11-29; o Drive segue como origem).
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
