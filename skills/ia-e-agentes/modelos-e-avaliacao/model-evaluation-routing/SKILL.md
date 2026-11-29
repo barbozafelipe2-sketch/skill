@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-007
 - **Fonte:** Skills Library (Hermes) — manual local `Model Evaluation & Routing`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a decidir, a partir de evidência, qual modelo executa qual classe de tarefa numa operação multi-IA (Olympus) — com testes pareados nas tarefas reais do Felipe, rubric congelada, scorecards datados e tabela de roteamento com primário, fallback e não-atribuições explícitas.
 
 ## Quando usar (gatilho)
@@ -14,10 +14,21 @@ Capacita a decidir, a partir de evidência, qual modelo executa qual classe de t
 - Em gatilhos de re-teste: nova versão major, falha em produção, mudança de preço ou nova classe de tarefa.
 - Quando uma recomendação de modelo se apoia em hype de lançamento/benchmarks públicos em vez de testes próprios.
 
+## Quando NÃO usar
+
+- Para rotear por hype de lançamento ou benchmark público — a evidência é teste pareado próprio, nas tarefas reais do Felipe.
+- Para registrar par da mesma família como auditoria independente — família não é independência.
+- Para forçar o "menos pior" numa classe sem candidato aprovado — registra-se não-atribuída, com motivo.
+- Tomando preço como fato permanente — preços são observações datadas; o custo honesto é por tarefa bem-sucedida.
+
 ## Entradas
 - Taxonomia das classes de tarefa recorrentes reais da operação.
 - Tarefas douradas (golden tasks): tarefas reais já concluídas, com resultado correto conhecido, armazenadas como pacotes congelados.
 - Candidatos (modelo + versão exata) e rubric de pontuação por classe, com barra de aprovação e defeitos de reprovação automática.
+
+## Saídas
+- Scorecards por candidato/classe (versão, data, custo observado, modos de falha, veredito).
+- Tabela de roteamento atualizada com status confirmed/provisional por linha e log de gatilhos de re-teste.
 
 ## Procedimento
 1. Construa a taxonomia de tarefas: liste as classes recorrentes reais (refactor de código, review de segurança/SQL, edição longa, direção de imagem/vídeo, pesquisa com fontes, reconciliação de dados, relatórios de rotina). Mescle classes que diferem só em tópico; separe as que diferem em custo de falha.
@@ -29,21 +40,17 @@ Capacita a decidir, a partir de evidência, qual modelo executa qual classe de t
 7. Audite a própria matriz: agentes capazes ausentes, pares de auditoria da mesma família apresentados como independentes e atribuições apoiadas em reputação em vez de testes. Audite em agenda, não só após incidente.
 8. Re-rode nos gatilhos: nova versão major, falha em produção, mudança de preço ou nova classe reabrem só a linha afetada. Em falha de produção, adicione a tarefa que falhou (ou sua gêmea sanitizada) ao golden set antes de re-testar.
 
-## Saídas
-- Scorecards por candidato/classe (versão, data, custo observado, modos de falha, veredito).
-- Tabela de roteamento atualizada com status confirmed/provisional por linha e log de gatilhos de re-teste.
-
 ## Ferramentas/permissões
 nenhuma ferramenta específica — conhecimento procedimental (fontes do manual: documentação oficial de Anthropic/OpenAI/Google DeepMind/xAI/Meta, NIST AI RMF, METR/LMArena como referência metodológica apenas)
 
-## Limites
+## Limites e riscos
 - Família não é independência: dois modelos do mesmo vendor compartilham dados/hábitos/falhas — review da mesma família é segunda opinião, não auditoria independente.
 - Preços são observações datadas, nunca fatos permanentes; custo honesto é por tarefa bem-sucedida (inclui reparo humano de falhas).
 - O veredito humano permanece humano: avaliação informa a decisão de Felipe; um vencedor na rubric pode ser a atribuição errada por disponibilidade, limites de conta ou regra permanente — registre decisão e motivo.
 - Classes abertas sem golden set possível (estratégia, naming, direção criativa) usam avaliação comparativa às cegas, rotulada como evidência mais fraca.
 - Hipóteses do manual: golden sets pequenos preveem desempenho em produção bem o bastante para rotear, e cadência trimestral de re-teste é a certa — conjunto de dados do Olympus ainda jovem.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Taxonomia lista as classes recorrentes reais da operação
 - Classes separadas por custo de falha, não só por tópico
 - Golden set usa tarefas concluídas com resultados corretos conhecidos, em pacotes congelados
@@ -58,3 +65,7 @@ nenhuma ferramenta específica — conhecimento procedimental (fontes do manual:
 - Todo agente capaz aparece em algum lugar da matriz
 - Falhas de produção adicionadas ao golden set antes do re-teste
 - Gatilhos de re-teste definidos (versão, falha, preço, nova classe)
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
