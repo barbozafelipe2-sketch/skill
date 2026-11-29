@@ -5,6 +5,31 @@ description: Extracts what the user actually wants instead of what they think th
 
 # Interview Me
 
+- **ID:** SKILL-HERMES-interview-me
+- **Fonte:** github:addyosmani/agent-skills (catalogo.json deste repo)
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Propósito
+Extrair o que o usuário realmente quer — em vez do que ele acha que deveria querer — por meio de entrevista de uma pergunta por vez, até ~95% de confiança sobre a intenção subjacente, antes de existir plano, spec ou código (ver Overview).
+
+## Quando usar
+Ver a seção "When to Use" abaixo: pedido subespecificado (falta quem/porquê/sucesso/restrição), pedido convencional em vez de específico, ou invocação explícita do usuário ("interview me", "grill me", "stress-test my thinking").
+
+## Quando NÃO usar
+Ver "When NOT to use" em "When to Use" e "Loading Constraints": pedido inequívoco e autocontido, pedido de informação pura, operações mecânicas, confiança já ≥95% — e nunca em contextos não interativos (CI, execuções agendadas, `/loop`), onde a falta de especificação deve ser sinalizada como bloqueio, não preenchida por chute.
+
+## Entradas
+- O pedido do usuário, subespecificado ou explicitamente submetido a entrevista.
+- Um usuário ao vivo e responsivo, capaz de reagir a cada pergunta antes da próxima.
+
+## Saídas
+- A declaração de intenção confirmada (restate de Outcome / User / Why now / Success / Constraint / Out of scope, com "sim" explícito do usuário) — ver "Output".
+- Opcionalmente, com confirmação do usuário, a intenção salva em `docs/intent/[topic].md`.
+
+## Procedimento
+Seguir "The Process" abaixo (Steps 1–6), respeitando a regra de parada dos 95% de confiança e a regra de encerrar o turno imediatamente após a confirmação explícita.
+
 ## Overview
 
 What people ask for and what they actually want are different things. They ask for "a dashboard" because that's what one asks for, not because a dashboard solves their problem. They say "make it faster" without a number to hit.
@@ -233,3 +258,16 @@ After applying interview-me:
 - [ ] At the stop point, the agent could predict reactions to the next three questions it would ask
 - [ ] Upon receiving explicit confirmation, stopped the turn immediately without invoking tools or starting downstream work
 - [ ] Any handoff to a downstream skill (`idea-refine`, `spec-driven-development`) was framed in terms of the confirmed intent, not the original underspecified ask
+
+## Limites e riscos
+- Exige usuário ao vivo e responsivo; em contexto não interativo, sinalizar bloqueio em vez de adivinhar (ver "Loading Constraints").
+- Risco de o usuário concordar com o palpite por cortesia (sycophancy): mitigar mostrando-se visivelmente disposto a estar errado e, ocasionalmente, chutando numa direção que provoque discordância (ver Step 2).
+- Referências a skills sem alvo neste repo: `idea-refine` e `planning-and-task-breakdown`, citadas no corpo, NÃO existem neste repositório (verificado no espelho/catalogo em 2026-11-29) — tratá-las como referências externas até serem importadas. `spec-driven-development`, `doubt-driven-development` e `source-driven-development` existem neste repo.
+- Status DOCUMENTED: o método é documentado, não testado nem certificado nesta auditoria.
+
+## Critérios de aceite
+- Os itens da seção "Verification" abaixo estão todos satisfeitos: hipótese com número de confiança no primeiro turno, uma pergunta por vez com palpite anexado, restate concreto confirmado com "sim" explícito e parada imediata do turno após a confirmação.
+
+## Evidências e testes
+- A seção "Example" abaixo é ilustrativa (antes/depois), não evidência de teste executado.
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
