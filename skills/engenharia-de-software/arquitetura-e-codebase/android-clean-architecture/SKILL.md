@@ -5,6 +5,12 @@ metadata:
   origin: ECC
 ---
 
+> **Identification (SKILL-HERMES standard)**
+> - **Name / ID:** android-clean-architecture
+> - **Origin:** Imported from GitHub: affaan-m/ECC — per `skill.yaml` in this folder
+> - **Version:** 1.0
+> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
+
 # Android Clean Architecture
 
 Clean Architecture patterns for Android and KMP projects. Covers module boundaries, dependency inversion, UseCase/Repository patterns, and data layer design with Room, SQLDelight, and Ktor.
@@ -338,3 +344,34 @@ plugins { id("kmp-library") }
 
 See skill: `compose-multiplatform-patterns` for UI patterns.
 See skill: `kotlin-coroutines-flows` for async patterns.
+
+## Quando NÃO usar
+
+- Projects that are not Android or Kotlin Multiplatform — the module layout, dependency rules and examples above are specific to that stack.
+- UI-layer pattern questions or coroutine/Flow questions on their own: the body above only points to companion skills for those (see "Limites e riscos").
+
+## Entradas
+
+- An Android or KMP project (or project plan) whose modules, layers or data flow are being structured.
+- The layering decision at hand: module boundaries, UseCase/Repository/DataSource design, data flow, or dependency injection (Koin or Hilt).
+
+## Saídas
+
+- A module layout and dependency-rule set following the "Module Structure" section.
+- Domain, data and presentation code shaped by the patterns above (UseCases, repository interfaces and implementations, mappers, Room/SQLDelight/Ktor data layer, DI modules, `Result`/`Try` error handling).
+
+## Limites e riscos
+
+- The `domain` module must never depend on `data`, `presentation`, or any framework — it is pure Kotlin only (see "Dependency Rules" and "Anti-Patterns to Avoid").
+- Database entities and DTOs must not be exposed to the UI layer; always map to domain models.
+- The companion skills named in "References" (`compose-multiplatform-patterns`, `kotlin-coroutines-flows`) are NOT present in this repository, so those references cannot be followed from here; they were left as-is because there is no in-repo target to point them to.
+
+## Critérios de aceite
+
+- The dependency rules hold: no arrow points from `domain` to `data`/`presentation`/framework code, and there are no circular module dependencies.
+- Business logic lives in UseCases, not in ViewModels; no database entity or DTO reaches the UI layer.
+- Coroutines are structured (`viewModelScope` or equivalent) — no `GlobalScope`.
+
+## Evidências e testes
+
+No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
