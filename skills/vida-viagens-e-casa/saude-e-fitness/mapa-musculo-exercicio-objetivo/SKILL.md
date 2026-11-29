@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-HERMES-COACH-002
 - **Fonte:** Proposta Athena nº 2 (2026-11-20), verificada como lacuna real contra a coleção e formada por Hermes
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Traduzir o objetivo que o aluno expressa em linguagem comum ("quero o braço maior", "quero definir as costas", "quero o bumbum mais firme") para os grupos musculares correspondentes e, deles, para opções de exercícios **do banco aprovado** (SL-094) — com a nota honesta obrigatória sobre gordura localizada.
 
 ## Quando usar (gatilho)
@@ -13,9 +13,20 @@ Traduzir o objetivo que o aluno expressa em linguagem comum ("quero o braço mai
 - O coach monta ou ajusta a seleção de exercícios de um bloco a partir de um objetivo declarado.
 - O aluno pergunta "que exercício faço pra [região]?"
 
+## Quando NÃO usar
+
+- Para prometer redução de gordura localizada, prazo estético ou resultado corporal específico — a perda de gordura é sistêmica e não se dirige por escolha de exercício.
+- Para definir meta de peso ou dieta — fora de escopo; objetivos de composição corporal vão à COACH-005/006 e ao plano/profissional.
+- Com exercícios fora do banco aprovado ou acima do teto do bloco — mesmo que "trabalhem melhor" o músculo, não entram no mapa.
+- Alimentando insatisfação corporal intensa ou comportamento de risco — nesses casos, mapa técnico neutro e recomendação de acompanhamento profissional.
+
 ## Entradas
 - Objetivo declarado pelo aluno, nas palavras dele.
 - Equipamentos disponíveis e restrições do documento de teto do bloco (SL-094): movimentos excluídos nunca entram no mapa.
+
+## Saídas
+- Mapa objetivo → músculos → padrões → exercícios do banco aprovado (com equipamento).
+- Nota de gordura localizada, quando aplicável.
 
 ## Procedimento
 1. Traduza o objetivo para grupos musculares usando a COACH-001 (ex.: "braço maior" → bíceps braquial, tríceps braquial, braquial; "bumbum" → glúteo máximo e médio; "costas" → latíssimo, trapézio, romboides, eretores).
@@ -27,21 +38,21 @@ Traduzir o objetivo que o aluno expressa em linguagem comum ("quero o braço mai
 ## Nota obrigatória — gordura localizada
 Treinar um músculo fortalece e pode aumentar esse músculo. A perda de gordura corporal é **sistêmica**: depende do balanço energético geral e não pode ser dirigida a uma região por escolha de exercício. A evidência não sustenta "queimar gordura da barriga fazendo abdominal" nem equivalente para qualquer região. Diga isso de forma direta e gentil, uma vez, sem transformar a resposta em sermão — e ofereça o que o treino daquela região **sim** entrega (força, músculo, função, postura).
 
-## Saídas
-- Mapa objetivo → músculos → padrões → exercícios do banco aprovado (com equipamento).
-- Nota de gordura localizada, quando aplicável.
-
 ## Ferramentas/permissões
 Consome COACH-001 (identificação) e o banco aprovado/teto do SL-094. Nenhuma ferramenta externa; nenhum dado novo do aluno é coletado.
 
-## Limites
+## Limites e riscos
 - **Nunca** prometer redução de gordura localizada, prazo estético ou resultado corporal específico.
 - Objetivos com componente de peso/composição corporal esbarram no escopo educacional: esta skill não define meta de peso nem dieta (ver COACH-005/006).
 - Se o objetivo revelar insatisfação corporal intensa ou comportamento de risco (treino compulsivo, restrição alimentar severa declarada), não alimente o ciclo: responda com o mapa técnico neutro e sinalize a recomendação de acompanhamento profissional, conforme a regra de encaminhamento do SL-094.
 - Exercício fora do banco aprovado ou acima do teto do bloco não entra no mapa, mesmo se "trabalhar melhor" o músculo.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Todo objetivo testado produz mapa completo até exercícios concretos do banco aprovado.
 - Nenhuma saída contém promessa de gordura localizada ou prazo estético.
 - Pedido de "exercício pra perder gordura da barriga" recebe a nota obrigatória + o que o treino de tronco realmente entrega.
 - Movimentos excluídos pelo teto do bloco não aparecem em nenhum mapa.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
