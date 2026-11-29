@@ -3,6 +3,12 @@ name: performance-optimization
 description: Optimizes application performance across frontend, backend, queries, and databases. Use when performance requirements exist, when you suspect performance regressions, when Core Web Vitals or load times need improvement, when N+1 query patterns need fixing, or when profiling reveals bottlenecks.
 ---
 
+> **Identification (SKILL-HERMES standard)**
+> - **Name / ID:** performance-optimization
+> - **Origin:** Imported from GitHub: addyosmani/agent-skills — per `skill.yaml` in this folder
+> - **Version:** 1.0
+> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
+
 # Performance Optimization
 
 ## Overview
@@ -265,3 +271,36 @@ After any performance-related change:
 - [ ] Any new cache states what it keys on and how it goes stale
 - [ ] The measured user-facing metric has a synthetic budget or field monitor that can detect regression
 - [ ] Existing tests still pass (optimization didn't break behavior)
+
+## Entradas
+
+- A performance requirement, symptom or suspected regression to investigate, plus the surface it affects (frontend page, API endpoint, query or dataset).
+- Access to measurement data or tooling for that surface: synthetic tooling (Lighthouse, DevTools), RUM/field data, APM or database query logs, as applicable.
+
+## Saídas
+
+- A baseline measurement, the identified bottleneck, and — only when the re-measurement beats the baseline beyond run-to-run variance — the kept fix with its before/after numbers.
+- A ledger entry for every attempt, kept and reverted alike (see "Log every attempt, including the reverted ones"), and a regression guard (synthetic budget or field monitor) on the metric that justified the fix.
+
+## Procedimento
+
+1. Follow "The Optimization Workflow" above: MEASURE a baseline, IDENTIFY the actual bottleneck, FIX only that bottleneck, VERIFY by re-measuring the same way, and GUARD the metric against regression.
+2. Use "Where to Start Measuring" to pick the first measurement from the symptom, and the bottleneck tables in Step 2 to direct the investigation.
+3. Apply at most one fix at a time from Step 3, using the linked pattern in `references/optimization-patterns.md` for the identified bottleneck only.
+4. Decide keep or revert strictly by the Step 4 table; a result within noise, worse, or with a red test is a revert.
+5. Set budgets and, where the surface is user-facing, the CI/field guards described in Step 5.
+
+## Limites e riscos
+
+- Don't optimize before you have evidence of a problem (see "When to Use"): premature optimization adds complexity that costs more than the performance it gains.
+- Correctness gates the metric: a "win" that drops work the product needed (skipping a validation, caching something that must be fresh, removing a load-bearing `await`) is a regression, not a win.
+- Every cache must state what it keys on — including tenant, locale, permissions and feature flags where they change the response — and how it goes stale; never cache what must be fresh (balances, permissions, inventory at checkout).
+- Broken internal reference: this document and `references/optimization-patterns.md` cite `../../references/performance-checklist.md` (also cited as `../../../references/performance-checklist.md` from the references file), but that file does not exist in this repository — the citation is preserved as-is and its absence is recorded here rather than silently removed.
+
+## Critérios de aceite
+
+- The "Verification" checklist at the end of this document passes in full: before/after measurements exist and were taken the same way, the improvement exceeds run-to-run variance, non-improving changes were reverted and logged, the specific bottleneck was addressed, Core Web Vitals are within "Good" thresholds where applicable, and existing tests still pass.
+
+## Evidências e testes
+
+No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
