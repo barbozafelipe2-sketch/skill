@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-CC-007
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_007 — tdd — Manual Olympus`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Objetivo
@@ -11,6 +11,10 @@ Desenvolver mudanças de comportamento pelo ciclo TDD: escrever um teste que fal
 ## Quando usar (gatilho)
 - Mudança de comportamento com critérios de aceitação claros.
 - Nova funcionalidade ou correção em que o comportamento esperado pode ser especificado antes do código.
+
+## Quando NÃO usar
+- Comportamento ainda não especificado: TDD não substitui a spec — comportamento não especificado não se inventa no teste (voltar para `to-spec`/`grilling`).
+- Quando o custo da integração supera o valor do teste: `test-value` decide se o comportamento merece teste unitário, e a decisão fica registrada.
 
 ## Entradas
 - Requisito e contrato de comportamento.
@@ -73,3 +77,7 @@ Framework de testes do projeto e ferramentas de desenvolvimento autorizadas. Sch
 ### Critérios / Testes (critério de pronto)
 - Positivo: para cada comportamento da spec, existe teste que falhou antes e passa depois.
 - Negativo: teste que já nasce verde (não prova nada) ou que quebra ao renomear um interno (testa implementação) → reescrever.
+
+## Evidências e testes
+- Evidência do ciclo: comandos executados e resultados registrados (passo 7 do Procedimento), com o teste falhando antes (red) e passando depois (green) para cada comportamento da spec.
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
