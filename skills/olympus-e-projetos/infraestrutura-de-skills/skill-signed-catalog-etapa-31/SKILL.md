@@ -2,16 +2,21 @@
 
 - **ID:** SKILL-CC-PKG-31
 - **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_SIGNED_CATALOG_ETAPA_31.zip` (pacote .zip já-skill)
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Integrar os pacotes de dados assinados Ed25519 da etapa 30 ao catálogo SQLite da etapa 20: instalar somente pacotes cuja assinatura, hashes, manifesto e identidade conferem, persistindo pacote e proveniência (publicador) na mesma transação, e só ativar/expôr manifestos cuja chave de assinatura continue confiável.
 
 ## Quando usar (gatilho)
 - Ao operar um catálogo local de skills em que instalar pelo SHA-256 solto (etapa 20) já não basta — é preciso proveniência de publisher verificável.
 - Ao precisar revogar um publicador removendo sua chave do mapa de confiança e bloquear ativações e leituras de manifesto dele.
 - Como referência de migração do `Catalog` legado para instalação exclusivamente assinada.
+
+## Quando NÃO usar
+- Pelo método legado `install(...)` do catálogo base: ele foi desabilitado e levanta `PermissionError`; num serviço real, expor somente `SignedCatalog`, jamais o catálogo legado.
+- Para pacotes com código executável ou como sandbox: só aceita pacotes de dados com exatamente `manifest.json`.
+- Esperando PKI, lista distribuída de revogação ou propagação de revogação entre instâncias: revogar é só remover a chave do mapa fornecido pelo host.
 
 ## Entradas
 - Pacote ZIP assinado no formato da etapa 30 contendo exatamente `manifest.json`.
@@ -38,7 +43,7 @@ Integrar os pacotes de dados assinados Ed25519 da etapa 30 ao catálogo SQLite d
 ## Ferramentas/permissões
 - Python 3.11+, `cryptography`, `jsonschema`, SQLite local. Escrita apenas no arquivo do banco indicado; sem rede.
 
-## Limites
+## Limites e riscos
 - Origem é um pacote de código já-skill — ETAPA 31 de um pipeline de 40 etapas; acumula as camadas das etapas 07/08 (validador/registro), 20 (catálogo, cujo README legado acompanha como `legacy_catalog_README.md`) e 30 (pacote assinado).
 - Apenas pacotes de dados com exatamente `manifest.json`, sem código executável; **não é sandbox**.
 - Revogação = remover a chave do mapa fornecido pelo host; não há PKI, lista distribuída de revogação nem propagação entre instâncias.
@@ -46,8 +51,11 @@ Integrar os pacotes de dados assinados Ed25519 da etapa 30 ao catálogo SQLite d
 - O SQLite não está protegido contra outros processos com acesso administrativo ao arquivo.
 - A classe base `Catalog` continua no pacote por compatibilidade — um serviço real deve expor somente `SignedCatalog`, jamais o catálogo legado. Sem migração de produção, sem integração ao pipeline unificado (isso é a etapa 32) e sem suporte a código de terceiros.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - [ ] `install_signed` com pacote válido retorna `installed` e grava pacote + proveniência atomicamente; repetir idêntico retorna `unchanged`.
 - [ ] Pacote sem assinatura, com hash divergente ou identidade pacote≠manifesto é rejeitado; `install` legado levanta `PermissionError`.
 - [ ] Remover a chave de `trusted_keys` faz `activate` rejeitar e `active_manifest` retornar `None`.
 - [ ] `python -m unittest discover -q` passa na pasta do pacote.
+
+## Evidências e testes
+- Status DOCUMENTED: o critério acima é o roteiro de teste declarado no pacote de origem (suíte `test_signed_catalog.py`); nenhum teste foi reexecutado nesta auditoria (2026-11-29).
