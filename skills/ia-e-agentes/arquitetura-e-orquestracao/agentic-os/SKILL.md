@@ -17,6 +17,11 @@ Treat Claude Code as a persistent runtime / operating system rather than a chat 
 - User says "agentic OS", "personal OS", "multi-agent", "agent coordinator", "persistent agent"
 - Structuring long-running projects where context must survive across sessions
 
+## Identificação (auditoria 2026-11-29)
+- **Origem:** skill de terceiro (frontmatter `origin: ECC`), incorporada ao catálogo Olympus
+- **Versão:** 1.0.1 (padronização da auditoria; corpo original preservado)
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
 ## Architecture Overview
 
 The Agentic OS has four layers. Each layer is a directory in your project root.
@@ -386,3 +391,29 @@ Keep routing declarative in `CLAUDE.md` markdown tables. It is inspectable, edit
 - [ ] Scheduled tasks use external cron (LaunchAgent, systemd, pm2), not Claude Code's session cron
 - [ ] Cost tracking: log API spend per session in `data/logs/<date>-costs.json`
 - [ ] One project = one Agentic OS. Do not share a single `CLAUDE.md` across unrelated projects.
+
+## Quando NÃO usar
+- Para tarefas one-shot sem necessidade de persistência entre sessões.
+- Para compartilhar um único CLAUDE.md entre projetos não relacionados — um projeto = um Agentic OS.
+- Para credenciais em arquivos de agente ou no CLAUDE.md — usar variáveis de ambiente ou `.env` carregado por scripts.
+- Para estado multiusuário ou em escala de GBs — a camada de dados é arquivo JSON/markdown por desenho, sem banco externo.
+
+## Entradas
+- Projeto alvo e seu repositório (kernel CLAUDE.md, pastas `agents/`, `.claude/commands/`, `scripts/` e `data/`).
+- Papéis dos agentes especialistas necessários, com gatilhos de roteamento e escopo de memória de cada um.
+- Workflows recorrentes que viram slash commands e automações agendadas por cron externo.
+
+## Saídas
+- Agentic OS montado: kernel declarativo (CLAUDE.md), agentes especialistas com Memory Scope, comandos, camada de dados em arquivos e automações agendadas externas.
+
+## Limites e riscos
+- Agente especialista com acesso amplo demais a filesystem/git amplia a superfície de erro — acesso a ferramentas e memória é escopado por agente.
+- Automações agendadas rodam sem supervisão: usar cron externo (o da sessão morre com ela) e registrar o custo de API por sessão.
+- Memória em arquivos sem disciplina append-only corrompe o histórico — logs diários passados nunca são editados.
+
+## Critérios de aceite
+- Checklist de Best Practices do próprio texto conferido: CLAUDE.md com menos de 200 linhas; cada agente com menos de 100 linhas e um só domínio; `data/` com política de git definida; comandos com nomes imperativos; logs append-only; Memory Scope em todo agente; reflexão ao fim de cada sessão; agendamento por cron externo; custo registrado por sessão; um projeto = um Agentic OS.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
