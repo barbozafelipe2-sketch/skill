@@ -2,15 +2,20 @@
 
 - **ID:** SKILL-CC-PKG-26
 - **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_RECOVERY_ETAPA_26.zip` (pacote .zip já-skill)
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita recuperar o protótipo local de execução de skills após crashes: `recovery.py` adiciona o `RecoveryManager`, cuja varredura transacional reenfileira operações `RUNNING` com lease vencido (ou as marca `FAILED` ao esgotar tentativas, liberando reservas) e libera de forma idempotente reservas `RESERVED` de operações já terminais (`FAILED`/`CANCELLED`).
 
 ## Quando usar (gatilho)
 - Periodicamente, a partir do host, para recolher operações órfãs de workers mortos e reservas presas.
 - Após reinicialização do sistema, antes de retomar o processamento da fila unificada (etapa 25).
+
+## Quando NÃO usar
+- Como serviço de recuperação de produção: é um protótipo local (etapa 26 de um pipeline de 40), sem scheduler implantado — sem o host chamar `sweep`, não há recuperação.
+- Para garantir exactly-once de efeitos externos ou cancelar subprocessos antigos: a varredura só reconcilia fila e reservas no SQLite local.
+- Sobre bancos antigos sem reparo administrativo: um registro de reserva ausente causa rollback da varredura inteira, nunca é ignorado silenciosamente.
 
 ## Entradas
 - Store unificado SQLite do pacote (com `budget_reservations` e `_settle_in_transaction`), herdado das etapas anteriores (catálogo, orçamento, fencing, pinning).
@@ -32,12 +37,15 @@ Capacita recuperar o protótipo local de execução de skills após crashes: `re
 ## Ferramentas/permissões
 - Python 3.11+, SQLite local; arquivo central: `recovery.py`, sobre `unified_store.py`, `durable_store.py`, `budget.py`/`budget_pipeline.py`, `catalog.py` e demais módulos herdados do pacote.
 
-## Limites
+## Limites e riscos
 - Origem é um pacote de código já-skill — ETAPA 26 de um pipeline de 40 — adiciona apenas `recovery.py` ao protótipo da etapa 25; não é um serviço de recuperação de produção.
 - Recuperação sob demanda: depende do host chamar `sweep`; não cancela subprocessos antigos nem garante exactly-once para efeitos externos.
 - SQLite local, sem testes PostgreSQL/distribuídos, sem autenticação real, sem sandbox hostil, sem deploy comercial.
 - Não migra automaticamente bancos antigos e não mede custos de provedores.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - `python -m unittest discover -q` passa integralmente (139 testes registrados no README, 10 deles de `test_recovery26.py`).
 - Sweep sobre lease vencido reenfileira com tentativas restantes e falha+libera reserva ao esgotá-las; reservas de operações terminais são liberadas uma única vez (idempotente).
+
+## Evidências e testes
+- Status DOCUMENTED: os 139 testes aprovados (10 novos de `test_recovery26.py`) são o registro do README da origem, não uma reexecução nesta auditoria (2026-11-29). Nenhuma evidência de teste local foi produzida aqui.
