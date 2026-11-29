@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-074
 - **Fonte:** Skills Library (Hermes) — manual local `Data Analysis`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Produce reproducible analysis that informs a specific decision for Felipe — with provenance, frozen metric definitions, logged cleaning, and confidence labels (verified / pending / hypothesis) — so two analysts given the same extract reach the same answer.
 
 ## Quando usar (gatilho)
@@ -13,10 +13,22 @@ Produce reproducible analysis that informs a specific decision for Felipe — wi
 - When two sources or two producers' numbers disagree
 - When a metric will be reported repeatedly over time
 
+## Quando NÃO usar
+
+- Deduplicando por nome ou título de exibição — dedupe é por chave de conteúdo ou ID único de verdade.
+- Reportando o contador de vitrine da plataforma como verdade quando a API devolve outro conjunto — reportam-se os dois números e o gap.
+- Emendando tendência através de mudança silenciosa de definição de métrica ou de schema de exportação — versiona-se a definição e recomeça-se a série com nota.
+- Transformando correlação de série temporal em causa sem grupo de comparação ou mecanismo — observação e inferência ficam separadas, com rótulo de confiança.
+
 ## Entradas
 - The decision to inform, in one sentence
 - Source datasets/extracts (tables, exports, Drive files, platform insights) with extraction time and timezone per source
 - Prior reported numbers for the same question, if any
+
+## Saídas
+- Analysis answer tied to the stated decision, with caveats and confidence labels
+- Metric definition table, cleaning log, and provenance lines for reported figures
+- Filed query/method/extract date for reproducibility
 
 ## Procedimento
 1. Write the decision in one sentence: what will Felipe do differently depending on the answer?
@@ -30,17 +42,12 @@ Produce reproducible analysis that informs a specific decision for Felipe — wi
 9. File the query, the extract date, and the method next to the result.
 10. Reconcile against any prior number for the same question: explain the difference in the report itself — definition changed, coverage grew, or the world moved.
 
-## Saídas
-- Analysis answer tied to the stated decision, with caveats and confidence labels
-- Metric definition table, cleaning log, and provenance lines for reported figures
-- Filed query/method/extract date for reproducibility
-
 ## Ferramentas/permissões
 - PostgreSQL / Supabase querying and exporting; spreadsheet tooling as applicable
 - MDN JavaScript Date/Intl for timezone handling; content hashes (e.g., MD5) for identity/dedupe
 - Nenhuma ferramenta específica além das fontes de dados envolvidas — conhecimento procedimental
 
-## Limites
+## Limites e riscos
 - Dedupe on a content key or true unique ID, never on display names/titles
 - A platform headline counter is not truth when its API returns a different set — report both numbers and the gap
 - Separate observation from inference; correlation in a time series is not causation without a comparison group or mechanism
@@ -48,7 +55,7 @@ Produce reproducible analysis that informs a specific decision for Felipe — wi
 - Never splice a trend across a silently changed metric definition or an unexamined API/export schema change — version definitions and restart the series with a note
 - Absence is data: record missing days, empty categories, and sources that returned nothing
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Decision the analysis must inform is written in one sentence
 - Source, extraction time, and timezone recorded for every dataset
 - Row counts, nulls, and duplicate keys profiled before analysis, and compared against expectation
@@ -59,3 +66,7 @@ Produce reproducible analysis that informs a specific decision for Felipe — wi
 - Sensitivity check run on timezone and outliers; fragile conclusions reported as ranges
 - Conclusions labeled verified, pending, or hypothesis
 - Differences from previously reported numbers explained in the report
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
