@@ -2,16 +2,20 @@
 
 - **ID:** SKILL-CC-166
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_166 — Zeus Proxy — Sandbox GitHub Actions offline (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Usar o verificador do Code Agent em GitHub Actions como ferramenta de testes de código em contêiner sem rede e sem credenciais, com resultado verificável, limites claros, política de segurança e tratamento de falhas — bloqueando o commit em qualquer falha. A skill documenta o workflow real, as fronteiras de confiança, os riscos residuais de supply chain e o playbook de submissão/acompanhamento do sandbox.
 
 ## Quando usar (gatilho)
 - Quando um job aprovado do Code Agent precisar validar um snapshot no sandbox antes de qualquer commit.
 - Quando for preciso auditar o isolamento do workflow, os checks executados ou um resultado passed/failed do sandbox.
 - Auditoria de dependências sem mudar código gera relatório read-only e proposta de sandbox; não dispara pipeline de escrita automaticamente.
+
+## Quando NÃO usar
+- Para declarar êxito pelo HTTP 202 ou pela aceitação do dispatch, ou tratar `passed` como deploy: só o estado passed com recibos libera commit, e commit e deploy são relatados separadamente.
+- Para afirmar que o pipeline inteiro é offline: o prepare tem rede disponível e a instalação de dependências ocorre no runner, fora do contêiner `--network none`.
 
 ## Entradas
 - Projeto, proprietário, objetivo, contexto, orçamento e autorização.
@@ -40,15 +44,18 @@ Usar o verificador do Code Agent em GitHub Actions como ferramenta de testes de 
 - Permissões observadas: workflow com `permissions: {}`; prepare com contents:read, id-token:write e actions:write; verify com `permissions: {}`. O contêiner de testes não recebe GitHub token.
 - Interfaces sandbox.submit, sandbox.status, sandbox.verify, sandbox.cancel e sandbox.replay_safe são propostas, não endpoints atualmente confirmados; as funções futuras sandbox.plan/inspect/run/attest/compare/cache_policy/cancel/quarantine/profiles/release_gate também não estão implementadas pelo manual.
 
-## Limites
+## Limites e riscos
 - Status: código e documentação identificados; produção não certificada por este manual. Nenhum teste, commit, alteração de workflow ou deploy foi realizado nesta etapa; sem evidência de CI em execução real.
 - Não confundir "Docker sem rede" com "pipeline inteiro sem rede": prepare tem rede disponível e a instalação de dependências ocorre no host do runner, fora do contêiner offline; `--ignore-scripts` reduz lifecycle scripts, mas dependências continuam sendo código/dados não confiáveis.
 - Riscos residuais identificados (análise de código, sem afirmação de exploração): R1 install fora do contêiner; R2 install sem lockfile não determinístico; R3 actions por tag, não SHA imutável; R4 imagem node:22-bookworm por tag mutável; R5 unzip direto no runner; R6 /workspace montado rw; R7 timeouts de 3/10 min podem não bastar a projetos grandes; R8 retention-days:1 reduz janela de auditoria; R9 proteção real do app Netlify não comprovada pelo workflow; R10 testes/CI não provam comportamento em deploy; R11 suporte apenas a Node.js.
 - Segredos nunca entram em logs/artefatos de verificação (GITHUB_TOKEN, chaves Netlify, URLs assinadas); não confiar em resultados de testes criados pelo próprio código sem validação do runner/workflow; o documento não concede acesso ao GitHub Actions.
 - Resultado passed não equivale a deploy.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Teste positivo: fluxo benigno em sandbox. Teste negativo: sessão/permissão inválida impede efeitos. Regressão: repetição não duplica trabalho.
 - Testes de aceitação especificados S01–S35 (requisitos futuros, não executados): dispatch exige job_id; permissions:{} por padrão e no verify; checkout sem credenciais persistidas; snapshot/owner errado falha; manifest divergente falha; limites de 200 arquivos, 12 MiB e 2 MiB/arquivo falham ao exceder; .env e path traversal falham; modo inválido falha; ZIP com ../ e ZIP bomb bloqueados antes da extração; instalação com --ignore-scripts; sem package.json ou sem scripts elegíveis falha; scripts existentes são executados; falha de qualquer script bloqueia commit; contêiner com --network none, sem capabilities/new privileges e com limites de CPU/memória/PIDs; segredos fora do verify; actions/imagem pinadas por SHA/digest após endurecimento; ausência de lockfile aplica política de risco; workspace alterado fora da política falha na attestation; timeout preserva runId sem duplicar; erro de infraestrutura não é falha de código; passed não é deploy; branch head divergente bloqueia commit; um job gera no máximo um commit; retention respeitada com recibos duráveis; cancelamento preserva auditoria; projetos não-Node recusados com motivo; relatório sem token/URL assinada/segredo; smoke real com job autorizado antes de operational.
 - Ordem de implementação segura: Gate 0 proteção de acesso Netlify e escopo GitHub; Gate 1 preservar workflow e adicionar testes estáticos de segurança e verificação de ZIP; Gate 2 pinning de Actions/imagem, lockfile e SBOM; Gate 3 endurecer instalação e reduzir egress/privilégios; Gate 4 attestation e recibos duráveis; Gate 5 recuperação idempotente e cancelamento observável; Gate 6 smoke autenticado ponta a ponta, custo e rollback — cada gate testado em staging.
 - Auditoria Athena 2026-11-17 v1.1: status DOCUMENTED / AUDITED; teste proposto (não executado) — job com token privilegiado ou rede não é classificado offline e falha de suite bloqueia merge; VERIFIED só com evidência contemporânea.
+
+## Evidências e testes
+- Status DOCUMENTED / AUDITED (auditoria Athena 2026-11-17 v1.1): os testes S01–S35 são requisitos futuros, não executados; nenhum teste foi reexecutado nesta auditoria (2026-11-29).
