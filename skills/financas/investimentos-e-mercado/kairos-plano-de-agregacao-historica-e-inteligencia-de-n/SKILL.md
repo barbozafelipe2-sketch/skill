@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-KAI-27
 - **Fonte:** Conhecimento Compartilhado (Drive) — `15_FINANCAS — KAIROS — Plano de Agregação Histórica e Inteligência de Notícias (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Planejar e estruturar a agregação point-in-time de dados empresariais históricos (fundamentos com publicação verificável), preços históricos com timestamp e notícias de mercado com reação observada, evitando lookahead e atribuição causal indevida, com esquema mínimo de dados, pipeline de eventos e governança de segurança.
 
 ## Quando usar (gatilho)
@@ -13,10 +13,21 @@ Planejar e estruturar a agregação point-in-time de dados empresariais históri
 - Ao modelar entidades, fatos fundamentais, barras de preço, eventos e reações a eventos com proveniência completa.
 - Ao analisar um evento/notícia sobre uma empresa (exemplo do documento: NVIDIA/Jensen Huang) sem transformar correlação em causalidade nem gerar recomendação automática.
 
+## Quando NÃO usar
+- Para afirmar que a ingestão foi realizada — dados empresariais e notícias ainda NÃO foram agregados; é plano + módulo básico.
+- Para inferir causalidade de correlação notícia–retorno, ou usar reação posterior pra reconstruir decisão passada.
+- Para usar o companyfacts atual do SEC como base de backtest rigoroso sem reconstrução point-in-time por filing/aceitação.
+- Para scraping de notícias sem direitos — só fontes licenciadas, filings 8-K e RI oficial.
+
 ## Entradas
 - Fontes propostas (NÃO ingeridas na execução documentada): SEC EDGAR (submissions + companyfacts, companyconcept); provedor de preços licenciado já usado no KAIROS; BLS CPI-U não dessazonalizado dezembro/dezembro (série integral ainda por obter); notícias de filings SEC 8-K, comunicados oficiais de RI e imprensa licenciada.
 - Políticas da SEC sobre User-Agent e limites de coleta, a conferir antes de coletar.
 - Universo histórico incluindo empresas extintas, para backtest rigoroso.
+
+## Saídas
+- Plano de agregação com fontes, esquema mínimo de 6 tabelas, pipeline de eventos e regras de governança.
+- Módulo point-in-time básico (`asOf`, `inflationAligned`, `eventWindow`) e seus testes, quando implementado.
+- Lista explícita de pendências para a entrega funcional.
 
 ## Procedimento
 1. Definir as fontes preservando proveniência: no SEC EDGAR, guardar accession number, filed, accepted datetime quando disponível, form, fiscal period, fiscal year, frames, unidades, data de ingestão e URL do documento — reconhecendo que o companyfacts atual pode incorporar versões posteriores e que backtests exigem reconstrução por filing/aceitação e revisões point-in-time.
@@ -36,21 +47,20 @@ Planejar e estruturar a agregação point-in-time de dados empresariais históri
 9. Usar o módulo básico já implementado na main como ponto de partida: `research/point-in-time.mjs` — `asOf(records,cutoff)`, `inflationAligned(returns,decemberCpi)`, `eventWindow(event,bars,before,after)` — com `research/point-in-time.test.mjs` (três testes de comportamento; commits 159f88cad9401fb7367b6ac277ddcd5d8e3d69d3 e 1a5fe28e867790a94c5f0578125fb5a7082d144b).
 10. Não afirmar ingestão realizada: tratar como pendências a seleção/validação de direitos dos provedores, os conectores SEC e de preços com testes de integração, a ingestão real com reconciliação e hashes, o indexador de eventos/entidades, a integração à interface de decisões e ao Trace Lab, os backtests point-in-time adversariais e a bateria de testes/CI/smoke em staging.
 
-## Saídas
-- Plano de agregação com fontes, esquema mínimo de 6 tabelas, pipeline de eventos e regras de governança.
-- Módulo point-in-time básico (`asOf`, `inflationAligned`, `eventWindow`) e seus testes, quando implementado.
-- Lista explícita de pendências para a entrega funcional.
-
 ## Ferramentas/permissões
 - SEC EDGAR, provedor de preços licenciado do KAIROS, BLS (CPI-U), fontes de notícias licenciadas e GitHub main — conforme citado no documento. Nenhum conector ou ingestão foi executado na execução documentada.
 
-## Limites
+## Limites e riscos
 - Status do documento: módulo básico implementado; dados empresariais/notícias ainda NÃO agregados; integração e produção não validadas; CI do repositório não verificado; arquivos não integrados a build, dashboard, banco ou provedores.
 - Não inferir que toda notícia positiva sobe o preço: expectativas, valuation e fatores macro podem inverter a reação. Correlação notícia–retorno não prova causalidade. Não usar reação posterior para reconstruir decisão passada.
 - O exemplo NVIDIA/Jensen Huang é exemplo de entidade, não notícia específica verificada.
 - Dados atuais de companyfacts podem incorporar versões posteriores — sem reconstrução point-in-time por filing/aceitação, não servem a backtest rigoroso.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Os três testes de comportamento de `point-in-time.test.mjs` passam localmente (como ocorreu antes do commit no documento).
 - Todo registro agregado carrega proveniência completa (timestamps de publicação/aceitação/ingestão, fonte, hash/licença quando aplicável) e respeita o cutoff point-in-time.
 - Nenhuma afirmação de ingestão, integração ou produção é feita sem evidência correspondente; claims são desabilitados quando as fontes faltam.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os testes locais relatados no documento de origem não foram reexecutados nesta auditoria.
