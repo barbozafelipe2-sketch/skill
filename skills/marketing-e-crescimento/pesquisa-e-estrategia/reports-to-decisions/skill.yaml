@@ -1,0 +1,5 @@
+name: reports-to-decisions
+title: SKILL-HERMES-MKT-030 — Turn Reports Into Decisions
+description: Converte um relatório de marketing em 5 decisões, 5 ações e 5 perguntas para a próxima revisão, separando relatório (o que aconteceu) de análise (por quê) e de decisão (o que muda), com cada decisão amarrada a evidência citada e a um critério de reversão observável, cada ação com dono e prazo, e cada pergunta formulada como hipótese testável — usando o teste "so what?" de Kaushik como portão.
+category: Marketing
+include_in_prompt: false
