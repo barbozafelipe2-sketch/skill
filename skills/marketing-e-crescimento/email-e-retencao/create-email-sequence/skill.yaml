@@ -1,0 +1,5 @@
+name: create-email-sequence
+title: SKILL-HERMES-MKT-022 — Create an Email Sequence
+description: Constrói sequências de e-mail de lifecycle (welcome, browse/cart abandonment, pós-compra, winback) com função única por e-mail, arco valor → prova → oferta → urgência honesta, cadência por tipo de fluxo e base de entregabilidade (SPF/DKIM/DMARC) e conformidade (CAN-SPAM/GDPR) verificada antes do copy.
+category: Marketing
+include_in_prompt: false
