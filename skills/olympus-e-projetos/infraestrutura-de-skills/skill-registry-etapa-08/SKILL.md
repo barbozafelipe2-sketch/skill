@@ -2,16 +2,21 @@
 
 - **ID:** SKILL-CC-PKG-08
 - **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_REGISTRY_ETAPA_08.zip` (pacote .zip já-skill)
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Manter um registro local, versionado e imutável de manifestos Skill Contract v0.1: registrar cada versão uma única vez (sem sobrescrita), resolver dependências de forma determinística (versão estável mais alta ou pin exato) e gerar/verificar um lockfile com SHA-256 do JSON canônico. O registro não instala, executa, publica nem autoriza skills.
 
 ## Quando usar (gatilho)
 - Ao consolidar manifestos validados (etapa 07) num inventário local confiável de skills e versões.
 - Ao precisar congelar um conjunto de skills+versões num `skills.lock.json` reproduzível.
 - Ao verificar se um lockfile ainda corresponde exatamente ao conteúdo registrado.
+
+## Quando NÃO usar
+- Para instalar, executar, publicar ou autorizar skills: o registro só inventaria manifestos e gera/verifica o lockfile.
+- Como prova de autenticidade ou origem de uma skill: o SHA-256 do JSON canônico só detecta alteração acidental; assinatura criptográfica só chega na etapa 30.
+- Para publicação simultânea em múltiplos hosts, controle de acesso, proveniência de pacotes, ranges SemVer ou política de downgrade: nada disso está implementado nesta etapa.
 
 ## Entradas
 - Manifestos JSON válidos pelo validador da etapa 07 (o pacote embute `validate_manifest.py`, o schema e o exemplo em `skill_contract_v01/`).
@@ -34,14 +39,17 @@ Manter um registro local, versionado e imutável de manifestos Skill Contract v0
 ## Ferramentas/permissões
 - Python 3 + `jsonschema`; escrita apenas na pasta local do registro e no lockfile indicado. Sem rede, sem credenciais.
 
-## Limites
+## Limites e riscos
 - Origem é um pacote de código já-skill — ETAPA 08 de um pipeline de 40 etapas — que embute e depende do validador/contrato das etapas 06–07 (`validate_manifest.py`, `skill_contract_v01/`).
 - O SHA-256 do JSON canônico protege contra alterações acidentais; **não é assinatura criptográfica de origem** (autenticidade só chega na etapa 30).
 - Ainda **não** implementados (declarado no README): publicação simultânea em múltiplos hosts, controle de acesso, proveniência de pacotes, ranges SemVer, política de downgrade e transações entre registros.
 - Não misturar credenciais nem dados do Olympus pessoal com o catálogo comercial (regra do README do pacote).
 
-## Critério de pronto/teste
+## Critérios de aceite
 - [ ] `add` de um manifesto válido retorna `registered`; repetir com bytes idênticos retorna `unchanged`; alterar o conteúdo na mesma versão é rejeitado.
 - [ ] `lock` gera o arquivo com dependências antes dos dependentes e digests conferíveis.
 - [ ] `verify` sobre o lockfile gerado imprime `PASS: lockfile verified`; adulterar um manifesto registrado faz a verificação falhar.
 - [ ] `python -m unittest -v test_validator.py test_registry.py` passa integralmente.
+
+## Evidências e testes
+- Status DOCUMENTED: o critério acima é o roteiro de teste declarado no pacote de origem (`test_validator.py` e `test_registry.py`); nenhum teste foi reexecutado nesta auditoria (2026-11-29).
