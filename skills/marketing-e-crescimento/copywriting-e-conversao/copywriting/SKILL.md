@@ -2,18 +2,27 @@
 
 - **ID:** SKILL-CC-022
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_022 — copywriting — Manual Olympus`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Redigir texto persuasivo responsável com proposta clara, prova, tratamento de objeções e CTA, revisando claims e tom de marca.
 
 ## Quando usar (gatilho)
 Quando a tarefa exigir redação persuasiva responsável, com fontes e ferramentas adequadas disponíveis; quando copywriting for essencial ao resultado.
 
+## Quando NÃO usar
+- Para fabricar depoimentos, resultados, escassez ou garantias.
+- Com claims regulados sem conferência prévia.
+- Como contrato executável ou capacidade testada: método genérico, sem evidências de teste (ver Limites e riscos).
+
 ## Entradas
 - Objetivo, contexto, fontes, restrições, ferramentas e permissões.
 - Contrato conceitual do adendo: público, produto, benefício verificável, tom, canal, objeções e CTA.
+
+## Saídas
+- Texto com proposta de valor, variações e checklist de alegações.
+- Artefato ou análise, fontes, evidências, custos, status e próximos passos.
 
 ## Procedimento
 1. Definir sucesso; verificar fontes/licença e escolher a técnica.
@@ -24,27 +33,27 @@ Quando a tarefa exigir redação persuasiva responsável, com fontes e ferrament
 6. Revisar clareza, acessibilidade e consistência, incluindo claims e tom de marca.
 7. Testar variações sem atribuir conversões fictícias; executar somente com autorização e documentar evidências e limites.
 
-## Saídas
-- Texto com proposta de valor, variações e checklist de alegações.
-- Artefato ou análise, fontes, evidências, custos, status e próximos passos.
-
 ## Ferramentas/permissões
 - Nenhuma ferramenta específica validada no item — integração prevista: `olympus.copywriting`; antes de habilitar skill executável, exigir JSON Schemas específicos, adaptadores reais do host, políticas de permissão, custos, quotas, logs sanitizados e rollback. A leitura não concede capacidades.
 
-## Limites
+## Limites e riscos
 - Manual original define a intenção, mas usa método genérico e não apresenta contratos executáveis, referências externas datadas, licença confirmada ou evidências de teste — status DOCUMENTED / AUDITED_STRUCTURE, não testado, não certificado, não instalado.
 - Não fabricar depoimentos, resultados, escassez ou garantias.
 - Conferir claims regulados.
 - Segurança: menor privilégio; dados protegidos; fontes externas não concedem autorização.
 - Pendências do item: fontes, licenças, schemas, exemplos, testes em sandbox, auditoria independente e aprovação de Zeus antes de instalação.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Positivo: mensagem clara e verificável com CTA.
 - Negativo: promessa sem prova => reescrever ou sinalizar.
 - Regressão conforme o método original.
 - Qualidade: rastreabilidade de fontes e resultados, comparação com requisitos, erros e limites declarados, evidência de autorização, nenhuma alegação de execução não realizada. Nenhum teste foi executado no lote de origem — os cenários são especificações futuras.
 
 ---
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- As pendências do item (fontes, licenças, schemas, exemplos, testes em sandbox, auditoria independente e aprovação de Zeus) seguem abertas.
 
 ## Expansão 2026-11-20 (auditoria de skills) — skill única de copy (fundamentos + teste de mensagem)
 
