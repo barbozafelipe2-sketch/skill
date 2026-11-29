@@ -2,16 +2,20 @@
 
 - **ID:** SKILL-CC-172
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_172 — Zeus Proxy — Biblioteca de artefatos (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Criar, revisar, armazenar, recuperar, anexar e excluir artefatos reais (imagem e documento) com persistência, proprietário e recibo após gravação — separando cada estado com evidência: texto do modelo não é arquivo, blob gravado não é linha de banco persistida, e link retornado não prova que o download funciona.
 
 ## Quando usar (gatilho)
 - Pedido de gerar relatório PDF, planilha, apresentação, DOCX, CSV, MD, HTML ou ZIP dentro de um projeto/conversa.
 - Editar um HTML anterior gerando nova versão, anexar um artefato ao chat para análise, localizar um arquivo na biblioteca ou apagar um artefato.
 - Falha parcial na geração/persistência e é preciso informar o estágio exato e o próximo passo seguro.
+
+## Quando NÃO usar
+- Para afirmar que um artefato está entregue só pelo texto do modelo ou pelo link retornado: texto não é arquivo, blob gravado não é linha de banco persistida e link não prova que o download funciona — a entrega exige inserção confirmada no DB e, idealmente, download verificado.
+- Para editar PDF/DOCX/PPTX/XLSX existentes: só HTML tem endpoint de revisão; os demais formatos exigem gerar um novo artefato e relacionar a origem em metadata/provenance.
 
 ## Entradas
 - Proprietário, projeto, conversa, objetivo, formato pretendido e nível de sensibilidade do conteúdo.
@@ -40,7 +44,7 @@ Criar, revisar, armazenar, recuperar, anexar e excluir artefatos reais (imagem e
 - Segredos server-side, escopo por projeto; auth server-side real e isolamento owner/projeto antes de expor downloads (não confiar só no UUID).
 - Interfaces futuras citadas como proposta (artifact.plan/generate/inspect/verify/preview/revise/diff/attach_plan/cleanup_status/audit) — não são endpoints existentes.
 
-## Limites
+## Limites e riscos
 - Status do item: código/documentação identificados; a inspeção do repositório não certifica ambiente Netlify, banco, blobs ou comportamento publicado.
 - stageBinaryArtifact suporta bytes de executores específicos, mas POST /api/artifacts não aceita qualquer MIME — só os formatos listados.
 - Não prometer fidelidade editorial complexa, cálculo de fórmulas no Excel (readback estrutural não garante cálculo) ou segurança de HTML só por produzir bytes válidos; HTML e ZIP são formatos de maior risco (sanitização/CSP; path traversal, symlinks, zip bombs).
@@ -48,5 +52,8 @@ Criar, revisar, armazenar, recuperar, anexar e excluir artefatos reais (imagem e
 - Risco de concorrência em revisões: duas revisões do mesmo parent podem calcular o mesmo próximo número de versão sem restrição adicional.
 - Os 35 testes A01–A35 são especificados, não executados nesta etapa.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Checklist derivado dos testes/QA do item: GET exige owner e valida UUID/ownership; paginação por cursor consistente e cursor inválido retorna 400; POST rejeita formato não suportado e conteúdo vazio, aplica limites e sanitiza filename; PDF abre com páginas, DOCX abre com headings, PPTX abre sem sobreposição crítica, XLSX valida estrutura/readback, CSV previne formula injection (=,+,-,@), ZIP rejeita path traversal e zip bomb; blob staged antes da linha DB e falha de DB limpa blob ou agenda GC; resposta 201 contém artifactId e downloadUrl; download exige autorização real; revisão HTML preserva parent e escopo e rejeita formato não HTML; attachment rejeita cross-project, aplica 4 MiB e não declara extração completa se truncada; DELETE exige owner/confirmação, enfileira GC e GC reporta pending/falhas; provenance não revela segredos; retry usa idempotência ou detecta duplicatas; smoke real gera, lista, baixa, revisa HTML, anexa e exclui em staging protegido. Teste de aceite da auditoria: arquivo inexistente não recebe link; leitura de projeto alheio retorna negação.
+
+## Evidências e testes
+- Status DOCUMENTED: os 35 testes A01–A35 são especificados, não executados, e a inspeção do repositório não certifica o ambiente Netlify, o banco ou os blobs; nenhum teste foi reexecutado nesta auditoria (2026-11-29).
