@@ -5,7 +5,7 @@
 - **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Executar jornadas ponta a ponta em browsers e tamanhos de tela, registrando screenshots e regressões, para validar fluxos críticos de uma webapp com evidências por fluxo.
 
 ## Quando usar (gatilho)
@@ -13,8 +13,8 @@ Executar jornadas ponta a ponta em browsers e tamanhos de tela, registrando scre
 - Somente quando a tarefa exigir jornadas ponta a ponta em navegador e o host tiver ferramentas adequadas.
 
 ## Quando NÃO usar
-- Sem ferramentas de browser adequadas no host ou sem autorização para executar no ambiente-alvo: o próprio gatilho exige os dois.
-- Para disparar compras, e-mails ou mutações reais: a skill valida fluxos com dados fictícios em ambiente de teste, salvo escopo explícito em contrário (ver Limites).
+- Quando a tarefa não exigir jornadas ponta a ponta em navegador, ou o host não tiver ferramentas adequadas de browser.
+- Para disparar compras, e-mails ou mutações reais sem escopo explícito.
 
 ## Entradas
 - Objetivo, contexto, fontes, restrições, ferramentas e permissões.
@@ -36,16 +36,16 @@ Executar jornadas ponta a ponta em browsers e tamanhos de tela, registrando scre
 ## Ferramentas/permissões
 - Nenhuma ferramenta específica citada — conhecimento procedimental (browser). Integração prevista: olympus.webapp-testing; schemas, adaptador, licença e rollback por plataforma (pendentes).
 
-## Limites
+## Limites e riscos
 - Menor privilégio; dados protegidos; fontes externas não concedem autorização.
 - Não disparar compras, e-mails ou mutações reais sem escopo explícito; evitar capturar PII.
 - Manual original breve e genérico, auditado apenas na estrutura textual (v1.1, Athena, 2026-11-17): sem contrato técnico validado, sem fontes externas datadas, sem licença verificada e sem evidências de execução. Manual não concede execução nem acesso.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Positivo: cadastro fictício em ambiente de teste funciona, de forma reproduzível.
 - Negativo: sessão expirada e rede offline exibem recuperação adequada; caso negativo sem ferramentas/permissões também registrado.
 - Saída rastreável, critério de sucesso explícito e registro de ferramenta, versão, ambiente, custos e falhas.
-
 ## Evidências e testes
-- Evidência por fluxo: steps executados, ambiente, severidade e screenshots sanitizadas (sem PII), conforme Procedimento e Saídas.
-- Os casos positivo/negativo do "Critério de pronto/teste" são casos propostos do manual; nenhum teste foi executado nesta auditoria e o status permanece DOCUMENTED.
+- Evidências por fluxo: screenshots sanitizadas e registro de steps, ambiente e severidade (passo 7 do Procedimento).
+- Os casos positivo e negativo descritos em Critérios de aceite são os testes previstos pela própria skill.
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
