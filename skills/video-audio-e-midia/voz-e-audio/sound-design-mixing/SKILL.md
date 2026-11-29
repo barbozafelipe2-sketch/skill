@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-014
 - **Fonte:** Skills Library (Hermes) — manual local `Sound Design & Mixing`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Mix narration-led videos so the voice stays intelligible on a phone speaker while a single continuous ambient bed and matched audio crossfades make stitched clips play as one recording, finished with a measured BS.1770 loudness pass (Blue Blood recipe: loudnorm I=-16 LUFS, TP=-1.5, LRA=11).
 
 ## Quando usar (gatilho)
@@ -14,11 +14,22 @@ Mix narration-led videos so the voice stays intelligible on a phone speaker whil
 - Producing a language version of an existing mix.
 - Final loudness normalization before delivery.
 
+## Quando NÃO usar
+
+- Normalizando por pico — loudness se mede em BS.1770 (integrado e true peak), nunca em medidor de pico; a passada de loudness é a última, e qualquer mudança posterior re-mede e re-imprime.
+- Confiando no áudio nativo de clipe gerado sem ouvir — ambiência sintetizada pode carregar artefato e voz fantasma; a decisão por clipe (manter, trocar ou silenciar) fica registrada nas notas da sessão.
+- Apagando pausas performadas — silêncio é decisão (revelação, pergunta, turno da criança de responder); corta-se só ar morto técnico.
+- Reusando o balanço de uma língua em outra — cada versão refaz a relação voz×cama e os testes de junção; reaproveitam-se só estrutura da sessão, cama e alvo de loudness.
+
 ## Entradas
 - Cleaned narration and its unprocessed master (archived before mixing).
 - One ambient bed source fitting the pictured place, with reuse rights/terms recorded.
 - The picture edit with its transition points (dissolves and hard cuts) and durations.
 - Per-clip native audio to inspect.
+
+## Saídas
+- A normalized print master with measured loudness/true-peak values saved with the project.
+- Archived stems (narration, bed, spot effects kept separate) and session notes including the per-clip native-audio log and mix sign-off card.
 
 ## Procedimento
 1. Prepare the narration: trim silences, remove mistakes, keep one consistent recording chain per language so episodes match. Archive an unprocessed narration master before any bed, effects or loudness pass. Quality check: listen to the cleaned narration alone, end to end — any audible edit (clipped breath, changed room tone, jump in energy) is fixed here, not buried under the bed.
@@ -31,15 +42,11 @@ Mix narration-led videos so the voice stays intelligible on a phone speaker whil
 8. Normalize the finished mix with a loudness pass (FFmpeg loudnorm): measure integrated loudness and true peak first (BS.1770, never peak meters), then apply (Blue Blood recipe: I=-16, TP=-1.5, LRA=11). Keep the measurement result with the project. Loudness is the last technical pass — any later change means re-measure and re-print.
 9. Final QC: full listen-through on phone speaker and headphones, beginning to end, listening specifically at every join; plus a low-volume pass. Join test: solo the audio, close your eyes, and count the cuts — if you can count them, the bed or crossfades are wrong.
 
-## Saídas
-- A normalized print master with measured loudness/true-peak values saved with the project.
-- Archived stems (narration, bed, spot effects kept separate) and session notes including the per-clip native-audio log and mix sign-off card.
-
 ## Ferramentas/permissões
 - FFmpeg loudnorm and acrossfade filters.
 - Standards: ITU-R BS.1770; EBU R 128 / Tech 3341 metering practice; YouTube Help audio loudness normalization documentation.
 
-## Limites
+## Limites e riscos
 - Voice first: if a listener on a phone speaker cannot follow every word without effort, the mix has failed.
 - Never normalize by peak level, and never let music/ambience sit at narration level.
 - Do not trust generated clips' audio without listening; do not re-record one narration segment with a different chain/room and paste it in.
@@ -48,7 +55,7 @@ Mix narration-led videos so the voice stays intelligible on a phone speaker whil
 - Each language version needs its own balance pass (voice-to-bed relationship and join checks redone per language); reuse only the session structure, bed and loudness target.
 - Children's read-aloud needs a quieter, simpler sound world and stricter consonant clarity; dramatic spot effects do not compete with the words.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Narration cleaned and consistent across the whole piece
 - Unprocessed narration master archived before mixing
 - Narration edits inaudible when listened to alone
@@ -62,3 +69,7 @@ Mix narration-led videos so the voice stays intelligible on a phone speaker whil
 - Integrated loudness measured with BS.1770, not peak meters
 - True-peak ceiling respected in the loudness pass; measurement saved with the project
 - Full listen-through on phone and headphones, plus quiet QC
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
