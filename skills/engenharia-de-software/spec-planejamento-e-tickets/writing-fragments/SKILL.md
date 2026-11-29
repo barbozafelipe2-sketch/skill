@@ -4,6 +4,29 @@ description: "Writing, explore: mine raw fragments, no structure yet."
 disable-model-invocation: true
 ---
 
+# writing-fragments
+
+- **Nome:** writing-fragments
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Propósito
+Explorar escrita minerando fragmentos brutos, sem estrutura ainda: ampliar o espaço do que pode ser escrito sem se comprometer com estrutura, via uma sessão de grilling que produz fragmentos.
+
+## Quando usar
+- Na fase de exploração (explore) de um texto: quando o usuário quer gerar matéria-prima escrita — frases, alegações, vinhetas, meias-ideias, citações — antes de qualquer esboço ou estrutura.
+
+## Quando NÃO usar
+- Para estruturar, ordenar ou fechar o texto: impor fases, outlines ou estrutura de artigo está fora de escopo aqui — estruturar é exploit, trabalho de outra skill.
+- Sem saber onde salvar: se o usuário não passar um caminho, perguntar uma vez onde salvar o documento e lembrar a resposta pelo resto da sessão.
+
+## Entradas
+- O tema ou assunto sobre o qual o usuário quer escrever, a partir da primeira coisa que ele disser (inclusive o prompt inicial).
+- Caminho do arquivo markdown único onde os fragmentos serão anexados.
+
+## Saídas
+- Arquivo markdown único com um único H1 (título de trabalho, que pode mudar) e fragmentos separados por linha horizontal (`---`), sem headings no corpo, sem tags e sem ordem além da ordem em que foram adicionados.
+
 <what-to-do>
 
 This is pure **explore**: widen the space of what could be written without committing to structure. Committing is _exploit_, a separate skill's job. Run a grilling session that produces fragments, interviewing the user relentlessly about whatever they want to write about. Imposing phases, outlines, or article structure is out of scope here.
@@ -77,3 +100,21 @@ Before every write: re-read the file from disk. The user may have edited, reorde
 The user can say "cut the last one", "rewrite that one sharper", "merge those two" at any time. Treat those as first-class instructions.
 
 </supporting-info>
+
+## Procedimento
+O corpo desta skill (blocos `<what-to-do>` e `<supporting-info>`) é o procedimento vigente: conduzir a sessão de grilling produzindo fragmentos, capturar fragmentos desde a primeira fala do usuário, anexar cada fragmento ao arquivo à medida que emerge e preservar as edições do usuário entre turnos (ver "Writing rhythm").
+
+## Limites e riscos
+- Nunca sobrescrever o arquivo: antes de cada escrita, reler o arquivo do disco e só anexar (ou editar um fragmento específico, se o usuário pedir) — o usuário pode ter editado, reordenado ou apagado fragmentos entre turnos.
+- Anexar silenciosamente: não pedir permissão a cada fragmento nem interromper a conversa com diálogos de salvamento; mencionar de passagem o que foi adicionado.
+- O fragmento precisa ser legível pelo autor, não por um leitor frio: não exigir que defina termos nem que seja um argumento autocontido.
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+
+## Critérios de aceite
+- Arquivo contém um único H1 e nenhum heading, tag ou metadado no corpo; fragmentos separados por `---`.
+- Todo fragmento emergido na conversa — dos dois lados — foi anexado, inclusive o do prompt inicial.
+- Edições, reordenações e cortes do usuário entre turnos são preservados; comandos como "cut the last one" ou "merge those two" são tratados como instruções de primeira classe.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; os critérios acima são os casos propostos a partir do próprio procedimento da skill.
+- Status mantido: DOCUMENTED.
