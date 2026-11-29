@@ -2,16 +2,22 @@
 
 - **ID:** SKILL-CC-PKG-11
 - **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_EXECUTOR_ETAPA_11.zip` (pacote .zip já-skill)
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Provides a SQLite-backed, local single-host durable operation store (`durable_store.py`): a persistent queue with atomic enqueue, idempotency, atomic claim, leases with epoch fencing, heartbeat, bounded retries with backoff and restart persistence — the reference design for a future PostgreSQL durable executor. It does not execute skills itself.
 
-## Quando usar (gatilho)
+## Quando usar
 - When admitted skill operations (after the step 10 preflight) need durable enqueue/claim/finalize semantics on a single host.
 - When the same `(tenant, realm, idempotency_key)` must never create two different operations, and a re-submitted key with an altered plan/payload must be rejected.
 - When stale workers must be fenced out after lease expiration.
+
+## Quando NÃO usar
+- Como executor de skills: este pacote é só o store durável — ele não executa skills e não inclui execução de worker.
+- Em cenário multi-instância/distribuído ou de produção que exija datastore distribuído: SQLite não atende; produção requer PostgreSQL com claims seguros em transação.
+- Esperando garantia exactly-once, ou para efeitos externos sem chaves de idempotência do provedor e reconciliação: a semântica é at-least-once, com um único resultado terminal aceito.
+- Sem a admissão da etapa 10 rodando antes no host: o store trata o plano recebido como confiável.
 
 ## Entradas
 - An admitted plan dict with `operation_id`, `tenant_id`, `realm`, `idempotency_key`, `skill_id` and `version` (the store treats a passed plan as trusted — step 10 admission must run first in the host).
@@ -32,12 +38,16 @@ Provides a SQLite-backed, local single-host durable operation store (`durable_st
 ## Ferramentas/permissões
 - Python 3.11+ stdlib only for the store; local filesystem access to the SQLite file.
 
-## Limites
+## Limites e riscos
 - Origin is an already-skill code package — STEP 11 of a pipeline — a prototype/reference implementation, not a production executor; reading showed a store only, with no worker execution included.
 - SQLite is not a multi-instance distributed datastore; production requires PostgreSQL with transaction-safe claims.
 - Lease fencing prevents stale database writes, not duplicate external API calls — external side effects need provider idempotency keys and reconciliation.
 - No exactly-once guarantee: at-least-once attempts and a single accepted terminal result only.
 - No transactional budget reservations, authenticated principal, cancellation, encrypted secrets or server-side tenancy enforcement.
 
-## Critério de pronto/teste
-- `test_durable_store.py` passes in full, covering: duplicate-key rejection on altered payload, atomic claim across SQLite connections, lease expiration and epoch fencing, heartbeat, bounded retries/backoff, terminal handling of exhausted leases and restart persistence.
+## Critérios de aceite
+- A suíte cobre e aprova: duplicate-key rejection on altered payload, atomic claim across SQLite connections, lease expiration and epoch fencing, heartbeat, bounded retries/backoff, terminal handling of exhausted leases and restart persistence.
+
+## Evidências e testes
+- `test_durable_store.py` passes in full.
+- Status permanece DOCUMENTED: nenhum teste foi executado nesta auditoria; a evidência acima é o critério documentado no pacote de origem.
