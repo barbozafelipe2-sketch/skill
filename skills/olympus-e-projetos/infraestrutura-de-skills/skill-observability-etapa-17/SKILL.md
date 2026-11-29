@@ -2,15 +2,20 @@
 
 - **ID:** SKILL-CC-PKG-17
 - **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_OBSERVABILITY_ETAPA_17.zip` (pacote .zip já-skill)
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita auditar e medir o pipeline local de skills: `audit.py` instala triggers SQLite que registram criação, claim, retry, sucesso e falha na mesma transação da mudança de estado da operação, e expõe leitura de eventos e métricas restritas por tenant/realm, além de checagem de consistência para operações legadas sem eventos.
 
-## Quando usar (gatilho)
+## Quando usar
 - Quando cada transição de estado de uma operação precisa gerar um evento de auditoria atomicamente, sem janela entre estado e log.
 - Quando se quer consultar `events(...)`/`metrics(...)` de um tenant/realm ou detectar operações antigas sem histórico (`check_consistency`).
+
+## Quando NÃO usar
+- Não usar como plataforma de auditoria de produção: sem assinatura, retenção, criptografia ou exportação, e a auditoria em SQLite não é imutável contra administradores/SQL direto.
+- Não usar para métricas de latência precisas nem traces distribuídos: `occurred_at` é o relógio do banco, não uma duração monotônica.
+- Não expor logs/eventos sem autenticação do host: o campo `worker` pode conter informação sensível.
 
 ## Entradas
 - Store SQLite do pipeline (etapas 11–16) — `Audit(store)` deve ser inicializado antes de enfileirar novas operações.
@@ -31,12 +36,16 @@ Capacita auditar e medir o pipeline local de skills: `audit.py` instala triggers
 ## Ferramentas/permissões
 - Python 3.11+, SQLite local; arquivos centrais: `audit.py` sobre o pacote herdado (pipeline, admission gateway, executor integrado, store durável).
 
-## Limites
+## Limites e riscos
 - Origem é um pacote de código já-skill — ETAPA 17 de um pipeline de 40 — camada local de observabilidade de protótipo, não plataforma de auditoria de produção.
 - Auditoria SQLite não é imutável contra administradores/SQL direto; sem assinatura, retenção, criptografia, exportação, traces distribuídos ou métricas de latência precisas.
 - `occurred_at` é relógio do banco, não duração monotônica; o campo `worker` pode ser informação sensível — não expor logs sem autenticação do host.
 - Os testes cobrem a camada local, não PostgreSQL/produção.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - `test_audit.py` e a suíte completa do pacote passam.
 - Toda transição (criação, claim, retry, sucesso, falha) aparece em `operation_events` na mesma transação; `events`/`metrics` de outro tenant/realm não vazam dados; `check_consistency` aponta exatamente as operações legadas sem eventos.
+
+## Evidências e testes
+- Suíte do pacote de origem: `python -m unittest discover -p 'test_*.py' -q`, incluindo `test_audit.py`.
+- Nesta auditoria (2026-11-29) nenhum teste foi reexecutado; o status permanece DOCUMENTED.
