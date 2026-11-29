@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-093
 - **Fonte:** Skills Library (Hermes) — manual local "Long-Distance Parenting Activities"
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Manter a conexão pai–filho à distância (Felipe em Miami, Lorenzo, 10 anos, no Rio) por meio de rituais recorrentes e um mundo compartilhado — o app Mundo do Lorenzo — em que sessões são tempo junto em atividade, não chamadas-interrogatório, sob a frase do app: "Mesmo longe, vocês seguem juntos."
 
 ## Quando usar (gatilho)
@@ -14,10 +14,23 @@ Manter a conexão pai–filho à distância (Felipe em Miami, Lorenzo, 10 anos, 
 - Ao revisar mensalmente quais atividades Lorenzo pede pelo nome e quais emperraram.
 - Em dias de jogo do Flamengo/Seleção, para montar a sessão especial de match-day.
 
+## Quando NÃO usar
+
+- Semeando o Bolão com palpites de exemplo ou pontos inventados — o Bolão começa em branco pros dois, sempre.
+- Fazendo a criança carregar logística, agenda ou setup — adulto é dono da agenda; a criança só aparece e brinca.
+- Exigindo material ou montagem especial do lado do Rio, ou colidindo com jantar, lição ou hora de dormir da casa do Rio.
+- Trocando foto real da família por foto gerada ou de banco de imagens na Memória do Dia — memória vem da pasta compartilhada do Felipe.
+- Cancelando a sessão quando a tecnologia falha — o ritual degrada pra uma chamada simples, nunca pra silêncio.
+
 ## Entradas
 - Horários reais das duas casas (Miami e Rio) e rotina da casa do Rio.
 - Pasta compartilhada do Drive com fotos reais da família, alimentada periodicamente por Felipe.
 - Interesses atuais de Lorenzo: Flamengo, Seleção Brasileira, futebol, mundos estilo Roblox.
+
+## Saídas
+- Ritmo de sessões fixo e registrado nos dois fusos.
+- Sessões no formato padrão (abertura com memória/gancho, atividade principal, mesa de futebol, fechamento com gancho e próxima sessão nomeada).
+- Cartão de revisão mensal preenchido (sessões realizadas/planejadas, atividades pedidas pelo nome, emperradas, interesse novo, uma mudança para o mês seguinte).
 
 ## Procedimento
 1. Ancore o ritmo: fixe os horários recorrentes em torno das agendas reais das duas casas — fusos de Miami e Rio considerados — e proteja-os como compromissos.
@@ -35,22 +48,17 @@ Manter a conexão pai–filho à distância (Felipe em Miami, Lorenzo, 10 anos, 
 13. Sob pressão de agenda: corte a duração da sessão antes de cortar a frequência — duas sessões de 20 minutos cumpridas sustentam o ritual melhor que uma hora ambiciosa que escorrega.
 14. Planeje os arcos presenciais: visitas são picos do ritual, não substitutos — antes, o app constrói antecipação (contagem regressiva, missão que termina pessoalmente); depois, as fotos reais da visita entram na rotação de memórias.
 
-## Saídas
-- Ritmo de sessões fixo e registrado nos dois fusos.
-- Sessões no formato padrão (abertura com memória/gancho, atividade principal, mesa de futebol, fechamento com gancho e próxima sessão nomeada).
-- Cartão de revisão mensal preenchido (sessões realizadas/planejadas, atividades pedidas pelo nome, emperradas, interesse novo, uma mudança para o mês seguinte).
-
 ## Ferramentas/permissões
 App Mundo do Lorenzo (tablet-first) e a pasta compartilhada do Drive de fotos reais. Nenhuma foto gerada ou de banco de imagens substitui memória da família.
 
-## Limites
+## Limites e riscos
 - O Bolão começa em branco: sem palpites de exemplo e sem pontos inventados para nenhum dos dois.
 - Adultos são donos da agenda e do setup; a criança só precisa aparecer e brincar — nada de fazer a criança carregar a logística.
 - Atividades não devem exigir materiais ou montagem especial do lado do Rio, nem colidir com jantares, lição ou hora de dormir da casa do Rio.
 - Se a tecnologia falhar, o ritual degrada para uma chamada simples — nunca para silêncio.
 - O formato específico de sessão/rotação e a capacidade do calendário do futebol de sustentar o ritmo por uma temporada inteira são hipótese até serem executados por tempo suficiente.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Ritmo de sessões fixo com os dois fusos considerados.
 - Sessão abre dentro de uma atividade compartilhada, não de um interrogatório.
 - Menu rodado: missões, história, campeonato de matemática, inglês do futebol, memória do dia.
@@ -60,3 +68,7 @@ App Mundo do Lorenzo (tablet-first) e a pasta compartilhada do Drive de fotos re
 - Toda sessão fecha com gancho pendente e próxima sessão nomeada.
 - Contato leve mantido entre sessões.
 - Revisão mensal do que Lorenzo pede pelo nome.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
