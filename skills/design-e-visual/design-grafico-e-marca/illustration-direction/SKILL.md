@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-070
 - **Fonte:** Skills Library (Hermes) — manual local `Illustration Direction`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Direct illustration generation so characters, worlds, and style stay consistent with approved canon across a series, using reference anchors, written feature lists, and forbidden lists to raise first-pass yield and protect Felipe's approval time.
 
 ## Quando usar (gatilho)
@@ -13,12 +13,25 @@ Direct illustration generation so characters, worlds, and style stay consistent 
 - Any scene with a canon character, a defined world/era, or counting/writable educational content
 - When a new page type, volume, medium, or generation tool is introduced
 
+## Quando NÃO usar
+
+- Gerando personagem de cânone só com texto quando existe model sheet — e, em conflito, vale a referência aprovada, não o brief ou a memória (o brief é que se corrige).
+- Com texto, números ou marca d'água essenciais dentro da arte gerada — contagens e textos vivem em overlays editáveis.
+- Com cena lotada em página infantil — um sujeito, uma ação; o ponto de ensino se perde na multidão.
+- Empilhando âncoras — âncoras demais se misturam e não combinam com nenhuma; usar o menor conjunto que fixa as features em risco.
+
 ## Entradas
 - Approved character model sheets (canon source, outranks written briefs/bibles)
 - World anchor: approved page, cover, or plate fixing era, place, and rendering style
 - Scene description: narrative job, characters present, action in one sentence
 - Series style spec: palette values, line quality, texture, lighting
 - Blank surfaces required for counts, overlays, and writable elements
+
+## Saídas
+- Candidate image(s) checked feature-by-feature against canon, delivered for Felipe's pick
+- Direction brief with written canon list and forbidden list
+- Updated reference/anchor library with the newly approved image
+- Rejection log with causes tagged
 
 ## Procedimento
 1. Extract the de facto canon: read the approved sheets and list each character's fixed features — skin tone, hair form and color, emblem and its exact placement (including where it is forbidden), outfit colors, proportions. Write the list into the brief itself; "as usual" is a failure.
@@ -30,25 +43,19 @@ Direct illustration generation so characters, worlds, and style stay consistent 
 7. Archive approvals as canon: the approved image joins the reference set and governs the next page.
 8. Log rejections by cause (wrong emblem, ratio drift, baked text, etc.). Review the log when a new page type or volume starts and promote the most frequent cause into the standard brief.
 
-## Saídas
-- Candidate image(s) checked feature-by-feature against canon, delivered for Felipe's pick
-- Direction brief with written canon list and forbidden list
-- Updated reference/anchor library with the newly approved image
-- Rejection log with causes tagged
-
 ## Ferramentas/permissões
 - Image generation tools/models in use (with reference-image, seed, and variation controls per vendor documentation)
 - Approved model sheets and Visual Bible as primary sources
 - No specific tool is mandated by the manual beyond anchor-capable generation
 
-## Limites
+## Limites e riscos
 - Approved reference wins over any written brief or memory when they disagree — the brief must be corrected, not the sheet
 - Art must be generated text-free for essential words/numbers; exact counts live only in editable overlays
 - One subject, one action per children's page; crowded scenes hide the teaching point
 - Background/crowd figures must be generic, emblem-free, and quieter than the cast
 - Too many anchors can blend into a match for none of them — use the smallest set that fixes the features at risk
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Canon features were extracted from the approved sheet, not from memory or the written brief
 - The brief carries the written canon list and an explicit forbidden list
 - Anchor reference images were supplied with the generation
@@ -60,3 +67,7 @@ Direct illustration generation so characters, worlds, and style stay consistent 
 - One clear subject and action per image
 - Rejections logged by cause; recurring causes promoted into the standard brief
 - The file is delivered as a candidate for Felipe's pick, not as a finished official
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
