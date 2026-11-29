@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-053
 - **Fonte:** Skills Library (Hermes) — manual local `Email Marketing`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a construir e operar e-mail marketing como ativo próprio: fundação de envio autenticada (SPF, DKIM, DMARC), lista construída só por permissão a partir de canais próprios, oferta de captura, sequência de boas-vindas, cadência sustentável, fluxo rascunho → teste → aprovação → envio, higiene de lista, aquecimento de remetente novo, testes de renderização e arquivo de campanhas com seus relatórios.
 
 ## Quando usar (gatilho)
@@ -14,11 +14,23 @@ Capacita a construir e operar e-mail marketing como ativo próprio: fundação d
 - Um domínio/lista novo ou dormente será usado antes de um lançamento.
 - É preciso reportar resultado de campanha ou fazer higiene/sunset da lista.
 
+## Quando NÃO usar
+- Com listas compradas, alugadas ou raspadas — são proibidas (ver Limites e riscos).
+- Para enviar sem autorização e base legal, ou sem honrar opt-out.
+- Misturando e-mail transacional e de marketing no mesmo fluxo.
+- Usando open rate como métrica decisória: degradada pelo Apple Mail Privacy Protection, é apenas direcional.
+
 ## Entradas
 - Provedor de e-mail e domínio de envio a autenticar.
 - Oferta de captura clara (ex.: páginas de amostra imprimíveis) em canais próprios, com opt-in explícito.
 - Reply-to monitorado.
 - Segmentos honestos por relacionamento (free list, compradores, assinantes, lapsed).
+
+## Saídas
+- Fundação de envio autenticada e verificada.
+- Formulário de captura entregando o ativo prometido automaticamente e sequência de boas-vindas escrita.
+- Campanhas enviadas somente após teste e aprovação da cópia exata, arquivadas com relatório de uma linha.
+- Lista higienizada, com bounces/unsubscribes processados e taxa de reclamação monitorada.
 
 ## Procedimento
 1. **Set up the sending foundation.** Choose the provider, authenticate the sending domain (SPF, DKIM, DMARC records published and verified in the provider's checker), and set a monitored reply-to address.
@@ -32,23 +44,17 @@ Capacita a construir e operar e-mail marketing como ativo próprio: fundação d
 9. **Design for the rendering you cannot control.** Test in the major clients (Gmail, Apple Mail, Outlook) in light and dark mode; keep the message's core value in real text, not inside an image.
 10. **Keep a campaign archive with its approvals.** Every sent campaign is stored with final copy, segment, send time, approver, and its report line.
 
-## Saídas
-- Fundação de envio autenticada e verificada.
-- Formulário de captura entregando o ativo prometido automaticamente e sequência de boas-vindas escrita.
-- Campanhas enviadas somente após teste e aprovação da cópia exata, arquivadas com relatório de uma linha.
-- Lista higienizada, com bounces/unsubscribes processados e taxa de reclamação monitorada.
-
 ## Ferramentas/permissões
 Ferramentas/referências citadas no item: provedor de e-mail escolhido, checker de autenticação do provedor, Google Gmail Sender Guidelines, Yahoo Sender Best Practices e CAN-SPAM (FTC). Enviar é ato externo e efetivamente irreversível: campanhas só saem com aprovação de Felipe da cópia exata e da lista; rascunhos e test sends estão dentro do escopo permanente.
 
-## Limites
+## Limites e riscos
 - Listas compradas, alugadas ou raspadas são proibidas — envenenam a entregabilidade e, numa marca infantil, a confiança.
 - E-mail transacional e de marketing são espécies diferentes: entregas do clube/confirmações nunca são atrasadas ou suprimidas por problemas de marketing; fluxos (e subdomínios, quando suportado) separados.
 - Open rates, degradadas pelo Apple Mail Privacy Protection, são apenas direcionais; cliques, conversões, receita, unsubscribes e complaints é que orientam.
 - Assunto é promessa que o e-mail precisa cumprir; assunto é escrito por último, a partir da melhor coisa verdadeira do e-mail.
 - Timing da sequência, cadência e segmentos são pontos de partida raciocinados para uma lista que ainda não existe — hipótese, não benchmark verificado.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Sending domain authenticated: SPF, DKIM, DMARC published and verified
 - List built only from owned channels with explicit opt-in; no purchased data
 - Capture offer live and delivering the promised asset automatically
@@ -65,6 +71,10 @@ Ferramentas/referências citadas no item: provedor de e-mail escolhido, checker 
 - Sent campaigns archived with final copy, segment, approval, and report line
 
 ---
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Timing de sequência, cadência e segmentos são, pelo próprio item, pontos de partida raciocinados (hipótese), não benchmark verificado.
 
 ## Anexo fundido — `email-sequence` (fusão 2026-11-20, auditoria de skills)
 
