@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-041
 - **Fonte:** Skills Library (Hermes) — manual local "ISBN, Copyright & AI Disclosure"
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Set up the administrative identity of an independent book edition — its own ISBN under Felipe's imprint, a correct copyright page, an authorship evidence trail, and per-title, per-platform AI disclosure — so editions stay sellable, ownable, and safe across his own POD link, Etsy, Amazon, and YouTube.
 
 ## Quando usar (gatilho)
@@ -15,12 +15,26 @@ Set up the administrative identity of an independent book edition — its own IS
 - Contributor work (editor, designer, narrator, co-author) is about to start
 - Merchandising a series brand is planned (trademark question)
 
+## Quando NÃO usar
+
+- Usando ISBN grátis da plataforma sem registrar a consequência — quem fornece o ISBN é o publisher of record, o que pesa na venda multicanal.
+- Reusando ISBN entre formatos ou queimando ISBN em rascunho — um ISBN por edição real (formato, trim e encadernação finais); correção de typo não cria edição nova, mudança material cria e toma ISBN novo.
+- Respondendo a divulgação de IA uma vez pro catálogo inteiro — é por título e por plataforma (KDP ≠ YouTube), com resposta e data logadas.
+- Tratando ISBN ou copyright como proteção do nome da série — título/nome de série é território de trademark (busca no USPTO + leitura de counsel antes de merchandising).
+
 ## Entradas
 - One imprint (publisher) name for the whole catalog
 - An edition map: every sellable edition planned, with format, trim, and binding final
 - Frozen bibliographic data: title, subtitle, imprint, publication date
 - Dated drafts, editable layout files, and approval history (the authorship trail)
 - List of assets not wholly his: fonts, stock/generated imagery, contributed text, quoted material
+
+## Saídas
+- A catalog sheet recording every ISBN with format, agency, date, and channels
+- A copyright page in every edition file (©, holder, ISBN, imprint, credits)
+- A disclosure log with one row per title per platform
+- A rights audit with licenses/permissions filed for every third-party asset
+- Contributor agreements signed before work starts, covering ownership, license scope, and credit
 
 ## Procedimento
 1. Set the imprint strategy first: choose one publisher name for the whole catalog; every ISBN and copyright decision hangs off it.
@@ -34,26 +48,19 @@ Set up the administrative identity of an independent book edition — its own IS
 9. Run a pre-release rights audit on every asset in the book: for fonts, stock or generated imagery, contributed text, and quoted material, record the license or permission and where the proof is filed.
 10. Close the loop after release: within the first week, verify live listings show the right imprint, ISBN, and edition on every channel; file the disclosure log entry; archive the final files plus the rights audit with the catalog sheet.
 
-## Saídas
-- A catalog sheet recording every ISBN with format, agency, date, and channels
-- A copyright page in every edition file (©, holder, ISBN, imprint, credits)
-- A disclosure log with one row per title per platform
-- A rights audit with licenses/permissions filed for every third-party asset
-- Contributor agreements signed before work starts, covering ownership, license scope, and credit
-
 ## Ferramentas/permissões
 - ISBN agencies: Bowker (US) and Agência Brasileira do ISBN / Câmara Brasileira do Livro (BR)
 - US Copyright Office registration; USPTO search for the brand question
 - Platform disclosure flows: KDP content guidelines (AI-generated vs. AI-assisted) and YouTube altered/synthetic content policy
 
-## Limites
+## Limites e riscos
 - An ISBN identifies an edition, not a work, and is not copyright; neither ISBN nor copyright protects a title or series name (trademark territory)
 - Whoever supplies the ISBN is the publisher of record — a free platform ISBN lists that platform's imprint, which matters for multi-channel sales
 - Purely AI-generated material is not copyrightable per US Copyright Office guidance; the human-authored layer (written text, selection and arrangement, editing, typeset layout) is — production records are the evidence
 - Correcting typos in a reprint does not create a new edition; materially changing content, page count, or format does, and takes a new ISBN
 - Disclosure is per title and per platform, never once for the whole catalog
 
-## Critério de pronto/teste
+## Critérios de aceite
 - One imprint name chosen and used on every edition
 - Edition map written before any ISBN is assigned (one ISBN per format/edition)
 - ISBNs obtained from the correct agency (Bowker US / Agência Brasileira do ISBN–CBL for BR)
@@ -69,3 +76,7 @@ Set up the administrative identity of an independent book edition — its own IS
 - Rights audit completed for fonts, imagery, and contributed material, with licenses filed
 - Contributor agreements signed before work starts, covering ownership and credit
 - Live listings verified against the catalog sheet within the first week after release
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
