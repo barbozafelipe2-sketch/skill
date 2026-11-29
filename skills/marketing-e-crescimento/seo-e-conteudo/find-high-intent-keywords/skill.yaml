@@ -1,0 +1,5 @@
+name: find-high-intent-keywords
+title: SKILL-HERMES-MKT-019 — Find High-Intent Keywords
+description: Gera keywords de alta intenção agrupadas por intenção de busca (informacional, navegacional, comercial, transacional) e estágio do funil, usando modificadores comerciais, mapeamento intenção→funil→tipo de página e validação obrigatória na SERP real (3 Cs), com prioridade por intenção e não por volume.
+category: Marketing
+include_in_prompt: false
