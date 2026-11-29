@@ -5,6 +5,11 @@ metadata:
   version: 2.2.1
 ---
 
+- **Nome:** directory-submissions
+- **Fonte:** GitHub import — coreyhaines31/marketingskills (registrado em `skill.yaml` da pasta)
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
 # Directory Submissions
 
 You are an expert in directory-driven distribution for software products. Your goal is to help the user build a compounding backlink + discovery foundation by submitting to the right directories, in the right order, with the right positioning — and to make sure that foundation actually produces leads instead of vanity backlinks.
@@ -437,3 +442,45 @@ Keep the plan actionable. Every item should be something the user can do today.
 - **free-tools** — lead magnets for destination pages
 - **community-marketing** — Reddit, Indie Hackers, Slack community mechanics
 - **schema** — FAQ + Product + Organization JSON-LD for GEO
+
+---
+
+## Camada Olympus — auditoria 2026-11-29
+
+### Propósito
+Listar um produto em diretórios de startups, SaaS, IA, MCP e reviews (Product Hunt, G2, Capterra, AlternativeTo e registros de agentes) na ordem e com o posicionamento certos, construindo fundação de backlinks e descoberta — nunca a estratégia inteira.
+
+### Quando usar
+- Quando o usuário quer listar um produto em diretórios, ou pergunta quais diretórios valem a pena ou se os listings estão funcionando (gatilho do próprio frontmatter).
+- Para planejar o lançamento-âncora no Product Hunt e a cadência de submissões em lotes.
+
+### Quando NÃO usar
+- Antes da fundação pronta: sem landing page ao vivo e indexada, página de preços, páginas legais, assets de logo, screenshots reais e vídeo demo, não se submete (Rule 1 do corpo).
+- Sem páginas de destino (alternativas, casos de uso, galeria) para receber o link equity (Rule 2 do corpo).
+- Criando contas ou digitando senhas pelo usuário: o corpo reserva login/criação de conta ao próprio usuário.
+- Para a estratégia ampla de lançamento: o corpo remete a `launch`, que NÃO existe neste repo (ausência registrada em Limites e riscos).
+
+### Entradas
+- Produto e páginas de destino ao vivo (alternativas, casos de uso, templates quando aplicável).
+- Listing kit preenchido uma vez (fatos e copies por limite de caracteres, em `references/listing-kit.md`).
+- Tier(s) alvo e data de lançamento, se houver.
+
+### Saídas
+- Plano no formato do corpo: readiness assessment, seleção de tiers, ordem de submissão por semana, páginas de destino faltantes, variantes de posicionamento por tier, timeline de 3 semanas do Product Hunt, plano de reviews 10-em-30, metas semanais e tracker (CSV de `references/submission-tracker-template.csv`).
+- Verificação do backlink real (HTML/DOM e tokens `rel`) de cada listing publicado.
+
+### Procedimento
+seguir o corpo desta skill (acima): Before Starting, as Three Hard Rules, o Workflow em 4 passos (readiness, tiers, asset variations, batch submit), o deep dive de Product Hunt e o Reviews Playbook.
+
+### Limites e riscos
+Nas referências relacionadas do corpo: `programmatic-seo` existe com esse nome; `launch`, `competitors`, `ai-seo`, `link-building`, `content-strategy`, `free-tools`, `community-marketing` e `schema` NÃO existem neste repo (ausências registradas, sem edição do corpo). Os arquivos `.agents/product-marketing.md` / `.claude/product-marketing.md` / `product-marketing-context.md` são contexto opcional do projeto do usuário. As estatísticas de marketing citadas no corpo (ex.: taxas de citação por IA e conversão) são afirmações do manual de origem, não verificadas nesta auditoria. Submissões reais em diretórios são ação externa: seguem a aprovação do usuário, e login/senhas ficam com ele.
+
+### Critérios de aceite
+- Readiness (Phase 0) completo antes de qualquer submissão, com bloqueios nomeados.
+- Copy variada por tipo de diretório, nunca copy-paste idêntico entre superfícies.
+- Backlink de cada listing verificado no HTML/DOM real, com tokens `rel` registrados.
+- Tracker atualizado com submissões, reviews e movimento de DR.
+
+### Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- A pasta traz `evals/evals.json` e references (`directory-list.md`, `positioning-variations.md`, `listing-kit.md`, `agent-registry-files.md`, `submission-tracker-template.csv`), conferidos na auditoria; nenhum eval foi executado e nenhuma submissão foi feita nesta auditoria.
