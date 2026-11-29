@@ -7,7 +7,27 @@ metadata:
 
 # Test Value
 
+- **Nome:** test-value
+- **Fonte:** Importada do GitHub — tt-a1i/archify (conforme `skill.yaml` da pasta); sem ID SKILL-CC/HERMES no original
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Propósito
+Julgar se um teste vale o seu custo: proteger resultados que merecem ser preservados a um custo proporcional ao risco, auditando testes lentos, instáveis, redundantes ou frágeis e decidindo testes durante a implementação ou antes de um commit/PR.
+
+
 Protect outcomes worth preserving at a cost proportionate to their risk. Test counts, coverage percentages and green runs are evidence, not substitutes for product judgment. When an AI writes both implementation and tests, check whether they share the same mistaken assumption.
+
+## Entradas
+- Escopo autorizado pelo usuário: auditoria de testes existentes (somente leitura), otimização (mudanças delimitadas), implementação/revisão pré-commit, ou diagnóstico de uma falha.
+- Os testes existentes e o seu custo (tempo de feedback, falsos alarmes, manutenção) e o comportamento sendo alterado com seus testes afetados.
+- A base independente de correção: requisitos do usuário, contratos públicos, compromissos de compatibilidade ou uma falha real.
+- Os comandos de teste reais do projeto, as regras de seleção do CI e as mudanças atuais.
+
+## Saídas
+- Decisão por teste ou fronteira de falha: adicionar, adaptar, reusar, consolidar, remover ou manter — com a proteção sobrevivente identificada quando algo é removido.
+- Relatório breve: comportamento protegido, mudanças de teste e justificativa, evidência executada ou reutilizada, skips e trade-offs de cobertura intencionais.
+- Em auditorias: candidatos contabilizados como alterados, mantidos ou aguardando evidência.
 
 ## Choose the scope
 
@@ -90,3 +110,19 @@ Whenever you update the skill, tell the user in the final response: link the cha
 Briefly report the protected behavior, test changes and rationale, executed or reused evidence, skips and intentional coverage tradeoffs. Report timing changes only with comparable measurements. Ordinary development does not need an additional governance report, scoring system or CI policy.
 
 For audits, account for investigated candidates as changed, retained or awaiting evidence. A round can end when its high-value candidates are addressed and remaining candidates lack evidence or cost more than they save. The objective is neither endless deletion nor growing process. Keep focused, complete-suite, visual, platform and release acceptance claims distinct.
+
+## Limites e riscos
+- Revisar antes de um commit não autoriza, por si só, commitar ou dar push; auditoria é somente leitura e otimização permite só mudanças no escopo pedido.
+- Skips em massa, retries, tolerâncias mais largas ou snapshots atualizados não podem esconder regressões; simplificar checagens contra perda/corrupção de dados, falhas de permissão/fronteira de confiança, compatibilidade prometida, acessibilidade essencial, vazamento de recursos ou recuperação quebrada exige evidência de proteção sobrevivente.
+- Evidência simulada não substitui ambiente real (browser, sistema operacional ou pacote de distribuição); ambiente indisponível é uma lacuna de validação, não um passe.
+- Sondagens destrutivas só em cópias temporárias ou fixtures controladas, preservando as mudanças existentes do usuário.
+- Status DOCUMENTED: método documentado, não testado nem certificado neste ambiente.
+
+## Critérios de aceite
+- Para cada teste adicionado ou alterado, as três perguntas da seção "Establish an independent basis for correctness" têm resposta: qual erro concreto o teste captura e qual a perda, se um refactor equivalente também falharia, e qual checagem existente já captura o mesmo erro.
+- Os testes pretendidos executaram de fato (filtros, coleta e skips conferidos): comando verde sem testes relevantes não é evidência.
+- Alegações de ganho de tempo só com medições comparáveis (mesma revisão, entradas, ambiente e estado de cache).
+
+## Evidências e testes
+- Evidência proporcional ao risco: reproduzir a falha original e ver a correção passar (correção de bug), testar alternativa válida × resultado ruim original (asserção relaxada), ou rastrear os caminhos reais de chamada (consolidação/remoção).
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
