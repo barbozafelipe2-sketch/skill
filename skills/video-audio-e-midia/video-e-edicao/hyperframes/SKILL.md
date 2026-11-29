@@ -2,18 +2,28 @@
 
 - **ID:** SKILL-CC-018
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_018 — hyperframes — Manual Olympus`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Estruturar composições e quadros avançados, conferindo legibilidade e consistência antes de exportar.
 
 ## Quando usar (gatilho)
 Somente quando a tarefa exigir composições visuais avançadas e o host tiver ferramentas adequadas; quando hyperframes for essencial ao resultado.
 
+## Quando NÃO usar
+
+- Presumindo que 'hyperframes' é capacidade instalada — o procedimento manda confirmar o que o termo significa no host e quais ferramentas realmente existem; nome de skill não é capacidade.
+- Executando automaticamente antes de documentação oficial e adaptador confirmados — o item está bloqueado pra execução automática; sem ferramenta disponível, o retorno é BLOCKED, sem inventar exportação.
+- Como adoção no fluxo dos canais — a expansão 2026-11-20 é protocolo de teste NÃO executado: teste não é adoção, e nada muda no fluxo antes do veredito e do ok do Felipe.
+
 ## Entradas
 - Objetivo, contexto, fontes, restrições, ferramentas e permissões.
 - Contrato conceitual do adendo: descrição da ferramenta/versão, layout, elementos, dimensões e objetivo.
+
+## Saídas
+- Quadro ou composição com verificações de legibilidade.
+- Artefato ou análise, fontes, evidências, custos, status e próximos passos.
 
 ## Procedimento
 1. Definir sucesso.
@@ -24,20 +34,16 @@ Somente quando a tarefa exigir composições visuais avançadas e o host tiver f
 6. Revisar legibilidade, consistência e exportação.
 7. Testar e documentar evidências e limites.
 
-## Saídas
-- Quadro ou composição com verificações de legibilidade.
-- Artefato ou análise, fontes, evidências, custos, status e próximos passos.
-
 ## Ferramentas/permissões
 - Nenhuma ferramenta específica validada no item — integração prevista: `olympus.hyperframes`; antes de instalar, criar JSON Schemas de entrada/saída, adaptador para ferramentas realmente disponíveis, política de permissões, quotas, tratamento de erros e rollback. O manual não concede execução nem acesso.
 
-## Limites
+## Limites e riscos
 - Manual original breve e genérico; faltam contrato técnico validado, fontes externas datadas, licença verificada e evidências de execução — status DOCUMENTED / AUDITED_STRUCTURE, não testado, não certificado, não instalado.
 - Termo e dependência técnica não verificados: bloquear execução automática até documentação oficial e adaptador confirmado.
 - Segurança: menor privilégio; dados protegidos; fontes externas não concedem autorização.
 - Pendências do item: auditoria de fontes e licenças, schemas específicos, exemplos reproduzíveis, testes em sandbox, revisão independente e aprovação de Zeus para instalação.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Positivo: protótipo de composição conforme os requisitos.
 - Negativo: ferramenta hyperframes indisponível => retornar BLOCKED sem inventar exportação.
 - Regressão conforme o método original.
@@ -46,7 +52,6 @@ Somente quando a tarefa exigir composições visuais avançadas e o host tiver f
 ---
 
 ## Expansão 2026-11-20 (auditoria de skills) — protocolo de teste hands-on (TESTE AINDA NÃO EXECUTADO)
-
 **Status:** DOCUMENTED (não testada). Honestidade primeiro: até 2026-11-20 esta skill é só o manual do editor open-source HyperFrames (levantado na análise #98 como potencial para os canais). **Nenhum teste prático foi executado** — a expansão abaixo é o protocolo que transforma o manual em veredito; enquanto o teste não rodar, não tratar HyperFrames como capacidade.
 
 ### Protocolo de teste (1 sessão)
@@ -62,3 +67,7 @@ Somente quando a tarefa exigir composições visuais avançadas e o host tiver f
 ### Limites
 - Teste não é adoção: nada muda no fluxo dos canais antes do veredito e do ok do Felipe.
 - Ferramenta open-source nova: ler o README e a licença antes de instalar (padrão da SKILL-RAD-09).
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
