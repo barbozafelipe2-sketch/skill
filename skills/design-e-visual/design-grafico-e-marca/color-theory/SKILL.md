@@ -2,19 +2,31 @@
 
 - **ID:** SKILL-SL-068
 - **Fonte:** Skills Library (Hermes) — manual local `Color Theory`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Apply color deliberately in Felipe's products — as identification (each Olympus Adventures character's fixed color), hierarchy, and mood — by building palettes as structures of roles with recorded hex codes, checking value contrast before hue, budgeting saturation, proofing for the real destination (print CMYK, phone in daylight, worst-case home print), and filing approved palettes in the brand kit so they survive across producers.
 
 ## Quando usar (gatilho)
 When building or extending a palette, coloring an illustration, cover, thumbnail, or post, checking an asset's color before it ships, or deciding whether a new color may enter a brand's palette.
 
+## Quando NÃO usar
+
+- Corrigindo com matiz um problema de estrutura de valor — se a composição falha em grayscale, nenhum matiz salva; corrigir o valor antes de adicionar cores.
+- Julgando paleta em swatches isolados — contraste simultâneo torna o swatch uma ficção; checks sempre dentro de uma composição real.
+- Aceitando cor próxima não registrada como "variação" — é defeito, não variação.
+- Tratando leitura cultural de cor como lei, ou o comportamento CMYK dos membros mais saturados como confirmado — é hipótese até a prova física em escala de produção.
+
 ## Entradas
 - The job color must do in the asset (identify, guide, set mood, sell)
 - The brand kit's recorded palette (codes and roles), where one exists
 - The destination conditions: screen (phone in daylight) or print (paper proof; draft home print for the digital edition)
+
+## Saídas
+- A palette record per brand/asset: ground · ink/line · primaries (element: hex) · reserved accent (focal use only) · neutrals
+- A palette audit line per asset: ground used · primaries present (codes) · reserved accent spent? (where) · value check done · worst-reproduction check done
+- Approved palettes filed in the brand kit
 
 ## Procedimento
 1. Start from the job: name what color must do in this asset (identify, guide, set mood, sell) before choosing anything.
@@ -28,22 +40,17 @@ When building or extending a palette, coloring an illustration, cover, thumbnail
 9. Re-check the palette where it will be reproduced worst: a home printer low on ink printing the digital edition in draft mode. If identification survives that — character findable, text readable — the palette is robust; if not, strengthen value separation.
 10. Lock and reuse: approved palettes enter the kit with codes and roles. A new color must pass the admission test — what job does it do that no recorded color does, which element loses saturation or prominence to pay for it, and what are its code and role, recorded where?
 
-## Saídas
-- A palette record per brand/asset: ground · ink/line · primaries (element: hex) · reserved accent (focal use only) · neutrals
-- A palette audit line per asset: ground used · primaries present (codes) · reserved accent spent? (where) · value check done · worst-reproduction check done
-- Approved palettes filed in the brand kit
-
 ## Ferramentas/permissões
 nenhuma ferramenta específica — conhecimento procedimental (grayscale/squint checks and paper proofs are made with whatever proofing tools the production pipeline already uses)
 
-## Limites
+## Limites e riscos
 - Value contrast does the heavy lifting: if a composition fails in grayscale, no hue will save it; fix value before adding colors.
 - Palette checks are always made inside a real page composition, never on isolated swatches (simultaneous contrast makes swatches a fiction).
 - An asset using an unrecorded near-miss color is a defect, not a variation.
 - Cultural color readings are tendencies, not laws; the kit's record of what each brand's audience actually responded to settles disputes.
 - Exact CMYK behavior of the most saturated palette members (electric blue #287BEA, first-light gold #F4C247) at production scale is a hypothesis — a full press run has not yet confirmed the screen-to-print shift, so print-critical assets keep the physical-proof gate.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Color's job named before palette work starts
 - Ground chosen first; palette recorded in roles with hex codes
 - Value check done (grayscale): focus and text contrast hold; squint test passed at arm's length
@@ -53,3 +60,7 @@ nenhuma ferramenta específica — conhecimento procedimental (grayscale/squint 
 - Print-bound colors proofed on paper for CMYK shift
 - Worst-reproduction check done (draft home print / dim phone) for identification and readability
 - Approved palette filed in the brand kit; additions justified by a job
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
