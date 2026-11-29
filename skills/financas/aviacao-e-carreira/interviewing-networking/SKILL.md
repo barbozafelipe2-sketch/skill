@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-091
 - **Fonte:** Skills Library (Hermes) — manual local "Interviewing & Networking"
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Preparar e conduzir processos seletivos e networking de forma disciplinada: pesquisar antes do contato, preparar histórias verdadeiras e perguntas que testam o emprego de volta, tratar apenas termos escritos como reais, registrar cada etapa e fechar o ciclo com contatos.
 
 ## Quando usar (gatilho)
@@ -14,10 +14,20 @@ Preparar e conduzir processos seletivos e networking de forma disciplinada: pesq
 - Ao abordar contatos de networking um ou dois passos à frente na área-alvo.
 - Ao registrar e encerrar processos em andamento (aplicado / entrevistado / oferta / onboarding).
 
+## Quando NÃO usar
+- Para tratar promessa verbal como termo — salário, agenda, custos de treinamento e datas só valem na oferta escrita ou nos documentos de onboarding.
+- Para registrar impressão como resultado verificado (ex.: transformar "entrevista correu bem" em "emprego garantido").
+- Para fornecer dados pessoais ou bancários fora do sistema oficial do empregador — pedido sensível muito cedo, fora do sistema, é triagem de golpe.
+
 ## Entradas
 - Frase-alvo de uma sentença: cargo, tipo de empregador e restrições (piso salarial, agenda, deslocamento, licenças).
 - Informações públicas sobre o empregador e como ele contrata (direto ou via plataforma, ex.: Harri).
 - Cinco histórias verdadeiras do candidato em formato situação–ação–resultado.
+
+## Saídas
+- Cartão de preparação de entrevista preenchido (empregador, deveres reais, restrições, histórias, perguntas, follow-up).
+- Registro do processo por oportunidade (etapa, datas, termos verbais vs. escritos, próximo passo/prazo).
+- Agradecimento no mesmo dia e, no networking, atualização quando o conselho for usado.
 
 ## Procedimento
 1. Defina o alvo: escreva uma sentença com cargo, tipo de empregador e restrições (piso salarial, limites de agenda, deslocamento, requisitos de licença/disponibilidade).
@@ -35,21 +45,16 @@ Preparar e conduzir processos seletivos e networking de forma disciplinada: pesq
 13. Se os termos escritos divergirem da conversa: pergunte uma vez, por escrito, nomeando a diferença e a conversa específica; se o termo escrito prevalecer, decida contra o termo escrito — ele é a oferta real.
 14. Encerre cada processo deliberadamente: aceito, recusado ou silenciado, o registro ganha uma entrada de fechamento com data e motivo entendido.
 
-## Saídas
-- Cartão de preparação de entrevista preenchido (empregador, deveres reais, restrições, histórias, perguntas, follow-up).
-- Registro do processo por oportunidade (etapa, datas, termos verbais vs. escritos, próximo passo/prazo).
-- Agradecimento no mesmo dia e, no networking, atualização quando o conselho for usado.
-
 ## Ferramentas/permissões
 Plataforma de contratação do empregador (ex.: Harri) e seu sistema oficial de onboarding — dados pessoais e bancários somente dentro dele. Guidance de CareerOneStop (U.S. Department of Labor), SHRM e FTC como referências.
 
-## Limites
+## Limites e riscos
 - Promessas verbais não são termos: salário, agenda, custos de treinamento e datas só contam na oferta escrita ou nos documentos de onboarding.
 - Silêncio da plataforma é informação, não rejeição; só a palavra explícita do empregador ou um prazo declarado move um item de "aguardando" para "encerrado".
 - Nunca registrar resultado em vez de etapa verificada (ex.: não transformar "entrevista correu bem" em "emprego garantido").
 - Pedidos de documentos sensíveis muito cedo, fora do sistema oficial, devem ser tratados primeiro como triagem de golpe.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Frase-alvo de uma sentença escrita (cargo, empregador, restrições).
 - Brief de pesquisa concluído antes do primeiro contato.
 - Cinco histórias do banco preparadas e ensaiadas em voz alta.
@@ -59,3 +64,7 @@ Plataforma de contratação do empregador (ex.: Harri) e seu sistema oficial de 
 - Carta de oferta comparada linha a linha com as promessas verbais.
 - Onboarding apenas pelo sistema oficial, com cópias guardadas.
 - Contatos de networking registrados com datas e follow-ups.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
