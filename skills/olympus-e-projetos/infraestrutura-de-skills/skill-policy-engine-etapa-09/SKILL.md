@@ -2,16 +2,21 @@
 
 - **ID:** SKILL-CC-PKG-09
 - **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_POLICY_ENGINE_ETAPA_09.zip` (pacote .zip já-skill)
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita decidir, de forma fail-closed e puramente local, se uma skill descrita por manifesto do contrato v0.1 pode ser autorizada para um principal num realm/tenant, com escopos, limites de custo/timeout/retries e aprovação vinculada ao payload — sem executar nada: `policy.py` expõe `authorize(manifest, principal, request, approval=None) -> Decision(allowed, reasons)`.
 
-## Quando usar (gatilho)
+## Quando usar
 - Antes de qualquer execução de skill, como ponto de decisão de autorização (etapa 09/40 do pipeline).
 - Quando é preciso negar por manifesto inválido, identidade não verificada, escopo ausente, realm/tenant incompatível ou limites excedidos.
 - Quando um efeito externo exige aprovação positiva vinculada a sujeito, realm, tenant, skill, versão, operação e SHA-256 do payload.
+
+## Quando NÃO usar
+- Não usar como autorização de infraestrutura: `Decision(allowed=True)` é apenas uma decisão local e não concede acesso.
+- Não usar como verificação de identidade ou de assinatura de tokens: a engine não verifica assinatura de tokens, origem da sessão nem identidade do aprovador.
+- Não usar como enforcement de custo ou rate limit: sem contador de orçamento persistente, concorrência ou rate limit nesta camada.
 
 ## Entradas
 - Manifesto válido contra `skill_contract_v01/skill-manifest.schema.json` (validado por `validate_manifest.py`).
@@ -32,13 +37,17 @@ Capacita decidir, de forma fail-closed e puramente local, se uma skill descrita 
 ## Ferramentas/permissões
 - Python 3.11+, `jsonschema`; arquivos do pacote: `policy.py`, `validate_manifest.py`, `test_policy.py` e `skill_contract_v01/` (schema, exemplo e README do contrato v0.1).
 
-## Limites
+## Limites e riscos
 - Origem é um pacote de código já-skill — ETAPA 09 de um pipeline de 40 etapas — não uma skill isolada pronta para produção; a leitura evidenciou um componente de decisão local, implementado e testado localmente, não integrado nem implantado.
 - NÃO verifica assinatura de tokens, origem da sessão nem identidade do aprovador; identidade/aprovações forjadas pelo chamador não são detectáveis aqui.
 - `Decision(allowed=True)` não concede autorização de infraestrutura.
 - Sem contador de orçamento persistente, concorrência, rate limit ou enforcement real de custo; validação de payload contra `input_schema` e de resultado contra `output_schema` fica para o executor.
 - Nenhum endpoint, banco, segredo, provedor de IA ou sistema pessoal/comercial conectado.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - `test_policy.py` passa integralmente.
 - Casos adversos negam como esperado: manifesto inválido, identidade não verificada, realm/tenant divergente, escopo faltante, custo/timeout/retries acima do manifesto e efeito externo sem aprovação vinculada ao SHA-256 do payload.
+
+## Evidências e testes
+- Suíte do pacote de origem: `python -m unittest discover -s . -p 'test_policy.py' -v` — componente registrado como implementado e testado localmente na origem.
+- Nesta auditoria (2026-11-29) nenhum teste foi reexecutado; o status permanece DOCUMENTED.
