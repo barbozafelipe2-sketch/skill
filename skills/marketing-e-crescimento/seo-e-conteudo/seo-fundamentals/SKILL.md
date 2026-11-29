@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-056
 - **Fonte:** Skills Library (Hermes) — manual local `SEO Fundamentals`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a fazer busca (Google e YouTube) funcionar como segundo motor que compõe ao longo do tempo: páginas rastreáveis e indexáveis, mapa de queries a partir de dados first-party em PT/EN/ES, uma intenção primária por ativo, metadados por idioma (não por tradução), legendas e capítulos completos, links internos seguindo o funil, hreflang, revisão mensal e a regra refresh-before-create.
 
 ## Quando usar (gatilho)
@@ -14,10 +14,21 @@ Capacita a fazer busca (Google e YouTube) funcionar como segundo motor que comp�
 - Um catálogo multilíngue precisa de metadados por idioma com vocabulário de marca consistente.
 - Um ativo já ganha impressões e deve ser expandido antes de criar um novo.
 
+## Quando NÃO usar
+- Julgando SEO pela semana de lançamento: é ativo de relógio lento, julgado pela tendência da estação.
+- Com links comprados ou esquemas de links — violação documentada de política de spam.
+- Criando duplicatas ou re-uploads que dividem sinais em vez de apontar para a casa canônica.
+
 ## Entradas
 - Google Search Console verificado para o domínio de vendas.
 - Dados first-party: queries do Search Console, relatórios de fonte de tráfego/busca do YouTube Analytics e frases exatas de compradores/leitores em cada idioma.
 - Convenções de nomenclatura da série e termos fictícios com grafia única e não traduzida (ex.: Blue Matter, Aruanã, Santarém).
+
+## Saídas
+- Query map (query, idioma, intenção, ativo designado, status).
+- Metadados por idioma registrados em log, com títulos liderados pelo assunto buscável e marca em segundo.
+- Episódios com legendas completas e capítulos; páginas com links internos do funil e hreflang.
+- Revisão mensal de busca registrada, com refreshes e novos ativos comissionados a partir de evidência.
 
 ## Procedimento
 1. Set up Google Search Console for the sales domain and confirm the product and book pages are indexed; fix crawl or coverage errors before publishing anything new.
@@ -33,23 +44,17 @@ Capacita a fazer busca (Google e YouTube) funcionar como segundo motor que comp�
 11. Give cold arrivals an orientation layer. On product pages: the first screen states the product, the age or reader it serves, and the series it belongs to, with the next step obvious. On episodes: the description's first lines place the episode in the saga. Audit by landing on your own assets from a search mindset — no prior context allowed.
 12. Refresh proven assets before creating new ones. When Search Console shows a page earning impressions for a query it only half-answers, expanding that page usually outperforms a new page chasing the same query. Log refreshes with dates; one change per asset per cycle.
 
-## Saídas
-- Query map (query, idioma, intenção, ativo designado, status).
-- Metadados por idioma registrados em log, com títulos liderados pelo assunto buscável e marca em segundo.
-- Episódios com legendas completas e capítulos; páginas com links internos do funil e hreflang.
-- Revisão mensal de busca registrada, com refreshes e novos ativos comissionados a partir de evidência.
-
 ## Ferramentas/permissões
 Ferramentas citadas no item: Google Search Console e YouTube Analytics (relatórios de busca), mecanismo hreflang documentado, e documentação oficial Google Search Central e YouTube Help/Creator. Nenhum fator de ranking além do que o Google documenta é afirmado no item.
 
-## Limites
+## Limites e riscos
 - SEO é ativo que compõe com relógio lento: julgar pela tendência de uma estação, não pela semana de lançamento.
 - Um ativo, um trabalho, uma casa canônica: duplicatas e re-uploads dividem sinais; espelhos apontam para o canônico.
 - Links comprados ou esquemas de links são violação documentada de política de spam — menções são conquistadas, nunca compradas.
 - Quem chega por busca chega no meio do funil, sem o contexto da audiência social: todo ativo indexável precisa orientar um estranho em segundos.
 - Hipóteses: YouTube search virar fonte material de descoberta do formato arquivo na primeira estação, e Google search carregar vendas do workbook em volume significativo — a provar/descartar com evidência das próprias propriedades.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Search Console verified and all sales pages confirmed indexed
 - Query map built from first-party search data in PT, EN, and ES
 - One primary search intent assigned per page, episode, and Short
@@ -64,3 +69,7 @@ Ferramentas citadas no item: Google Search Console e YouTube Analytics (relatór
 - Cold-arrival test passed: every indexable asset orients a stranger in seconds
 - Refresh-before-create rule applied: proven pages expanded before new ones are chased
 - Metadata changes logged with dates; one change per asset per review cycle
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- As hipóteses registradas em Limites e riscos (YouTube search como fonte material de descoberta; Google search carregando vendas do workbook) seguem a provar/descartar com evidência das próprias propriedades.
