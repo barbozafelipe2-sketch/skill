@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-039
 - **Fonte:** Skills Library (Hermes) — manual local `Children's Workbook Design`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Design a children's workbook page (Olympus Adventures, for a five-year-old reader) that survives print: one page, one activity, one instruction; exact verified counts; an unambiguous answer key written at QC time; canon-consistent art; files built at print specification from the first draft; and a whole-book difficulty ramp gated by a printed proof worked through like a customer.
 
 ## Quando usar (gatilho)
@@ -13,10 +13,20 @@ Design a children's workbook page (Olympus Adventures, for a five-year-old reade
 - Sequencing a finished book, running accessibility/legibility checks, or closing proof corrections.
 - Exporting promotion derivatives without spoiling the product or deriving print from web files.
 
+## Quando NÃO usar
+
+- Subindo arquivos de trabalho pra pasta compartilhada de produção (Workbook) sem autorização do Felipe — produtores paralelos geram duplicatas, e duplicata vira erro de impressão (regra permanente dele).
+- Derivando arquivo de impressão do arquivo web — mestres separados: o print nasce em spec de impressão (trim + bleed, ~300 DPI), nunca do derivado web.
+- Explicando página difícil em nota pro adulto — nível de leitura é restrição dura: o que o adulto precisa explicar se reescreve, não se anota.
+- Mostrando na promoção o payoff imprimível ou o clímax do livro — a demo não é o produto; o trailer para antes da página climática.
+
 ## Entradas
 - Canon brief per page: story beat, single activity, learning goal, and place in the book's sequence; character/canon reference sheets.
 - Final print specification: trim + bleed, safe margins, ~300 DPI at final size.
 - Side ledger for counted/answerable elements, and the answer key (written when the page passes QC).
+
+## Saídas
+- A QC-passed page with logged official count/key, print master and separate web derivative; a sequenced, ramp-reviewed book; and a proof-correction log with re-verified answer keys.
 
 ## Procedimento
 1. Start from the canon brief: the page's story beat, its single activity, its learning goal (literacy, counting, observation) and its place in the book's sequence.
@@ -31,18 +41,15 @@ Design a children's workbook page (Olympus Adventures, for a five-year-old reade
 10. Run an accessibility and legibility pass: instruction type large enough at arm's length, contrast strong enough for a page printed slightly light, and no instruction carried by color alone. Photocopy the page in black and white — if the activity still works, the page passes.
 11. Close the proof-correction loop formally: log every proof finding against its page, fix it in the print master only, and re-check the corrected page. A correction that changes a count, sequence or answer invalidates the old answer-key entry, which is rewritten and re-verified before the book returns to Done.
 
-## Saídas
-- A QC-passed page with logged official count/key, print master and separate web derivative; a sequenced, ramp-reviewed book; and a proof-correction log with re-verified answer keys.
-
 ## Ferramentas/permissões
 nenhuma ferramenta específica — conhecimento procedimental
 
-## Limites
+## Limites e riscos
 - Reading level is a hard constraint: anything an adult must explain is rewritten, not footnoted; white space is a material — if a page needs a second activity, it usually needs a second page.
 - Never upload working files into the shared production folder without authorization — parallel producers create duplicates, and duplicates become print errors (per Felipe's standing rule for the Workbook folder).
 - The demo is not the product: promotion never carries the printable payoff or spoils the book's climactic page.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - One activity and one instruction per page; instruction passes a single read-aloud test.
 - Counted objects verified by two independent counts and logged; answer-key entry written and cross-checked at QC time.
 - Character/canon appearance matches reference sheets; file at final trim + bleed, 300 DPI at size.
@@ -100,3 +107,6 @@ nenhuma ferramenta específica — conhecimento procedimental (referência: cana
 - Nenhum dos 10 erros é citado item a item como se tivesse sido extraído — enquanto o backfill não for feito, a referência é ao checklist como um todo.
 - Quando o backfill for concluído na biblioteca, esta skill deve ser atualizada com a enumeração real dos erros.
 
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
