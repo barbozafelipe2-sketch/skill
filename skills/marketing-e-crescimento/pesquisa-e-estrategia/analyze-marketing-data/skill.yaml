@@ -1,0 +1,5 @@
+name: analyze-marketing-data
+title: SKILL-HERMES-MKT-028 — Analyze Marketing Data
+description: Analisa métricas de marketing separando o que os dados mostram, o que não provam e o que verificar a seguir, com auditoria prévia de qualidade do dado, segmentação obrigatória, checagem de correlação≠causalidade, paradoxo de Simpson e limites de atribuição, e o teste das três camadas de "so what?" de Avinash Kaushik.
+category: Marketing
+include_in_prompt: false
