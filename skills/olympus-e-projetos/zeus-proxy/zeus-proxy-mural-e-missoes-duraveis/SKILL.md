@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-180
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_180 — Zeus Proxy — Mural e missões duráveis (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Publicar entregas no Mural do Zeus Proxy (C06) somente com prova verificável — artefato persistido e relido com checksum, autoria de produtor confiável vinda de recibo backend (C05/C04) e idempotência — e gerir estados, notificação in-app e aceite do usuário sem jamais transformar aceite ou Mural em autorização para efeitos externos.
 
 ## Quando usar (gatilho)
@@ -13,6 +13,10 @@ Publicar entregas no Mural do Zeus Proxy (C06) somente com prova verificável �
 - Ao listar, inspecionar, aceitar, comparar, combinar, revisar ou baixar um artefato do Mural.
 - Ao despachar a notificação in-app de entrega pronta.
 - Ao diagnosticar bloqueios `C06_*` (blob inválido, readback mismatch, producer sem recibo, conflito de idempotência/versão).
+
+## Quando NÃO usar
+- Para usar o aceite do usuário como autorização de efeito externo (publicar, enviar, gastar, commitar, deploy): aceite é estado do usuário, e ações externas são bloqueadas com `C06_EXTERNAL_ACTION_REQUIRES_ZEUS`.
+- Para presumir endpoints, entrega ou notificação ativos em produção: o C06 é contrato staged, sem endpoints; a notificação é apenas in-app — não é push, email, WhatsApp ou SMS, nem prova de leitura.
 
 ## Entradas
 - Principal verificado: `authenticated=true`, `identitySource='verified_session'` e ownerId válido; projectId UUID do projeto.
@@ -41,14 +45,17 @@ Publicar entregas no Mural do Zeus Proxy (C06) somente com prova verificável �
 - Código inspecionado: `netlify/functions/_shared/jarvis-c06-policy.mjs`, `jarvis-c06-mural.mjs` e `docs/C01_C10_SAFE_STAGE_3OF5.md`; storage de artefatos/Blobs e endpoint de download autenticado.
 - Integrações futuras (não provadas pelo C06 staged): C04 delegação, C05 missões, C01 aprovações, C07 notificações, Trace Lab, projetos e histórico.
 
-## Limites
+## Limites e riscos
 - Contrato staged sem endpoints ativos; não presumir operação real nem que as integrações estejam conectadas.
 - Aceite do usuário é estado do usuário: não substitui READY nem publicação externa.
 - As 10 interfaces `mural.*` são propostas, não endpoints ativos.
 - Antes de ir a live: R0 identidade real, testes, migrações em staging, recibos C05 e storage, UI e smoke. Nunca permitir side effect externo via Mural sem aprovação separada de Zeus.
 - Erros `C06_*` e `STORAGE_UNVERIFIED` devem bloquear o avanço e preservar evidências.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Testes especificados U01–U35 (não executados no manual), incluindo: principal não verificado e owner divergente rejeitados; artifactId/requestId/attemptId inválidos rejeitados; blob_key fora do owner, blob vazio ou >128MiB rejeitados; size divergente rejeitado e hash calculado dos bytes; producer sem serverVerified/backend receipt/outputHash/provider/model rejeitado; transação bloqueia a row; replay igual não duplica delivery e replay com hash distinto conflita; notificação enfileirada após persistência, bloqueada sem blob e apenas IN_APP; READY exige persistedAt; aceite exige READY e versão atual e não publica; publish/send/spend/commit/deploy bloqueados; combine sem A/B reais rejeitado; lista owner-scoped com limit >100 rejeitado; download exige auth; artefato removido vira UNAVAILABLE; Mural não inventa executor; E2E de staging C05→artifact→C06 com falha de blob, retry e aceite.
 - Teste de aceite da auditoria: missão cancelada não publica; entrega sem bytes verificáveis permanece pendente — nunca marcar concluído sem readback do artefato.
 - Roadmap: Gate 0 autenticação verificada → Gate 1 contrato e SQL staging → Gate 2 recibos C05 → Gate 3 deliveries e eventos in-app → Gate 4 readback/downloads → Gate 5 UI com status estritos → Gate 6 comparar/combinar/revisar com autorização → Gate 7 smoke protegido, rollback e auditoria de privacidade.
+
+## Evidências e testes
+- Status DOCUMENTED: os testes U01–U35 estão especificados no manual e não foram executados; nenhum teste foi reexecutado nesta auditoria (2026-11-29).
