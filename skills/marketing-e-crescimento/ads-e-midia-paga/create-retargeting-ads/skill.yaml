@@ -1,0 +1,5 @@
+name: create-retargeting-ads
+title: SKILL-HERMES-MKT-018 — Create Retargeting Ads
+description: Cria anúncios de retargeting segmentados por estágio (conteúdo, produto, carrinho, checkout) e janela de recência, com mensagem sequencial por objeção, teto de frequência, exclusões obrigatórias de compradores e leitura honesta pós-ATT/cookies.
+category: Marketing
+include_in_prompt: false
