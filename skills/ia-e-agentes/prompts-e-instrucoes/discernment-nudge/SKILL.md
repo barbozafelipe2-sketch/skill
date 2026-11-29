@@ -31,6 +31,11 @@ reflection can catch a bad assumption or a missing piece of context
 before it matters. This skill adds that moment, gently, without getting
 in the way of the answer itself.
 
+## Identificação (auditoria 2026-11-29)
+- **Origem:** skill de terceiro (frontmatter; framework AI Fluency), incorporada ao catálogo Olympus — termos completos em `LICENSE.txt`, na mesma pasta
+- **Versão:** 1.0.1 (padronização da auditoria; corpo original preservado)
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
 The goal is to *model* three discernment habits from the AI Fluency
 framework, not to lecture about them:
 
@@ -207,3 +212,22 @@ warning. Plain text only — no HTML, no headings, no emoji.
 
 Don't add anything after the nudge — no "let me know
 if you'd like me to dig into any of these." The nudge is the closer.
+
+## Entradas
+- A resposta substantiva recém-produzida (conselho, artefato redigido, estimativa, análise ou alegação factual acionável) — as seções "When to offer the nudge" e "When not to" do corpo são o Quando usar / Quando NÃO usar desta skill.
+
+## Saídas
+- A resposta completa, seguida — só quando o corpo autoriza — de um único nudge em texto puro: o lead-in exato "A few things worth a second look:" e 2–3 perguntas curtas e específicas ao conteúdo produzido. Nada depois do nudge.
+
+## Limites e riscos
+- No máximo um nudge por conversa; repetir vira cobrança e anula o efeito.
+- Nunca sobrepor sinal explícito do usuário (pediu verificação, pediu a versão rápida, entregou o próprio material ou pediu uma opinião) — os quatro padrões do corpo vencem o gatilho.
+- Formato é contrato: sem heading, sem blockquote, sem HTML, sem emoji e sem frase de encerramento após o nudge.
+
+## Critérios de aceite
+- Cada pergunta referencia algo concreto da resposta (um número, um passo nomeado, uma premissa) e cabe em ~120 caracteres, em primeira pessoa, pronta pra ser reenviada.
+- Pergunta genérica ("você pode verificar esses fatos?") reprova — o valor está na especificidade.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo documento de origem, não executados.
