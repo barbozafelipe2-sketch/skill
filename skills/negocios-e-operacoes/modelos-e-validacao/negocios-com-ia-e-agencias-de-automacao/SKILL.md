@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-RAD-06
 - **Fonte:** Radar de Criadores — biblioteca temática, capítulo 6 — Negócios com IA e agências de automação
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacitar a estruturar um negócio de IA em duas frentes complementares: (1) o modelo AAA de agência de automação — vender o pacote em três camadas (consultoria, implementação e educação), com builds no-code de agentes vendáveis; e (2) o framework Personal Agent Arbitrage em 4 níveis (Mine → Own the list → Own the room → Build the tech), lançado pelas 4 perguntas de nicho/cidade/regras/aprovação — o framework que o Felipe adotou como plano de renda em Miami.
 
 ## Quando usar (gatilho)
@@ -13,10 +13,21 @@ Capacitar a estruturar um negócio de IA em duas frentes complementares: (1) o m
 - Ao montar um build rápido de agente para cliente local, sem escrever código.
 - Ao lançar ou revisar uma operação de arbitragem com agente pessoal num nicho e cidade definidos.
 
+## Quando NÃO usar
+
+- Executando mineração, outreach ou cobrança a partir desta skill — o estado registrado no capítulo é: nenhum nicho escolhido e nada executado; o lançamento passa pelas 4 perguntas e pela decisão do Felipe.
+- Instanciando o framework com foco em coisas de brasileiros ou presumindo night nurse como nicho — correções expressas do Felipe ao framework.
+- Vendendo 'o agente' solto — o que se vende é o pacote AAA em três camadas (consultoria, implementação, educação).
+- Tomando a demo-fonte (night nurses em Montreal) como nicho do Felipe ou como resultado — é ilustração do método.
+
 ## Entradas
 - Para o AAA: o segmento de clientes (PMEs), as plataformas no-code (Relevance AI, Voiceflow) e os canais de deploy (leads, website, telefone).
 - Para o Arbitrage: as respostas às 4 perguntas de lançamento — qual o nicho? qual a cidade? quais as regras? como as pessoas são aprovadas?
 - As correções do Felipe ao framework: nada de foco em coisas de brasileiros; night nurse NÃO é o nicho presumido.
+
+## Saídas
+- Oferta AAA estruturada em três camadas precificáveis (consultoria, implementação, educação), com gabarito de build no-code.
+- Plano de arbitragem com nicho, cidade, regras e aprovação definidos, e progressão pelos 4 níveis.
 
 ## Procedimento
 1. **Fundamente o agente antes de vender:** componentes do agente, ferramentas/APIs e plataformas (Relevance AI e Voiceflow), conforme a parte 1 do guia-fonte.
@@ -27,19 +38,19 @@ Capacitar a estruturar um negócio de IA em duas frentes complementares: (1) o m
 6. **Lance guiado pelas 4 perguntas:** qual o nicho? qual a cidade? quais as regras? como as pessoas são aprovadas? Sem as quatro respostas, não há lançamento.
 7. **Aplique as correções do Felipe na instanciação de Miami:** sem foco em coisas de brasileiros e sem presumir night nurse como nicho; na expansão registrada no capítulo, STR/Airbnb turnover cleaning em Miami ficou ranqueado nº 1, com a regra de taxa unificada (o host/manager paga o valor de um turnover, US$125–175 por unidade, faturado na 2ª reserva).
 
-## Saídas
-- Oferta AAA estruturada em três camadas precificáveis (consultoria, implementação, educação), com gabarito de build no-code.
-- Plano de arbitragem com nicho, cidade, regras e aprovação definidos, e progressão pelos 4 níveis.
-
 ## Ferramentas/permissões
 Relevance AI, Voiceflow (builds no-code e deploy), integrações de leads/website/telefone; agente pessoal minerando Facebook (grupos e Marketplace) e Instagram — conforme citados nos vídeos do capítulo.
 
-## Limites
+## Limites e riscos
 - Estado registrado no capítulo: o plano de Miami está montado em Space próprio, mas **nenhum nicho foi escolhido ainda e nenhuma mineração, outreach ou cobrança foi executada** — esta skill documenta o framework, não uma operação em curso.
 - A demo-fonte do Arbitrage (night nurses em Montreal) é ilustração do método, não o nicho do Felipe.
 - O guia de Liam Ottley é um guia para iniciantes; o capítulo extrai dele o modelo AAA e os gabaritos de build, não resultados financeiros prometidos.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - A oferta apresenta as três camadas AAA separadas, cada uma com sua linha de receita.
 - O build de agente usa integração real (leads, site ou telefone), não demo isolada.
 - O lançamento de arbitragem só avança com as 4 perguntas respondidas e as correções do Felipe aplicadas.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
