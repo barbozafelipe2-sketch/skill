@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-CC-012
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_012 — webapp-testing — Manual Olympus`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Objetivo
@@ -11,6 +11,10 @@ Executar jornadas ponta a ponta em browsers e tamanhos de tela, registrando scre
 ## Quando usar (gatilho)
 - Quando webapp-testing for essencial ao resultado.
 - Somente quando a tarefa exigir jornadas ponta a ponta em navegador e o host tiver ferramentas adequadas.
+
+## Quando NÃO usar
+- Sem ferramentas de browser adequadas no host ou sem autorização para executar no ambiente-alvo: o próprio gatilho exige os dois.
+- Para disparar compras, e-mails ou mutações reais: a skill valida fluxos com dados fictícios em ambiente de teste, salvo escopo explícito em contrário (ver Limites).
 
 ## Entradas
 - Objetivo, contexto, fontes, restrições, ferramentas e permissões.
@@ -41,3 +45,7 @@ Executar jornadas ponta a ponta em browsers e tamanhos de tela, registrando scre
 - Positivo: cadastro fictício em ambiente de teste funciona, de forma reproduzível.
 - Negativo: sessão expirada e rede offline exibem recuperação adequada; caso negativo sem ferramentas/permissões também registrado.
 - Saída rastreável, critério de sucesso explícito e registro de ferramenta, versão, ambiente, custos e falhas.
+
+## Evidências e testes
+- Evidência por fluxo: steps executados, ambiente, severidade e screenshots sanitizadas (sem PII), conforme Procedimento e Saídas.
+- Os casos positivo/negativo do "Critério de pronto/teste" são casos propostos do manual; nenhum teste foi executado nesta auditoria e o status permanece DOCUMENTED.
