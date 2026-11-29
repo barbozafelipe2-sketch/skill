@@ -7,7 +7,7 @@ disable-model-invocation: true
 # wayfinder
 
 - **Nome:** wayfinder
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -153,11 +153,15 @@ User invokes with a map (URL or number). A ticket is **optional**: without one, 
 
 The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently.
 
+## Procedimento
+O corpo desta skill (seções "The Map", "Ticket Types", "Fog of war", "Out of scope" e "Invocation" — modos "Chart the map" e "Work through the map") é o procedimento vigente: nomear o destino, mapear a fronteira, criar o mapa e os tickets especificáveis, e resolver um ticket de decisão por sessão registrando a resolução no ticket e no mapa.
+
 ## Limites e riscos
 - Nunca resolver mais de um ticket por sessão, com a exceção de tickets de pesquisa.
 - Ticket HITL só se resolve pela troca ao vivo com o humano; o agente nunca responde pelo lado humano (um agente de grilling que responde às próprias perguntas quebra a regra).
 - Trabalho fora de escopo nunca "gradua": só volta se o destino for redesenhado, e como esforço novo.
 - Sessões paralelas podem editar o tracker ao mesmo tempo: reivindicar o ticket (assign) antes de qualquer trabalho.
+- Referências internas sem alvo neste repo: `research`, `prototype` e `domain-modeling` são citados no corpo, mas não há skill correspondente neste repositório (`grilling` existe); referências preservadas como estão, com a ausência registrada aqui.
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 
 ## Critérios de aceite
