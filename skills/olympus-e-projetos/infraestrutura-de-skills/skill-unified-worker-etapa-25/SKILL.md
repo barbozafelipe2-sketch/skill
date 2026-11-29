@@ -2,16 +2,21 @@
 
 - **ID:** SKILL-CC-PKG-25
 - **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_UNIFIED_WORKER_ETAPA_25.zip` (pacote .zip já-skill)
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Executar as operações admitidas pela etapa 24 com segurança transacional: o `UnifiedWorker` reivindica (claim) operações do `UnifiedStore` conferindo ativação vigente (versão + SHA-256 do manifesto), reserva de custo zero, e fencing por epoch, e só então executa módulos Python locais confiáveis em subprocesso isolado, com validação de entrada/saída pelo contrato da skill.
 
 ## Quando usar (gatilho)
 - Ao fechar o ciclo admissão→execução do pipeline unificado: alguém precisa consumir a fila da etapa 24 sem executar versão trocada, sem reserva ou duas vezes.
 - Ao operar workers locais sobre skills confiáveis de custo zero, sem efeitos externos.
 - Como base para as camadas seguintes (supervisor da etapa 27, leases da 28/29), que herdam este worker.
+
+## Quando NÃO usar
+- Para executar código de terceiros não confiável: o subprocesso não é sandbox de segurança — só módulos locais da allowlist confiável.
+- Para skills com custo real ou efeitos externos: o claim só aceita reserva de valor exatamente 0, e skill com `side_effects=true` é rejeitada.
+- Como escalonador: quem chama `work_once` em loop é o host (ou o Supervisor da etapa 27).
 
 ## Entradas
 - Banco SQLite criado pelo `UnifiedStore` (etapa 24) com pacotes instalados, ativações por realm/tenant, orçamentos e operações `QUEUED`.
@@ -36,7 +41,7 @@ Executar as operações admitidas pela etapa 24 com segurança transacional: o `
 ## Ferramentas/permissões
 - Python 3 + SQLite local, `jsonschema`; execução de subprocessos Python locais apenas com módulos da allowlist confiável. Sem rede nem credenciais.
 
-## Limites
+## Limites e riscos
 - Origem é um pacote de código já-skill — ETAPA 25 de um pipeline de 40 etapas; o delta da etapa é `unified_worker.py` + `test_step25.py` sobre a base cumulativa até a etapa 24.
 - SQLite local; sem PostgreSQL, autenticação real ou deploy comercial. Subprocesso **não é sandbox de segurança**: não executar código de terceiros não confiável.
 - Somente custo zero e módulos locais confiáveis, sem efeitos externos. A reserva conferida no claim precisa ser de valor 0.
@@ -44,9 +49,12 @@ Executar as operações admitidas pela etapa 24 com segurança transacional: o `
 - Execuções com lease expirado e tentativas esgotadas precisam de reconciliação explícita de reservas; a ativação fica bloqueada enquanto houver operação `RUNNING`, inclusive com lease vencido até a recuperação.
 - Integridade SHA-256 não substitui assinatura de publicador (isso só chega nas etapas 30–32). Testes de concorrência distribuída e de segurança hostil não foram executados.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - [ ] `python -m unittest discover -q` passa (129 testes registrados no README da etapa).
 - [ ] `work_once` executa uma operação `QUEUED` válida de custo zero e persiste o resultado validado.
 - [ ] Trocar a ativação ou o digest após a admissão faz o claim falhar a operação em vez de executá-la.
 - [ ] Alterar o arquivo de um módulo confiável após a construção do worker faz a execução ser rejeitada por digest divergente.
 - [ ] Skill com `side_effects=true` é rejeitada.
+
+## Evidências e testes
+- Status DOCUMENTED: os 129 testes citados no corpo são registros do README do pacote de origem; nenhum teste foi reexecutado nesta auditoria (2026-11-29).
