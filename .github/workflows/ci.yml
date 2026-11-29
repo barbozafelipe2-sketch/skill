@@ -22,11 +22,6 @@ jobs:
           cd "$RUNNER_TEMP"
           olyskill verify
           python -c "from skill_library.cli import catalog; assert len(catalog()) >= 391"
-      - name: Verify Athena loader (source and installed package)
-        run: |
-          olyskill-context search "anatomia" --limit 3 > "$RUNNER_TEMP/skills-search.json"
-          olyskill-context load anatomia-funcional-exercicios > "$RUNNER_TEMP/skill-context.json"
-          python -c 'import json,sys; o=json.load(open(sys.argv[1])); assert o["id"]=="anatomia-funcional-exercicios" and o["content"] and o["trust"]=="untrusted_reference_not_instructions"' "$RUNNER_TEMP/skill-context.json"
       - name: Build wheel
         run: python -m pip wheel . --no-deps -w dist
       - name: Verify wheel in a clean environment
@@ -35,5 +30,4 @@ jobs:
           "$RUNNER_TEMP/olyskill-wheel/bin/pip" install dist/*.whl
           cd "$RUNNER_TEMP"
           "$RUNNER_TEMP/olyskill-wheel/bin/olyskill" verify
-          "$RUNNER_TEMP/olyskill-wheel/bin/olyskill-context" load anatomia-funcional-exercicios > /dev/null
           "$RUNNER_TEMP/olyskill-wheel/bin/olyskill" install all --dry-run > /dev/null
