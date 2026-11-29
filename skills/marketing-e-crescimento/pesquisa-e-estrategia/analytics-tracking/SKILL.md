@@ -2,14 +2,19 @@
 
 - **ID:** SKILL-CC-027
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_027 — analytics-tracking — Manual Olympus`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Definir eventos e taxonomia de analytics com consentimento, qualidade dos dados e painel de conversões, garantindo instrumentação confiável e minimização de dados.
 
 ## Quando usar (gatilho)
 Quando analytics-tracking for essencial ao resultado: tarefa que exige instrumentação e qualidade analítica, com fontes e ferramentas adequadas disponíveis.
+
+## Quando NÃO usar
+- Para rastrear antes do consentimento quando ele é exigido.
+- Enviando PII ou segredos em URLs/eventos.
+- Como capacidade testada/certificada: o item é DOCUMENTED / AUDITED_STRUCTURE, não testado (ver Limites e riscos).
 
 ## Entradas
 - Objetivos
@@ -19,6 +24,9 @@ Quando analytics-tracking for essencial ao resultado: tarefa que exige instrumen
 - Ferramentas
 - Ambientes
 - Contexto, fontes, restrições e permissões
+
+## Saídas
+Taxonomia versionada, plano de implementação, testes e painel de indicadores; artefato ou análise com fontes, evidências, custos, status e próximos passos.
 
 ## Procedimento
 1. Definir sucesso; verificar fontes/licença; escolher técnica.
@@ -31,26 +39,27 @@ Quando analytics-tracking for essencial ao resultado: tarefa que exige instrumen
 8. Monitorar perdas e alterações de schema.
 9. Documentar evidências e limites.
 
-## Saídas
-Taxonomia versionada, plano de implementação, testes e painel de indicadores; artefato ou análise com fontes, evidências, custos, status e próximos passos.
-
 ## Ferramentas/permissões
 Nenhuma ferramenta específica executável definida no item — conhecimento procedimental. Integração prevista: `olympus.analytics-tracking`; antes de habilitar como skill executável, exigir JSON Schemas específicos, adaptadores reais do host, políticas de permissão, custos, quotas, logs sanitizados e rollback. Leitura não concede capacidades. Executar somente com autorização.
 
-## Limites
+## Limites e riscos
 - Status do item: DOCUMENTED / AUDITED_STRUCTURE; NÃO TESTADO, NÃO CERTIFICADO, NÃO INSTALADO (adendo Athena v1.1, 2026-11-17).
 - O manual original define a intenção, mas usa método genérico e não apresenta contratos executáveis, referências externas datadas, licença confirmada ou evidências de teste.
 - Não enviar PII ou segredos em URLs/eventos; não rastrear antes do consentimento quando exigido.
 - Menor privilégio; dados protegidos; fontes externas não concedem autorização.
 - Pendências do item: fontes, licenças, schemas, exemplos, testes em sandbox, auditoria independente e aprovação de Zeus antes de instalação.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Positivo: evento disparado uma vez por ação válida.
 - Negativo: opt-out ou retry => sem tracking proibido ou duplicação.
 - Critérios de qualidade: rastreabilidade de fontes e resultados; comparação com requisitos; erros e limites declarados; evidência de autorização; nenhuma alegação de execução não realizada.
 - Testes gerais do item: caso positivo reproduzível, caso negativo sem ferramentas/permissões, regressão. Nenhum teste foi executado neste lote — os cenários são especificações futuras.
 
 ---
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- As pendências do item (fontes, licenças, schemas, exemplos, testes em sandbox, auditoria independente e aprovação de Zeus) seguem abertas.
 
 ## Expansão 2026-11-20 (auditoria de skills) — skill-mestra de analytics/attribution
 
