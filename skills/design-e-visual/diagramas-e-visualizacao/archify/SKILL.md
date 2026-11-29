@@ -9,6 +9,33 @@ metadata:
 
 # Archify
 
+- **ID:** SKILL-HERMES-archify
+- **Fonte:** GitHub tt-a1i/archify (Apache-2.0) — importada pro catálogo via Skill Factory; pacote completo na pasta (bin/, references/, schemas/, examples/)
+- **Versão:** 1.0.1
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Propósito
+Criar diagramas validados (arquitetura, workflow, sequência, data-flow, lifecycle/state, ERD, class, tree, timeline, waterfall) e explainers de uma página como HTML standalone explorável, com temas dark/light, motion e export image/SVG/WebM — a partir de requisitos, de Mermaid ou de evidência inspecionada do repositório.
+
+## Quando usar
+- Quando o usuário pede pra desenhar ou visualizar um sistema, fluxo, schema ou histórico — ou pede a resposta como página/explainer compartilhável.
+- Pra documentar arquiteturas dos projetos do Felipe (Zeus Proxy/Olympus, Hercules Hub) com diagrama checado por gates automáticos.
+
+## Quando NÃO usar
+- Pra dashboards — a própria descrição da skill exclui dashboards.
+- Instalando ou atualizando o pacote por iniciativa própria — a skill proíbe: update só aparece como aviso no receipt e snooze/ignore só a pedido explícito do usuário.
+- Gravando a linha de modo `[archify explainer: ...]` no arquivo de regras globais do agente sem o aceite explícito do usuário — a oferta é uma linha opcional ao fim da resposta, uma vez por conversa.
+
+## Entradas
+Requisitos ou descrição do sistema; Mermaid (topologia e significado); evidência de repositório pra diagramas code-backed; candidate JSON congelado no fluxo de handoff.
+
+## Saídas
+HTML standalone do diagrama ou do explainer, entregue com link clicável; receipts do `finalize` (validate, deliver, check, browser-check) como evidência; avisos de update quando o receipt os trouxer.
+
+## Procedimento
+Seguir o procedimento original abaixo: escolher o artefato (diagrama nativo × explainer), rotear o tipo, autorar o candidate e rodar `finalize` — reparando gates falhos pelo contrato de entrega, sem reescrever o significado pedido.
+
+
 Create checked standalone HTML as a native diagram or a one-page explainer that answers a question.
 
 Run commands from your working directory. Unless the user names another location, give each new artifact request its own folder `.archify/<type>-<slug>-<YYYYMMDD-HHMMSS>/` there (local time, chosen once): keep the candidate and `<slug>.html` in it and reuse it for repairs. Native diagrams use `candidate.json` with `meta.output` relative to the working directory; explainers may use `candidate.archify.md` and a portable output filename. A later request gets a new folder. Replace `bin/archify.mjs` in every command with the installed package's absolute path, or its path relative to your working directory; CLI input and output paths resolve from that directory.
@@ -135,3 +162,17 @@ Example: `Created [Checkout request timing](/abs/path/checkout-timing.html). Dur
 For an explainer, reply in two or three lines: the conclusion and the page link. Mention gates only when one failed or writing warnings remain; do not paste the draft.
 
 After an explainer made on request, when no `[archify explainer: ...]` line is in context, end the reply with one optional line offering the proactive mode, once per conversation, for example: “需要的话，以后遇到解释、对比、排查这类问题，我可以主动做成这样的页面，要开启吗？” If the user accepts, add `[archify explainer: proactive] Make an Archify explainer page, unasked, for explanations, comparisons, decisions, diagnoses, reviews and plans that need a table, steps or several sections.` to the global rules file of the current agent (such as `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` or `~/.config/devin/AGENTS.md`) and name the file; deleting the line turns it off. If the user declines, offer to add `[archify explainer: on-demand]` so the question does not return.
+
+## Limites e riscos
+- Skill de terceiro (Apache-2.0, tt-a1i), versão de origem 3.2 — DOCUMENTED e não testada no ambiente do Felipe; os gates do `finalize` são a verificação dela, não desta auditoria.
+- Depende do pacote instalado (bin/archify.mjs e referências da pasta) e de Node; sem shell, explainers não têm entrega HTML — relatar a limitação e responder em texto, sem alegar entrega.
+- Exit code diferente de zero nunca é sucesso: ler o receipt compacto e reparar o gate falho dentro do limite de reparo do contrato.
+- Revisão perceptual é opcional e advisory: afirmar inspeção visual só quando ela de fato ocorreu; checks automatizados se declaram como automatizados.
+
+## Critérios de aceite
+- `finalize` com receipt de passagem nos gates incluídos (validate, deliver, check estrito, browser-check) pro tipo e quality profile pedidos.
+- Diagrama preserva o significado e a evidência de origem pedidos — nada descartado ou fundido em reparo sem declarar.
+- Resposta final breve, com link clicável pro HTML e as ressalvas de leitura (nível de abstração, valores ilustrativos, evidência ausente) quando houver.
+
+## Evidências e testes
+Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED. A evidência exigida pela própria skill são os receipts do `finalize` e, quando pedida, a revisão visual registrada.
