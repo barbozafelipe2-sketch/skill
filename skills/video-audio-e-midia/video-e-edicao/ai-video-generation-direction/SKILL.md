@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-004
 - **Fonte:** Skills Library (Hermes) — manual local `AI Video Generation Direction`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a dirigir vídeo gerado por IA com âncoras, invariantes e um único movimento por clipe, de modo que dezenas de clipes formem uma série com autoria visual única, medindo custo em segundos aprovados e não em clipes gerados.
 
 ## Quando usar (gatilho)
@@ -14,11 +14,22 @@ Capacita a dirigir vídeo gerado por IA com âncoras, invariantes e um único mo
 - Quando um clipe gerado sai com era errada, design alterado, texto embutido ou movimento excessivo.
 - Ao planejar a shot list de um episódio a partir da narração travada.
 
+## Quando NÃO usar
+
+- Pedindo texto dentro do quadro — título, placa e legenda entram em pós-produção; texto gerado erra ortografia, idioma e gênero.
+- Confiando ao modelo 'manter parado' o que deve ficar estático (anéis, molduras) — mascara-se da geração ou compõe-se em pós a partir do still original.
+- Re-rolando o clipe sem nomear o defeito — defeito se nomeia em uma frase e corrige-se o bloco do prompt responsável; duas falhas seguidas com o mesmo defeito = bloco errado; terceira falha no mesmo tipo de cena = muda a forma da cena.
+- Tratando a divulgação de conteúdo sintético/alterado como pós-pensamento — segue a política da plataforma (YouTube) como restrição de produção.
+
 ## Entradas
 - Narração travada (a shot list nasce dela).
 - Still âncora aprovado por cena (capa, plate, character sheet) ou necessidade de gerá-lo/aprová-lo primeiro.
 - Invariantes do projeto: design, paleta, era, figurino; elementos estáticos a compor em pós.
 - Orçamento de geração (quota/dinheiro) e duração alvo por clipe (5–15s).
+
+## Saídas
+- Shot list, prompts congelados por tipo de cena e clipes aprovados.
+- Log de custo por segundo aprovado e galeria de rejeitos nomeados.
 
 ## Procedimento
 1. Escreva a shot list a partir da narração: uma linha por clipe com a frase que ilustra, duração (5–15s) e seu único movimento. Se uma frase precisa de dois movimentos, são dois clipes — divida no papel.
@@ -31,21 +42,17 @@ Capacita a dirigir vídeo gerado por IA com âncoras, invariantes e um único mo
 8. Registre por cena: gerações gastas, aprovações e custo por segundo aprovado. Revise o log antes de planejar a shot list do próximo episódio.
 9. Mantenha galeria de rejeitos com o defeito nomeado — conjunto de treino para prompts melhores e evidência de auditoria.
 
-## Saídas
-- Shot list, prompts congelados por tipo de cena e clipes aprovados.
-- Log de custo por segundo aprovado e galeria de rejeitos nomeados.
-
 ## Ferramentas/permissões
 Ferramentas de geração de vídeo citadas nas fontes do manual (Runway Gen-4 image-to-video, Veo, Kling AI) e editor para composição de estáticos; nenhuma permissão específica declarada além do uso da quota/orçamento de geração.
 
-## Limites
+## Limites e riscos
 - Texto nunca é gerado dentro do quadro: títulos, placas e legendas entram em pós-produção (texto gerado produz erros de ortografia/idioma/gênero).
 - Elementos que devem ficar parados não são confiados ao modelo "manter parado": mascarar da geração ou compor depois a partir do still.
 - Áudio gerado é dirigido/revisado separadamente; na dúvida, gerar mudo e construir a cama sonora na edição.
 - Divulgação de conteúdo sintético/alterado segue a política da plataforma (YouTube Help) — restrição de produção, não pós-pensamento.
 - Hipótese do manual: o teto de custo por segundo aprovado medido em orbes/plates generaliza para cenas de episódio completo — a confirmar no primeiro episódio completo.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Shot list escrita a partir da narração travada, um movimento por clipe
 - Still âncora anexado e aprovado antes de gerar
 - Invariantes listados no prompt (design, cores, era, figurino)
@@ -111,3 +118,6 @@ Claude, servidor MCP oficial do Higgsfield (mcp.higgsfield.ai) e seus presets (/
 - O custo em créditos do teste foi registrado antes de qualquer uso em produção.
 - Nenhuma promessa de consistência de personagem/cânone foi assumida além do que o prompt entrega.
 
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
