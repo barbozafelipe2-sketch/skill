@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-181
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_181 — Zeus Proxy — Sessão de proprietário e isolamento (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Tratar o bloqueador R0 do Zeus Proxy — `requireUser` legado com owner fixo (hardcoded) sem sessão verificável — especificando o contrato de identidade/sessão, autorização por projeto, isolamento de dados, política de efeitos e rollout seguro necessários antes de ativar qualquer efeito privilegiado (C01–C14).
 
 ## Quando usar (gatilho)
@@ -13,6 +13,10 @@ Tratar o bloqueador R0 do Zeus Proxy — `requireUser` legado com owner fixo (ha
 - Ao projetar/implementar login, emissor de sessão, verificação JWT, refresh, revogação ou recuperação de conta.
 - Ao revisar autorização owner/projeto, RLS, CSRF, replay/idempotência ou identidade de worker/webhook.
 - Ao planejar o cutover do owner legado sem lockout.
+
+## Quando NÃO usar
+- Para ativar qualquer capacidade privilegiada C01–C14 enquanto o R0 estiver aberto: o verificador JWT preparado não está ligado às rotas live e o estado é NO-GO / NÃO HOMOLOGADO.
+- Para tratar reserva do ledger C01 como sucesso externo ou liberar reserva após timeout sem reconciliação: reserva é `RESERVATION_ONLY`, e UNCERTAIN mantém a reserva.
 
 ## Entradas
 - Código e flags atuais inspecionados, incluindo `docs/R0_VERIFIED_OWNER_SESSION_ROLLOUT.md` e o ledger dormente `jarvis-c01-ledger.mjs`.
@@ -41,13 +45,16 @@ Tratar o bloqueador R0 do Zeus Proxy — `requireUser` legado com owner fixo (ha
 - Documentos e código citados: `docs/R0_VERIFIED_OWNER_SESSION_ROLLOUT.md`, `docs/ZEUS_PROXY_FINAL_AUDIT_5OF5_2026-11-14.md`, `jarvis-c01-ledger.mjs`; Postgres com RLS, storage owner-scoped.
 - As 10 interfaces `session.*`/`authz.*`/`approval.*`/`budget.reconcile`/`security.audit` são propostas, não endpoints operacionais.
 
-## Limites
+## Limites e riscos
 - Estado NÃO HOMOLOGADO / STAGED: não habilitar como operacional e não ativar efeitos externos com owner fixo, webhook sem assinatura ou autorização apenas no cliente.
 - O manual é especificação e parecer; nenhum cutover, teste de runtime, commit ou deploy foi executado nele.
 - R0 permanece NO-GO até: sessão autenticada verificável, principal por owner, autorização por projeto, RLS, revogação, CSRF em escrita, proteção contra replay e separação de identidades humanas e de workers.
 - Nenhuma descrição de skill concede autorização nem prova integração ativa.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Testes especificados S01–S35 (não executados no manual), incluindo: sem Authorization, alg none, HS256 inválido, segredo curto, issuer/audience errados, role não-owner, token expirado, iat futuro, sessão >1h, sessionId inválido, projeto UUID inválido ou duplicado — todos rejeitados; projectId do body não autoriza; cross-owner no DB, cross-project no storage e download sem owner rejeitados; cookie sem CSRF em write rejeitado; logout revoga e refresh revogado rejeita; worker não usa sessão humana; webhook sem assinatura rejeitado; replay da mesma ação não reexecuta e replay com payload distinto rejeita; cap, approval (ausente/expirado) e certification ausentes bloqueiam; recibo de reserva não vira published; UNCERTAIN não libera reserva; reconciliador não verificado rejeitado; logs sem JWT; flag OFF bloqueia; rollback preserva acesso legítimo; E2E de staging iOS/web com sessão, revogação e isolamento.
 - Testes de aceite da auditoria: usuário A não lê B; sessão expirada, JWT inválido, approval vencida e owner fixo são rejeitados; rollback mantém acesso legítimo.
 - Gate de liberação: código atual e SHA, identidade e permissões verificadas, schemas de entrada/saída, recibos e trilhas sem segredos, testes negativos e de concorrência, aprovação do proprietário, rollback e auditoria independente.
+
+## Evidências e testes
+- Status DOCUMENTED: os testes S01–S35 estão especificados no manual e não foram executados; nenhum teste foi reexecutado nesta auditoria (2026-11-29).
