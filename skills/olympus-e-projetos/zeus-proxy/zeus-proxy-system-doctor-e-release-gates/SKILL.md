@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-178
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_178 — Zeus Proxy — System Doctor e release gates (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Diagnosticar a saúde do Zeus Proxy com o System Doctor (diagnóstico observacional, sem autorreparo) e homologar releases por gates de evidência, distinguindo rigorosamente configured, observed, tested, committed, published e certified, sem tratar sinal heurístico como aprovação de produção.
 
 ## Quando usar (gatilho)
@@ -13,6 +13,10 @@ Diagnosticar a saúde do Zeus Proxy com o System Doctor (diagnóstico observacio
 - Ao rodar a CLI `scripts/doctor.mjs` contra um ambiente e interpretar seus exit codes.
 - Ao decidir se um deploy pode avançar pelos release gates R0–R9.
 - Ao triar falhas (DB unknown, storage failed, provider failed, queue expired, costs partial, deployment unverified).
+
+## Quando NÃO usar
+- Para executar reparo, restart ou deploy a partir do Doctor: ele é diagnóstico observacional, sem autorreparo; reparo futuro exige plano separado e aprovação explícita.
+- Para tratar exit 0 da CLI, `goLive.ready` ou check `observed` como produção homologada: deployment permanece sempre unverified no Doctor, e a homologação se dá pelos release gates R0–R9 com evidência.
 
 ## Entradas
 - Owner autenticado e escopo de projeto; acesso ao endpoint `/api/health` autenticado.
@@ -40,14 +44,17 @@ Diagnosticar a saúde do Zeus Proxy com o System Doctor (diagnóstico observacio
 - `netlify/functions/_shared/system-doctor.mjs`, `netlify/functions/health.mjs`, `scripts/doctor.mjs`, `docs/SYSTEM_DOCTOR_AND_DEVELOPMENT_TOOLS.md`; endpoint autenticado `/api/health` com dados owner-scoped e `safeDbError` mascarando segredos.
 - Testes citados no repo (não executados nesta documentação): `scripts/system-doctor-tests.mjs` e browser diagnostics com APIs mockadas e writes proibidos; `npm run build` e Playwright Chromium como pré-requisitos de browser tests.
 
-## Limites
+## Limites e riscos
 - System Doctor é diagnóstico observacional; release gates são critérios de homologação — nenhum dos dois é autorreparo, restart ou deploy.
 - `goLive.ready` é sinal heurístico de provedores configurados, não aprovação de produção; exit 0 da CLI não homologa produção; mensagens de modelo não são recibos de teste.
 - Privacidade: não registrar prompts, tokens, cookies ou arquivos nos checks; evitar devolver erros internos detalhados ao navegador.
 - As 10 interfaces `doctor.*` são propostas, não endpoints existentes; as melhorias listadas (endpoint estritamente read-only, check de Code Agent separado, histórico, SLOs etc.) não foram implementadas.
 - Estado conforme auditoria do repositório; não presumir operação real. Nunca habilitar flags, automações ou gastos sem validação e autorização.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Testes especificados D01–D35 (não executados no manual), incluindo: sem health retorna unknown; DB true é observed mas não certifica writes; provider `configured_unverified` não vira observed; queue expired > 0 é failed e queue não reinicia worker; costs partial quando faltam preços; deployment sempre unverified; `doctor.providerRequests=0`; blocked quando há check failed e attention sem failed; health exige auth; `safeDbError` mascara segredo; circuito local não prova estado global; monthly target advisory_only e mediaIncluded=false; CLI rejeita URL com senha, redirects e HTML de login, com timeout de 30s e exits 0/1/2 corretos; refresh não dispara chamadas de IA pagas; smoke em staging verifica identidade, DB, storage, queue, providers e commit publicado.
 - Teste de aceite da auditoria: Doctor detecta falha sem alterar estado; build falho bloqueia release.
 - Roadmap: preservar health e confirmar auth → separar diagnóstico puro de GC → ampliar checks e testes determinísticos → evidências por deploy/commit → smoke real protegido e rollback → dashboard histórico/alertas → repair plans com aprovação → homologação independente e rollout.
+
+## Evidências e testes
+- Status DOCUMENTED: os testes D01–D35 estão especificados no manual e não foram executados; nenhum teste foi reexecutado nesta auditoria (2026-11-29).
