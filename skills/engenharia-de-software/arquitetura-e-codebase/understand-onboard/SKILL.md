@@ -3,6 +3,12 @@ name: understand-onboard
 description: Use when you need to generate an onboarding guide for new team members joining a project
 ---
 
+> **Identification (SKILL-HERMES standard)**
+> - **Name / ID:** understand-onboard
+> - **Origin:** Imported from GitHub: Egonex-AI/Understand-Anything — per `skill.yaml` in this folder
+> - **Version:** 1.0
+> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
+
 # /understand-onboard
 
 Generate a comprehensive onboarding guide from the project's knowledge graph.
@@ -68,3 +74,42 @@ The knowledge graph JSON has this structure:
 9. Format as clean markdown
 10. Offer to save the guide to `docs/UA_ONBOARDING.md` in the project
 11. Suggest the user commit it to the repo for the team
+
+## Propósito
+
+Generate a comprehensive onboarding guide for new team members from the project's knowledge graph, structured by the layers, tour and file-level nodes in the graph, following the instructions above.
+
+## Quando usar
+
+- A new team member (or agent) needs an onboarding guide for a project that already has a knowledge graph.
+
+## Quando NÃO usar
+
+- No knowledge graph exists for the project — the instructions above direct the user to run `/understand` first.
+- A deep dive into a single component is wanted instead of a project-wide guide (the explain sibling skill covers that).
+
+## Entradas
+
+- The project's knowledge graph file in the resolved data directory (`$UA_DIR/knowledge-graph.json`): project metadata, layers, tour, and file-level nodes with complexity values.
+- Git metadata for the freshness check.
+
+## Saídas
+
+- A markdown onboarding guide with the sections defined in step 8: Project Overview, Architecture Layers, Key Concepts, Guided Tour, File Map and Complexity Hotspots.
+- Optionally, the guide saved to `docs/UA_ONBOARDING.md` in the project (step 10, offered to the user, not automatic).
+
+## Limites e riscos
+
+- This skill consumes the knowledge graph produced by `/understand`; that generator skill and the Understand-Anything plugin code it relies on (plugin root, `packages/`, `agents/` definitions) are NOT contained in this repository — only this SKILL.md is. Without that plugin installed in the host environment, the procedure above cannot run as written.
+- Graph-derived answers are only as current as the graph: the freshness check in the instructions above must run first, and any staleness warning must be passed to the user.
+- The guide is deliberately high-level: function-level and class-level nodes are skipped (step 6), so it does not substitute for component-level documentation.
+
+## Critérios de aceite
+
+- The freshness check ran before graph-derived content was used, and any staleness was warned about.
+- The guide contains all six sections from step 8, built from the graph's metadata, layers, tour and file-level nodes, with complexity hotspots identified from node complexity values.
+- Saving to `docs/UA_ONBOARDING.md` was offered, not done silently.
+
+## Evidências e testes
+
+No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
