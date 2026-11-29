@@ -2,16 +2,21 @@
 
 - **ID:** SKILL-CC-PKG-27
 - **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_SUPERVISOR_ETAPA_27.zip` (pacote .zip já-skill)
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Manter um `UnifiedWorker` (etapa 25) trabalhando de forma contínua e recuperável dentro do processo atual: o `Supervisor` executa ticks que, periodicamente, rodam a recuperação de leases expirados (`RecoveryManager`, etapa 26) e, a cada tick, no máximo um ciclo de trabalho do worker — com métricas observáveis e parada cooperativa. Sem daemon, sem agendamento externo.
 
 ## Quando usar (gatilho)
 - Ao precisar de um loop operacional local que consuma a fila do pipeline unificado sem escrever um escalonador próprio.
 - Quando operações presas em `RUNNING` com lease vencido precisam ser reenfileiradas/falhadas e reservas terminais liberadas de forma periódica e automática.
 - Ao querer visibilidade simples do loop: ticks, trabalho feito, ociosidade, recuperações e erros.
+
+## Quando NÃO usar
+- Quando a tarefa exige renovação de lease durante execuções longas: isso só chega nas etapas 28/29 — aqui o TTL precisa ser dimensionado e as falhas tratadas pelo fencing.
+- Como serviço/daemon/cron ou em ambiente distribuído/multi-host: o supervisor é um loop local de processo único sobre SQLite, sem instalação como serviço.
+- Para encerrar subprocessos em execução: `stop()` é cooperativo e não mata subprocessos.
 
 ## Entradas
 - Um `UnifiedWorker` configurado com skills locais confiáveis sobre um `UnifiedStore` (base das etapas 24–25, incluída no pacote cumulativo).
@@ -37,16 +42,19 @@ Manter um `UnifiedWorker` (etapa 25) trabalhando de forma contínua e recuperáv
 ## Ferramentas/permissões
 - Python 3 + SQLite local, `jsonschema`; processo local único, sem rede, sem credenciais, sem instalação como serviço.
 
-## Limites
+## Limites e riscos
 - Origem é um pacote de código já-skill — ETAPA 27 de um pipeline de 40 etapas; o delta da etapa é `supervisor.py` + `test_supervisor.py` sobre a base cumulativa até a etapa 26 (que inclui recovery, unified worker/store, pipelines, catálogo, registro e validador).
 - SQLite local: sem testes distribuídos nem migração PostgreSQL. Múltiplos processos exigem conexões separadas e testes específicos.
 - Sem instalação como serviço/daemon/cron; `stop()` é cooperativo e não encerra subprocessos em execução.
 - Não há renovação automática de leases durante tarefas longas (isso chega nas etapas 28/29): o TTL deve ser dimensionado e as falhas tratadas pelo fencing.
 - Somente skills confiáveis, locais, sem efeitos externos e sem custos reais. Sem deploy comercial, autenticação real ou isolamento para código hostil.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - [ ] `python -m unittest discover -q` passa (151 testes registrados no README da etapa).
 - [ ] `run(max_ticks=N)` processa operações enfileiradas e retorna `stats` com `worked` > 0.
 - [ ] Com uma operação `RUNNING` de lease expirado, um tick com recuperação devida a reenfileira ou falha e libera a reserva terminal.
 - [ ] Se a recuperação lançar erro, o tick não executa trabalho novo e `last_error` registra a falha.
 - [ ] `stop()` chamado de outra thread encerra o loop após o tick corrente.
+
+## Evidências e testes
+- Status DOCUMENTED: os 151 testes citados no corpo são registros do README do pacote de origem; nenhum teste foi reexecutado nesta auditoria (2026-11-29).
