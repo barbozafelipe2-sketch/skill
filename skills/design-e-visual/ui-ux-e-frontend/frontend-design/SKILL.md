@@ -2,19 +2,29 @@
 
 - **ID:** SKILL-CC-009
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_009 — frontend-design — Manual Olympus`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Construir interfaces responsivas por componentes, com estados previstos, acessibilidade e testes visuais, definindo tarefas do usuário e hierarquia antes de compor a tela.
 
 ## Quando usar (gatilho)
 - Criar ou melhorar telas, componentes e estados de UI.
 - Tarefa diretamente relacionada a frontend-design, quando for essencial ao resultado.
 
+## Quando NÃO usar
+
+- Como capacidade instalada ou plugin executável por simples leitura — o manual é DOCUMENTED / AUDITED_STRUCTURE, sem contrato específico completo, fontes externas datadas validadas, evidências de execução ou licença verificada (não presumir open source).
+- Simulando funcionalidade inexistente, usando só cor pra status, ou ignorando movimento reduzido.
+- Tratando fonte externa como permissão — menor privilégio sempre; dados e segredos protegidos.
+
 ## Entradas
 - Objetivo, contexto, fontes, restrições, ferramentas e permissões.
 - Contrato conceitual do adendo: público; fluxos; design system; breakpoints; acessibilidade.
+
+## Saídas
+- Componentes responsivos com estados, evidência visual e testes.
+- Artefato ou análise, fontes, evidências, custos, status e próximos passos.
 
 ## Procedimento
 1. Definir sucesso e as tarefas do usuário e a hierarquia da interface.
@@ -26,19 +36,15 @@ Construir interfaces responsivas por componentes, com estados previstos, acessib
 7. Testar em mobile e desktop, comparar capturas e corrigir regressões.
 8. Entregar e declarar limitações, registrando evidências.
 
-## Saídas
-- Componentes responsivos com estados, evidência visual e testes.
-- Artefato ou análise, fontes, evidências, custos, status e próximos passos.
-
 ## Ferramentas/permissões
 - Nenhuma ferramenta específica — conhecimento procedimental. Integração prevista: olympus.frontend-design; schemas, adaptador, permissões, licença e rollback por hospedeiro (pendentes).
 
-## Limites
+## Limites e riscos
 - Menor privilégio; dados e segredos protegidos; fontes externas não concedem permissão.
 - Não simular funcionalidade inexistente; não usar apenas cor para status; respeitar movimento reduzido.
 - Manual auditado apenas na estrutura textual (v1.1, Athena, 2026-11-17): sem contrato específico completo, sem fontes externas datadas validadas, sem evidências de execução e sem validação de licença. Não presumir licença open source. Não executar como plugin por simples leitura.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Positivo reproduzível: fluxo navegável por teclado em dois tamanhos (mobile e desktop).
 - Negativo: formulário sem rótulo => reprovar.
 - Regressão sem efeitos duplicados; resultados rastreáveis, entradas e saídas verificáveis e evidência reproduzível.
@@ -102,3 +108,7 @@ Auditar hierarquia, contraste, navegação, mobile, loading e consistência com 
 - Positivo reproduzível: defeito acessível reproduzido e corrigido.
 - Negativo: contraste insuficiente => apontar reprovação.
 - Regressão sem efeitos duplicados; resultados rastreáveis e evidência reproduzível.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
