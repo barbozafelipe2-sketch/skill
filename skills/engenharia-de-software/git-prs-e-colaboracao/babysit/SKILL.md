@@ -5,7 +5,28 @@ description: Watch a pull request or review cycle until it is ready to merge. Us
 
 # Babysit PR
 
-Stay with the PR until it is actually clean. Do not stop after one check pass if comments or review threads are still unresolved.
+- **ID:** SKILL-HERMES-babysit
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Propósito
+Watch a pull request or review cycle until it is ready to merge. Stay with the PR until it is actually clean. Do not stop after one check pass if comments or review threads are still unresolved.
+
+## Quando usar
+When asked to babysit, monitor, or keep checking PR comments, reviews, and CI until all actionable issues are resolved.
+
+## Quando NÃO usar
+- Quando o PR é apenas para leitura pontual, sem acompanhamento até ficar pronto para merge.
+- Quando não há um PR identificado (número, branch e base branch) para acompanhar.
+
+## Entradas
+PR number, branch, and base branch; status do PR (draft, mergeability, checks, review decision, comments e review threads).
+
+## Saídas
+Report concrete evidence: latest commit SHA, check names and results, unresolved thread count, tests run, and any dirty local files left untouched.
+
+## Procedimento
+Seguir o Workflow abaixo, usando as GitHub CLI Checks e as Operating Rules.
 
 ## Workflow
 
@@ -85,3 +106,14 @@ gh api graphql \
 - If a bot reports an issue against stale code, confirm whether the thread is outdated or addressed in the latest head.
 - Before final reporting, do one fresh sweep of PR status, unresolved threads, recent comments, and local `git status`.
 - Report concrete evidence: latest commit SHA, check names and results, unresolved thread count, tests run, and any dirty local files left untouched.
+
+## Limites e riscos
+- Não resolver review threads sem verificar que o código ou o artefato gerado endereça o comentário.
+- Não parar após uma única passagem de checagem se comments ou review threads acionáveis seguirem abertos.
+- Summaries de bots são úteis, mas findings acionáveis devem ser verificados contra o código.
+
+## Critérios de aceite
+Stop only when checks are passing or intentionally skipped, review decision is acceptable, no actionable comments remain, and no unresolved review threads remain; antes do relatório final, fazer uma varredura fresca de PR status, unresolved threads, recent comments e `git status` local.
+
+## Evidências e testes
+Evidência exigida pelo próprio procedimento: latest commit SHA, check names and results, unresolved thread count, tests run, and any dirty local files left untouched. Nenhum teste executado registrado nesta skill — status DOCUMENTED.
