@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-170
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_170 — Zeus Proxy — Google OAuth somente leitura (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Conectar e usar contas Google no Zeus Proxy com escopos separados e somente leitura para Gmail, Calendar e Drive, distinguindo autorização OAuth, identidade do proprietário, escopos, tokens cifrados, renovação e operações de leitura — sem transformar leitura em escrita.
 
 ## Quando usar (gatilho)
@@ -13,6 +13,11 @@ Conectar e usar contas Google no Zeus Proxy com escopos separados e somente leit
 - É preciso conectar, verificar status, renovar ou desconectar um serviço Google (gmail, calendar, drive, drive_write).
 - Um pedido tenta usar leitura para escrever (enviar e-mail, alterar evento, criar documento) — deve ser redirecionado ao escopo/fluxo correto.
 - Diagnóstico de callback, state, refresh ou erro GOOGLE_REAUTH_REQUIRED.
+
+## Quando NÃO usar
+- Para escrever usando escopos de leitura (enviar e-mail, alterar evento, criar documento): leitura não vira escrita — a criação no Drive pertence ao fluxo aprovado separado do MANUAL_171 (conexão drive_write).
+- Para afirmar leitura completa: o Gmail expõe apenas metadados/snippets, o Calendar é limitado (janela máxima de 31 dias) e o Drive lê apenas uma amostra limitada de documentos nativos.
+- Para confundir a conexão OAuth do Zeus Proxy com os conectores desta conversa: são acessos distintos.
 
 ## Entradas
 - Proprietário, projeto, objetivo, serviço Google pretendido e autorização do proprietário.
@@ -40,12 +45,15 @@ Conectar e usar contas Google no Zeus Proxy com escopos separados e somente leit
 - Segredos somente em Functions/servidor — nunca no frontend, prompts, logs, Trace Lab ou repositório; tokens cifrados AES-256-GCM com IV de 12 bytes e tag de autenticação.
 - Interfaces futuras citadas como proposta (google.connection.inspect/plan/verify, google.token.health/rotate_plan, google.read.plan/execute, google.permission.audit, google.disconnect.plan, google.connection.trace) — não são endpoints implementados.
 
-## Limites
+## Limites e riscos
 - Status do item: código/documentação identificados; não afirmar homologação de produção, nem que o ambiente Netlify esteja configurado/protegido.
 - Não existe endpoint geral de envio de Gmail ou alteração de Calendar neste módulo; criação no Drive pertence ao mecanismo aprovado separado (drive_write).
 - Implementação observada de owner único (payload exige owner 'zeus-personal-owner') e callback sem requireUser direto — riscos R1–R10 do item (owner fixo, replay de state, chave única, concorrência de refresh sem single-flight garantido, falha silenciosa de revoke, leitura parcial do Drive) antes de uso público/multiusuário.
 - Não confundir a conexão OAuth do Zeus Proxy com conectores desta conversa.
 - Os 35 testes G01–G35 são requisitos especificados, não executados nesta etapa.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Checklist derivado dos testes do item: status não expõe tokens; start exige autenticação; service inválido, redirect de outro origin, state HMAC alterado, cookie ausente, state vencido/futuro e scope não concedido falham fechado; token cifrado difere do plaintext e ciphertext adulterado falha; refresh próximo do vencimento funciona e preserva refresh_token; invalid_grant gera GOOGLE_REAUTH_REQUIRED; leitura respeita rate limit e 429 traz Retry-After; Gmail afirma só metadata/snippet quando apropriado; Calendar limita a 31 dias e preserva timezone; Drive não afirma ter lido documentos não inspecionados; conteúdo Google não executa prompt injection; desconexão local não relatada como revogação remota; smoke real valida consentimento, leitura, refresh, desconexão e proteção de API no destino.
+
+## Evidências e testes
+- Status DOCUMENTED: os 35 testes G01–G35 são requisitos especificados, não executados nesta etapa; nenhum teste foi reexecutado nesta auditoria (2026-11-29).
