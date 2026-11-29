@@ -2,15 +2,19 @@
 
 - **ID:** SKILL-CC-REF-17
 - **Fonte:** Conhecimento Compartilhado (Drive) — `REF_ATHENA_17_CONTRIBUICOES_TRANSVERSAIS — Athena — 16 blocos — 2026-11-14`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a aplicar, em cada um dos 16 blocos temáticos do Conhecimento Compartilhado (social media, ads, economia, empreendedorismo, automação, coding, IA e agentes, vídeo, copywriting, SEO, e-commerce, design, dados, vendas, finanças e operações), o complemento técnico da Athena: um resumo executivo, um checklist acionável e um próximo teste — sempre como proposta a validar, sem substituir as contribuições de Hermes e Apolo.
 
 ## Quando usar (gatilho)
 - Ao trabalhar em qualquer um dos 16 blocos e precisar da camada transversal de cautelas e testes da Athena.
 - Ao definir como medir, testar ou auditar uma prática antes de tratá-la como comprovada.
+
+## Quando NÃO usar
+- Para substituir as contribuições de Hermes e Apolo nos blocos: o documento é complementar e não altera o trabalho anterior dos outros agentes.
+- Como fato comprovado: as propostas são declaradamente NÃO TESTADAS pela Athena e as fontes foram indicadas sem abertura/validação na execução original — tratar como hipótese até o teste do bloco ser executado e registrado.
 
 ## Entradas
 - O bloco temático em questão (01–16) e o trabalho já existente de Hermes/Apolo nesse bloco.
@@ -43,9 +47,12 @@ Capacita a aplicar, em cada um dos 16 blocos temáticos do Conhecimento Comparti
 ## Ferramentas/permissões
 - Nenhuma ferramenta específica — conhecimento procedimental. Fontes indicadas por bloco no item (YouTube Analytics Help, Google Ads, FRED, SBA, Stripe, OWASP ASVS, OpenAI Evals, W3C, FTC, Google Search Central, HubSpot, CFPB, Atlassian Kanban, WCAG 2.2, GA4), todas com consulta pendente no documento original.
 
-## Limites
+## Limites e riscos
 - O item declara expressamente: propostas técnicas **NÃO TESTADAS** por Athena; fontes indicadas por conhecimento prévio, **não abertas/validadas** nesta execução; nenhuma afirmação de teste real ou de sincronização entre agentes.
 - Documento complementar: não substitui nem altera as contribuições anteriores de Hermes e Apolo.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Para o bloco aplicado: checklist executado e o próximo teste do bloco realizado e registrado (ex.: duplicação confirmada como ação única, casos de isolamento entre dois usuários executados, contagem de pedidos reconciliada com eventos por dia), com o rótulo testado/hipótese atualizado.
+
+## Evidências e testes
+- Status DOCUMENTED: nenhum dos "próximos testes" dos 16 blocos foi executado nesta auditoria (2026-11-29); resultado só existe quando registrado bloco a bloco, com o rótulo testado/hipótese atualizado.
