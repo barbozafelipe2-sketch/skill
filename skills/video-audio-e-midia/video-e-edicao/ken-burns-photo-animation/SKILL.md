@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-012
 - **Fonte:** Skills Library (Hermes) — manual local `Ken Burns & Photo Animation`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Turn finished stills (workbook pages, engraved story plates) into narrated video using slow, eased pan-and-zoom moves driven by the narration — preserving the exact approved art, at zero generation cost, with moves that read as camera work rather than a slideshow.
 
 ## Quando usar (gatilho)
@@ -13,10 +13,20 @@ Turn finished stills (workbook pages, engraved story plates) into narrated video
 - Producing a workbook page demo Reel from existing page art.
 - Making a stills version of a scene sequence as fallback or comparison to generated clips.
 
+## Quando NÃO usar
+
+- Definindo movimentos antes de a narração existir — a narração comanda e a imagem obedece; a voz nunca é forçada a caber nas figuras.
+- Aprofundando crop além do que a resolução da fonte sustenta, ou ampliando JPG pequeno em tela cheia — resolução é o orçamento do movimento; fonte pequena vai emoldurada ou em movimento raso.
+- Com zoom pro centro da imagem ou pra fundo vazio por padrão — todo movimento precisa do alvo focal que a frase nomeia; zoom sem alvo nomeado é defeito.
+
 ## Entradas
 - A locked narration track (recorded or generated voice) with phrase boundaries.
 - The highest-resolution masters of the stills (e.g., 2550×3300 masters vs. small ~1102×1427 JPGs).
 - An ambient bed track and subtitle text matched to the phrases.
+
+## Saídas
+- A rendered video built from stills with phrase-timed moves, ambient bed and subtitles.
+- An archived shot list (phrase, source still/crop, focal point in words, move, duration), masters used, and render settings for identical rebuilds.
 
 ## Procedimento
 1. Lock the narration first: record or generate the voice track and mark phrase boundaries with timestamps. Quality check: write out a phrase list with start times and durations before opening the picture edit; if a phrase has no clear visual subject, rewrite or split the phrase rather than inventing a move for it.
@@ -29,23 +39,19 @@ Turn finished stills (workbook pages, engraved story plates) into narrated video
 8. Burn subtitles in phrases matched to the cuts; check them at phone size.
 9. Export, then review the whole piece muted (does the visual sequence make sense?), again audio-only (do the cuts land on phrases?), and a third pass at phone size with sound on.
 
-## Saídas
-- A rendered video built from stills with phrase-timed moves, ambient bed and subtitles.
-- An archived shot list (phrase, source still/crop, focal point in words, move, duration), masters used, and render settings for identical rebuilds.
-
 ## Ferramentas/permissões
 - FFmpeg official documentation — zoompan and xfade filters (the deterministic render path used for the tested Short).
 - Start/end-frame model per Apple Final Cut Pro/iMovie Ken Burns documentation; easing model per Adobe Premiere Pro motion/easing documentation.
 - YouTube Help Shorts technical specifications (9:16, length, captions) for the target surface.
 
-## Limites
+## Limites e riscos
 - Narration commands, image obeys: never set moves before the narration exists and force the voice to fit the pictures.
 - Resolution is the budget for movement: no crop deeper than the source resolution supports.
 - Respect the artwork's composition: if a crop would cut a character, label or meaningful edge, reframe or use a shallower move.
 - A zoom into empty background or to image center by default is a defect; every move needs the focal target the sentence names.
 - Through crossfades, outgoing and incoming moves must not travel in opposing directions at speed.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Narration locked and phrases timestamped before any move is set
 - Phrase list written, visual subject named per phrase
 - One still (or one distinct crop) per phrase
@@ -58,3 +64,7 @@ Turn finished stills (workbook pages, engraved story plates) into narrated video
 - Ambient bed continuous under narration
 - Subtitles phrase-matched and legible at phone size
 - Muted review, audio-only review, and phone-size review all passed
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
