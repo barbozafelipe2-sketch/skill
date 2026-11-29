@@ -6,6 +6,12 @@ description: >
   "ponytail impact".
 ---
 
+> **Identification (SKILL-HERMES standard)**
+> - **Name / ID:** ponytail-gain
+> - **Origin:** Imported from GitHub: DietrichGebert/ponytail — per `skill.yaml` in this folder
+> - **Version:** 1.0
+> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
+
 # Ponytail Gain
 
 Display this scoreboard when invoked. One-shot: do NOT change mode, write flag
@@ -50,3 +56,38 @@ this card points there instead of inventing one.
 ## Boundaries
 
 One-shot display. Edits nothing, changes no mode.
+
+## Propósito
+
+Show ponytail's measured savings (code, cost, speed) from the published benchmark as a one-shot scoreboard, under the honesty boundary above: benchmark averages only, never an invented per-repo savings number.
+
+## Quando usar
+
+- When invoked as `/ponytail-gain`, or the user asks "what does ponytail save" or "ponytail impact".
+
+## Quando NÃO usar
+
+- To claim savings in the current repo: the unbuilt version was never written, so there is no real baseline to subtract from in a live repo. The only real per-repo figures come from `/ponytail-debt` (a counted ledger).
+
+## Entradas
+
+- The invocation only. The figures are fixed published benchmark results; nothing is read from the current repo.
+
+## Saídas
+
+- The ASCII scoreboard above, rendered exactly with its figures and its pointers to `/ponytail-debt` and `/ponytail-audit`.
+
+## Limites e riscos
+
+- Imported from GitHub (DietrichGebert/ponytail) and DOCUMENTED / untested in Felipe's environment, per `skill.yaml` in this folder.
+- The cited sources — `benchmarks/results/2026-10-07-agentic.md` and the README — live in the origin repository, not in this repo; the figures cannot be re-derived from files here and are reproduced as published.
+- One-shot display: edits nothing, changes no mode, writes no flag files, persists nothing (per "Boundaries" above).
+
+## Critérios de aceite
+
+- The scoreboard is rendered with the exact published figures (lines of code 47%, output tokens 55%, cost 74%, time 59%, hidden checks 97%, tests 98%) and the benchmark context (39 tasks × 5 runs).
+- No per-repo savings number is printed or implied.
+
+## Evidências e testes
+
+No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
