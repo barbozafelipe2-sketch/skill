@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-KAI-25
 - **Fonte:** Conhecimento Compartilhado (Drive) — `15_FINANCAS — KAIROS — Backtest Exploratório 01 S&P 1928-2025 (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Executar um backtest exploratório anual do S&P 500 (1928–2025) comparando Buy & Hold, Momentum de sinal anual e Contrarian de sinal anual sobre 98 retornos anuais nominais com dividendos, sem lookahead na regra de posição, e reportar CAGR, riqueza final, max drawdown anual e turnover — deixando explícito que não é um backtest empresarial/Buffett nem um teste de CI.
 
 ## Quando usar (gatilho)
@@ -13,10 +13,20 @@ Executar um backtest exploratório anual do S&P 500 (1928–2025) comparando Buy
 - Como linha de base exploratória antes de qualquer backtest empresarial point-in-time.
 - Quando for necessário quantificar o trade-off CAGR × drawdown dessas três regras nos recortes 1928–2025, 1928–1976 e 1977–2025.
 
+## Quando NÃO usar
+- Como backtest empresarial/Buffett ou teste de CI — é backtest exploratório anual sobre série agregada, sem dados point-in-time de empresas.
+- Para afirmar superioridade ajustada ao risco do Momentum — ele reduziu o drawdown anual mas perdeu CAGR; isso não prova superioridade.
+- Como evidência de previsão ou de seleção de ações individuais.
+- Sem declarar as premissas (caixa 0%, sem custos/impostos/inflação) e o caráter exploratório, não confirmatório, da divisão temporal.
+
 ## Entradas
 - 98 retornos anuais nominais do S&P 500 com dividendos, transcritos da fonte NYU Stern (histretSP, Aswath Damodaran), arredondados a 0,01 ponto percentual — conforme a Pesquisa 04/25 citada no documento.
 - Capital inicial de referência (US$ 100 no documento).
 - Premissas fixas: caixa rende 0% ao ano, sem T-Bills, taxas, spreads, impostos, dividendos extras ou inflação; S&P tratado como retorno total nominal.
+
+## Saídas
+- Tabela de resultados por regra e por recorte (CAGR, riqueza final a partir de US$ 100, max drawdown anual, % de anos investido, turnover).
+- Conclusão limitada e lista do que falta para um backtest Buffett de empresas.
 
 ## Procedimento
 1. Reabrir a fonte efetiva (Pesquisa 04/25 com os 98 retornos transcritos da NYU Stern) e registrar que os retornos não foram reconciliados linha a linha com o XLS original — os resultados são condicionais à transcrição.
@@ -32,21 +42,21 @@ Executar um backtest exploratório anual do S&P 500 (1928–2025) comparando Buy
 8. Reportar os resultados calculados no documento como referência: período total — Buy & Hold CAGR 10,018279% (US$ 100 → US$ 1.157.590,84; DD −64,7695%; investido 100%); Momentum CAGR 6,915287% (→ US$ 70.129,55; DD −36,55%; investido 72,4490%; turnover 37); Contrarian CAGR 2,521499% (→ US$ 1.147,80; DD −61,5807%; investido 26,5306%; turnover 36). Treino 1928–1976 — B&H 8,367233%, Momentum 4,711717%, Contrarian 2,726506%. Teste 1977–2025 — B&H 11,694481%, Momentum 9,165230%, Contrarian 2,316901%.
 9. Concluir de forma limitada: Buy & Hold superou as duas regras em CAGR nos três recortes nominais; Momentum reduziu o drawdown anual no total mas perdeu CAGR (isso não prova superioridade ajustada ao risco); Contrarian não mostrou vantagem; não há evidência de previsão nem de seleção de ações individuais.
 
-## Saídas
-- Tabela de resultados por regra e por recorte (CAGR, riqueza final a partir de US$ 100, max drawdown anual, % de anos investido, turnover).
-- Conclusão limitada e lista do que falta para um backtest Buffett de empresas.
-
 ## Ferramentas/permissões
 - Cálculo em JS, conforme executado no documento; nenhuma ferramenta específica além disso — conhecimento procedimental. Sem código em repositório, sem CI e sem deploy no documento original.
 
-## Limites
+## Limites e riscos
 - Não é backtest empresarial, nem teste de CI; foi executado em cálculo JS, sem suíte automatizada de regressão.
 - Os 98 retornos não foram reconciliados linha a linha com o XLS original; resultados condicionais à transcrição arredondada.
 - Sem preços diários, execução real, latência, custo ou data exata de disponibilidade do retorno total; resultados sensíveis ao retorno hipotético do caixa, ao timing de rebalanceamento, a custos e à fonte arredondada.
 - As regras foram escolhidas para demonstração nesta execução, não pré-registradas; o segundo bloco (1977–2025) é comparação temporal exploratória, NÃO holdout confirmatório independente.
 - Para um backtest Buffett de empresas faltam: histórico de empresas inclusive delistadas, fundamentos publicados point-in-time, preços e dividendos ajustados, dados de qualidade e valuation, datas de publicação, benchmark e custos, regras pré-definidas, holdout intocado, licenças e auditoria de vieses — nada disso foi simulado como se estivesse disponível.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Aritmética refeita reproduz, a partir dos 98 retornos, os CAGR, riquezas finais, drawdowns e turnovers reportados no passo 8.
 - Regras aplicadas sem lookahead: a posição de cada ano depende apenas de r_(t-1), e 1928 tem peso 0 em Momentum e Contrarian.
 - Relatório declara explicitamente as premissas (caixa 0%, sem custos/impostos/inflação) e o caráter exploratório, não confirmatório, da divisão temporal.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Resultados e critérios reproduzem o documento de origem; testes de aceitação, CI e integração seguem não executados, conforme os Limites do item.
