@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-086
 - **Fonte:** Skills Library (Hermes) — manual local `Florida Real Estate Licensing`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a conduzir a obtenção da licença Florida Sales Associate e sua ativação referral-only sob um broker — curso pré-licença de 63h aprovado pela FREC, aplicação DBPR, fingerprints, exame estadual, ativação sob broker e curso pós-licença de 45h no prazo — mantendo toda atividade remunerada dentro das regras DBPR/FREC e da Florida Statutes Chapter 475.
 
 ## Quando usar (gatilho)
@@ -13,11 +13,23 @@ Capacita a conduzir a obtenção da licença Florida Sales Associate e sua ativa
 - Ao escolher curso, broker ou montar o workflow de referrals.
 - Antes de qualquer anúncio, indicação remunerada ou recebimento ligado a imóvel de terceiros.
 
+## Quando NÃO usar
+
+- Anunciando, negociando ou aceitando referral fee antes da licença ativa sob broker — referral remunerado não é isenção; toda compensação flui pelo broker empregador.
+- Pagando qualquer taxa por valor de memória ou de pesquisa antiga — cada taxa se reverifica na tabela oficial do DBPR ao pagar.
+- Tratando curso aprovado ou exame aprovado como licença ativa — ativação exige licença emitida e alocada a um broker.
+- Perdendo o prazo das 45 horas pós-licença — a licença fica void (recomeçar), não apenas vencida.
+
 ## Entradas
 - Elegibilidade confirmável: 18+ anos, ensino médio ou equivalente, US Social Security number (cidadania dos EUA não é exigida).
 - Decisão de papel-alvo: Sales Associate (não broker).
 - Taxas atuais verificadas na tabela oficial do DBPR antes de qualquer pagamento.
 - Certificado de conclusão do curso e detalhes da janela de elegibilidade ao exame.
+
+## Saídas
+- Licença Sales Associate emitida e ativada sob broker que aceita referral-only.
+- Acordo de referral por escrito via broker, formulário de intake e log de tracking operantes.
+- Calendário de prazos do ciclo de vida da licença (45h pós-licença, renovações, CE).
 
 ## Procedimento
 1. Confirme o papel-alvo: Florida Sales Associate, não broker — broker exige experiência como sales associate ativo e não é a porta de entrada.
@@ -34,11 +46,6 @@ Capacita a conduzir a obtenção da licença Florida Sales Associate e sua ativa
 12. Decida o broker além do split: pese treinamento e supervisão para novo licenciado, se a cobertura de errors-and-omissions do broker inclui atividade de referral e a rapidez real de pagamento de referral fees após closing.
 13. Defina o ritmo de renovação no dia um: agende o prazo pós-licença, a data da primeira renovação e o hábito de reverificar taxas no DBPR antes de cada pagamento.
 
-## Saídas
-- Licença Sales Associate emitida e ativada sob broker que aceita referral-only.
-- Acordo de referral por escrito via broker, formulário de intake e log de tracking operantes.
-- Calendário de prazos do ciclo de vida da licença (45h pós-licença, renovações, CE).
-
 ## Ferramentas/permissões
 - Florida DBPR, Division of Real Estate — aplicação, tabela de taxas e informações de exame.
 - FREC — regras de educação; Florida Statutes Chapter 475.
@@ -46,7 +53,7 @@ Capacita a conduzir a obtenção da licença Florida Sales Associate e sua ativa
 - Provedor Livescan aprovado pelo DBPR.
 - Nenhuma atividade licenciada ou compensação é permitida antes da ativação sob broker.
 
-## Limites
+## Limites e riscos
 - Licença antes de renda: anunciar, negociar ou aceitar comissão/referral fee por imóvel de terceiro exige licença ativa sob broker; referral remunerado não é isenção.
 - Sales associate não opera independente nem é pago diretamente pelo público; toda compensação flui pelo broker empregador.
 - Curso aprovado não concede licença; exame aprovado não ativa — ativação exige licença emitida e alocada a um broker.
@@ -56,7 +63,7 @@ Capacita a conduzir a obtenção da licença Florida Sales Associate e sua ativa
 - Custos citados em pesquisa (ex.: estimativa all-in ~US$365 de nov/2026) são estimativas datadas de planejamento, não cotação do DBPR — reverificar cada taxa ao pagar.
 - Status de licença, broker e histórico disciplinar são registro público — verificar o próprio broker e qualquer agente antes de indicar cliente.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Entrada como sales associate (não broker) decidida por escrito.
 - Taxas atuais verificadas no site do Florida DBPR antes de pagar qualquer coisa.
 - Matrícula apenas em curso pré-licença de 63h aprovado pela FREC.
@@ -68,3 +75,7 @@ Capacita a conduzir a obtenção da licença Florida Sales Associate e sua ativa
 - Split de referral, taxas e procedimento de pagamento confirmados por escrito via broker.
 - Prazo das 45h pós-licença agendado na data de emissão.
 - Formulário de intake de referral e log de tracking configurados.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
