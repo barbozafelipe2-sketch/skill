@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-174
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_174 — Zeus Proxy — Trace Lab T1 T2 (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Usar o contrato Trace Lab T1 (envelope de evidência versionado) e T2 (verificação determinística) do Zeus Proxy para correlacionar tarefas, agentes, modelos, custos, ferramentas e recibos e diagnosticar falhas — sabendo que T1/T2 estão codificados em isolamento, sem ingestão nem persistência em produção, e que T3 (aprendizado) é apenas proposta supervisionada.
 
 ## Quando usar (gatilho)
@@ -13,6 +13,11 @@ Usar o contrato Trace Lab T1 (envelope de evidência versionado) e T2 (verifica�
 - Diagnóstico de uma tarefa exige separar o que foi claimed, observed, tested, committed, published ou certified do que está verified.
 - Alguém propõe ativar a flag de ingestão, ingerir traces externos/Intercom ou usar o Trace Lab para "aprender" e ajustar roteamento/prompts/skills.
 - Auditoria cruzada de uma execução de alto risco (N3).
+
+## Quando NÃO usar
+- Para ativar a ingestão T1/T2 em produção enquanto o R0 estiver aberto: T1/T2 estão codificados em isolamento, sem ingestão nem persistência, e a flag não se ativa só porque o contrato existe.
+- Para tratar claim_state `certified` ou match de digest como prova de sucesso da tarefa ou de deploy: o T2 verifica apenas o recibo correspondente; sem correspondência, o veredito é inconclusive.
+- Para usar o T3 como aprendizado automático: é proposta supervisionada — nenhuma mudança de política sem avaliação offline, aprovação, feature flag e rollback.
 
 ## Entradas
 - run_id, project_id, owner, modelo/ferramenta, versão, contexto e limites.
@@ -39,12 +44,15 @@ Usar o contrato Trace Lab T1 (envelope de evidência versionado) e T2 (verifica�
 - Não registrar prompts brutos, tokens ou PII; owner scope obrigatório; segredos server-side.
 - APIs citadas como proposta (trace.run.start, trace.event.capture, trace.receipt.verify, trace.run.inspect/reconcile, trace.compare, trace.metrics, trace.audit.request, trace.learning.propose/approve) — nenhuma declarada implementada.
 
-## Limites
+## Limites e riscos
 - Estado do item (fonte de 14/11/2026): CODED IN ISOLATION, NOT INGESTING OR PERSISTING — não é produto de auditoria paralelo nem interface ativa de aprendizado; não ativar a flag só porque o contrato existe.
 - claim_state (claimed/observed/tested/committed/published/certified) é categorização de afirmações, não progressão automática; validation_status é separado (unverified/verified/rejected/inconclusive). Modelo-only não é tool executada; execução externa incerta não é failed sem reconciliação.
 - Hash igual não implica evento igual — persistência futura exige unique(event_id), índices owner/project/run, transações, replay safe e controle de sequência (event timestamp vs receivedAt), além de leases/fencing para verificadores concorrentes.
 - Privacidade: sensibilidade public/internal/commercial/personal/sensitive, TTL por classe, minimização e consentimento; nunca sincronizar conversas privadas de IAs automaticamente sem consentimento.
 - Os 35 testes T01–T35 são especificados, não executados.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Checklist derivado dos testes do item: flag OFF por padrão e só aceita '1'; sem principal, com identitySource client, owner diferente ou projeto fora do Set, falha; campo desconhecido, prompt bruto, envelope >8192 bytes, timestamp antigo, UUID/SHA inválidos, enum inválido e string secret-like são rejeitados; refs/proofs >12 rejeitados; custo negativo rejeitado e actual_usd_micros null preservado; externo sem allowlist ou sem consentimento rejeitado; fingerprint estável e alterado falha; claim certified sem receipt e digest errado dão inconclusive, digest confiável verifica apenas o recibo; model-only não é artifact_saved; commit sem SHA remoto não é committed validado, CI falho não vira tested, deploy exige provider receipt; retries não duplicam custo; consulta cross-project bloqueada; retenção respeita sensibilidade; auditoria externa não se autocertifica; proposta T3 não altera produção automaticamente; smoke E2E em staging só após R0/R3 e consentimento. Teste de aceite da auditoria: trace externo sem consentimento não ingressa; rollback por flag preserva o ledger.
+
+## Evidências e testes
+- Status DOCUMENTED: os testes T01–T35 estão especificados no manual e não foram executados; nenhum teste foi reexecutado nesta auditoria (2026-11-29).
