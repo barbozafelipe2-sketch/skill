@@ -7,7 +7,7 @@ disable-model-invocation: true
 # triage
 
 - **Nome:** triage
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -137,10 +137,14 @@ Capture everything resolved during grilling under "established so far" so the wo
 
 If prior triage notes exist on the issue or PR, read them, check whether the reporter has answered any outstanding questions, and present an updated picture before continuing. Don't re-ask resolved questions.
 
+## Procedimento
+O corpo desta skill (seções "Triage", "Invocation", "Show what needs attention", "Triage a specific issue or PR", "Quick state override" e "Resuming a previous session") é o procedimento vigente: reunir contexto, recomendar categoria e estado ao mantenedor, verificar a alegação, aprofundar (grill) se necessário e aplicar o desfecho correspondente ao estado.
+
 ## Limites e riscos
 - O mantenedor pode sobrescrever qualquer transição a qualquer momento; transições incomuns devem ser sinalizadas e confirmadas antes de prosseguir.
 - Na descoberta ("Show what needs attention"), só PRs externos entram; um PR nomeado explicitamente é sempre triado, independentemente do autor.
 - Rejeição por "já implementado" não vai para `.out-of-scope/` — essa base é só para pedidos rejeitados, não para funcionalidades existentes.
+- Referências internas sem alvo neste repo: `domain-modeling` e `/setup-matt-pocock-skills` são citados no corpo, mas não há skill correspondente neste repositório (`grilling` existe); referências preservadas como estão, com a ausência registrada aqui.
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 
 ## Critérios de aceite
