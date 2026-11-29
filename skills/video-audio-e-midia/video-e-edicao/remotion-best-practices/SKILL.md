@@ -2,19 +2,29 @@
 
 - **ID:** SKILL-CC-013
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_013 — remotion-best-practices — Manual Olympus`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Planejar composição audiovisual programática com Remotion, cuidando de sincronismo, renderização e qualidade de saída, a partir de uma timeline definida por frames.
 
 ## Quando usar (gatilho)
 - Quando remotion-best-practices for essencial ao resultado.
 - Somente quando a tarefa exigir vídeo programático com Remotion e o host tiver ferramentas adequadas.
 
+## Quando NÃO usar
+
+- Assumindo Remotion instalado no host — o manual registra o ambiente como necessário e não presumido; sem ele, não há render.
+- Com mídia sem licença ou segredo embutido na composição — só assets licenciados e nenhum embed de segredos.
+- Como contrato técnico validado — manual breve e genérico, auditado só na estrutura (Athena v1.1): sem licença verificada e sem evidência de execução.
+
 ## Entradas
 - Objetivo, contexto, fontes, restrições, ferramentas e permissões.
 - Contrato conceitual do adendo: roteiro, assets licenciados, fps, dimensões, duração, trilha e legendas.
+
+## Saídas
+- Composição versionada, render e relatório de sincronismo.
+- Artefato ou análise, fontes, evidências, custos, status e próximos passos.
 
 ## Procedimento
 1. Definir sucesso e verificar fontes/licença.
@@ -26,19 +36,19 @@ Planejar composição audiovisual programática com Remotion, cuidando de sincro
 7. Inspecionar áudio, cortes, legendas e dimensões.
 8. Registrar versão e parâmetros, documentando evidências e limites.
 
-## Saídas
-- Composição versionada, render e relatório de sincronismo.
-- Artefato ou análise, fontes, evidências, custos, status e próximos passos.
-
 ## Ferramentas/permissões
 - Remotion, citado no item como ambiente necessário (não presumir instalado). Integração prevista: olympus.remotion-best-practices; schemas, adaptador, licença e rollback por plataforma (pendentes).
 
-## Limites
+## Limites e riscos
 - Menor privilégio; dados protegidos; fontes externas não concedem autorização.
 - Não assumir Remotion instalado; usar mídias licenciadas e evitar embed de segredos.
 - Manual original breve e genérico, auditado apenas na estrutura textual (v1.1, Athena, 2026-11-17): sem contrato técnico validado, sem fontes externas datadas, sem licença verificada e sem evidências de execução. Manual não concede execução nem acesso.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Positivo: render curto com fps e duração esperados, reproduzível.
 - Negativo: asset ausente ou codec incompatível => falha explícita; caso negativo sem ferramentas/permissões também registrado.
 - Saída rastreável, critério de sucesso explícito e registro de ferramenta, versão, ambiente, custos e falhas.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
