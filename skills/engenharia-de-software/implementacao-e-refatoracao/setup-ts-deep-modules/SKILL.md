@@ -4,6 +4,12 @@ description: Wire dependency-cruiser into a TypeScript repo so each package is a
 disable-model-invocation: true
 ---
 
+> **Identification (SKILL-HERMES standard)**
+> - **Name / ID:** setup-ts-deep-modules
+> - **Origin:** Imported from GitHub: mattpocock/skills — per `skill.yaml` in this folder
+> - **Version:** 1.0
+> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
+
 # Setup TS Deep Modules
 
 Make every package in this repo a **deep module**: a lot of behaviour behind a small interface. A package's public surface is its **entry points** (the files at the package root), and everything in its subfolders is hidden. This skill installs [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) and the rules that make the entry points the only way in, then proves the rules bite.
@@ -100,3 +106,45 @@ Then add a **context pointer** to it from the repo's agent-instructions file (`C
 - Public vs private is decided by **depth**: a package's root files are entry points; anything in a subfolder is private. The conventional subfolders are `lib/` (implementation) and `tests/`, but the rule doesn't hardcode them: any subfolder is private, so a new folder never needs a config change. Adding an entry point is just adding a root file (no barrel).
 - Packages are **flat**: one tier of immediate children under the root. A package's internals may nest as deep as you like; a package may not contain another package.
 - Use `.cjs` (not `.js`) so the config's `module.exports` works even in `"type": "module"` repos.
+
+## Propósito
+
+Wire dependency-cruiser into a TypeScript repo so each package is a deep module: implementation hidden in subfolders and reachable only through the package's entry-point files (its root files), enforced by the four `error` rules in the steps above, and proven to bite before the setup counts as done.
+
+## Quando usar
+
+- User-invoked only (`disable-model-invocation: true`): when the user asks to set up deep-module boundaries in a TypeScript repo with a packages root (`src/packages` or `packages`).
+
+## Quando NÃO usar
+
+- Non-TypeScript repos, or repos with no package structure under a packages root — the rules are path-depth based on that layout.
+- To enforce layering (which packages may depend on which): the body above explicitly leaves that as a commented stub in the config for the repo to fill in; it is a different concern.
+
+## Entradas
+
+- The target TypeScript repo, with its package manager (detected from the lockfile), packages root, and existing-config status, per step 1.
+- The bundled [`dependency-cruiser.config.cjs`](./dependency-cruiser.config.cjs) in this skill's folder, copied to the repo root as `.dependency-cruiser.cjs` in step 3.
+- The vocabulary of the "codebase-design" skill (deep module, interface, seam, depth), called via the Skill tool as the body directs.
+
+## Saídas
+
+- `dependency-cruiser` in the repo's `devDependencies` and `.dependency-cruiser.cjs` at the repo root with the correct `PACKAGES_ROOT` and the four forbidden rules.
+- A `lint:boundaries` script folded into the repo's umbrella check command (the one that runs typecheck).
+- A committed `example/` package as a copy-me template, a `README.md` in the packages folder documenting the convention and discouraging barrel files, and a one-line context pointer to it from the repo's `CLAUDE.md`/`AGENTS.md`.
+- The observed pass → fail → pass sequence of step 6.
+
+## Limites e riscos
+
+- Imported from GitHub (mattpocock/skills) and DOCUMENTED / untested in Felipe's environment, per `skill.yaml` in this folder.
+- The vocabulary dependency is external: the "codebase-design" skill this body calls is NOT contained in this repository — only this SKILL.md, the config and `agents/openai.yaml` are. Without that skill in the host environment, use the terms as defined in "The shape this enforces" above.
+- Never overwrite an existing `.dependency-cruiser.*` config: merge the four rules and options in and tell the user what was added (step 1). Do not touch `tsconfig` or add path aliases (step 4).
+- Packages are flat — one tier of immediate children under the root; a package may not contain another package.
+
+## Critérios de aceite
+
+- All seven steps report their "Done when" conditions met, in particular step 6: `lint:boundaries` passes on the clean example, fails with `tests-through-entrypoints` when a deep import is temporarily added to the example test, and passes again after the revert. A config that does not fail on a violation is worthless.
+- The packages-folder `README.md` exists, discourages barrel files, and the repo's `CLAUDE.md`/`AGENTS.md` links to it.
+
+## Evidências e testes
+
+No test was executed in this audit; the status remains DOCUMENTED. Step 6 is the skill's built-in acceptance test, and the criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
