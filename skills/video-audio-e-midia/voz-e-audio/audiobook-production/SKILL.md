@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-042
 - **Fonte:** Skills Library (Hermes) — manual local "Audiobook Production"
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Produce a retail audiobook edition from a frozen manuscript in Felipe's own cloned voice — rights confirmed, narration script and pronunciation bible prepared, chapters generated/edited/mastered to the platform's published technical spec, fully QC'd against the text, and submitted — keeping the retail audiobook strictly separate from the YouTube channel's teaser episodes.
 
 ## Quando usar (gatilho)
@@ -13,11 +13,24 @@ Produce a retail audiobook edition from a frozen manuscript in Felipe's own clon
 - Planning distribution (ACX/Audible, Findaway) or checking synthetic-narration terms
 - A post-release audio error is reported and a retake/correction is needed
 
+## Quando NÃO usar
+
+- Antes de o manuscrito PT final fechar — regra permanente do Felipe: sem trabalho de audiobook com texto aberto, e episódio de canal nunca narra capítulo inteiro.
+- Publicando capítulos do audiobook como conteúdo de canal — o canal é teaser na mesma voz; o audiobook é o texto completo, vendido; os registros de produção ficam separados.
+- Escolhendo a amostra de varejo de um clímax — a amostra fisga, não entrega spoiler.
+- Trocando a versão do modelo de voz no meio do livro — mudança de voz só em fronteira de livro; e a aceitação da narração sintética nos termos vigentes de cada plataforma é hipótese, não fato provado.
+
 ## Entradas
 - The final, frozen, proofed manuscript (narration source)
 - Rights record: text and voice both Felipe's; cloned voice used with his consent
 - Target platforms and their current submission requirements and synthetic-narration terms
 - The book cover (to adapt into the square audiobook cover)
+
+## Saídas
+- One mastered audio file per chapter, all inside the platform's published loudness/peak/noise-floor window
+- A retail package: opening/closing credits, retail sample, square audiobook cover
+- A pronunciation bible with reference audio, a session lock, and per-file QC records
+- A recorded distribution decision (exclusive vs. wide, territories, review date) and a retake log
 
 ## Procedimento
 1. Confirm rights and edition: record that the audiobook derives from the final PT manuscript, and note target platforms (ACX/Audible, plus an aggregator such as Findaway for wide distribution).
@@ -36,24 +49,18 @@ Produce a retail audiobook edition from a frozen manuscript in Felipe's own clon
 14. Decide distribution terms with the numbers in front of you: exclusive vs. wide distribution, territory, and royalty structure, decided at submission using the pilot's real cost per finished hour and the channel's actual audience data; record the decision and its review date.
 15. Keep a standing retake protocol: log any post-release error report, verify against the text, patch the passage with the locked session settings, re-master, and replace the file through the distributor's correction process.
 
-## Saídas
-- One mastered audio file per chapter, all inside the platform's published loudness/peak/noise-floor window
-- A retail package: opening/closing credits, retail sample, square audiobook cover
-- A pronunciation bible with reference audio, a session lock, and per-file QC records
-- A recorded distribution decision (exclusive vs. wide, territories, review date) and a retake log
-
 ## Ferramentas/permissões
 - ElevenLabs voice cloning (Felipe's own voice, with his consent)
 - Distribution platforms: ACX/Audible and Findaway (Spotify) — verify current terms and technical requirements before production and again before submission
 
-## Limites
+## Limites e riscos
 - No audiobook work before the PT manuscript closes (Felipe's standing rule), and channel episodes never narrate whole chapters
 - Files outside the published spec are rejected, not fixed — check current requirements before recording a single chapter
 - Platform policies on synthetic narration change repeatedly and differ by distributor; acceptance of this cloned-voice production under the terms in force at submission is a hypothesis, not proven
 - The retail sample must hook, not spoil — never choose it from a climax
 - Voice-model version changes at the vendor across a multi-year saga are a known risk; accept any voice change only at a book boundary, never mid-book
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Final, frozen PT manuscript confirmed as the narration source
 - Rights recorded: text and voice both Felipe's, cloned voice used with his consent
 - Pronunciation bible built (names, invented terms, places) with reference audio
@@ -68,3 +75,7 @@ Produce a retail audiobook edition from a frozen manuscript in Felipe's own clon
 - Chapter-boundary drift check passed for every chapter join
 - Distribution decision (exclusive vs. wide, territories) recorded with a review date
 - Retake/correction protocol documented for post-release errors
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
