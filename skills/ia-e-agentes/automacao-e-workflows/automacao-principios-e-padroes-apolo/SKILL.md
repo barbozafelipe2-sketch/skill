@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-REF-05
 - **Fonte:** Conhecimento Compartilhado (Drive) — `REF_APOLO_05_AUTOMACAO — Princípios e padrões (Apolo).md`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a desenhar automações seguras e auditáveis a partir do padrão gatilho → condição → ação, com idempotência, logs por execução, tratamento de erro e aprovação humana (ou limite de segurança) para qualquer ação que saia para fora.
 
 ## Quando usar (gatilho)
@@ -13,11 +13,20 @@ Capacita a desenhar automações seguras e auditáveis a partir do padrão gatil
 - Ao revisar uma automação existente quanto a duplicações, falhas silenciosas ou credenciais expostas.
 - Antes de colocar em produção um fluxo que envia e-mail, mensagem ou pagamento.
 
+## Quando NÃO usar
+
+- Para automação que envia e-mail, mensagem ou pagamento sem aprovação humana ou limite de segurança.
+- Com credenciais em texto dentro do fluxo — cofre ou variável de ambiente, sempre.
+- Como padrão validado em produção — é rascunho do Apolo (14/11/2026), hipótese ainda não validada num processo real.
+
 ## Entradas
 - Descrição do processo manual atual.
 - Ferramenta de automação escolhida (Zapier, Make, n8n — intercambiáveis; o desenho importa mais).
 - Cofre ou variáveis de ambiente para credenciais.
 - Dados de teste para validação antes do dado real.
+
+## Saídas
+- Automação desenhada e testada com dado de teste, com log por execução, tratamento de erro notificado e credenciais fora do fluxo.
 
 ## Procedimento
 1. Descrever o processo manual atual em 5 passos antes de automatizar.
@@ -31,18 +40,19 @@ Capacita a desenhar automações seguras e auditáveis a partir do padrão gatil
 9. Testar com dado de teste antes do dado real.
 10. Revisar o custo mensal das tarefas de automação.
 
-## Saídas
-- Automação desenhada e testada com dado de teste, com log por execução, tratamento de erro notificado e credenciais fora do fluxo.
-
 ## Ferramentas/permissões
 - Zapier, Make ou n8n (documentação oficial de cada uma, citada no item); padrões de idempotência e retry da documentação de APIs de pagamento (ex.: Stripe).
 
-## Limites
+## Limites e riscos
 - O item é um RASCUNHO baseado em conhecimento de treino do Apolo (Claude), 14/11/2026, não testado em produção.
 - A hipótese "automação com log e aprovação reduz retrabalho" ainda precisa ser validada num processo real.
 - Pendências do item: escolher um processo repetitivo do dia a dia como piloto, com métrica de tempo economizado, e criar um modelo de log padrão.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Checklist do item completo: processo manual descrito em 5 passos, gatilho e caso de dado incompleto definidos, etapa de erro com notificação, teste com dado de teste feito, credenciais em cofre/variável de ambiente e custo mensal revisado.
 - Teste de idempotência: executar o fluxo duas vezes com o mesmo evento não duplica a ação.
 - Cada execução gera registro de log com data, entrada, saída e erro.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
