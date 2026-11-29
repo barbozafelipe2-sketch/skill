@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-001
 - **Fonte:** Skills Library (Hermes) — manual local `Prompt Engineering`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a escrever instruções/prompts que sobrevivem ao contato com um sistema capaz mas literal, tornando a saída previsível, auditável e reutilizável entre sessões e modelos — para direção de imagem/vídeo, skills/instruções de sistema, roteiros de narração e templates recorrentes.
 
 ## Quando usar (gatilho)
@@ -14,12 +14,24 @@ Capacita a escrever instruções/prompts que sobrevivem ao contato com um sistem
 - Quando uma saída falhou por especificação ambígua, restrição ausente ou exemplo contraditório.
 - Ao estruturar skills, instruções de sistema ou roteiros que uma voz clonada lerá.
 
+## Quando NÃO usar
+
+- Como substituto de pesquisa ou verificação de fatos — prompting não é pesquisa; sem regra de fallback, o modelo preenche lacunas com invenções plausíveis.
+- Para dispensar a auditoria humana em trabalho publicável — a auto-checagem do modelo é filtro, não garantia.
+- Confiando em flourish de persona ("you are a world-class expert") ou "frases mágicas" no lugar de especificação — o efeito é inconsistente e não substitui especificação.
+- Reusando sem re-auditar um prompt ajustado a outro modelo/versão — prompts podem não transferir; re-auditar após troca de modelo.
+
 ## Entradas
 - Deliverable definido em uma frase: formato, tamanho/duração, audiência, idioma e o que é "pronto".
 - Pack de contexto relevante: fatos que o modelo não pode saber (cânone, audiência, restrições, dados do produto/capítulo).
 - Restrições duras (cânone, conteúdo proibido, grafias exatas, números que não mudam) separadas de preferências suaves.
 - Um exemplo real aprovado de saída anterior, quando existir.
 - Modos de falha conhecidos de execuções anteriores.
+
+## Saídas
+- Prompt estruturado em blocos (CONTEXT/CONSTRAINTS/TASK/OUTPUT FORMAT/EXAMPLE/DO NOT) pronto para execução.
+- Saída gerada auditada pass/fail por restrição.
+- Prompt vencedor arquivado e versionado, com changelog, reutilizável como template.
 
 ## Procedimento
 1. Defina o deliverable em uma frase (formato, tamanho, audiência, idioma, "done"). Decida se é one-off (prompt enxuto, mas com tamanho/formato) ou template reutilizável (estrutura completa agora). Verifique: outra pessoa saberia, só por essa frase, se a saída passou?
@@ -33,21 +45,16 @@ Capacita a escrever instruções/prompts que sobrevivem ao contato com um sistem
 9. Corrija o prompt, não só a saída: se o modelo errou algo que o prompt permitia, corrija o prompt e rode de novo, mudando uma cláusula por vez e anotando a mudança.
 10. Arquive o prompt vencedor com nome da tarefa, data, notas sobre para que serve cada restrição e uma linha de changelog por revisão (data, o que mudou, qual falha motivou).
 
-## Saídas
-- Prompt estruturado em blocos (CONTEXT/CONSTRAINTS/TASK/OUTPUT FORMAT/EXAMPLE/DO NOT) pronto para execução.
-- Saída gerada auditada pass/fail por restrição.
-- Prompt vencedor arquivado e versionado, com changelog, reutilizável como template.
-
 ## Ferramentas/permissões
 nenhuma ferramenta específica — conhecimento procedimental
 
-## Limites
+## Limites e riscos
 - Auto-checagem do modelo é filtro, não garantia; auditoria humana continua obrigatória para trabalho publicável.
 - Prompting não é pesquisa: fatos devem ser verificados contra fontes separadamente; sem regra de fallback, o modelo preenche lacunas com invenções plausíveis.
 - Flourishes de persona ("you are a world-class expert") e "frases mágicas" têm efeito inconsistente e não substituem especificação.
 - Prompts ajustados a um modelo/versão podem não transferir; re-auditar após troca de modelo. Contextos longos podem empurrar instruções iniciais para fora da atenção — repetir as 2–3 restrições críticas no fim.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Deliverable definido em uma frase (formato + tamanho + audiência)
 - Bloco de cânone/dados exatos separado das instruções
 - Restrições duras separadas de preferências suaves
@@ -58,3 +65,7 @@ nenhuma ferramenta específica — conhecimento procedimental
 - Etapa de auto-checagem incluída para saída de alto risco/publicável
 - Auditoria humana feita pass/fail por restrição, não por impressão geral
 - Prompt salvo com data, nota de versão e changelog após execução bem-sucedida
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
