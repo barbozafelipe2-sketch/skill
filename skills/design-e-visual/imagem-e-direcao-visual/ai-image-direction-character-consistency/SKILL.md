@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-005
 - **Fonte:** Skills Library (Hermes) — manual local `AI Image Direction & Character Consistency`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a especificar, ancorar e auditar imagens geradas para que um elenco e um mundo permaneçam idênticos ao longo de dezenas de gerações, ferramentas e sessões — tratando imagens como cânone (folhas de modelo aprovadas governam sobre briefs escritos) e pagando o custo de especificação uma vez.
 
 ## Quando usar (gatilho)
@@ -14,11 +14,23 @@ Capacita a especificar, ancorar e auditar imagens geradas para que um elenco e u
 - Quando uma geração sai com detalhe errado (ex.: forelock de Zeus dourado em vez de cabelo castanho; porto de Santarém 2193 lido como 1599), troca de atributos entre personagens ou desvio de estilo do conjunto.
 - Ao trocar de ferramenta geradora no meio de uma série (exige cena de calibração).
 
+## Quando NÃO usar
+
+- Pedindo texto, número ou conteúdo educacional essencial dentro da imagem gerada — isso entra depois como layout editável; texto gerado sai garbled.
+- Sobrepondo o brief escrito à folha de modelo aprovada quando divergem — a folha aprovada governa; o brief é que se corrige.
+- Tentando reparar defeito difuso (era errada, atributos trocados entre personagens, desvio global de estilo) — defeito difuso exige regeneração; reparo/edição é só pra defeito localizado único.
+- Inflando a lista de cânone com preferências decorativas — a lista só guarda detalhes mensuráveis pass/fail; gosto fica na orientação de estilo.
+
 ## Entradas
 - Folha de modelo aprovada por personagem (vista frontal, fundo neutro, roupa completa, emblema) com todos os detalhes de cânone legíveis.
 - Lista de cânone de facto extraída das folhas: detalhes mensuráveis pass/fail por personagem.
 - Âncoras de locação aprovadas (ex.: arte da capa do livro para o porto).
 - Sistema visual do projeto (paleta, peso de linha, textura) e especificação negativa acumulada de falhas anteriores.
+
+## Saídas
+- Folhas de modelo, listas de cânone e registro de âncoras do projeto.
+- Imagens aprovadas arquivadas com nome padrão, versão do prompt e âncoras; rejeitos separados como alternates.
+- Especificação negativa atualizada com os novos modos de falha.
 
 ## Procedimento
 1. Estabeleça as folhas de modelo antes de qualquer cena: referência limpa por personagem, aprovada, com cada detalhe de cânone legível no tamanho de revisão. Se um detalhe não se lê na folha, regenere a folha.
@@ -31,22 +43,17 @@ Capacita a especificar, ancorar e auditar imagens geradas para que um elenco e u
 8. Arquive com disciplina: vencedor com nome sistemático (projeto, assunto, APPROVED, versão), prompt e conjunto de âncoras que o produziram; rejeitos/quase-aprovados como alternates, nunca misturados à pasta de aprovados.
 9. Realimente as falhas no prompt: motivo de rejeição vira linha nova na especificação negativa ou na lista de cânone. Falha vista uma vez vai para as notas da cena; vista duas vezes, para a especificação negativa permanente.
 
-## Saídas
-- Folhas de modelo, listas de cânone e registro de âncoras do projeto.
-- Imagens aprovadas arquivadas com nome padrão, versão do prompt e âncoras; rejeitos separados como alternates.
-- Especificação negativa atualizada com os novos modos de falha.
-
 ## Ferramentas/permissões
 Ferramentas de geração/edição de imagem citadas nas fontes do manual (Midjourney character/style reference, OpenAI image generation, Gemini image generation, Adobe Firefly, Runway) — nenhuma permissão específica; as folhas de modelo e a arte de capa aprovadas do projeto superam qualquer orientação de vendor para questões de cânone.
 
-## Limites
+## Limites e riscos
 - Gerar sem texto essencial dentro da imagem: palavras, números e conteúdo educacional entram depois como layout editável; texto gerado sai garbled.
 - A folha aprovada governa sobre o brief escrito quando divergem.
 - Consistência entre ferramentas diferentes é o caso mais difícil: âncoras restringem geradores diferentes de formas diferentes (hipótese do manual: âncoras seguram igualmente bem entre vendors — plausível, não medido).
 - Defeitos localizados únicos são candidatos a reparo/edição; defeitos difusos (era errada, atributos trocados, desvio global de estilo) exigem regeneração.
 - Lista de cânone deve ficar curta e só com detalhes pass/fail verdadeiros; preferências decorativas ficam na orientação de estilo.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Folha de modelo aprovada existe para cada personagem da cena, com detalhes de cânone legíveis
 - Lista de cânone colada verbatim no brief, por personagem, não parafraseada de memória
 - Detalhes de cânone fraseados mensuravelmente (pass/fail)
@@ -61,3 +68,7 @@ Ferramentas de geração/edição de imagem citadas nas fontes do manual (Midjou
 - Vencedor arquivado com nome padrão, versão do prompt e conjunto de âncoras
 - Rejeitos fora do conjunto aprovado
 - Novos modos de falha registrados de volta no template do prompt
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
