@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-REF-08
 - **Fonte:** Conhecimento Compartilhado (Drive) — `REF_APOLO_08_VIDEO_E_AUDIOVISUAL — Roteiro, produção e formatos (Apolo).md`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a produzir vídeos com gancho nos primeiros segundos, produção em lote, legenda revisada, formato correto por plataforma (vertical 9:16 para feed curto; horizontal 16:9 para YouTube) e direitos de música, imagem e clipes verificados antes da publicação.
 
 ## Quando usar (gatilho)
@@ -13,11 +13,20 @@ Capacita a produzir vídeos com gancho nos primeiros segundos, produção em lot
 - Ao preparar a publicação: formato, legenda, capa/miniatura e arquivo-mestre.
 - Ao usar trilha ou material de terceiros num vídeo.
 
+## Quando NÃO usar
+
+- Como especificação fechada de plataforma — o item é RASCUNHO do Apolo (2026-11-14), não testado; a tabela de especificações por plataforma com data e link oficial segue pendente no próprio item.
+- Tratando 'gancho nos 2 primeiros segundos aumenta retenção' como lei medida — é hipótese/sinal de indústria, a medir na conta.
+- Publicando com trilha ou material de terceiros sem licença checada — direitos de música, imagem e clipe são responsabilidade de quem publica.
+
 ## Entradas
 - Roteiro com gancho, desenvolvimento e chamada para ação.
 - Licenças da trilha e de qualquer material de terceiros.
 - Especificações de upload da plataforma de destino.
 - Legenda (a automática serve apenas como rascunho).
+
+## Saídas
+- Vídeo publicado no formato correto da plataforma, com legenda revisada, direitos checados, capa legível e arquivo-mestre arquivado separadamente.
 
 ## Procedimento
 1. Escrever o roteiro com gancho visual ou verbal logo no início — vídeo curto vive ou morre nos primeiros segundos — seguido de desenvolvimento e chamada para ação.
@@ -28,16 +37,17 @@ Capacita a produzir vídeos com gancho nos primeiros segundos, produção em lot
 6. Criar miniatura ou capa com texto legível em tela de celular.
 7. Guardar o arquivo-mestre separado das versões de publicação.
 
-## Saídas
-- Vídeo publicado no formato correto da plataforma, com legenda revisada, direitos checados, capa legível e arquivo-mestre arquivado separadamente.
-
 ## Ferramentas/permissões
 - Nenhuma ferramenta específica — conhecimento procedimental. Referências citadas no item: documentação de especificações de upload de cada plataforma e diretrizes de acessibilidade para legenda (W3C WCAG, critério de mídia), a verificar.
 
-## Limites
+## Limites e riscos
 - O item é um RASCUNHO baseado em conhecimento de treino do Apolo (Claude), 14/11/2026, não testado.
 - A hipótese "gancho nos 2 primeiros segundos aumenta retenção" é sinal de indústria; deve ser medida na conta.
 - Pendências do item: tabela de especificações por plataforma (resolução, duração máxima, formato) com data e link oficial, e modelo de roteiro de 30 segundos.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Checklist do item completo: roteiro com gancho/desenvolvimento/CTA, licenças checadas, legenda revisada, exportação no formato da plataforma, capa legível no celular e arquivo-mestre guardado separado.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
