@@ -1,0 +1,5 @@
+name: build-kpi-dashboard
+title: SKILL-HERMES-MKT-029 — Build a KPI Dashboard
+description: Constrói um painel de KPIs enxuto a partir de uma meta de negócio, separando indicadores lagging de leading numa árvore de KPIs, com North Star Metric validada pelos três testes da Amplitude, lógica de causa e efeito do Balanced Scorecard de Kaplan & Norton, filtro "so what?" de Kaushik, dono, meta, cadência de revisão e regra de poda para cada métrica.
+category: Marketing
+include_in_prompt: false
