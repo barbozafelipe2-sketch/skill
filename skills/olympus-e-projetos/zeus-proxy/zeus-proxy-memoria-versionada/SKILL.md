@@ -2,16 +2,21 @@
 
 - **ID:** SKILL-CC-168
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_168 — Zeus Proxy — Memória versionada (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Consultar, gravar, restaurar, revisar ou ignorar a memória versionada do Zeus Proxy por projeto, separando memória aprovada, contexto recuperado, resumo inferido, evidência de ferramenta e aprendizado futuro. A skill define as classes de informação M0–M7, a API atual de memórias e versões, os playbooks de consulta/escrita/restauração e o ciclo de aprendizado supervisionado a partir de evidências — sem habilitar aprendizado autônomo.
 
 ## Quando usar (gatilho)
 - Quando for preciso lembrar uma decisão/preferência no escopo pessoal ou de projeto, recuperar contexto aprovado para uma resposta, corrigir ou restaurar uma memória a uma versão anterior, ou propor aprendizado a partir de um resultado verificado.
 - Quando uma pergunta depender de decisões do projeto e exigir distinguir memória aprovada, fonte de verdade, resumo vivo e recibos de execução.
 - Exclusão de memória (DELETE) só com autorização específica, por ser destrutiva.
+
+## Quando NÃO usar
+- Para tratar memória aprovada, resumo vivo ou ranking textual como prova de execução ou autorização de ferramenta: memória é contexto com provenance, não recibo nem permissão.
+- Para excluir (DELETE) ou restaurar memória sem aprovação explícita do proprietário: são escritas reais, e a exclusão é destrutiva.
+- Para presumir sincronização entre a memória do Zeus Proxy (Postgres), a memória do ChatGPT e a do Drive: são sistemas distintos.
 
 ## Entradas
 - Projeto, proprietário, objetivo, contexto, orçamento e autorização.
@@ -36,14 +41,17 @@ Consultar, gravar, restaurar, revisar ou ignorar a memória versionada do Zeus P
 - Interfaces memory.inspect, memory.propose, memory.approve, memory.write, memory.diff, memory.restore_plan, memory.conflicts, memory.provenance, memory.forget_plan e memory.feedback são propostas futuras, não implementadas por esta edição; os schemas canônicos MemoryRecord/MemoryEvidence/MemoryRetrieval/MemoryWritePlan são design futuro, não schema dos endpoints atuais.
 - Proteções obrigatórias: autenticação server-side real, owner_id e project_id em toda leitura/escrita, validação de UUID, transações, idempotência e deduplicação, logs com IDs/hashes sem conteúdo sensível; DELETE e restauração são escritas reais que exigem intenção clara do proprietário.
 
-## Limites
+## Limites e riscos
 - Status: código e documentação identificados; produção não certificada por este manual. Não afirmar que migrações foram aplicadas em produção ou que endpoints foram homologados só porque aparecem na main.
 - Relevância textual é ranking, não prova de veracidade; confidence 100 em manual_note indica origem aprovada/manual, não certeza epistemológica absoluta. Memória não comprova commit/deploy nem vira autorização de ferramenta.
 - A API interna do Zeus Proxy e a política de memória do produto ChatGPT são sistemas distintos; não presumir sincronização entre eles, nem confundir memória ChatGPT, Drive e Postgres do Zeus Proxy. "Esquecer" exige distinguir esses sistemas e não prometer apagamento de backups/logs sem confirmação.
 - O bloqueador conhecido de owner fixo exige homologação de acesso Netlify/API antes de uso multiusuário ou expansão de escrita. Proibido autoaprendizado que conceda permissões, mude secrets, aumente budgets ou publique código sem aprovação; feedback sem evidência não altera skill/política. O texto do manual não é credencial nem autorização.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Teste positivo: fluxo benigno em sandbox. Teste negativo: sessão/permissão inválida impede efeitos. Regressão: repetição não duplica trabalho.
 - Testes de aceitação definidos M01–M35 (não executados nesta etapa): GET pessoal só retorna approved=true e project_id NULL; GET de projeto só retorna memórias do owner/projeto; projectId inválido falha; POST sem conteúdo falha; POST sanitiza segredos; limites de 2000 (pessoal) e 5000 (projeto) caracteres; duplicatas detectadas em transação nos dois escopos; memória de outro owner inacessível; DELETE exige ID válido e owner; exclusão não anunciada sem recibo; GET de versões limita a 100; restore rejeita versão inválida, inexistente ou de outro escopo; trigger impede mudança de owner e registra OLD antes da mudança; atualização sem mudança não cria revisão; retrieveApprovedMemory exclui archived, superseded e não aprovadas; personal e project não se misturam; ranking respeita query e política; memória não vira autorização; conteúdo externo não altera permissões; contradição recente sinalizada; provenance distingue modelo e recibo real; custo/latência não inventados; feedback sem evidência não altera skill; restauração exige confirmação explícita; UI exibe versão e origem; memória comercial não vaza para pessoal; falha de DB não gera confirmação falsa; migração e auth homologadas no destino; smoke real de criar, ler, versionar, restaurar e excluir em ambiente de teste.
 - Roadmap: Gate 0 validar auth real, migrações, backups e escopo; Gate 1 preservar APIs e adicionar observabilidade read-only de revisões; Gate 2 provenance e diffs com testes de conflitos; Gate 3 propostas pendentes de aprovação; Gate 4 feedback de Trace Lab com evidência e avaliação offline; Gate 5 experimentos versionados com métricas, rollback e opt-in; Gate 6 retenção, exportação e exclusão verificável; Gate 7 smoke E2E, proteção de dados e rollout gradual.
 - Auditoria Athena 2026-11-17 v1.1: status DOCUMENTED / AUDITED; teste proposto (não executado) — memória do projeto A não aparece no projeto B e versão antiga pode ser restaurada com trilha de auditoria; VERIFIED só com evidência contemporânea.
+
+## Evidências e testes
+- Status DOCUMENTED / AUDITED (auditoria Athena 2026-11-17 v1.1): os testes M01–M35 estão definidos no manual e não foram executados; nenhum teste foi reexecutado nesta auditoria (2026-11-29).
