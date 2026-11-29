@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-044
 - **Fonte:** Skills Library (Hermes) — manual local "Business Models"
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Compare and design business models on evidence — revenue type, margin structure, who owns the customer, what repeats, what breaks — by drawing the revenue stack (acquisition, core, retention), running unit economics per layer, and testing the riskiest assumption with a narrow real-money pilot judged by repeat purchase.
 
 ## Quando usar (gatilho)
@@ -14,11 +14,23 @@ Compare and design business models on evidence — revenue type, margin structur
 - A pilot is being designed, or an existing model is underperforming and needs an audit
 - A quarterly portfolio review across Felipe's businesses
 
+## Quando NÃO usar
+
+- Pra produto sem canal nem mecânica de pagamento — sem as três pernas (valor criado, entregue e pago) é hobby, não modelo.
+- Com modelo que exige venda ao vivo diária, lançamentos constantes ou equipe — incompatível com operação de uma pessoa, por melhor que seja a margem.
+- Tratando audiência alugada como ativo — toda camada alugada precisa alimentar uma superfície própria.
+- Escalando antes do piloto com dinheiro real — o veredito do modelo é a segunda compra, não a venda de lançamento.
+
 ## Entradas
 - The customer and the job they pay for
 - Candidate product shapes (one-off product, subscription, bundle, license, service)
 - Current official vendor terms per channel (fees per sale)
 - Unit economics inputs per layer (contribution, CAC, LTV, churn — from the Unit Economics manual)
+
+## Saídas
+- A one-page model canvas per business (customer/job, offer and shape, channels and customer ownership, revenue type, top costs, riskiest assumption, pilot and verdict metric)
+- A revenue stack with each product assigned to exactly one layer, plus per-layer unit economics
+- Written kill criteria and a dependency map with a fallback answer per single point of failure
 
 ## Procedimento
 1. Name the customer and the job: who pays, for what outcome, how often.
@@ -34,22 +46,17 @@ Compare and design business models on evidence — revenue type, margin structur
 11. Map the model's dependencies and single points of failure: for each layer, list what it depends on that you do not control (a POD vendor, a payment processor, a platform's search, a social algorithm) and what you would do if it changed terms or disappeared.
 12. Review quarterly: which layer earns, which leaks, which assumption changed; reallocate production time to the earning layer.
 
-## Saídas
-- A one-page model canvas per business (customer/job, offer and shape, channels and customer ownership, revenue type, top costs, riskiest assumption, pilot and verdict metric)
-- A revenue stack with each product assigned to exactly one layer, plus per-layer unit economics
-- Written kill criteria and a dependency map with a fallback answer per single point of failure
-
 ## Ferramentas/permissões
 - Business Model Canvas vocabulary (Osterwalder & Pigneur / Strategyzer)
 - Vendor official documentation for channel terms and fees (BookVault, Lulu, Etsy, Stripe) — always checked live, never quoted from memory
 
-## Limites
+## Limites e riscos
 - A business model must cover all three legs — value created, delivered, and paid for; a product with no channel or payment mechanic is a hobby
 - Fit the model to the operator: a model needing daily live selling, constant launches, or a team is a bad model for a one-person operation regardless of margins; estimate the weekly operating burden before the revenue
 - A rented audience is not an asset: every rented layer must feed an owned surface
 - Hypothesis, not proven: that a subscription priced near the book's price retains families past the second charge, that Etsy's discovery justifies its layer, and that the portfolio shares enough operations to beat focus on one
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Customer and job named for every offer
 - Product shape chosen from written alternatives, not default
 - Channel ownership trade priced per sale from current official vendor terms
@@ -121,3 +128,6 @@ Software de booking citado no capítulo: ZenMaid, Launch27, Service Autopilot. O
 - A ficha de limpeza tem preço individual para cada serviço/extra, pacotes separados e regra de walkthrough definida — nenhum preço "chutado por hora".
 - O plano de virada tem horizonte de 6 semanas e ataca a restrição diagnosticada.
 
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
