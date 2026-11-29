@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-013
 - **Fonte:** Skills Library (Hermes) — manual local `Color Grading`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Grade assembled sequences from mixed sources (AI-generated clips, archival plates, workbook art, phone footage) into one continuous world: normalize first, apply one uniform recipe per sequence, protect the project's signature color, and verify with scopes and multi-screen QC.
 
 ## Quando usar (gatilho)
@@ -14,11 +14,22 @@ Grade assembled sequences from mixed sources (AI-generated clips, archival plate
 - Giving phone-shot training clips a consistent channel grade (Hercules Hub).
 - Rebuilding a scene later from an archived recipe.
 
+## Quando NÃO usar
+
+- Misturando correção e look no mesmo passe — corrige-se primeiro (exposição e balanço de branco), o look vem depois, como receita única por sequência, nunca 'melhor look' por clipe.
+- Usando o grade como substituto do QC — grade não conserta junção ruim, texto embutido nem artefato; isso se pega na inspeção de frames.
+- Aplicando grão ou vinheta em arte educacional plana de workbook — o 'look' ali é fidelidade à página impressa.
+- Esmagando cena noturna pro preto ou saturando até clipar a cor-assinatura — a cor-assinatura bate com o frame de referência em todo plano em que aparece, aberto ou fechado.
+
 ## Entradas
 - A locked picture edit (grading starts only after the edit is locked).
 - The approved reference for signature color and, for workbook material, the physical or approved digital page.
 - Scopes (waveform/vectorscope in DaVinci Resolve or FFmpeg signalstats).
 - Delivery target: SDR Rec. 709 for YouTube unless there is a deliberate HDR plan.
+
+## Saídas
+- A graded master plus a lighter view copy.
+- An archived, named, versioned recipe card (contrast, saturation, grain, vignette, signature color reference frame, color space) and per-sequence grading log.
 
 ## Procedimento
 1. Lock the picture edit first; grading an unlocked edit wastes passes on shots that will be cut.
@@ -31,15 +42,11 @@ Grade assembled sequences from mixed sources (AI-generated clips, archival plate
 8. QC the graded master frame by frame at the joins (scrub slowly across every dissolve), then on a second screen (phone) at viewing size.
 9. Export one master and one lighter view copy; archive the exact recipe (filter string or node tree) named with project, sequence and version, together with the reference frame, source list and export settings, recording the color space (Rec. 709).
 
-## Saídas
-- A graded master plus a lighter view copy.
-- An archived, named, versioned recipe card (contrast, saturation, grain, vignette, signature color reference frame, color space) and per-sequence grading log.
-
 ## Ferramentas/permissões
 - DaVinci Resolve (Reference Manual and official color training materials) and/or FFmpeg (eq, noise, vignette, signalstats filters).
 - ITU-R Recommendation BT.709 colorimetry.
 
-## Limites
+## Limites e riscos
 - Correct first, create the look second; never mix correction and styling in one pass.
 - The grade is not a substitute for QC: it cannot repair a bad join, burned-in text or artifacts — those are caught in frame inspection.
 - For flat educational/workbook art, default to no grain and no vignette; the "look" is fidelity to the printed page.
@@ -47,7 +54,7 @@ Grade assembled sequences from mixed sources (AI-generated clips, archival plate
 - Any HDR/wide-gamut experiment is a separate deliberate project, never an export checkbox on an SDR master.
 - Risky transforms (e.g., day-for-night) must be applied at sequence level with a re-selected reference frame and full re-checks, never to a single shot.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Picture edit locked before grading started
 - Reference frame chosen per sequence before grading
 - Every clip normalized for exposure and white balance
@@ -60,3 +67,7 @@ Grade assembled sequences from mixed sources (AI-generated clips, archival plate
 - Joins inspected frame by frame after grading
 - Phone-size viewing check passed
 - Recipe archived, named, and versioned with the project files
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
