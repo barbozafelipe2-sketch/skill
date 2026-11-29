@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-RAD-09
 - **Fonte:** Radar de Criadores — biblioteca temática, capítulo 9 — Ferramentas e novidades de IA
-- **Versão:** 2.0 (2026-11-20 — reconstruída na execução da auditoria de skills; a v1.0 era uma categoria vazia com selo de skill)
+- **Versão:** 2.0.1 (2026-11-20 — reconstruída na execução da auditoria de skills; a v1.0 era uma categoria vazia com selo de skill)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Transformar o fluxo contínuo de "ferramenta nova de IA" (reels, carrosséis, lançamentos) em decisão verificada: o que é ferramenta real, o que é funil, o que entra no mapa de ferramentas do Felipe e o que é descartado — com a mesma disciplina das análises #1–#98 que o Hermes já faz. Inclui o **mapa de ferramentas verificado** dele (com datas), que é o ativo vivo desta skill.
 
 ## Quando usar (gatilho)
@@ -13,10 +13,21 @@ Transformar o fluxo contínuo de "ferramenta nova de IA" (reels, carrosséis, la
 - Uma frente precisa escolher ferramenta (vídeo, voz, automação, agentes) e há uma candidata nova no ar.
 - Revisão periódica do mapa: ferramenta morta, preço mudado ou substituta melhor.
 
+## Quando NÃO usar
+
+- Para recomendar ferramenta só pela alegação do post — sem fonte primária aberta e citada, é HYPOTHESIS, nunca fato.
+- Para manter ferramenta morta no mapa (precedente: Sora) ou linha sem data de verificação — linha sem data é tratada como não verificada.
+- Para comprar, cadastrar ou instalar ferramenta sem aprovação do Felipe.
+- Quando o item cai em padrão de funil do Capítulo 0 — vai pra `rejeitados.md` com o motivo, sem gastar build.
+
 ## Entradas
 - O post/vídeo/release a avaliar (link ou arquivo).
 - A frente e o uso pretendido (sem uso pretendido, novidade é ruído por definição).
 - O mapa atual de ferramentas (abaixo) para checar duplicidade/substituição.
+
+## Saídas
+- Veredito classificado (passo 4) com evidência citada, entregue na conversa.
+- Mapa de ferramentas atualizado com data, ou item novo na biblioteca/`rejeitados.md`.
 
 ## Procedimento
 1. **Separar alegação de demonstração**: o que o post MOSTRA funcionando × o que ele só AFIRMA. Métrica de vaidade (seguidores sem engajamento) é sinal de alerta, não de autoridade.
@@ -41,24 +52,24 @@ Transformar o fluxo contínuo de "ferramenta nova de IA" (reels, carrosséis, la
 | Handy | Ditado por voz open-source | Real e funcional (análise do Radar) |
 | Sora | — | **MORTO**: app encerrado em 2026-04-26, API fechada em 2026-09-24. Não recomendar. |
 
-## Saídas
-- Veredito classificado (passo 4) com evidência citada, entregue na conversa.
-- Mapa de ferramentas atualizado com data, ou item novo na biblioteca/`rejeitados.md`.
-
 ## Ferramentas/permissões
 - Busca web, leitura de repos/docs oficiais e os CLIs de Instagram/Threads para ler o post de origem.
 - Nenhuma compra, cadastro ou instalação de ferramenta sem aprovação do Felipe.
 
-## Limites
+## Limites e riscos
 - **Lacuna registrada (honestidade):** o capítulo 9 da biblioteca continua **sem vídeos admitidos** até 2026-11-20; esta skill se sustenta na prática verificada das análises do Radar e nas decisões de ferramenta do próprio Felipe — não num método de criador para este capítulo.
 - Preço e disponibilidade de ferramenta de IA mudam rápido: qualquer linha do mapa vale com a data ao lado; antes de uma decisão de gasto, re-verificar na fonte oficial.
 - Estrelas de GitHub medem popularidade, não qualidade nem segurança; código de repo indicado por criador só se instala após leitura (precedente: "Máquina de VSL", análise #87 — não instalar no escuro).
+
+## Critérios de aceite
+- Positivo: ferramenta nova triada ponta a ponta (post → fonte primária → veredito → mapa/biblioteca) com evidência reproduzível.
+- Negativo: recomendar ferramenta só pela alegação do post, ou manter ferramenta morta no mapa → reprovar.
+- Regressão: o mapa nunca perde as datas de verificação; linha sem data é tratada como não verificada.
 
 ## Critérios
 - Veredito bom = classe + evidência primária aberta e citada (repo, doc, teste).
 - Adoção boa = teste hands-on na frente real registrado, não opinião de post.
 
-## Critério de pronto/teste
-- Positivo: ferramenta nova triada ponta a ponta (post → fonte primária → veredito → mapa/biblioteca) com evidência reproduzível.
-- Negativo: recomendar ferramenta só pela alegação do post, ou manter ferramenta morta no mapa → reprovar.
-- Regressão: o mapa nunca perde as datas de verificação; linha sem data é tratada como não verificada.
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
