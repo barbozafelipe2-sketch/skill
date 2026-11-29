@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-084
 - **Fonte:** Skills Library (Hermes) — manual local `Student Loans & Education Financing`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a conduzir o financiamento privado de treinamento profissional (modelo Sallie Mae Career Training via escola Part 141) na sequência correta: fatos de crédito primeiro, custo certificado pela escola (COA) como teto, pagamentos modelados com estresse de taxa e capitalização, decisão deliberada sobre cosigner — e uma única aplicação, pelo canal oficial, somente quando o perfil estiver pronto.
 
 ## Quando usar (gatilho)
@@ -13,12 +13,23 @@ Capacita a conduzir o financiamento privado de treinamento profissional (modelo 
 - Ao comparar escolas/trilhas (vocacional vs degree) ou montar o cartão de comparação de empréstimo.
 - Antes de qualquer aplicação — para checar o gate de prontidão.
 
+## Quando NÃO usar
+- Para aplicar "para ver o que acontece" ou em vários credores para comprar taxa — aplicar é hard inquiry e não há pre-qualification soft neste produto.
+- Para tratar refund como renda ou bônus — é dívida à taxa do empréstimo, liberada pela escola após quitar os encargos.
+- Para tomar o máximo oferecido em vez do valor que o COA certificado e o orçamento sustentam.
+- Para usar living allowance de outra escola — cada escola certifica seu próprio COA.
+
 ## Entradas
 - Relatórios dos três bureaus puxados e score conhecido.
 - Programa escolhido e preço total confirmado com a escola.
 - COA certificado pela escola, por escrito, incluindo a parcela de custo de vida (living allowance).
 - Termos oficiais atuais do credor (percentual do COA, prazo, carência, tipo de taxa) — reverificados nas páginas oficiais na data da aplicação.
 - Decisão sobre cosigner e capacidade do orçamento (linha de ensaio da parcela).
+
+## Saídas
+- Cartão de comparação de empréstimo por escola/credor, com COA, termos datados e parcelas modeladas (baixa/média/alta + estresse).
+- Gate de prontidão verificado antes da aplicação única.
+- Arquivo permanente do empréstimo e reconciliação de desembolso/refund com o orçamento.
 
 ## Procedimento
 1. Fixe os fatos de crédito primeiro: puxe os três relatórios (AnnualCreditReport.com), obtenha o score e complete as verificações do plano de limpeza. Nenhuma aplicação precede isso.
@@ -34,18 +45,13 @@ Capacita a conduzir o financiamento privado de treinamento profissional (modelo 
 11. Decida o tipo de taxa: modele a fixa oferecida e a variável estressada vários pontos acima ao longo do prazo. Se a parcela variável estressada quebra o orçamento, a fixa é a escolha correta mesmo com parcela inicial maior.
 12. Guarde o arquivo permanente: aplicação, termos aprovados, avisos de desembolso, registros de refund e a carta de COA da escola em uma pasta única.
 
-## Saídas
-- Cartão de comparação de empréstimo por escola/credor, com COA, termos datados e parcelas modeladas (baixa/média/alta + estresse).
-- Gate de prontidão verificado antes da aplicação única.
-- Arquivo permanente do empréstimo e reconciliação de desembolso/refund com o orçamento.
-
 ## Ferramentas/permissões
 - Páginas oficiais e calculadora da Sallie Mae; materiais oficiais da escola (Wayman).
 - AnnualCreditReport.com para o pull prévio.
 - Guias do CFPB sobre empréstimos estudantis privados e Federal Student Aid como contraste.
 - Nenhuma aplicação é feita sem gate completo e decisão explícita do tomador.
 
-## Limites
+## Limites e riscos
 - Aplicar é hard inquiry e não há pre-qualification soft neste produto — nunca aplicar "para ver o que acontece" nem aplicar em vários credores para "comprar taxa".
 - O dinheiro flui pela escola: credor desembolsa à escola, escola quita encargos, remainder é refund ao aluno — único canal legítimo para custo de vida.
 - Refund é dívida à taxa do empréstimo, não renda nem bônus.
@@ -55,7 +61,7 @@ Capacita a conduzir o financiamento privado de treinamento profissional (modelo 
 - Empréstimos privados de treinamento geralmente não têm a arquitetura de repayment por renda/perdão dos federais; hardship é o que o contrato diz.
 - Retirada/demissão no meio do programa não cancela a dívida desembolsada.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Relatórios puxados e score conhecido antes de qualquer aplicação.
 - Escolha do programa (vocacional vs degree) e preço total confirmados com a escola.
 - COA certificado — incluindo living allowance — obtido por escrito.
@@ -66,3 +72,7 @@ Capacita a conduzir o financiamento privado de treinamento profissional (modelo 
 - Desembolso e qualquer refund reconciliados com o orçamento.
 - Juros na carência tratados deliberadamente (pagos ou capitalizados por decisão).
 - Todas as figuras reverificadas nas páginas oficiais na data da aplicação — nenhuma tomada deste manual.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
