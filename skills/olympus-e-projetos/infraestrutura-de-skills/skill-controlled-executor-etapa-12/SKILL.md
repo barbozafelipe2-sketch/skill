@@ -2,16 +2,21 @@
 
 - **ID:** SKILL-CC-PKG-12
 - **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_CONTROLLED_EXECUTOR_ETAPA_12.zip` (pacote .zip já-skill)
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a executar, de forma controlada e local, uma função Python pura e confiável previamente registrada, sobre a fila durável SQLite da etapa 11: o `controlled_executor.py` confere posse da operação, lease, epoch de fencing, hash do request, versão fixada da skill e schemas de entrada/saída antes de gravar o resultado com o finalize protegido da etapa 11.
 
-## Quando usar (gatilho)
+## Quando usar
 - Para demonstrar/testar execução real local de uma skill confiável sobre operações enfileiradas e reivindicadas (claim) no store durável.
 - Caso de demonstração do pacote: executar `olympus.unit-economics` (contribution = revenue − variable_cost).
 - Nunca para código desconhecido, plugins arbitrários ou produção.
+
+## Quando NÃO usar
+- Para código desconhecido, plugins arbitrários ou qualquer implantação em produção — o próprio README do pacote manda não implantar em produção.
+- Como sandbox de segurança: não há isolamento de SO, e um callable malicioso ou com bug acessa os recursos do processo.
+- Para operação multi-instância/distribuída ou com efeitos externos que exijam rollback ou idempotência de provedor — o SQLite é single-host e efeitos externos não têm rollback.
 
 ## Entradas
 - Base da etapa 11 inalterada: `durable_store.py` (fila SQLite com unicidade por `(tenant, realm, idempotency_key)`, claim atômico `BEGIN IMMEDIATE`, leases, heartbeat e fencing por epoch), `registry.py`, `policy.py`, `execution_contract.py` e contrato v0.1.
@@ -34,13 +39,17 @@ Capacita a executar, de forma controlada e local, uma função Python pura e con
 - Python + SQLite local, execução in-process, single-host.
 - Nenhuma ferramenta externa: não contata provedores, não cobra contas, não autentica usuários.
 
-## Limites
+## Limites e riscos
 - Origem é um pacote de código já-skill, ETAPA 12 de um pipeline de 40 etapas, construído sobre o protótipo exato da etapa 11; o zip inclui `__pycache__` (.pyc), que é artefato de execução e não fonte.
 - **Não é sandbox**: callable malicioso ou com bug acessa recursos do processo, faz I/O, bloqueia ou ignora o manifesto. Sem isolamento de SO, timeout imposto, medidor de custo real, PostgreSQL distribuído, idempotência de provedor, autenticação ou permissões de rede.
 - O executor não reautoriza a admissão original nem prova chamador confiável; execução in-process pode ultrapassar o lease e efeitos externos não têm rollback.
 - SQLite não é datastore distribuído multi-instância; fencing impede escrita obsoleta no banco, não chamadas externas duplicadas.
 - O próprio README manda não implantar em produção.
 
-## Critério de pronto/teste
-- `python -m unittest discover -v` na pasta do pacote (inclui `test_controlled_executor.py` e `test_durable_store.py`) com todos os testes aprovados.
+## Critérios de aceite
 - Execução demonstrativa de `olympus.unit-economics` retorna contribution correta e persiste o resultado via finalize com fencing.
+- Resultado de worker obsoleto (stale) é rejeitado na finalização, com no máximo um resultado terminal aceito por operação.
+
+## Evidências e testes
+- `python -m unittest discover -v` na pasta do pacote (inclui `test_controlled_executor.py` e `test_durable_store.py`) com todos os testes aprovados.
+- Status permanece DOCUMENTED: nenhum teste foi executado nesta auditoria; a evidência acima é o critério documentado no pacote de origem.
