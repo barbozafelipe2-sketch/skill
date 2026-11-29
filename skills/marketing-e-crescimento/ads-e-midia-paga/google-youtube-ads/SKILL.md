@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-055
 - **Fonte:** Skills Library (Hermes) — manual local `Google & YouTube Ads`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a capturar demanda com intenção no Google e no YouTube: tracking de conversão verificado antes do gasto, campanhas de Search estruturadas por temperatura de intenção (marca, genérica-quente, fria) com higiene contínua de termos e negativas, promoção de vídeo no YouTube julgada por qualidade de view e assinantes, link do canal ao Google Ads para remarketing first-party e reconciliação semanal contra pedidos reais.
 
 ## Quando usar (gatilho)
@@ -14,11 +14,22 @@ Capacita a capturar demanda com intenção no Google e no YouTube: tracking de c
 - Um episódio âncora com retenção orgânica será promovido no YouTube para crescer a base de assinantes.
 - O canal será linkado ao Google Ads para construir audiências de remarketing desde o início.
 
+## Quando NÃO usar
+- Para campanha com objetivo de compra antes do Gate 2 — o item proíbe gasto de compra sem prova física aprovada, checkout testado e landing page no ar (ver Limites e riscos).
+- Para julgar promoção de vídeo no YouTube por vendas last-click: ela é julgada por qualidade de view e assinantes (ver Limites e riscos).
+- Com broad match sem manutenção contínua de negativas — com orçamento pequeno, a postura do item é começar estreito e expandir só onde um humano leu as queries reais.
+
 ## Entradas
 - Gate 2 confirmado para campanhas de compra: prova física aprovada, checkout testado ponta a ponta, landing page no ar com a oferta real.
 - Google tag instalada e ação de conversão Purchase criada.
 - Pesquisa de demanda a partir de evidência (termos que compradores realmente usam, agrupados por intenção).
 - Lista inicial de palavras negativas e separação estrita entre catálogos (infantil vs. adulto nunca se misturam).
+
+## Saídas
+- Campanhas de Search separadas por classe de intenção, cada uma com orçamento de teste e stop rule próprios.
+- Log de manutenção de busca (query vista, ação, campanha, resultado na próxima revisão).
+- Campanha de vídeo com scorecard próprio: engaged views, tempo médio de exibição, assinantes por 1.000 views.
+- Audiências de remarketing first-party acumulando a partir dos espectadores/assinantes do canal.
 
 ## Procedimento
 1. Confirm Gate 2 for any campaign with a purchase goal: physical proof approved, checkout tested end to end, landing page live with the real offer.
@@ -34,23 +45,17 @@ Capacita a capturar demanda com intenção no Google e no YouTube: tracking de c
 11. Audit the landing experience on the same cadence as the search terms. Load the destination page on a mid-range phone over a mobile connection; check that the ad's headline promise appears in the first screen, the price and format are stated, and the buy path is the tested checkout. Page changes are campaign events and get logged as such.
 12. Separate brand, generic, and competitor intent into different campaigns. Brand terms defend the shelf you already own; generic terms are the growth bet; competitor terms are the most expensive and the most legally sensitive (only within the platform's trademark rules).
 
-## Saídas
-- Campanhas de Search separadas por classe de intenção, cada uma com orçamento de teste e stop rule próprios.
-- Log de manutenção de busca (query vista, ação, campanha, resultado na próxima revisão).
-- Campanha de vídeo com scorecard próprio: engaged views, tempo médio de exibição, assinantes por 1.000 views.
-- Audiências de remarketing first-party acumulando a partir dos espectadores/assinantes do canal.
-
 ## Ferramentas/permissões
 Ferramentas citadas no item: Google Ads, Google tag e GA4 (importação quando usada), link documentado canal YouTube ↔ Google Ads, e documentação oficial Google Ads Help, YouTube Help/Creators e Google Skillshop. Nenhum número de custo/performance é afirmado no item.
 
-## Limites
+## Limites e riscos
 - Sem campanha de compra antes do Gate 2.
 - Promoção de vídeo compra um ativo de audiência, não uma venda: é julgada por views qualificadas e assinantes, nunca por last-click sales, e suas métricas moles não tomam a disciplina de orçamento das campanhas de Search (nem vice-versa).
 - Broad match sem manutenção de negativas vaza orçamento; a postura para orçamento pequeno é começar estreito e expandir só onde um humano leu as queries reais.
 - Geografia e idioma são controles separados e deliberados por campanha; a landing page precisa casar com a combinação alvo.
 - Hipóteses: promoção de episódios âncora reduzir custo de aquisição de assinantes vs. orgânico, e existir demanda de busca lucrativa para o workbook — ambas não provadas até campanhas próprias reconciliarem contra pedidos reais.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Gate 2 confirmed before any purchase-goal campaign spends
 - Google tag installed and Purchase conversion verified with a test order
 - Keywords grouped by buyer intent, one theme per ad group
@@ -64,3 +69,7 @@ Ferramentas citadas no item: Google Ads, Google tag e GA4 (importação quando u
 - Brand, generic, and competitor intent separated into distinct campaigns
 - Budget reaches warmest intent first; colder intent capped at test scale until proven
 - Video promotion reported on audience-asset metrics only (engaged views, subscribers, return viewers)
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- As hipóteses registradas em Limites e riscos (promoção de episódios âncora reduzir custo de aquisição de assinantes; existir demanda de busca lucrativa para o workbook) seguem não provadas até campanhas próprias reconciliarem contra pedidos reais.
