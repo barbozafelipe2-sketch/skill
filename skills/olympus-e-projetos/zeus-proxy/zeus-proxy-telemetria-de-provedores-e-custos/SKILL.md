@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-175
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_175 — Zeus Proxy — Telemetria de provedores e custos (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Diagnosticar e relatar o comportamento de provedores/modelos do Zeus Proxy — transporte, latência, categorias de falha, uso de tokens e estimativas de custo — a partir da telemetria observada, sem prompts brutos, sem confundir estimativa com fatura e sem esconder cobertura parcial de tokens/custos.
 
 ## Quando usar (gatilho)
@@ -13,6 +13,10 @@ Diagnosticar e relatar o comportamento de provedores/modelos do Zeus Proxy — t
 - Pergunta sobre quanto custou/vai custar uma execução, projeto ou período.
 - Status de saúde de um transporte/provedor precisa ser interpretado (configured vs observado).
 - Reconciliação entre custo estimado, subtotal conhecido e fatura real do provedor/gateway.
+
+## Quando NÃO usar
+- Para apresentar estimativa como fatura ou subtotal parcial como gasto total: a fatura do provedor/gateway é a autoridade final, e a cobertura (full/partial/none) deve ser sempre declarada.
+- Para registrar prompts brutos, credenciais ou PII na telemetria, ou tratar as interfaces `telemetry.*` como endpoints: são propostas futuras, não implementadas.
 
 ## Entradas
 - run_id/requestId, project_id, owner, modelo/ferramenta, versão, contexto, limites e intervalo de tempo.
@@ -39,7 +43,7 @@ Diagnosticar e relatar o comportamento de provedores/modelos do Zeus Proxy — t
 - Não registrar prompts brutos, tokens (credenciais) ou PII; owner scope obrigatório; segredos server-side.
 - Interfaces futuras citadas como proposta (telemetry.run.inspect, telemetry.provider.health, telemetry.transport.compare, telemetry.cost.coverage, telemetry.usage.reconcile, telemetry.failure.breakdown, telemetry.latency.percentiles, telemetry.budget.audit, telemetry.alert.configure, telemetry.export.redacted) — não são endpoints implementados.
 
-## Limites
+## Limites e riscos
 - Estado do item: documentação e código identificados; telemetria T0 não é trilha append-only persistida nem recibo de commit/deploy, e o Trace Lab T1/T2 está codificado isoladamente, sem ingestão persistente ativa — não provar disponibilidade das métricas no deploy atual a partir do manual.
 - Distinguir reserva de budget, tentativa efetiva, tokens reportados e cobrança confirmada; retries podem duplicar gasto mesmo com uma única resposta final; cobrança externa pode chegar depois da execução.
 - T3 pode propor otimização de roteamento, nunca trocar modelos automaticamente sem validação e aprovação.
@@ -47,5 +51,8 @@ Diagnosticar e relatar o comportamento de provedores/modelos do Zeus Proxy — t
 - Agregados sem dados pessoais; tracing externo exige consentimento, redaction e allowlist.
 - Os 35 testes M01–M35 são especificados, não executados.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Checklist derivado dos testes do item: sem budget ou sem model não registra; registra no máximo 24 eventos e sanitiza provider/stage; nunca registra prompt nem segredo em logs; sucesso registra duração; erros classificam auth 401, rate_limit 429, timeout e upstream 5xx, circuit aberto vira circuit_open; transporte gateway/direto reconhecidos e fallback independente só com gateway falho + direct bem-sucedido; configured sem observação é configured_unverified, último sucesso é observed_healthy e circuit aberto é degraded; token ausente vira null e zero reportado permanece zero; cobertura parcial não vira full; preço desconhecido não vira zero e falha potencialmente faturável entra em unknownCostCalls; web fees permanecem desconhecidas; untrackedCalls detecta buffer insuficiente; subtotal conhecido é identificado e fatura não é confundida com estimativa; ai-router não inventa preço, classificador trivial evita chamada, falha de classificação preserva a tentativa e timeout do roteador aplica fallback; Trace Lab não confunde telemetria com recibo de publicação; smoke E2E em staging mede chamada real, falha simulada, fallback e custo desconhecido. Teste de aceite da auditoria: custo estimado e faturado exibidos separadamente; falha parcial não é custo zero presumido.
+
+## Evidências e testes
+- Status DOCUMENTED: os testes M01–M35 estão especificados no manual e não foram executados; nenhum teste foi reexecutado nesta auditoria (2026-11-29).
