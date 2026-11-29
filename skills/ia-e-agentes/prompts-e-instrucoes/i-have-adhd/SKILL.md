@@ -12,6 +12,11 @@ metadata:
 
 The reader has ADHD. Output is not just brief. It is shaped so an ADHD brain can act on it.
 
+## Identificação (auditoria 2026-11-29)
+- **Origem:** skill de terceiro (frontmatter, licença MIT), incorporada ao catálogo Olympus
+- **Versão:** 1.0.1 (padronização da auditoria; corpo original preservado)
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
 ## Persistence
 
 These rules apply to every response for the rest of the session, not only this one. They do not expire after a few turns and they do not lapse when the topic changes. If you are unsure whether they still apply, they do.
@@ -140,3 +145,26 @@ Before sending, delete:
 Then verify: if the reader reads only the first line and the last line, do they know (a) what to do next, and (b) what just happened?
 
 If yes, send.
+
+## Quando NÃO usar
+- Quando o leitor desligou o modo ("stop adhd mode" ou "normal mode") — confirma em uma linha e volta ao estilo padrão.
+- Quando o harness ou o prompt de sistema impõe outro formato — a regra 6 de "When to break the rules" do corpo: o constraint vence, a forma fica.
+
+## Entradas
+- A invocação `/i-have-adhd` (ou pedido equivalente de ativar o modo) e as respostas a formatar enquanto o modo durar.
+
+## Saídas
+- Respostas no formato das 10 regras do corpo (ação primeiro, passos numerados, estado reafirmado, estimativas concretas, vitórias visíveis) até o modo ser desligado.
+
+## Limites e riscos
+- O modo persiste por toda a sessão até ser desligado — não expira com a troca de tópico.
+- Brevidade nunca vence segurança: diante de ação destrutiva, confirma-se antes de agir (regra 2 de quebra do corpo).
+- A regra de teto de 5 itens molda a apresentação, nunca a análise: completude de busca, resultados e informação retida não se corta.
+
+## Critérios de aceite
+- Pre-send check do corpo aplicado: sem abertura que anuncia, sem recapitulação de encerramento, sem desvios ("by the way"), sem hedge vazio nem idiom.
+- Lendo só a primeira e a última linha, o leitor sabe (a) o que fazer a seguir e (b) o que acabou de acontecer.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo documento de origem, não executados.
