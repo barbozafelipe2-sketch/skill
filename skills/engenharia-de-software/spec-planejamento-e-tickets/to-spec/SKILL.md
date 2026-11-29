@@ -4,6 +4,32 @@ description: "Turn the current conversation into a spec and publish it to the pr
 disable-model-invocation: true
 ---
 
+# To Spec
+
+- **ID:** SKILL-HERMES-to-spec
+- **Fonte:** github:mattpocock/skills (catalogo.json deste repo)
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; ver também a camada Olympus "SKILL MODE" ao final)
+
+## Propósito
+Transformar a conversa corrente — sem entrevistar o usuário — numa spec sintetizada do que já foi discutido, publicada no issue tracker do projeto com o label de triagem `ready-for-agent`.
+
+## Quando usar
+Quando a conversa já contém o pedido e as decisões e falta apenas sintetizá-los numa spec publicável (fluxo Olympus da camada ao final: conversa → esta skill → `implement-spec`, skill que existe neste repo).
+
+## Quando NÃO usar
+- Quando a intenção ainda não está clara e precisa ser extraída antes: esta skill NÃO entrevista — nesse caso, esclarecer primeiro (neste repo, `interview-me`).
+- Sem contexto de conversa suficiente para sintetizar: nada aqui substitui a discussão que a spec deveria resumir.
+
+## Entradas
+Ver "Entradas" na camada Olympus (SKILL MODE) ao final: a conversa corrente com pedido e decisões, acesso ao repo/projeto alvo, glossário de domínio e ADRs da área, quando existirem.
+
+## Saídas
+Ver "Saídas" na camada Olympus ao final: a spec no template abaixo, publicada no tracker do projeto, e a lista de seams de teste acordada com o usuário antes da escrita.
+
+## Procedimento
+Seguir o "Process" abaixo (passos 1–3), precedido da Etapa 0 da camada Olympus (repetir o pedido em 3 linhas antes de sintetizar).
+
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
 The issue tracker and triage label vocabulary should have been provided to you. If not, use the Olympus project context (repo + Intercom) as the tracker of record and say so.
@@ -104,3 +130,7 @@ Antes de sintetizar, declarar em 3 linhas: (1) o problema como o usuário o vive
 ### Testes (critério de pronto)
 - Positivo: um implementador frio lê a spec e lista os módulos a tocar sem fazer perguntas de escopo.
 - Negativo: spec cuja Etapa 0 diverge do pedido original → reescrever antes de publicar.
+
+## Evidências e testes
+- Os critérios de pronto e os casos positivo/negativo estão em "Testes (critério de pronto)" na camada Olympus acima — são casos propostos, não executados.
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
