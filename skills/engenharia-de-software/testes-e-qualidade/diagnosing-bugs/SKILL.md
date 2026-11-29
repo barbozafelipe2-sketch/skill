@@ -2,15 +2,20 @@
 
 - **ID:** SKILL-CC-006
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_006 — diagnosing-bugs — Manual Olympus`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Diagnosticar defeitos reproduzindo o erro, coletando logs sanitizados, isolando a causa raiz e acrescentando um teste de regressão que impeça o retorno do bug.
 
-## Quando usar (gatilho)
+## Quando usar
 - Falha reproduzível em código, serviço ou UI.
 - Regressão de comportamento previamente funcional.
+
+## Quando NÃO usar
+- Para corrigir sem reproduzir: sem reprodução, o diagnóstico é apenas provisório (ver Limites e riscos) — não alegar correção sem teste e evidência.
+- Em produção sem autorização: não alterar produção nem expor credenciais durante o diagnóstico.
+- Como certificação: manual documentado, não certificado; o status é DOCUMENTED.
 
 ## Entradas
 - Sintoma observado.
@@ -36,14 +41,14 @@ Causa raiz com evidência, patch mínimo e teste de regressão; fontes, custos, 
 ## Ferramentas/permissões
 Ferramentas de desenvolvimento/teste do projeto afetado, com autorização. Schemas, adaptador, permissões, licença e rollback são definidos por hospedeiro, conforme o manual.
 
-## Limites
+## Limites e riscos
 - Não alterar produção nem expor credenciais durante o diagnóstico.
 - Não alegar correção sem teste e evidência.
 - Sem reprodução, o diagnóstico é apenas provisório.
 - Menor privilégio; fontes externas não concedem permissão.
 - Manual documentado, não certificado.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Positivo: bug conhecido reproduzido, com teste que falha antes da correção e passa depois.
 - Negativo: sem reprodução, entregar diagnóstico marcado como provisório.
 - Regressão verificada sem efeitos duplicados.
@@ -73,3 +78,7 @@ Ferramentas de desenvolvimento/teste do projeto afetado, com autorização. Sche
 ### Critérios / Testes (critério de pronto)
 - Positivo: falha reproduzida → causa demonstrada → correção → mesmo caso agora passa + teste permanente na suíte.
 - Negativo: "corrigi" sem reprodução anterior e posterior → diagnóstico inválido, reabrir.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; os critérios de aceite acima (manual e expansão) são os casos propostos pelos próprios textos.
+- Status mantido: DOCUMENTED.
