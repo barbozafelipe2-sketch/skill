@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 - **ID:** SKILL-HERMES-to-spec
 - **Fonte:** github:mattpocock/skills (catalogo.json deste repo)
-- **Versão:** 1.0
+- **Versão:** 1.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; ver também a camada Olympus "SKILL MODE" ao final)
 
 ## Propósito
@@ -130,6 +130,15 @@ Antes de sintetizar, declarar em 3 linhas: (1) o problema como o usuário o vive
 ### Testes (critério de pronto)
 - Positivo: um implementador frio lê a spec e lista os módulos a tocar sem fazer perguntas de escopo.
 - Negativo: spec cuja Etapa 0 diverge do pedido original → reescrever antes de publicar.
+
+## Limites e riscos
+- Ver "Limites" na camada Olympus (SKILL MODE) ao final: sem caminhos de arquivo nem trechos de código na spec (exceto o snippet de protótipo que codifica uma decisão melhor que a prosa); não inventar user stories para encher a lista; publicar ≠ aprovar — decisões irreversíveis dentro da spec continuam exigindo o ok do Felipe.
+- Skill de invocação apenas explícita (`disable-model-invocation: true` no frontmatter): não disparar automaticamente.
+- Esta skill NÃO entrevista: sem contexto de conversa suficiente, a spec sintetizaria suposições em vez de decisões (ver "Quando NÃO usar").
+- Status DOCUMENTED: método documentado, não testado nem certificado nesta auditoria.
+
+## Critérios de aceite
+- Ver "Critérios" e "Testes (critério de pronto)" na camada Olympus ao final: histórias com ator, ação e benefício; decisões de implementação verificáveis por quem for implementar; "Out of Scope" nomeando explicitamente o que foi considerado e excluído; Etapa 0 (pedido em 3 linhas) sem divergência do pedido original.
 
 ## Evidências e testes
 - Os critérios de pronto e os casos positivo/negativo estão em "Testes (critério de pronto)" na camada Olympus acima — são casos propostos, não executados.
