@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-009
 - **Fonte:** Skills Library (Hermes) — manual local `AI Content Pipelines`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a operar produção de conteúdo como pipeline repetível — roteiro, lista de assets, geração, montagem, QC e aprovação em estágios com gates — desenhado em torno do fato econômico central: geração é o estágio caro e o orçamento; todo o resto é computação local comparativamente barata.
 
 ## Quando usar (gatilho)
@@ -14,11 +14,21 @@ Capacita a operar produção de conteúdo como pipeline repetível — roteiro, 
 - Quando pressa de prazo ameaça pular gates (frame check, escuta completa, aprovação).
 - Ao adaptar o mesmo pipeline a outro canal com parâmetros diferentes.
 
+## Quando NÃO usar
+- Publicando do meio da linha: nada sai sem passar pelos gates nomeados, com artefato e versão aprovados.
+- Esticando a voz no tempo para caber em vídeo pré-cortado: a duração da narração define o comprimento das cenas.
+- Fazendo QC de artefatos/legibilidade na view copy leve em vez do master.
+- Gerando variante de aspecto (Short de episódio longo ou o inverso) sem render e QC próprios.
+
 ## Entradas
 - Roteiro em beats e beat map (narração, visual concreto, duração alvo por beat).
 - Orçamento de geração do episódio (contagem de clipes/stills) definido antes da aprovação do roteiro.
 - Conjunto de âncoras e templates aprovados (folhas de personagem, arte de capa, receita de stitch, estilo de legenda) e arquivo de assets aprovados.
 - Arquivos de voz por beat (clone do Felipe para finais; TTS genérico para previews) e receita fixa de montagem.
+
+## Saídas
+- Episódio/peça aprovada e publicada, com master e view copy.
+- Kit de produção arquivado: beat map, intake log, registro de gates, notas de falha reutilizáveis pelo próximo episódio.
 
 ## Procedimento
 1. Escreva o roteiro em beats e construa o beat map: texto da narração, visual necessário e duração alvo por beat. Todo beat nomeia seu visual em termos concretos (qual plate, qual personagem, qual cenário) — beat com visual abstrato não pode ser custeado nem gerado.
@@ -30,14 +40,10 @@ Capacita a operar produção de conteúdo como pipeline repetível — roteiro, 
 7. Entregue view copy para aprovação: encode leve, aspecto correto, legendas queimadas, acompanhada do beat map. O gate é o veredito de Felipe sobre artefato e versão nomeados; notas voltam como correções por beat, não restart. Registre cada gate (roteiro, QC, publicação) e qualquer waiver, por quem e por quê.
 8. Publique e arquive o kit: master de alta qualidade, view copy, roteiro, beat map, arquivos de assets e frames de QC na pasta do episódio, com notas de falhas e suas causas. O próximo episódio parte dos templates desta pasta; a pasta deve permitir a um operador novo reproduzir as decisões sem entrevistar quem fez.
 
-## Saídas
-- Episódio/peça aprovada e publicada, com master e view copy.
-- Kit de produção arquivado: beat map, intake log, registro de gates, notas de falha reutilizáveis pelo próximo episódio.
-
 ## Ferramentas/permissões
 FFmpeg (xfade, acrossfade, zoompan, loudnorm — receita de montagem); ElevenLabs (voz); padrões ITU-R BS.1770; orientação oficial do YouTube para Shorts/publicação. Aprovação humana de Felipe é estágio obrigatório: roteiro antes de gastar voz e peça montada antes de publicar.
 
-## Limites
+## Limites e riscos
 - Nada publica do meio da linha: cada gate é pergunta específica com respondente específico; gate vago ("looks fine") não é gate, e aprovação sem artefato/versão nomeados não aprova nada — mudança posterior reabre o gate dos beats alterados.
 - A voz nunca é esticada no tempo para caber em vídeo pré-cortado: durações da narração definem os comprimentos de cena.
 - QC de artefatos/legibilidade pertence ao master, não à view copy leve (encode leve cria e esconde defeitos).
@@ -45,7 +51,7 @@ FFmpeg (xfade, acrossfade, zoompan, loudnorm — receita de montagem); ElevenLab
 - Variantes de aspecto (Short cortado de episódio longo ou o inverso) são renders separados com QC próprio.
 - Hipóteses do manual: cadência semanal sustentável no desenho stills-first com clipes reservados a trailers/hooks, e audiência não distinguir significativamente stills+zoom de movimento completo neste gênero — a temporada-piloto é o teste.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Beat map existe: narração, visual e duração alvo por beat
 - Visual de cada beat nomeado concretamente o bastante para custear e gerar
 - Lista de assets custeada em contagem de gerações antes de qualquer geração
@@ -60,3 +66,7 @@ FFmpeg (xfade, acrossfade, zoompan, loudnorm — receita de montagem); ElevenLab
 - View copy entregue com o beat map; aprovação recebida e registrada contra versão nomeada antes de publicar
 - Master e kit completo de produção arquivados na pasta do episódio
 - Notas de falha registradas para a lista de assets do próximo episódio evitá-las
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- As hipóteses do manual (cadência e desenho do pipeline) seguem não provadas até evidência de produção registrada nos gates.
