@@ -2,20 +2,28 @@
 
 - **ID:** SKILL-CC-REF-22
 - **Fonte:** Conhecimento Compartilhado (Drive) — `REF_HERMES_SOCIAL — Manual do Social Media Manager.md`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a operar social media de forma profissional — estratégia, conteúdo, comunidade, analytics e ads — a partir do que as plataformas declaram oficialmente recompensar, medindo na própria conta e iterando por experimentos, sem repetir como regra horários mágicos, pesos de algoritmo ou benchmarks de hype.
 
 ## Quando usar (gatilho)
 - Ao assumir ou planejar uma conta/projeto de social media (YouTube, Instagram, TikTok, LinkedIn, X).
 - Ao produzir, aprovar, agendar ou medir conteúdo; ao responder comunidade ou lidar com crise; ao estruturar ads como ponte do orgânico.
 
+## Quando NÃO usar
+- Não usar afirmações de indústria ou de criador com o mesmo peso das oficiais — as fontes são tipadas ([OFICIAL] plataforma, [INDÚSTRIA] fornecedor com interesse comercial e [CRIADOR] praticante) e não têm o mesmo peso.
+- Não tratar o restante, além das regras de Instagram já aplicadas, como testado em conta real — é conhecimento documentado, ainda não testado.
+- Não usar estatísticas de indústria citadas (ex.: SLA de 24h e os 73% do Sprout Index 2025) como garantias — são referências do item, não garantias.
+
 ## Entradas
 - Objetivo de negócio em 1 frase, público (quem, onde, idioma, dor/desejo) e plataforma-âncora.
 - Conta profissional ativada e Account Status/qualidade checados.
 - Regra de aprovação: nada publica sem o dono aprovar o irreversível.
+
+## Saídas
+- Estratégia documentada (objetivo, público, âncora, pilares, calendário), conteúdo produzido/aprovado/agendado conforme os checklists, comunidade respondida no SLA, relatórios semanal/mensal/trimestral e 1 experimento por ciclo com resultado registrado.
 
 ## Procedimento
 1. Aplicar a regra de ouro: nenhuma plataforma publica pesos de algoritmo, alcance garantido ou horário mágico; o trabalho é conteúdo original → sinal de satisfação/retenção → medir na própria conta → experimentar → iterar. Quem promete número garantido está vendendo hype; tratar como hipótese até testar na conta real.
@@ -33,16 +41,17 @@ Capacita a operar social media de forma profissional — estratégia, conteúdo,
 9. Não repetir a lista negra de hype: "melhor horário" (Buffer, Sprout e Later se contradizem — usar o Insights da própria conta); "send vale 3–5× o like" (sem fonte); benchmarks de blog/curso pago como dado; nº de seguidores como alavanca de alcance.
 10. No Brasil: publicidade identificada (CONAR/CDC art. 36 — #publi/#publicidade + ferramenta nativa; afiliado/cupom também é publicidade); conteúdo político pago tem regime próprio (Lei 9.504/97) — conferir TSE/Meta antes de veicular.
 
-## Saídas
-- Estratégia documentada (objetivo, público, âncora, pilares, calendário), conteúdo produzido/aprovado/agendado conforme os checklists, comunidade respondida no SLA, relatórios semanal/mensal/trimestral e 1 experimento por ciclo com resultado registrado.
-
 ## Ferramentas/permissões
 - Agendamento/medição citados no item: ferramenta nativa das plataformas ou Later, Hootsuite, Buffer, Sprout, Meta Business Suite; Ads Managers das plataformas. Publicação só com aprovação do dono para o irreversível.
 
-## Limites
+## Limites e riscos
 - Síntese da pesquisa de 14/11/2026 do Hermes, com fontes tipadas [OFICIAL] plataforma, [INDÚSTRIA] fornecedor com interesse comercial e [CRIADOR] praticante — afirmações de indústria/criador não têm o mesmo peso das oficiais.
 - Testado na prática, segundo o item: apenas as regras de Instagram já aplicadas no checklist Blue Blood (espelho) e na skill do Olympus Adventures; o restante é conhecimento documentado, ainda não testado em conta real — tratar conforme a regra de ouro.
 - Estatísticas de indústria citadas (ex.: SLA de 24h e os 73% do Sprout Index 2025) são referências do item, não garantias.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Checklists do item cumpridos: antes da conta (objetivo, público, âncora, pilares, conta profissional/Account Status, regra de aprovação) e por conteúdo (gancho, formato nativo, originalidade, CTA por sends, acessibilidade, direitos); ciclo fechado com relatório e 1 experimento registrado, avaliado nas métricas que decidem na plataforma.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados nesta auditoria.
