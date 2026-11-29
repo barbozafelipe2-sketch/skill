@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-017
 - **Fonte:** Skills Library (Hermes) — manual local `Faceless Channel Operations`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Operate faceless channels as systems — charter, asset library, fixed episode template, test-first protocol, stage-gated batching and a finished-episode buffer — so quality and cadence do not depend on a presenter, while each channel keeps its own audience, product and call to action (Blue Blood for adults/saga; Olympus Adventures for children/workbook).
 
 ## Quando usar (gatilho)
@@ -14,11 +14,22 @@ Operate faceless channels as systems — charter, asset library, fixed episode t
 - Planning a production batch or a launch.
 - Running the weekly review or the fixed checkpoint (kill / fix / scale decision).
 
+## Quando NÃO usar
+- Não compartilhar conta, formato ou chamada para ação entre o canal infantil e o canal adulto — um canal, um público, um produto.
+- Não narrar capítulos inteiros de livro como episódios, nem anunciar data de lançamento antes de os testes de formato passarem e o gate do produto (prova impressa + checkout testado) ser liberado.
+- Não lançar sem o buffer de pelo menos dois episódios prontos e aprovados, nem baixar os gates quando o buffer acabar — episódio não revisado não vai ao ar para proteger a cadência.
+- Não mudar voz ou estilo visual em silêncio no meio da temporada: é decisão de relançamento, com teste privado e aprovação explícita.
+
 ## Entradas
 - Felipe's confirmed channel decisions (audience, product, format, approval gates) as the basis for each charter.
 - Approved assets: plates/pages, voice profile, music/ambience beds, end-card, caption and thumbnail templates.
 - Platform policy constraints: made-for-kids designation, reused-content policy, AI/altered-content disclosure.
 - A tested sales path (product page + checkout) before any buy CTA appears.
+
+## Saídas
+- A written channel charter and a complete, approval-sorted asset library.
+- A fixed episode template and a tested format set.
+- An episode status board / operations log and checkpoint decisions.
 
 ## Procedimento
 1. Write the channel's one-paragraph charter: audience, product, format promise, cadence, and what it will never do. Quality check: if the audience or product could be swapped with the other channel's, the charter is too vague to govern decisions.
@@ -30,16 +41,11 @@ Operate faceless channels as systems — charter, asset library, fixed episode t
 7. Review weekly: watch time and satisfaction signals on YouTube, sends on Instagram, movement toward the product (clicks, waitlist, sales), plus operations metrics (time and regenerations per episode, where the pipeline stalled).
 8. Hold a checkpoint after a fixed number of posts (the Olympus plan uses six) to decide scale / fix / kill by data. Decision point: define the kill/fix/scale criteria before the checkpoint arrives.
 
-## Saídas
-- A written channel charter and a complete, approval-sorted asset library.
-- A fixed episode template and a tested format set.
-- An episode status board / operations log and checkpoint decisions.
-
 ## Ferramentas/permissões
 - YouTube Help policies (Partner Program/reused content, made-for-kids/COPPA, altered-content AI disclosure); Instagram official creator best-practices guidance.
 - Publishing, pricing and account changes require Felipe's explicit approval; production, assembly and scheduling drafts do not.
 
-## Limites
+## Limites e riscos
 - One channel, one audience, one product: never share an account, format or call to action between the children's and adult channels.
 - Never narrate full book chapters as episodes; the format is an archive-style treatment, not an audiobook with pictures.
 - Never announce a launch date before format tests pass and the product gate (printed proof + tested checkout) is cleared.
@@ -48,7 +54,7 @@ Operate faceless channels as systems — charter, asset library, fixed episode t
 - If the buffer runs out, narrow scope rather than lowering gates; an unreviewed episode shipped to protect cadence trades a one-week problem for a trust problem.
 - Note: the channel system itself is pre-launch; the manual records tested components (Short format preview, cloned-voice workflow, test-first plan) alongside established practice not yet validated over a published season.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Channel charter written (audience, product, promise, prohibitions)
 - Asset library complete before episode one
 - Pronunciation and naming sheet included with the voice assets
@@ -58,6 +64,10 @@ Operate faceless channels as systems — charter, asset library, fixed episode t
 - Sales path (product page, checkout) tested before any buy CTA appears
 - Weekly analytics and operations review scheduled
 - Checkpoint date set with kill/fix/scale criteria defined in advance
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios de aceite acima são propostos pelo manual de origem, não executados nesta auditoria.
 
 ---
 
@@ -71,10 +81,10 @@ Texto preservado da skill fundida:
 
 - **ID:** SKILL-RAD-04
 - **Fonte:** Radar de Criadores — biblioteca temática, capítulo 4 — YouTube — canais faceless e automação
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacitar a planejar o custo real de um canal dark/faceless a partir do benchmark itemizado mais honesto da série monitorada — o modelo de Isadora Diogo Lenz (R$807,34/mês) — identificando qual item domina a pilha de custos e usando esse contraste para desenhar um piloto enxuto, como o da Blue Blood (~US$41/mês).
 
 ## Quando usar (gatilho)
@@ -101,12 +111,12 @@ Capacitar a planejar o custo real de um canal dark/faceless a partir do benchmar
 ## Ferramentas/permissões
 Grok, ElevenLabs Creator e cursos de canal dark — apenas como itens de custo citados no benchmark do capítulo; nenhuma ferramenta de execução é prescrita.
 
-## Limites
+## Limites e riscos
 - O capítulo contém um único item admitido (o Ep. 6 da série de Isadora Diogo Lenz, 20/10/2026): é um benchmark de custos, não um método de crescimento, roteiro ou automação de canal.
 - Valores em reais e de 2026; preços de assinatura mudam — o método (itemizar, achar o dominante, contrastar) vale, os números precisam de re-verificação ao aplicar.
 - A autora se recusa a nomear os cursos enquanto não souber se prestam; o capítulo não os identifica, e esta skill também não.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - O orçamento soma exato a partir dos itens listados, sem item escondido.
 - O item dominante está nomeado com sua participação percentual no total.
 - O risco de política de conteúdo reutilizado está registrado no plano, mesmo sem solução definida.
