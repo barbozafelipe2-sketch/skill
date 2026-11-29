@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-182
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_182 — Zeus Proxy — Automação externa e WhatsApp (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Especificar automações externas (C07) e WhatsApp (C08) do Zeus Proxy de forma fail-closed — rascunho sem efeito, ativação condicionada a aprovações e certificações, agendamento com identidade de scheduler confiável, dispatch transacional para missões C05, consentimento/opt-in e webhook assinado — sem tratar registry ou rascunho como serviço conectado ou envio real.
 
 ## Quando usar (gatilho)
@@ -13,6 +13,10 @@ Especificar automações externas (C07) e WhatsApp (C08) do Zeus Proxy de forma 
 - Ao avaliar agendamento (intervalo, daily/weekly, timezone, DST) e admissão de uma execução.
 - Ao projetar a integração WhatsApp: webhook, opt-in, STOP, templates, recibos de entrega.
 - Ao classificar falhas de automação (TRANSIENT, UNCERTAIN, BLOCKED, PERMANENT) e decidir reconciliação vs. retry.
+
+## Quando NÃO usar
+- Para afirmar agendamento live, webhook verificado ou mensagem de WhatsApp enviada: o estado é STAGED / NÃO HOMOLOGADO — registry e rascunho não são serviço conectado nem envio real.
+- Para ativar efeitos externos sem recibo C01 persistido específico da regra, sem consentimento/opt-in válido ou com webhook sem assinatura: a admissão é fail-closed nesses casos.
 
 ## Entradas
 - Principal verificado no backend, autorização por projeto, consentimento registrado, credenciais seguras e orçamento.
@@ -43,13 +47,16 @@ Especificar automações externas (C07) e WhatsApp (C08) do Zeus Proxy de forma 
 - Código inspecionado: `jarvis-c07-policy.mjs`, `jarvis-c07-engine.mjs` (contratos fail-closed, scheduler e transações por ports) e `docs/OLYMPUS_AUTOMATION_INTEGRATIONS.md` / `docs/C01_C10_SAFE_STAGE_3OF5.md`.
 - As 10 interfaces `automation.*`/`whatsapp.*` são propostas, não endpoints ativos.
 
-## Limites
+## Limites e riscos
 - Estado NÃO HOMOLOGADO / STAGED: integrações planejadas; registry não significa serviço conectado, webhook verificado ou envio real. Não habilitar como operacional.
 - Não ativar efeitos externos com owner fixo, webhook sem assinatura ou autorização apenas no cliente.
 - O manual é especificação: nenhum agendamento live, mensagem enviada, teste de runtime, commit ou deploy.
 - Gate de liberação exige: código atual e SHA, identidade e permissões verificadas, schemas, recibos e trilhas sem segredos, testes negativos e de concorrência, aprovação do proprietário, rollback e auditoria independente.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Testes especificados A01–A35 (não executados no manual), incluindo: sem sessão, scheduler não confiável e projeto cruzado rejeitados; intervalo <60 ou >43200, timezone inválido, HH:MM inválido e weekday duplicado rejeitados; DST gap não inventa execução e DST fold não duplica; payload com token, >32KiB ou prototype pollution rejeitado; maxRuns inválido rejeitado; draft não executa; ativação sem C01 ou sem C05 bloqueia; approval divergente e versão obsoleta bloqueiam; regra PAUSED não executa; limite de run_count, hash alterado, certificado expirado, budget insuficiente e high-risk sem aprovação bloqueiam; unique scheduledAt evita duplicidade; falha no C05 faz rollback do cursor; enqueue não marca COMPLETED e completion sem receipt é rejeitada; delivery incerta não reenvia cegamente; webhook sem assinatura rejeitado; STOP revoga consentimento; destinatário sem opt-in bloqueado; logs não expõem número/token; E2E de staging com scheduler, C05, recibo, opt-out e rollback.
 - Testes de aceite da auditoria: destinatário sem opt-in não recebe mensagem; STOP impede novos envios; timeout incerto não dispara reenvio cego; cron com DST não duplica execução.
 - Roadmap: Gate 0 R0 auth → Gate 1 testes de policy/DST → Gate 2 SQL C07 staging com rollback → Gate 3 C01/C04/C05/C06 certificados → Gate 4 scheduler com service identity e idempotência → Gate 5 consentimento e webhook C08 → Gate 6 testes isolados de provedor → Gate 7 rollout opt-in, monitoramento e kill switch.
+
+## Evidências e testes
+- Status DOCUMENTED: os testes A01–A35 estão especificados no manual e não foram executados; nenhum teste foi reexecutado nesta auditoria (2026-11-29).
