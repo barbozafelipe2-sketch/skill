@@ -7,6 +7,11 @@ disable-model-invocation: true
 
 Write a handoff summary of the current conversation so a fresh agent can continue the work. Save it to the temporary directory of the user's OS, then launch a background agent seeded with it as its prompt: `claude --bg --name "<descriptive name>" -- "$(cat <summary file>)"`. Passing the file keeps the shell from running backticks or expanding `$` in the summary. It starts in the current working directory and returns immediately; the user manages it with `claude agents`.
 
+## Identificação (auditoria 2026-11-29)
+- **Origem:** skill de terceiro (frontmatter, ecossistema Claude Code), com camada Olympus própria — a seção "SKILL MODE — camada Olympus" ao fim do arquivo é expansão de 2026-11-20 já existente no documento
+- **Versão:** 1.0.1 (padronização da auditoria; corpo original preservado)
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
 Always pass `-n`/`--name` with a descriptive name (e.g. `--name "Fix login bug"`); it sets the display name shown in the job list, session picker, and terminal title.
 
 Include a "suggested skills" section in the summary, naming which skills the next agent should call the Skill tool for.
@@ -44,10 +49,19 @@ No Olympus, handoff não é resumo de conversa: é o instrumento de continuidade
 ### Saídas
 - O documento de handoff gravado e relido, + o próximo agente/sessão iniciado quando pedido.
 
-### Limites
+### Quando NÃO usar
+- Quando não há troca de sessão, de agente ou de IA — handoff existe pra continuidade entre contextos; na mesma conversa, continue a conversa.
+- Como substituto das fontes — o handoff aponta pra specs, planos, ADRs e pro Intercom; não duplica o conteúdo deles.
+- Com segredos ou PII no texto — o resumo vira prompt de outro agente.
+
+### Limites e riscos
 - Redigir segredos e PII: o handoff vira prompt de outro agente — nada de credenciais, valores financeiros pessoais ou identificadores.
 - Handoff não é relatório de vitória: pendência e falha entram com o mesmo destaque que o sucesso.
 
-### Critérios / Testes (critério de pronto)
+### Critérios de aceite
 - Positivo: um agente frio, só com o handoff, continua a tarefa sem perguntar o que já foi decidido.
 - Negativo: handoff que afirma "feito" sem evidência apontável → reescrever antes de transferir.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo documento de origem, não executados.
