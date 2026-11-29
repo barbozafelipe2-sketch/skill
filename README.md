@@ -1,6 +1,6 @@
 # skill — Biblioteca Única de Skills do Olympus
 
-Repositório único e instalável com **todas as skills de Felipe Barboza Cavalcante (Olympus)**: **401 skills únicas**, deduplicadas e organizadas por categoria/subcategoria em `skills/<categoria>/<subcategoria>/<skill>/SKILL.md`.
+Repositório único e instalável com **todas as skills de Felipe Barboza Cavalcante (Olympus)**: **403 skills únicas**, deduplicadas e organizadas por categoria/subcategoria em `skills/<categoria>/<subcategoria>/<skill>/SKILL.md`.
 
 Fontes consolidadas: Skills Library (SL), Conhecimento Compartilhado (CC — séries Manual Olympus, Zeus Proxy, REF, KAIROS, pacotes ETAPA), Radar de Criadores (RAD), skills de sistema do Muse, skills customizadas Hermes e as skills públicas mais populares do GitHub (via auditoria Top-200 de 2026-11-20).
 
@@ -35,7 +35,7 @@ Skills são arquivos Markdown (`SKILL.md`). Para usar em outra IA: (1) abra o `S
 | IA & Agentes (`ia-e-agentes`) | 36 | arquitetura-e-orquestracao (9), automacao-e-workflows (9), memoria-e-contexto (7), modelos-e-avaliacao (5), prompts-e-instrucoes (6) |
 | Negócios & Operações (`negocios-e-operacoes`) | 27 | ecommerce-e-marketplaces (7), modelos-e-validacao (6), operacoes-e-produtividade (5), servicos-locais-e-imoveis (1), vendas-e-receita (8) |
 | Vida, Viagens & Casa (`vida-viagens-e-casa`) | 36 | casa-e-dispositivos (3), compras-e-alimentacao (6), comunicacao-e-rotina (6), saude-e-fitness (13), viagens-e-hospedagem (8) |
-| Design & Visual (`design-e-visual`) | 32 | design-grafico-e-marca (11), diagramas-e-visualizacao (4), imagem-e-direcao-visual (4), modelagem-e-impressao-3d (10), ui-ux-e-frontend (3) |
+| Design & Visual (`design-e-visual`) | 33 | design-grafico-e-marca (11), diagramas-e-visualizacao (4), imagem-e-direcao-visual (4), modelagem-e-impressao-3d (10), ui-ux-e-frontend (4) |
 | Livros & Publicação (`livros-e-publicacao`) | 21 | escrita-e-storytelling (6), livros-infantis-e-educacao (9), publicacao-e-formatos (6) |
 | Vídeo, Áudio & Mídia (`video-audio-e-midia`) | 19 | animacao (1), video-e-edicao (11), voz-e-audio (7) |
 | Conhecimento & Pesquisa (`conhecimento-e-pesquisa`) | 12 | aprendizado-e-ensino (1), documentos-e-dados (8), pesquisa-e-investigacao (3) |

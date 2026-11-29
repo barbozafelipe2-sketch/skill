@@ -1,0 +1,5 @@
+name: companheiro-hibrido-mundos-vivos
+title: SKILL-HERMES-HYBRID-001 — Companheiros Híbridos & Mundos Vivos em Python (pet → cidade → planeta)
+description: Procedimento para projetar e construir, em Python, projetos híbridos de companheiro virtual e mundo vivo — um núcleo comportamental determinístico/neural (regras, FSM ou SNN) com autoridade sobre o comportamento, um LLM como instrumento (linguagem, pesquisa, criação), memória episódica + grafo semântico, consolidação no sono e um mundo simulado em ticks (de um pet numa ilha a uma cidade de agentes e ao Olympus como planeta-plataforma). Cobre arquitetura de referência (Rocky, Smallville/Generative Agents, Project Sid/PIANO, AI Town, cidade de agentes do Nang), stack Python (Brian2/Norse, Mesa, NetworkX, SQLite/pgvector, FastAPI/WebSocket), esqueletos de código, governança de custo de tokens, experimento auditável com gêmeos digitais e critérios de aceite por fase.
+category: Engineering
+include_in_prompt: false

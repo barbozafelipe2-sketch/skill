@@ -4409,5 +4409,27 @@
   "original_name": "diagnostico-de-falhas-de-impressao",
   "path": "skills/design-e-visual/modelagem-e-impressao-3d/diagnostico-de-falhas-de-impressao",
   "library_status": "aprovado"
+ },
+ {
+  "name": "design-mobile-apps",
+  "title": "design-mobile-apps",
+  "category": "design-e-visual",
+  "subcategory": "ui-ux-e-frontend",
+  "source": "github:designed-by-ai/skills",
+  "group": "GH",
+  "original_name": "design-mobile-apps",
+  "path": "skills/design-e-visual/ui-ux-e-frontend/design-mobile-apps",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "companheiro-hibrido-mundos-vivos",
+  "title": "SKILL-HERMES-HYBRID-001 — Companheiros Híbridos & Mundos Vivos em Python (pet → cidade → planeta)",
+  "category": "ia-e-agentes",
+  "subcategory": "arquitetura-e-orquestracao",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "companheiro-hibrido-mundos-vivos",
+  "path": "skills/ia-e-agentes/arquitetura-e-orquestracao/companheiro-hibrido-mundos-vivos",
+  "library_status": "aprovado"
  }
 ]
