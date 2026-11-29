@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-094
 - **Fonte:** Skills Library (Hermes) — manual local "Health & Fitness Programming"
-- **Versão:** 1.1 (2026-11-20 — expandida por Hermes com os módulos das propostas Athena nº 5 e nº 10, verificadas como EQUIVALENT: a cobertura existente era parcial)
+- **Versão:** 1.1.1 (2026-11-20 — expandida por Hermes com os módulos das propostas Athena nº 5 e nº 10, verificadas como EQUIVALENT: a cobertura existente era parcial)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Estruturar programas de treino baseados em evidência — avaliação, teto de adaptação, progressão gradual, recuperação e monitoramento — sob a regra central do Hercules Hub: a avaliação define um teto máximo de adaptação, e julgamento ou IA só podem tornar o programa mais conservador que esse teto, nunca mais agressivo.
 
 ## Quando usar (gatilho)
@@ -13,9 +13,21 @@ Estruturar programas de treino baseados em evidência — avaliação, teto de a
 - Ao auditar um programa proposto contra o teto do bloco.
 - Ao responder a flags de dor, sessões perdidas/viagens e revisões de bloco.
 
+## Quando NÃO usar
+
+- Para exceder o teto de adaptação avaliado — a regra do teto é absoluta: nenhuma adaptação gerada pode ultrapassá-lo.
+- Para questões médicas, de nutrição clínica ou reabilitação — fora de escopo; encaminhar a profissionais qualificados.
+- Para preparação de competição — é disciplina separada, com supervisão profissional; este método governa programação geral.
+- Medindo progresso só por carga — técnica, consistência, amplitude sem dor e velocidade de recuperação também contam.
+
 ## Entradas
 - Intake: histórico de treino, atividade atual, lesões e dores, red flags médicos, equipamentos disponíveis e agenda semanal realista.
 - Avaliação de movimento dos padrões fundamentais (agachar, dobradiça, empurrar, puxar, carregar, controle unilateral, estabilidade do tronco).
+
+## Saídas
+- Documento de teto do bloco (taxa máxima de progressão, movimentos/cargas excluídos).
+- Programa semanal estruturado com dosagens do banco aprovado.
+- Log de sessões (exercícios, séries × reps, carga, esforço, prontidão, flags de dor) e revisão de bloco com decisão sobre o teto (subir / manter / baixar) e a evidência citada.
 
 ## Procedimento
 1. Intake e triagem: colete histórico, atividade atual, lesões/dores, red flags médicos, equipamentos e agenda realista; qualquer sinal de risco médico vai para um profissional qualificado antes de conteúdo de treino.
@@ -33,21 +45,16 @@ Estruturar programas de treino baseados em evidência — avaliação, teto de a
 13. Sessões perdidas e viagens: retome do último passo totalmente recuperado, não do passo do calendário; a primeira sessão de volta é reentrada com volume reduzido, por regra.
 14. Reavalie no prazo: intake e avaliação de movimento se repetem nas fronteiras de bloco — o teto só é honesto quanto sua evidência mais recente.
 
-## Saídas
-- Documento de teto do bloco (taxa máxima de progressão, movimentos/cargas excluídos).
-- Programa semanal estruturado com dosagens do banco aprovado.
-- Log de sessões (exercícios, séries × reps, carga, esforço, prontidão, flags de dor) e revisão de bloco com decisão sobre o teto (subir / manter / baixar) e a evidência citada.
-
 ## Ferramentas/permissões
 Motor determinístico do Hercules Hub (define o teto), banco de exercícios padronizado do sistema e log de sessões. Questões médicas, de nutrição clínica ou reabilitação estão fora de escopo e são encaminhadas a profissionais qualificados.
 
-## Limites
+## Limites e riscos
 - A regra do teto é absoluta: nenhuma adaptação gerada pode exceder a taxa avaliada.
 - Dose mínima eficaz vence dose máxima tolerável; deloads são planejados, não conquistados pelo colapso.
 - Progresso não se mede só por carga: técnica, consistência, amplitude sem dor e velocidade de recuperação também contam.
 - Preparação para competição é disciplina separada, com supervisão profissional — este método governa programação geral.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Intake completo: histórico, lesões, red flags, equipamentos, agenda.
 - Padrões fundamentais de movimento avaliados antes de carregar.
 - Teto de adaptação definido por escrito para o bloco.
@@ -57,7 +64,6 @@ Motor determinístico do Hercules Hub (define o teto), banco de exercícios padr
 - Progressão muda uma variável por vez, com portão de técnica.
 - Toda sessão registrada: desempenho, esforço, prontidão, flags de dor.
 - Revisões de bloco ajustam o teto apenas sobre evidência acumulada.
-
 
 ## Módulo A (v1.1) — Biomecânica aplicada e dicas de técnica [proposta Athena nº 5]
 O corpo desta skill avaliava padrões de movimento (passo 2) e usava técnica como portão de progressão (passo 7), mas não tinha o método de converter biomecânica em instrução. Este módulo o adiciona.
@@ -93,3 +99,7 @@ Os passos 8–10 já mandavam monitorar e educar, mas não fixavam a disciplina 
 - Inventar histórico, cargas, medidas ou sensações que o log não registra. Sem dado, a resposta fica na camada 2 e diz isso.
 - Apresentar informação geral como se fosse decisão do plano.
 - Usar dado de wearable como fato clínico (limite da fitness-tracking: estimativa de dispositivo não diagnostica).
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
