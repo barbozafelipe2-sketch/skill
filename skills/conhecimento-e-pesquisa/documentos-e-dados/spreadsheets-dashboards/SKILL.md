@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-073
 - **Fonte:** Skills Library (Hermes) — manual local `Spreadsheets & Dashboards`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Build spreadsheets and dashboards that stay honest and auditable — inputs dated and sourced, derived numbers produced by traceable formulas, estimates labeled, and a dashboard that answers one decision question — so any skeptic can re-derive every figure.
 
 ## Quando usar (gatilho)
@@ -13,10 +13,23 @@ Build spreadsheets and dashboards that stay honest and auditable — inputs date
 - Answering a "what if?" on price, rate, or cost
 - Presenting any number that must survive cross-checking by Felipe or other Olympus AIs
 
+## Quando NÃO usar
+
+- Reportando número sem data e sem fonte — estimativa entra rotulada como estimativa onde quer que apareça, inclusive quando vem de memória.
+- Duplicando a planilha pra responder 'e se?' — cenário é célula de entrada nomeada, não cópia do workbook.
+- Misturando moedas na mesma coluna — conversão usa taxa de câmbio nomeada e datada, rotulada com taxa e data.
+- Forçando planilha onde o problema virou banco de dados (edição multiusuário com histórico, joins relacionais, milhares de linhas com regra de integridade) — aí é Supabase & Databases, não uma aba maior.
+
 ## Entradas
 - The decision/question the sheet must answer, written down
 - Source data with origin (statement, platform report, audited document) and date for each input
 - Currency, unit, and period conventions for the figures involved
+
+## Saídas
+- Workbook with separated data / calculation / dashboard layers
+- Dashboard showing only decision numbers, each dated and sourced, with assumptions visible
+- Named input cells so scenarios run by changing one value
+- Dated decision snapshot archived with the project
 
 ## Procedimento
 1. Start from the decision: write down the question the sheet must answer and the choice it informs. If no decision exists, no sheet gets built.
@@ -28,24 +41,18 @@ Build spreadsheets and dashboards that stay honest and auditable — inputs date
 7. Set the update rhythm: who refreshes which inputs, from what source, how often — written into the sheet or its maintaining routine.
 8. Archive decision snapshots: when a sheet drives a real decision, save a dated copy or record the key figures with the decision in the project file, because the live sheet will keep moving.
 
-## Saídas
-- Workbook with separated data / calculation / dashboard layers
-- Dashboard showing only decision numbers, each dated and sourced, with assumptions visible
-- Named input cells so scenarios run by changing one value
-- Dated decision snapshot archived with the project
-
 ## Ferramentas/permissões
 - Google Sheets (connected to Hermes' tooling; functions, named ranges, protected ranges per Google Workspace documentation)
 - Source documents/reports supplying the input figures
 
-## Limites
+## Limites e riscos
 - Undated, unsourced numbers are not reportable; estimates must be labeled as estimates wherever they appear
 - Scenarios are inputs, not copies — never duplicate the workbook to answer "what if?"
 - One currency per column; conversions use a dated named exchange-rate input and are labeled with rate and date
 - When a tracker needs multi-user editing history, relational joins, or thousands of rows with integrity rules, it has become a database problem (see Supabase & Databases), not a bigger sheet
 - Protect formula and raw-data ranges where tooling allows; edits flow through the marked inputs block
 
-## Critério de pronto/teste
+## Critérios de aceite
 - The decision or question the sheet serves is written down
 - Every input figure has a source and a date recorded; memory-only inputs labeled as estimates
 - Raw data is entered once and never edited in place for presentation
@@ -57,3 +64,7 @@ Build spreadsheets and dashboards that stay honest and auditable — inputs date
 - Dashboard shows only decision numbers, each dated and sourced
 - Update owner and cadence are defined
 - Decision snapshots archived when the sheet drives a real choice
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
