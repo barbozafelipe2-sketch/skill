@@ -2,15 +2,20 @@
 
 - **ID:** SKILL-CC-PKG-30
 - **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_SIGNED_PACKAGE_ETAPA_30.zip` (pacote .zip já-skill)
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Criar e verificar pacotes ZIP **somente de dados** de uma skill, com autenticidade criptográfica: `package.json` canônico lista SHA-256 e tamanho de cada arquivo, e `signature.json` traz a assinatura Ed25519 sobre esse metadado (cobrindo nomes, hashes, tamanhos, `skill_id` e `version`). A verificação só aceita chaves públicas previamente confiáveis, provisionadas pelo host.
 
 ## Quando usar (gatilho)
 - Ao distribuir um artefato de skill (ex.: só `manifest.json`) entre etapas/hosts e precisar provar quem publicou e que nada foi alterado — superando o SHA-256 solto das etapas anteriores, que não prova identidade.
 - Antes de instalar um pacote num catálogo/pipeline que exija proveniência assinada (etapas 31 e 32 consomem exatamente este formato).
+
+## Quando NÃO usar
+- Para extrair, instalar ou executar o conteúdo do pacote: esta etapa só cria e verifica o ZIP assinado em memória.
+- Para gerar ou armazenar chaves privadas: o pacote não faz isso; a chave privada fica só no ambiente do publicador (em produção, KMS/HSM e rotação).
+- Contra um publisher malicioso legitimamente autorizado, ou sem um mapa `trusted_keys` provisionado por host confiável: a confiança vem exclusivamente desse provisionamento.
 
 ## Entradas
 - Arquivos de dados do pacote como dict `nome -> bytes` (na prática das etapas seguintes, exatamente `manifest.json`).
@@ -39,13 +44,16 @@ Criar e verificar pacotes ZIP **somente de dados** de uma skill, com autenticida
 ## Ferramentas/permissões
 - Python 3.11+ e biblioteca `cryptography` (Ed25519). Sem rede; a confiança vem exclusivamente do mapa de chaves provisionado pelo host.
 
-## Limites
+## Limites e riscos
 - Origem é um pacote de código já-skill — ETAPA 30 de um pipeline de 40 etapas; pacote mínimo (só `signed_package.py`, `test_signed_package.py` e README), pensado como bloco das etapas 31 (catálogo assinado) e 32 (pipeline assinado).
 - Não extrai, não instala e não executa código; não modifica o catálogo das etapas anteriores; **não é sandbox** e não protege contra um publisher malicioso legitimamente autorizado.
 - Não há PKI, revogação distribuída nem assinatura de publisher cadastrada em produção: a confiança depende de provisionamento seguro das chaves públicas, revogação e rotação — responsabilidade do host.
 - Validação é em memória com limites fixos; hardening adicional contra ZIPs hostis em escala (uso de memória, decompression bomb) ainda é necessário, conforme o README.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - [ ] `create` seguido de `verify` com a chave pública correspondente retorna o metadado e os arquivos idênticos ao original (exemplo do README com chave de demonstração).
 - [ ] Alterar 1 byte de um arquivo, trocar `skill_id`/`version` ou assinar com chave fora de `trusted_keys` faz `verify` levantar `PackageError`.
 - [ ] `python -m unittest discover -q` passa (14/14 registrados no README da etapa).
+
+## Evidências e testes
+- Status DOCUMENTED: os 14/14 testes aprovados são o registro do README da origem, não uma reexecução nesta auditoria (2026-11-29). Nenhuma evidência de teste local foi produzida aqui.
