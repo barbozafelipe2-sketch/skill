@@ -4,6 +4,32 @@ description: Move issues and external PRs through a state machine of triage role
 disable-model-invocation: true
 ---
 
+# triage
+
+- **Nome:** triage
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Propósito
+Mover issues e PRs externos pelo issue tracker através de uma máquina de estados de papéis de triagem: categorizar, verificar, aprofundar (grill) quando necessário e escrever briefs prontos para agentes.
+
+## Quando usar
+- Quando o mantenedor invocar `/triage` para ver o que precisa de atenção, triar uma issue/PR específica ou mover um item para outro estado (ver "Invocation").
+
+## Quando NÃO usar
+- Sem o mapeamento de labels do tracker: os nomes de papéis aqui são canônicos e as strings reais podem diferir — sem o mapeamento, pedir ao usuário que rode `/setup-matt-pocock-skills`.
+- Para implementar a mudança em si: a triagem classifica, verifica e prepara o brief; `ready-for-human` e `ready-for-agent` entregam o trabalho a quem executa.
+- Com papéis de estado conflitantes no mesmo item: sinalizar e perguntar ao mantenedor antes de qualquer ação.
+
+## Entradas
+- Issue ou PR (corpo, comentários, labels, autor, datas; para PR, também o diff) e notas de triagens anteriores.
+- Configuração do issue tracker (inclui se PRs externos são superfície de triagem e o mapeamento de labels).
+- Codebase, glossário de domínio do projeto e ADRs da área; base `.out-of-scope/` para rejeições anteriores.
+
+## Saídas
+- Item com exatamente um papel de categoria (`bug`/`enhancement`) e um de estado (`needs-triage`/`needs-info`/`ready-for-agent`/`ready-for-human`/`wontfix`).
+- Conforme o estado: brief de agente, notas de triagem (template `needs-info`), ou fechamento justificado — todo comentário postado começa com o disclaimer de IA indicado no corpo desta skill.
+
 # Triage
 
 Move issues on the project issue tracker through a small state machine of triage roles.
@@ -110,3 +136,18 @@ Capture everything resolved during grilling under "established so far" so the wo
 ## Resuming a previous session
 
 If prior triage notes exist on the issue or PR, read them, check whether the reporter has answered any outstanding questions, and present an updated picture before continuing. Don't re-ask resolved questions.
+
+## Limites e riscos
+- O mantenedor pode sobrescrever qualquer transição a qualquer momento; transições incomuns devem ser sinalizadas e confirmadas antes de prosseguir.
+- Na descoberta ("Show what needs attention"), só PRs externos entram; um PR nomeado explicitamente é sempre triado, independentemente do autor.
+- Rejeição por "já implementado" não vai para `.out-of-scope/` — essa base é só para pedidos rejeitados, não para funcionalidades existentes.
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+
+## Critérios de aceite
+- Cada item triado termina com exatamente um papel de categoria e um de estado, sem conflito.
+- Alegações verificadas antes do grill: bug reproduzido a partir dos passos do relator ou PR conferido contra o diff e os testes pertinentes — resultado declarado (confirmado, falhou ou detalhe insuficiente).
+- Briefs e notas capturam tudo o que foi estabelecido, sem repetir perguntas já resolvidas em sessões anteriores.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; os critérios acima são os casos propostos a partir do próprio procedimento da skill.
+- Status mantido: DOCUMENTED.
