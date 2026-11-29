@@ -2,20 +2,29 @@
 
 - **ID:** SKILL-CC-PKG-18
 - **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_BUDGET_ETAPA_18.zip` (pacote .zip já-skill)
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a controlar o consumo de skills com orçamento transacional em SQLite: `budget.py` estende o store durável (`BudgetStore(Store)`) para reservar o custo estimado na mesma transação do enqueue, liquidar a reserva no sucesso, liberá-la na falha terminal e reconciliar reservas órfãs de operações terminais.
 
-## Quando usar (gatilho)
+## Quando usar
 - Quando uma skill tem custo declarado e é preciso impedir execução sem teto por tenant/realm/skill.
 - Para testar atomicidade orçamento+fila: reserva duplicada em retry idempotente, custo real acima do estimado, liberação em falha, reconciliação de leases expirados.
+
+## Quando NÃO usar
+- Para cobrança real ou ledger externo — não há integração de pagamento, e o `actual_micro` padrão 0 não deve ser usado para cobrança real.
+- Em ambiente com múltiplos servidores ou PostgreSQL — o pacote é apenas SQLite local, não homologado para esse uso.
+- Como substituto de autenticação, rate limiting ou sandbox — o módulo controla apenas a autorização de consumo.
 
 ## Entradas
 - Store durável das etapas anteriores e o pipeline/admission gateway herdados no pacote.
 - Limite configurado em micro-USD por (tenant, realm, skill_id) via `configure_budget`.
 - `estimated_cost_usd` declarado no plano da operação; medição confiável de custo real no servidor para o `actual_micro` da liquidação.
+
+## Saídas
+- Tabelas `budgets` e `budget_reservations` consistentes com a fila de operações: limite, total reservado e total gasto por tenant/realm/skill.
+- Operações sem orçamento disponível não são enfileiradas; reservas nunca sobrevivem a estados terminais após a reconciliação.
 
 ## Procedimento
 1. Extrair o pacote, ler o `README.md` de `skill_budget_step18/` e instanciar `BudgetStore` no lugar do `Store` padrão.
@@ -26,15 +35,11 @@ Capacita a controlar o consumo de skills com orçamento transacional em SQLite: 
 6. Agendar no host chamadas periódicas a `reconcile_terminal()` para liberar reservas de operações terminais, inclusive leases expirados após esgotar tentativas.
 7. Consultar consumo com `budget_status(tenant, realm, skill_id)`, que devolve limite, reservado e gasto.
 
-## Saídas
-- Tabelas `budgets` e `budget_reservations` consistentes com a fila de operações: limite, total reservado e total gasto por tenant/realm/skill.
-- Operações sem orçamento disponível não são enfileiradas; reservas nunca sobrevivem a estados terminais após a reconciliação.
-
 ## Ferramentas/permissões
 - Python + SQLite local; suíte de testes do pacote (inclui `test_budget.py`, `test_audit.py`, `test_pipeline.py` e testes herdados).
 - Nenhuma integração de pagamento: não há ledger externo nem cobrança.
 
-## Limites
+## Limites e riscos
 - Origem é um pacote de código já-skill, ETAPA 18 de um pipeline de 40 etapas; pacote cumulativo que carrega todo o pipeline anterior (admission gateway, audit, pipeline, worker, contrato v0.1).
 - Apenas SQLite local; não homologado para múltiplos servidores/PostgreSQL. Limite é acumulado, sem janela diária/mensal e sem ledger de pagamentos.
 - `actual_micro` padrão é 0 e **não** deve ser usado para cobrança real; custos acima da reserva são rejeitados e exigem reconciliação, sem cobrança externa integrada.
@@ -42,6 +47,9 @@ Capacita a controlar o consumo de skills com orçamento transacional em SQLite: 
 - O fluxo E2E usa `Store` por padrão: ativar orçamento exige instanciar `BudgetStore` e configurar limites antes do `Pipeline`; a integração é testada no nível do store, não homologada ponta a ponta (isso é a etapa 19).
 - O módulo controla autorização de consumo; não substitui autenticação, rate limiting ou sandbox. Código confiável somente.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - `python -m unittest discover -p 'test_*.py' -q` na pasta do pacote, com toda a suíte aprovada (inclui os testes novos de orçamento).
 - Cenários verificáveis: retry idempotente sem reserva dupla, `finalize` rejeitando real > estimado, `fail` terminal liberando reserva e `budget_status` coerente após reconciliação.
+
+## Evidências e testes
+Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED. A suíte registrada em Critérios de aceite é a do pacote de origem (`test_budget.py`, `test_audit.py`, `test_pipeline.py` e testes herdados), a executar para promoção de estado.
