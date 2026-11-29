@@ -9,7 +9,7 @@ metadata:
 
 - **Nome:** test-value
 - **Fonte:** Importada do GitHub — tt-a1i/archify (conforme `skill.yaml` da pasta); sem ID SKILL-CC/HERMES no original
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -17,6 +17,16 @@ Julgar se um teste vale o seu custo: proteger resultados que merecem ser preserv
 
 
 Protect outcomes worth preserving at a cost proportionate to their risk. Test counts, coverage percentages and green runs are evidence, not substitutes for product judgment. When an AI writes both implementation and tests, check whether they share the same mistaken assumption.
+
+## Quando usar
+- Ao auditar testes lentos, instáveis (flaky), redundantes ou frágeis.
+- Ao escolher testes durante a implementação de uma mudança de comportamento.
+- Ao revisar mudanças de teste antes de um commit ou PR.
+
+## Quando NÃO usar
+- Para auditoria ampla de todo o repositório durante implementação comum ou uso pré-commit: nesses casos o escopo fica restrito ao comportamento afetado, não a uma auditoria de repositório inteiro.
+- Fora do escopo autorizado pelo usuário: auditoria é somente leitura, e revisar antes de um commit não autoriza commitar ou dar push.
+- Quando a mudança é puramente mecânica ou de texto e já está coberta efetivamente — pode não haver decisão de valor de teste a tomar.
 
 ## Entradas
 - Escopo autorizado pelo usuário: auditoria de testes existentes (somente leitura), otimização (mudanças delimitadas), implementação/revisão pré-commit, ou diagnóstico de uma falha.
@@ -28,6 +38,14 @@ Protect outcomes worth preserving at a cost proportionate to their risk. Test co
 - Decisão por teste ou fronteira de falha: adicionar, adaptar, reusar, consolidar, remover ou manter — com a proteção sobrevivente identificada quando algo é removido.
 - Relatório breve: comportamento protegido, mudanças de teste e justificativa, evidência executada ou reutilizada, skips e trade-offs de cobertura intencionais.
 - Em auditorias: candidatos contabilizados como alterados, mantidos ou aguardando evidência.
+
+## Procedimento
+1. Escolher o escopo (auditoria de testes existentes, implementação/revisão pré-commit ou diagnóstico de uma falha), preservando a autorização e os limites operacionais do usuário.
+2. Estabelecer a base independente de correção e responder às três perguntas da seção "Establish an independent basis for correctness" para cada teste adicionado ou alterado.
+3. Tomar a menor decisão de teste eficaz — adicionar, adaptar, reusar, consolidar, remover ou manter — conforme a tabela evidência→decisão da seção "Make the smallest effective testing decision".
+4. Verificar a capacidade de discriminação do teste com evidência proporcional ao risco (seção "Check the test's ability to discriminate").
+5. Controlar o custo de feedback: selecionar o menor conjunto de checagens que cobre o risco e confirmar que os testes pretendidos executaram de fato (seção "Control feedback cost").
+6. Aprender com o uso, quando aplicável (seção "Learn from use"), e relatar e parar (seção "Report and stop").
 
 ## Choose the scope
 
