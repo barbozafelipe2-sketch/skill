@@ -1,5 +1,62 @@
 # Advertising Campaigns
 
+- **ID:** SKILL-HERMES-advertising-campaigns
+- **Fonte:** skill de sistema (grupo SYS no catálogo deste repo); `skill.yaml` da pasta (`name: advertising_campaigns`, categoria Business)
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Propósito
+Planejar, lançar e melhorar publicidade paga a partir do resultado de negócio pretendido (vendas, leads, reservas, mensagens, visitas ou awareness): escolher o canal onde a audiência está e onde o resultado pode ser medido, criar e alterar campanhas pelas guias do conector do canal, explorar ideias de anúncio, avaliar resultados contra o objetivo e o orçamento e recomendar mudanças — inclusive parar gasto improdutivo. O corpo original desta skill, abaixo, é o procedimento detalhado.
+
+## Quando usar
+- Ao escrever, criar, lançar ou alterar um anúncio ou campanha paga, mesmo sem plataforma nomeada — inclusive em categoria regulada ou quando é preciso decidir se uma imagem, afirmação, logo, imagem de pessoa ou texto pode ser usado num anúncio (definição do `skill.yaml`).
+- Ao explorar ideias de anúncio, novas ou a partir de anúncios já veiculando.
+- Ao avaliar resultados de campanhas e decidir o que mudar, escalar ou parar.
+
+## Quando NÃO usar
+- Sem os fatos verificados da oferta (negócio, o que é anunciado e resultado pretendido): o corpo exige tomá-los do anunciante ou de fonte verificada, nunca da categoria do negócio, do nome da conta ou de campanha antiga.
+- Como permissão para gastar: uma escolha trazida de conversa anterior é um padrão (default), não permissão de gasto; aprovação de perfil também não aprova criar ou iniciar campanha.
+- Com conta de anúncios incerta: perguntar antes de alterar qualquer coisa.
+- Para contornar recusas de política/segurança ou exigências de aprovação trocando de rota (navegador, outro conector, script ou instruções manuais) — elas valem em todas as rotas.
+
+## Entradas
+- Negócio, o que será anunciado e o resultado de negócio pretendido.
+- Fatos verificados da oferta vindos do anunciante ou de fonte verificada; pedido atual (que prevalece sobre a memória de conversas anteriores).
+- Canal (nomeado no pedido ou escolhido por onde a audiência está, pelo que pode ser medido e pelo custo) e, ao alterar, as configurações atuais e os resultados recentes da campanha.
+- Para perguntas de como-fazer: a ajuda do conector do canal ou as páginas oficiais de ajuda da plataforma.
+
+## Saídas
+- Plano/campanha criada ou alterada pela rota do conector do canal, com resultado salvo conferido antes do relato quando a mudança é feita pelo navegador com aprovação.
+- Ideias de anúncio distintas, cada uma dizendo o que há de novo e por que vale testar; criativo preparado para aprovação só depois que o anunciante escolhe uma ideia.
+- Diagnóstico de performance e recomendações ligadas a um número recuperado e ao objetivo e orçamento do anunciante, distinguindo o que a evidência sustenta do que é experimento.
+
+## Procedimento
+Resumo derivado do corpo original, que prevalece em caso de divergência:
+1. Começar pelo resultado de negócio e reunir os fatos que faltam da oferta, de fonte verificada (ver "Start from the business result").
+2. Checar política do canal para categorias reguladas e para uso de imagem, afirmação, logo, imagem de pessoa ou texto, antes de planejar segmentação ou copy.
+3. Escolher o canal e ler a guia de campanhas do conector correspondente antes de perguntar qualquer coisa ao anunciante (ver "Create and change campaigns").
+4. Ao alterar campanha existente, ler antes suas configurações atuais e resultados recentes; publicar, pausar ou editar segue a guia de escrita do conector.
+5. Explorar ideias de anúncio fundamentadas nos anúncios em veiculação, nos resultados e nos detalhes verificados do produto (ver "Explore ad ideas").
+6. Avaliar resultados pelo resultado que cada campanha otimiza, num período significativo, e recomendar a partir da evidência (ver "Evaluate results and recommend").
+7. Antes de recomendar mais gasto, considerar se oferta melhor, landing page, contato com clientes ou postagem orgânica resolveria mais barato (ver "Alternatives for better results").
+
+## Limites e riscos
+- Plataformas mudam com frequência: perguntas de como-fazer se respondem pela ajuda do conector ou pelas páginas oficiais, não por memória.
+- Um anúncio público de concorrente prova apenas que ele veiculou.
+- Referências a arquivos fora deste repo: o corpo cita documentos de conectores em caminhos absolutos do ambiente (`/opt/hatch/connectors/meta_ads/...`, `/opt/hatch/connectors/instagram/...` e `/opt/muse/skills/custom-connector-setup/SKILL.md`). Esses alvos NÃO estão neste repo de skills — foram preservados como estão e a ausência neste repo fica registrada aqui; as referências internas `references/*.md` da própria pasta (analysis, presentation, campaign-stages, review-and-publish, budget, creative, guided-planning, planning) existem neste repo.
+- Conta conectada não é motivo para gastar nela; falha de conector não é permissão para trocar de rota em silêncio.
+
+## Critérios de aceite
+- Resultado de negócio e fatos da oferta obtidos do anunciante ou de fonte verificada, sem reutilizar orçamento, objetivo, destino, oferta, URL, ativo, ID ou estado de entrega antigos como permissão.
+- Política do canal checada antes de segmentação/copy quando houver categoria regulada ou questão de uso de material.
+- Guia do conector do canal lida antes de criar; configurações e resultados atuais lidos antes de alterar.
+- Cada recomendação ligada a um número recuperado e ao objetivo/orçamento; mudanças de um fator por vez quando possível.
+- Mudança aprovada feita pelo navegador relatada só após conferir o resultado salvo.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Não há registro, no corpo da skill, de campanha real executada com esta versão — qualquer uso futuro deve guardar a evidência (conta, campanha e resultado conferido) antes de elevar o status.
+
 ## Start from the business result
 
 - Identify the business, what's advertised and the result the advertiser needs, such as sales, leads, bookings, messages, visits or awareness. Ask for missing facts about the offering together, and take them from the advertiser or a verified source, not from the business category, an account name or an old campaign.
