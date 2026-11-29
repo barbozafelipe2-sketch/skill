@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-KAI-05
 - **Fonte:** Conhecimento Compartilhado (Drive) — `15_FINANCAS — KAIROS Buffett x História da Bolsa — Pesquisa 06-25 Crises e Recuperações (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Medir crises pelo drawdown do patrimônio acumulado — perda desde o pico histórico — e pela recuperação até ultrapassar o pico anterior (não apenas até o primeiro ano positivo), identificando episódios pico/fundo/recuperação na série anual de retornos totais nominais do S&P 500 1928–2025.
 
 ## Quando usar (gatilho)
@@ -13,9 +13,19 @@ Medir crises pelo drawdown do patrimônio acumulado — perda desde o pico hist�
 - Ao responder qual foi a maior queda acumulada do S&P 500 e quanto tempo levou a recuperação (nesta base anual: ≈ −64,77% entre o pico de 1928 e o fundo de 1932, com recuperação no fechamento de 1936).
 - Ao desenhar ou revisar a skill "Drawdown & Recovery Audit" especificada no documento (entradas, saídas, validações e testes).
 
+## Quando NÃO usar
+- Para medir quedas intradiárias ou dias até recuperação — as observações são anuais e a recuperação é o primeiro fechamento anual acima do pico.
+- Para comparar diretamente com índices price-only ou gráficos de máximas intradiárias — a série é total-return sintética com dividendos reinvestidos.
+- Para inferir previsibilidade de crashes de uma amostra selecionada retrospectivamente, ou testar sobrevivência de empresas e margem de segurança de Graham/Buffett apenas com a série agregada do S&P.
+
 ## Entradas
 - Conforme a especificação do documento: `series_id, source_uri, currency, total_return_flag, years[], annual_returns[], as_of, tenant_scope, simulator_version`.
 - Base usada: vetor de 98 retornos anuais transcritos da pesquisa 04/25, originário de Damodaran (NYU Stern), coluna "S&P 500 includes dividends", 1928–2025; patrimônio inicial wealth[1927] = 1.
+
+## Saídas
+- Lista de episódios de drawdown com pico, fundo, drawdown mínimo, ano de recuperação, duração e flag de censura.
+- Max drawdown da série e metodologia registrada, com hash dos dados e status de verificação.
+- Top 5 de episódios reproduzível a partir do vetor anual.
 
 ## Procedimento
 1. Fixar as definições: drawdown é a perda desde o máximo histórico do patrimônio acumulado; recuperação só se encerra quando o patrimônio ultrapassa o pico anterior — um ano positivo isolado não encerra o episódio.
@@ -27,15 +37,10 @@ Medir crises pelo drawdown do patrimônio acumulado — perda desde o pico hist�
 7. Interpretar com os limites do documento: a maior queda por episódio não é necessariamente o pior ano isolado; após 2008 o patrimônio só retomou o pico anual de 2007 em 2012, apesar do retorno positivo de 2009; uma recuperação pode ser nominal sem recuperar o poder de compra.
 8. Manter como pendências declaradas: conferir a transcrição contra o XLS oficial preservando hash/licença; repetir em série mensal/diária total-return com inflação alinhada; criar fixtures e integrar a skill ao Trace Lab em staging; comparar critérios dos três livros com dados de empresas evitando hindsight.
 
-## Saídas
-- Lista de episódios de drawdown com pico, fundo, drawdown mínimo, ano de recuperação, duração e flag de censura.
-- Max drawdown da série e metodologia registrada, com hash dos dados e status de verificação.
-- Top 5 de episódios reproduzível a partir do vetor anual.
-
 ## Ferramentas/permissões
 Nenhuma ferramenta específica — conhecimento procedimental, com pseudocódigo de reprodução fornecido pelo documento. A integração ao Kairos/Trace Lab consta como pendência, não como fato.
 
-## Limites
+## Limites e riscos
 - Cálculo exploratório sobre vetor anual previamente transcrito, sem validação independente da transcrição e sem integração Kairos.
 - Resultado com observações anuais: não mede quedas intradiárias, dias até recuperação, risco real após inflação, impostos, custos ou fluxos de caixa do investidor; o ano de recuperação é apenas o primeiro fechamento anual acima do pico.
 - O índice total-return com dividendos reinvestidos é uma série sintética de investimento, não um portfólio executado por Buffett; resultados não são comparáveis diretamente com índices price-only ou gráficos de máximas intradiárias.
@@ -44,7 +49,11 @@ Nenhuma ferramenta específica — conhecimento procedimental, com pseudocódigo
 - Hipótese registrada (não evidência): penalizar recuperação prolongada e drawdowns no score de decisão pode melhorar a robustez do Kairos; exige avaliação fora da amostra.
 - Testes de aceitação especificados, mas NÃO executados no runtime Kairos; também não testados: dados diários, reconciliação oficial do vetor, indicadores ajustados pela inflação, regressão, estratégia Buffett, CI e deploy.
 
-## Critério de pronto/teste
+## Critérios de aceite
 Aplicar os testes especificados no documento (declarados não executados no runtime):
 - (1) −50% exige +100% para recuperar; (2) ano positivo após queda não encerra o episódio se ainda abaixo do pico; (3) retorno total e price-only não se misturam; (4) sequência com último episódio aberto é censurada; (5) mesma série e versão geram resultado idêntico; (6) dado de outro tenant é bloqueado; (7) série com ano faltante é rejeitada; (8) valores ≤ −100% tratados explicitamente; (9) nenhuma ordem real é executada; (10) data de recuperação é observação de fim de ano.
 - Episódios reproduzem o Top 5 do documento, com o maior drawdown ≈ −64,7695% (pico 1928, fundo 1932, recuperação 1936).
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Resultados e critérios reproduzem o documento de origem; testes de aceitação, CI e integração seguem não executados, conforme os Limites do item.
