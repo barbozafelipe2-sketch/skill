@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-KAI-22
 - **Fonte:** Conhecimento Compartilhado (Drive) — `15_FINANCAS — KAIROS Buffett x História da Bolsa — Pesquisa 23-25 Biblioteca de Padrões e Limitações (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Organizar padrões históricos, hipóteses fundamentalistas e controles de processo em uma biblioteca reutilizável com status categórico auditável e limitações explícitas por Pattern Card, sem transformar regularidade retrospectiva em sinal preditivo automaticamente.
 
 ## Quando usar (gatilho)
@@ -13,9 +13,19 @@ Organizar padrões históricos, hipóteses fundamentalistas e controles de proce
 - Ao responder a partir de um padrão (P01–P12) exibindo seu status e suas ressalvas.
 - Ao bloquear linguagem de certeza preditiva para padrões apenas descritivos, conceituais ou exploratórios.
 
+## Quando NÃO usar
+- Para transformar regularidade retrospectiva em sinal preditivo — padrões DESCRIPTIVE_HISTORICAL, CONCEPTUAL e EXPLORATORY_HYPOTHESIS têm linguagem de certeza preditiva bloqueada.
+- Para promover padrão sem os requisitos do status — VALIDATED_OUT_OF_SAMPLE exige holdout intocado, dados point-in-time, custos e revisão independente.
+- Para inventar dados faltantes — faltante é INCONCLUSIVE/DATA_INCOMPLETE (ex.: P11 sem rankings calculados).
+- Para executar ordens reais ou autorizar paper trade a partir da biblioteca.
+
 ## Entradas
 - pattern_card, source_snapshots, validation_manifest, decision_at, use_case, license, tenant_scope
 - Referências: Pesquisa 10/25 (estabilidade temporal) e 21/25 (taxonomia de erros e acertos)
+
+## Saídas
+- status, evidence_summary, limitations, contraindications, data_coverage
+- next_required_test, reproducibility_hash, reviewer_notes, trace_id
 
 ## Procedimento
 1. Ingerir o padrão e validar o schema do Pattern Card: pattern_id, title, version, status, domain, description, testable_hypothesis, economic_mechanism, asset_universe, time_range, observation_frequency, currency, return_type, sample_size, data_source_refs, source_hashes, license, decision_at_policy, computed_metrics, methodology, caveats, counterexamples, known_failures, competing_explanations, reproducibility, validation_runs, holdout_status, uncertainty, owner, created_at, reviewed_at, supersedes, tenant_scope. Nunca usar confidence numérico arbitrário sem o protocolo da etapa 22.
@@ -25,16 +35,16 @@ Organizar padrões históricos, hipóteses fundamentalistas e controles de proce
 5. Aplicar as regras de promoção/rebaixamento R01–R10: descritivo não vira previsão sem estudo independente; Hypothesis -> Backtested só com dataset, código, custos e métricas reproduzíveis; Backtested -> Validated só com holdout intocado, integridade temporal e revisão independente; evidência contraditória rebaixa ou marca REFUTED preservando versões; dados faltantes => INCONCLUSIVE/DATA_INCOMPLETE, nunca inventar; mudança de fonte/método/threshold cria nova versão; licença/tenant impedem compartilhamento indevido; biblioteca não executa ordens reais nem autoriza paper trade; trilha append-only.
 6. Expor o padrão com status, resumo de evidência, limitações, contraindicações, cobertura e próximo teste requerido, bloqueando linguagem de certeza preditiva para DESCRIPTIVE_HISTORICAL, CONCEPTUAL e EXPLORATORY_HYPOTHESIS.
 
-## Saídas
-- status, evidence_summary, limitations, contraindications, data_coverage
-- next_required_test, reproducibility_hash, reviewer_notes, trace_id
-
 ## Ferramentas/permissões
 - Nenhuma ferramenta específica — conhecimento procedimental. Fluxo documental: ingest -> validate schema -> classify evidence -> check temporal integrity -> attach caveats -> approve/reject version -> expose with status.
 
-## Limites
+## Limites e riscos
 - Estado do documento: catálogo documental e contrato de biblioteca; sem implementação, validação de novos backtests ou deploy. Etapas 05/25, 16/25 e 22/25 pendentes na data do documento.
 - Números citados são os já publicados nas pesquisas anteriores da série, não novo cálculo histórico. Hipóteses H1–H6 não testadas.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Testes de aceitação propostos T01–T25 (não executados), incluindo: P01 descritivo não é probabilidade preditiva; splits de P02 não são holdout pré-registrado; autocorrelação não vira sinal de compra; drawdown anual não é intradiário; ciclos por sinal não são bull/bear de 20%; classes podem cair juntas; valuation sem estimativa válida => INCONCLUSIVE; HHI não mede correlação; lucro não prova boa decisão; Berkshire não garante replicabilidade; P11 sem ranking => DATA_INCOMPLETE; P12 sem backtest => DESIGN_ONLY; fonte ausente => INCONCLUSIVE; VALIDATED sem holdout => REJECTED; resultado negativo em holdout preservado; revisão não sobrescreve versão; counterexample gera revisão/rebaixamento; delistings não excluídos; mesmo snapshot/versão => determinístico; tenant divergente => DENY; nenhuma ordem real.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
