@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-177
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_177 — Zeus Proxy — Proteção de orçamento e quotas (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Proteger o Zeus Proxy contra gastos não autorizados combinando duas classes de budget — budget de execução (tempo e número de chamadas) e budget Olympus em centavos (autorizado vs. reservado em Postgres) — com reserva conservadora, aprovação financeira explícita, fail closed para custo desconhecido e reconciliação posterior com usage/invoice do provedor.
 
 ## Quando usar (gatilho)
@@ -13,6 +13,11 @@ Proteger o Zeus Proxy contra gastos não autorizados combinando duas classes de 
 - Ao definir deadline, limite de tentativas ou teto em centavos de uma execução.
 - Ao ampliar orçamento, tratar erros de budget (`EXECUTION_BUDGET_EXHAUSTED`, `OLYMPUS_APPROVAL_REQUIRED`, `BUDGET_VERSION_CHANGED` etc.) ou reconciliar uma reserva após timeout.
 - Ao montar painel financeiro ou decidir limites a partir de estimativas de custo.
+
+## Quando NÃO usar
+- Para ampliar orçamento por iniciativa do agente ou por resposta textual ambígua: o POST /api/olympus-budget exige autorização explícita `add_five_usd` do owner com sessão verificada e nunca é repetido automaticamente após timeout.
+- Para tratar estimativa, reserva ou snapshot de budget como fatura: reserved, estimated, billed e reconciled são valores distintos, e a reserva não é devolvida automaticamente após timeout.
+- Para precificar chamada sem tarifa válida na tabela de preços: preço desconhecido bloqueia a execução (fail closed) — nunca é inventado nem tratado como grátis.
 
 ## Entradas
 - Owner autenticado, escopo de projeto e executionId/mode OLYMPUS válidos.
@@ -40,7 +45,7 @@ Proteger o Zeus Proxy contra gastos não autorizados combinando duas classes de 
 - Código do repositório Zeus Proxy citado no manual: `netlify/functions/_shared/runtime.mjs`, `_shared/olympus-budget.mjs`, `olympus-budget.mjs`, `_shared/model-prices.mjs`, `_shared/provider-observability.mjs`; endpoint `GET/POST /api/olympus-budget`; tabelas Postgres `olympus_job_budgets` e `olympus_call_reservations`.
 - Aprovação financeira é ação explícita do owner/Zeus, com sessão verificada no backend, proteção CSRF, rate limits e auditoria de quem aprovou, quando e para qual execução.
 
-## Limites
+## Limites e riscos
 - Preços da tabela BUILTIN são estimados (USD por 1 milhão de tokens) e podem variar por cache, processamento, região, gateway, ferramenta e data; conferir fonte e fatura antes de decisão financeira.
 - A heurística de reserva não é medição de tokens reais; snapshot de budget (calls, remainingMs) não representa custo em dólares.
 - Web search, áudio, vídeo e ferramentas externas não devem passar pela fórmula exclusiva de texto; ausência de preço não equivale a grátis — exigem políticas próprias antes de habilitação.
@@ -48,7 +53,10 @@ Proteger o Zeus Proxy contra gastos não autorizados combinando duas classes de 
 - As 10 interfaces `budget.*` e o dashboard descritos são propostas, não endpoints implementados. Nenhum modelo pode alterar `OLYHUB_MODEL_PRICES_JSON` ou `authorized_cents` como atalho.
 - Estado conforme auditoria do repositório; não presumir operação real. Nunca habilitar flags, automações ou gastos sem validação e autorização.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Testes de aceitação especificados B01–B35 (não executados no manual), incluindo: budget padrão com 5 chamadas e bloqueio da 6ª; deadline e signal respeitando reserva; preço desconhecido retornando null e bloqueando; teto mínimo de 1 centavo e saída limitada a 40000 tokens; imagem bloqueada sem preço multimodal; owner incorreto e execução não-OLYMPUS rejeitados; reserva e ledger transacionais; concorrência sem exceder o teto; POST sem `add_five_usd` falhando e incrementando exatamente 500 centavos quando válido; timeout sem liberar reserva automaticamente; gasto estimado distinto de fatura; aprovação exigindo sessão verificada; retry sem duplicar acréscimo.
 - Teste de aceite da auditoria: duas requisições simultâneas não ultrapassam o teto; preço desconhecido bloqueia execução paga.
 - Roadmap de homologação: Gate 0 auth/proteção financeira → Gate 1 testes do budget temporal → Gate 2 reservas transacionais/concorrência → Gate 3 preços versionados → Gate 4 reconciliação → Gate 5 painel/alertas → Gate 6 limites por owner/projeto → Gate 7 smoke em staging e rollout gradual com rollback.
+
+## Evidências e testes
+- Status DOCUMENTED: os testes B01–B35 estão especificados no manual e não foram executados; nenhum teste foi reexecutado nesta auditoria (2026-11-29).
