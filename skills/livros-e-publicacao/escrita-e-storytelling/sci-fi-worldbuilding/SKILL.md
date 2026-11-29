@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-031
 - **Fonte:** Skills Library (Hermes) — manual local `Sci-Fi Worldbuilding`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Build and maintain a fictional world coherent at saga scale (e.g. Blue Blood, 5 books × 28 chapters): a ranked canon, hard rules defined before wonders, a deliberately withheld list, consequences and logistics that make the world real, and a fact ledger that every new scene is checked against.
 
 ## Quando usar (gatilho)
@@ -13,10 +13,20 @@ Build and maintain a fictional world coherent at saga scale (e.g. Blue Blood, 5 
 - Adding any settled fact, name or system that later books/chapters or channel material will depend on.
 - Revising canon or auditing existing prose/channel material for drift and contradictions.
 
+## Quando NÃO usar
+
+- Explicando a anomalia — mistério é ativo gerenciado: mostram-se observação, medida e teste falho; causa, origem e propósito final ficam retidos.
+- Mostrando o futuro de 2325 em material de 2193, ou nomeando a identidade final de figura mítica (lista retida da Blue Blood).
+- Removendo limite registrado ou contradizendo material publicado silenciosamente — é decisão maior de cânone, com nota de versão no documento de cânone, antes de qualquer prosa mudar.
+- Tratando lembrança confiante ou rascunho legado como fato assentado — fato fora do cânone/ledger é não assentado; material legado exige promoção deliberada.
+
 ## Entradas
 - The governing canon document (for Blue Blood, canon v5.0) with its version and precedence rule.
 - Existing fact ledger (characters, places, objects, institutions, phenomena).
 - The withheld list (what is never shown/explained in the current era) and legacy drafts/blueprints, treated as non-governing reference.
+
+## Saídas
+- Versioned canon document, current fact ledger (including system cards, fact cards and anomaly records), an explicit withheld list, and audit findings on drift.
 
 ## Procedimento
 1. Establish the governing document: one canon file with version number and a precedence rule written in it — what it overrides, who may propose a change, who approves it (in Felipe's Olympus, Felipe decides), and where it is announced.
@@ -28,18 +38,15 @@ Build and maintain a fictional world coherent at saga scale (e.g. Blue Blood, 5 
 7. Revise canon deliberately: the decider changes the canon document first, with a version note, before prose changes — never silently in a chapter draft. List and check downstream scenes that depended on the old version.
 8. Audit by sampling: periodically pick settled facts at random and trace each through prose, ledger and channel material to catch drift early.
 
-## Saídas
-- Versioned canon document, current fact ledger (including system cards, fact cards and anomaly records), an explicit withheld list, and audit findings on drift.
-
 ## Ferramentas/permissões
 nenhuma ferramenta específica — conhecimento procedimental
 
-## Limites
+## Limites e riscos
 - Mystery is a managed asset: anomalies are shown, not explained; in Blue Blood, the 2325 future is never shown in 2193 material and no mythic figure's final identity is named.
 - Removing a recorded limit is a major canon decision; silently contradicting published material is not an option.
 - Facts not pointed to in canon or ledger are treated as unsettled, however confident the recollection; legacy material requires a deliberate promotion step before use.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Governing canon document named, versioned, with a precedence rule.
 - Hard rules written: era, geography, the extraordinary element's behavior and limits.
 - Withheld list explicit; every new scene checked against the ledger and the withheld list.
@@ -47,3 +54,7 @@ nenhuma ferramenta específica — conhecimento procedimental
 - Canon changes made in the canon document, with a version note, before prose changes.
 - Each major system has a stated cause, a daily-life consequence and a failure mode; limits recorded alongside capabilities.
 - At least two contrasting inhabitant viewpoints recorded for major places; one ordinary-day trace completed for a new region before its first major scene ships; downstream scenes checked after any canon revision.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
