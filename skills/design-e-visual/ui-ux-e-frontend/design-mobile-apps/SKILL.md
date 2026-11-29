@@ -17,6 +17,33 @@ metadata:
 
 # Designing with Sleek
 
+- **ID:** SKILL-HERMES-design-mobile-apps
+- **Fonte:** GitHub designed-by-ai/skills (produto Sleek, sleek.design) — ficha Olympus completa no topo deste arquivo
+- **Versão:** 1.0.1
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Propósito
+Desenhar telas de app mobile com o serviço Sleek (projetos, screens a partir de brief, renders), editar projetos Sleek existentes e implementar os designs resultantes em React Native ou HTML.
+
+## Quando usar
+- Quando o usuário quer telas de app mobile geradas pelo Sleek, editar um projeto Sleek, ou implementar um design Sleek em React Native/HTML.
+- Pra protótipos rápidos de tela dos apps do Felipe quando ele optar pelo Sleek (exige conta e chave — ver Limites).
+
+## Quando NÃO usar
+- Sem conta Sleek e sem SLEEK_API_KEY — a skill é do produto Sleek, não é design mobile genérico; sem a chave, nada roda.
+- Pedindo a chave bruta ao usuário no chat — o caminho é o device flow do próprio texto (o usuário aprova no navegador) ou o fluxo seguro de credenciais da casa.
+- Pra design mobile genérico sem o serviço — usar as skills de UI/UX e frontend da casa.
+
+## Entradas
+Brief da tela/projeto; SLEEK_API_KEY válida com os escopos mínimos da tarefa (device flow quando a chave não está configurada); projeto Sleek existente quando for edição/implementação.
+
+## Saídas
+Projeto/telas Sleek criados ou editados, screenshots (user shot pra mostrar, review shot pra julgar) e, na direção de implementação, o código React Native ou HTML correspondente.
+
+## Procedimento
+Seguir o conteúdo original abaixo, sem edição: a direção (Designing × Implementing) se decide pelo artefato em mãos, lendo designing.md/implementing.md quando disponíveis; chave via device flow; respostas da API parseadas de arquivo, nunca via `echo`.
+
+
 [![Design mobile apps in minutes](https://raw.githubusercontent.com/sleekdotdesign/agent-skills/main/assets/hero.png)](https://sleek.design)
 
 ## Overview
@@ -126,3 +153,17 @@ Chat run-level errors (inside `data.error`):
 | `request_message_persist_failed`  | The run failed before reaching the AI; the message was never stored |
 
 For `out_of_credits`, relay `error.url` and wait for the user to resolve it. Follow [Safe retries](designing.md#2-send-a-chat-message) for replay versus a new attempt after either recoverable failure.
+
+## Limites e riscos
+- É a skill de um produto de terceiro (Sleek): exige conta e SLEEK_API_KEY; uso sustentado exige plano Pro ou superior — preços se leem na fonte viva (sleek.design/agents.md), nunca de memória.
+- Os arquivos auxiliares citados no texto (designing.md, endpoints.md, implementing.md, styling/) NÃO foram importados pra esta cópia — só o SKILL.md; ponteiros pra eles estão quebrados aqui e o contrato completo vive no repo de origem e na spec OpenAPI do serviço.
+- A chave é exibida uma vez só na criação e conta free guarda uma chave ativa por vez: guardar pelo fluxo seguro, com escopos mínimos pra tarefa.
+- DOCUMENTED e não testada no ambiente do Felipe (selo Library APROVADO é da Skill Library, não teste de execução aqui).
+
+## Critérios de aceite
+- Chave configurada por device flow ou fluxo seguro, com escopos mínimos.
+- User shot apresentado ao usuário e review shot usado no julgamento da própria entrega, um componente por request.
+- Erros da API tratados pela tabela de shapes do texto (401/403/429 podem trazer data.url pra compartilhar como veio).
+
+## Evidências e testes
+Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED. Scan SkillSpector da importação registrado em `~/workspace/tools/skillspector-reports/design-mobile-apps.json`.
