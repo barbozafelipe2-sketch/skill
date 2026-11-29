@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-011
 - **Fonte:** Skills Library (Hermes) — manual local `Short-Form Video Editing`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Edit vertical short-form videos (Shorts/Reels) that deliver one complete beat — hook in the first 1–2 seconds, captions proofread against the approved script, safe zones respected, and a loop or door at the end — for discovery across Blue Blood, Olympus Adventures and Hercules Hub.
 
 ## Quando usar (gatilho)
@@ -14,11 +14,22 @@ Edit vertical short-form videos (Shorts/Reels) that deliver one complete beat �
 - Cutting fitness Reels from the project's own exercise/food bank (Hercules Hub).
 - Reposting a vertical cut to a second surface with different UI overlays.
 
+## Quando NÃO usar
+
+- Com mais de uma ideia no corte — um short entrega um beat completo; se a frase-resumo precisa de 'e depois', são dois beats.
+- Revelando o final/a solução que o produto vende, ou abrindo com marca, logo, saudação ou fade-in lento — demo de workbook para antes da resposta e o hook ocupa os primeiros 1–2 segundos.
+- Publicando o mesmo arquivo em toda superfície sem conferir as zonas seguras de cada uma, ou reordenando/inventando alegações pra corrigir retenção ao custo do cânone e da confiança.
+- Sem a aprovação do Felipe sobre o arquivo exato — nada publica não aprovado.
+
 ## Entradas
 - Source material (long episode, plates, workbook page, or footage) and its transcript where available.
 - The approved script (captions are proofread against it, not against speech recognition).
 - The primary surface decision (Shorts, Reels, or another vertical surface).
 - Project canon facts (names, years, terms) for the canon check.
+
+## Saídas
+- A finished vertical MP4 (1080×1920, H.264) with hook, one beat, captions, sound bed and loop/door ending.
+- A batch log entry for series work (source timecodes, hook, payoff, door).
 
 ## Procedimento
 1. Pick the beat: choose the single strongest, self-contained moment (the anomaly, transformation, or punchline); from a long episode, scan the transcript for the most self-contained 20–50 seconds. Decision point: if the beat needs prior episodes to make sense, add one orienting phrase or choose a different beat. Quality check: summarise the beat in one sentence — if it needs "and then," it is probably two beats.
@@ -32,15 +43,11 @@ Edit vertical short-form videos (Shorts/Reels) that deliver one complete beat �
 9. Add on-screen reinforcement sparingly: only one reinforcement competes with the captions at a time; if the viewer must choose between two text layers, one is redundant.
 10. Export and QC: export H.264 MP4, 1080×1920. Watch once muted, once with sound, once on a small preview. Final checks: first frame, last frame, caption spelling, safe zones, loudness relative to a known-good published short, and file naming (project, beat, version, language). Hand to Felipe for approval — nothing publishes unapproved.
 
-## Saídas
-- A finished vertical MP4 (1080×1920, H.264) with hook, one beat, captions, sound bed and loop/door ending.
-- A batch log entry for series work (source timecodes, hook, payoff, door).
-
 ## Ferramentas/permissões
 - Editing/export tooling referenced by the manual: Adobe Premiere Pro and DaVinci Resolve documentation for editing, loudness and export standards; ITU-R BS.1770 as the loudness measurement basis.
 - Felipe's approval is required before publishing.
 
-## Limites
+## Limites e riscos
 - One idea per short; a Short must deliver one complete beat, not tease like a trailer.
 - Never reveal the ending/solution the product sells (no solving the mystery or showing the final page; workbook demos stop before the answer).
 - Never open with branding, a logo, a greeting or a slow fade-in.
@@ -48,7 +55,7 @@ Edit vertical short-form videos (Shorts/Reels) that deliver one complete beat �
 - Do not reorder or invent claims to fix retention dips at the cost of canon/trust.
 - Do not cut so tightly that comprehension breaks for younger or second-language viewers.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - First frame readable as a thumbnail; hook visible without sound
 - Beat summarised in one sentence; no second idea competing for the cut
 - At least three hook variants drafted; most specific variant chosen
@@ -63,3 +70,7 @@ Edit vertical short-form videos (Shorts/Reels) that deliver one complete beat �
 - Canon check: names, years, and facts match the source document
 - Muted pass, sound-on pass, and small-preview pass all completed
 - Felipe approved the exact file
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
