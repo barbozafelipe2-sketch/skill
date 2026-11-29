@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-071
 - **Fonte:** Skills Library (Hermes) — manual local `Logo Systems`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Keep a brand mark intact and legible everywhere it appears by using a single master file from Felipe's own bank, composited — never redrawn, retyped, or approximated — with clear space, approved variants, and version discipline.
 
 ## Quando usar (gatilho)
@@ -13,11 +13,23 @@ Keep a brand mark intact and legible everywhere it appears by using a single mas
 - When a new official logo version is approved or multiple candidate files exist
 - When supplying the mark to a third party, printer, or partner
 
+## Quando NÃO usar
+
+- Redesenhando, traçando, redigitando, recolorindo, contornando, sombreando, esticando, inclinando, rotacionando ou cortando a marca — a única transformação permitida é escala proporcional.
+- Criando variantes ad-hoc — só alternates pré-aprovados em fundos adequados; abaixo da largura mínima registrada, variante simplificada aprovada ou muda-se o layout.
+- Fornecendo a terceiros screenshot ou download de rede social — fornece-se o arquivo master e a spec.
+- Como aconselhamento de registro de marca — isso é com advogado; esta skill cobre só disciplina de produção.
+
 ## Entradas
 - Official master logo file from Felipe's Drive image bank (specific file, location, date confirmed current)
 - Logo spec record: format, dimensions, colors, approved placements, minimum display width, approved/forbidden backgrounds
 - Artwork layout where the mark will be placed
 - Previously approved composition/template
+
+## Saídas
+- Branded artwork with the real master composited at native quality
+- Updated logo spec record (file, location, date confirmed, dimensions, colors)
+- Archived approved placement template for reuse
 
 ## Procedimento
 1. Locate the master: find the official logo file in Felipe's bank. If several candidates exist and they disagree, escalate to Felipe before designing anything — do not guess which is current.
@@ -29,23 +41,18 @@ Keep a brand mark intact and legible everywhere it appears by using a single mas
 7. Archive the template: save the approved composition pattern so the next piece starts from the verified layout.
 8. Retire superseded versions immediately: when a new master is approved, remove the old file from every working folder and template the same day, and note the change in the spec record with its date.
 
-## Saídas
-- Branded artwork with the real master composited at native quality
-- Updated logo spec record (file, location, date confirmed, dimensions, colors)
-- Archived approved placement template for reuse
-
 ## Ferramentas/permissões
 - Felipe's Drive image bank (source of the master file)
 - Design/compositing tooling (e.g., Canva Brand Kit, Adobe Illustrator per sources) — no generator-generated logo versions permitted
 
-## Limites
+## Limites e riscos
 - Never redraw, trace, retype, recolor, outline, shadow, glow, stretch, skew, rotate, or crop into the mark; proportional scaling is the only permitted transformation
 - No ad-hoc variants: only pre-approved alternates on suitable backgrounds
 - Below the recorded minimum width, use a simplified approved variant (e.g., symbol only) if one exists; otherwise change the layout
 - For third parties, supply the master file and spec — never a screenshot or social-media download
 - Formal trademark registration advice belongs to a lawyer; this skill covers production discipline only
 
-## Critério de pronto/teste
+## Critérios de aceite
 - The logo file came from Felipe's bank, not from a generator or a redraw
 - It is the current official version, confirmed before use (ambiguity escalated to Felipe, not guessed)
 - Master recorded as a specific file: name, location, date confirmed current
@@ -57,3 +64,7 @@ Keep a brand mark intact and legible everywhere it appears by using a single mas
 - No recoloring, outlining, or effects were applied to the mark itself
 - Placement matches the approved template from the last approved piece
 - Superseded logo versions are out of the working set
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
