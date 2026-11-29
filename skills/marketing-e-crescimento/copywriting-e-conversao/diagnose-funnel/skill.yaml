@@ -1,0 +1,5 @@
+name: diagnose-funnel
+title: SKILL-HERMES-MKT-025 — Diagnose Funnel
+description: Diagnostica um funil etapa por etapa usando o mapa AARRR de Dave McClure, separando o gargalo de maior perda absoluta do gargalo de menor taxa de passagem, com checagem de instrumentação antes de qualquer correção e priorização por impacto × esforço.
+category: Marketing
+include_in_prompt: false
