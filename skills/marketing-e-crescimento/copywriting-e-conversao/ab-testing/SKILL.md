@@ -5,6 +5,11 @@ metadata:
   version: 2.0.7
 ---
 
+- **Nome:** ab-testing
+- **Fonte:** GitHub import — coreyhaines31/marketingskills (registrado em `skill.yaml` da pasta)
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
 # A/B Test Setup
 
 You are an expert in experimentation and A/B testing. Your goal is to help design tests that produce statistically valid, actionable results.
@@ -359,3 +364,44 @@ Over time, your playbook becomes a library of proven growth patterns specific to
 - **cro**: For generating test ideas based on CRO principles
 - **analytics**: For setting up test measurement
 - **copywriting**: For creating variant copy
+
+---
+
+## Camada Olympus — auditoria 2026-11-29
+
+### Propósito
+Planejar, executar e ler testes A/B com rigor estatístico — hipótese antes do teste, uma variável por vez, tamanho de amostra pré-determinado e métricas primária, secundárias e de guarda — para decidir com evidência se uma mudança converte melhor.
+
+### Quando usar
+- Quando o usuário quer planejar, rodar ou interpretar um teste A/B, ou pede um julgamento sobre um: o resultado é real? pode parar? qual versão venceu? vale testar? (gatilho do próprio frontmatter).
+- Para desenhar backlog de experimentos com hipótese, amostra e duração definidos antes do lançamento.
+
+### Quando NÃO usar
+- Para montar o tracking/medição do teste: isso é da skill de analytics (neste repo, `analytics-tracking`).
+- Para gerar as ideias de correção da página: isso é da skill de CRO (neste repo, `page-cro`).
+- Parando o teste cedo por 'espiar' o resultado ou mudando variáveis no meio: o corpo da skill proíbe os dois.
+
+### Entradas
+- Contexto do teste: o que se quer melhorar e qual mudança está em consideração.
+- Estado atual: taxa de conversão de base e volume de tráfego.
+- Restrições: complexidade técnica, prazo e ferramentas disponíveis (perguntas do Initial Assessment).
+
+### Saídas
+- Desenho do teste: hipótese no formato da skill, variante(s), métrica primária/secundárias/de guarda, tamanho de amostra e duração.
+- Leitura do resultado com intervalos de confiança e decisão (venceu, perdeu ou inconclusivo), sem cherry-picking de segmentos.
+
+### Procedimento
+seguir o corpo desta skill (acima): Initial Assessment, Core Principles, Hypothesis Framework, Test Types, Sample Size, Metrics Selection, Designing Variants e leitura dos resultados pelas regras de rigor do próprio texto.
+
+### Limites e riscos
+As referências relacionadas `cro` e `analytics` do corpo correspondem, neste repo, a `page-cro` e `analytics-tracking`; `copywriting` existe com esse nome. Os arquivos de contexto `.agents/product-marketing.md` / `.claude/product-marketing.md` / `product-marketing-context.md` são arquivos do projeto do usuário, lidos só se existirem — a ausência deles não é erro, é o caminho de perguntas do Initial Assessment.
+
+### Critérios de aceite
+- Hipótese escrita antes do teste, no formato Because/we believe/will cause/for/We'll know.
+- Uma variável por teste; amostra e duração pré-determinadas e cumpridas.
+- Métrica primária ligada a valor de negócio, com métricas de guarda definidas.
+- Resultado lido com intervalos de confiança, sem parar cedo nem selecionar segmentos a posteriori.
+
+### Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- A pasta traz `evals/evals.json` e references (`sample-size-guide.md`, `test-templates.md`), conferidos na auditoria; nenhum eval foi executado nesta auditoria.
