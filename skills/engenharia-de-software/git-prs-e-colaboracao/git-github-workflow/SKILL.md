@@ -2,16 +2,20 @@
 
 - **ID:** SKILL-SL-080
 - **Fonte:** Skills Library (Hermes) — manual local `Git & GitHub Workflow`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a analisar, auditar e preparar mudanças em repositórios do GitHub tratando o repositório remoto — na branch `main`, salvo instrução contrária — como fonte única da verdade, com verificação observada de CI, commits e deploy antes de qualquer relato, e sem empilhar patches sobre correções do próprio Felipe.
 
-## Quando usar (gatilho)
+## Quando usar
 - Qualquer tarefa sobre um projeto que vive no GitHub (hercules-hub, zeus-proxy, olympus-hub, Hades-HUB, Mundo do Lorenzo).
 - Antes de publicar, analisar ou relatar o estado de um projeto.
 - Ao preparar uma proposta de mudança, auditar CI ou distinguir commit em `main` de produção homologada.
+
+## Quando NÃO usar
+- Tarefas que não envolvem um projeto que vive no GitHub, ou cuja fonte da verdade não é o repositório remoto.
+- Para aplicar push, deleção, force push ou alteração de settings sem aprovação explícita de Felipe — nesses casos, preparar a proposta e aguardar.
 
 ## Entradas
 - Nome exato do repositório (owner/nome, copiado caractere por caractere).
@@ -40,14 +44,14 @@ Capacita a analisar, auditar e preparar mudanças em repositórios do GitHub tra
 - Scripts de verificação próprios de cada repositório.
 - Permissão explícita de Felipe obrigatória para push, deleção de branch, force push, reescrita de histórico ou mudança de settings.
 
-## Limites
+## Limites e riscos
 - Escopo é `main` salvo instrução contrária; outras branches são contexto, não o produto.
 - Nunca empilhar patch sobre correção de Felipe — a correção dele é a baseline.
 - Commit em `main` não equivale a produção homologada; deploy é fato separado.
 - Pacotes locais e zips são tratados como desatualizados até comparados ao repo; snapshot sem histórico é evidência não verificada, nunca nova baseline.
 - Segredos pertencem a env vars/vaults desde o primeiro commit; segredo que já esteve no histórico é tratado como vazado (rotacionar, não só apagar a linha).
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Repositório identificado pelo nome exato completo, sem substituto parecido.
 - Estado de acesso estabelecido honestamente; repo inacessível relatado como bloqueado, com opções de desbloqueio nomeadas.
 - Branch padrão e último commit em `main` confirmados ao vivo antes da análise.
@@ -58,3 +62,6 @@ Capacita a analisar, auditar e preparar mudanças em repositórios do GitHub tra
 - Correções de Felipe reconhecidas como baseline e nunca sobrescritas silenciosamente.
 - Verificação pós-mudança executada no repo antes de qualquer relato de sucesso.
 - Commit-em-main nunca relatado como produção sem prova separada de deploy.
+
+## Evidências e testes
+Nenhum teste executado registrado nesta skill — status DOCUMENTED. A evidência exigida pelo procedimento é a verificação observada no repo (commit presente, checks de CI, estado de deploy quando relevante) antes de qualquer relato.
