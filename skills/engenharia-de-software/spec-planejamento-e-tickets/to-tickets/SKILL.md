@@ -6,6 +6,31 @@ disable-model-invocation: true
 
 # To Tickets
 
+- **ID:** SKILL-HERMES-to-tickets
+- **Fonte:** github:mattpocock/skills (catalogo.json deste repo)
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Propósito
+Quebrar um plano, uma spec ou a conversa corrente num conjunto de tickets tracer-bullet (fatias verticais completas), cada um declarando suas arestas de bloqueio, publicados no tracker configurado.
+
+## Quando usar
+Quando já existe plano, spec ou contexto de conversa suficiente para fatiar o trabalho em tickets demoáveis/verificáveis isoladamente, com dependências explícitas entre eles (ver Process, passos 1–5).
+
+## Quando NÃO usar
+- Sem tracker configurado nem vocabulário de triagem fornecido: o corpo manda avisar o usuário para rodar `/setup-matt-pocock-skills` — skill que NÃO existe neste repo (ver Limites e riscos).
+- Antes da aprovação do usuário sobre o fatiamento proposto: o passo 4 (quiz) é gate obrigatório antes de publicar.
+
+## Entradas
+- O contexto já presente na conversa; se o usuário passar uma referência (caminho de spec, número ou URL de issue), o corpo completo e os comentários dela.
+- Opcionalmente, o estado atual do codebase, o glossário de domínio do projeto e os ADRs da área.
+
+## Saídas
+- Os tickets aprovados publicados no tracker: um arquivo por ticket em `.scratch/<feature-slug>/issues/<NN>-<slug>.md` (tracker local) ou uma issue por ticket, em ordem de dependência, com label `ready-for-agent` (tracker real) — ver passo 5 e os templates abaixo.
+
+## Procedimento
+Seguir o "Process" abaixo (passos 1–5): reunir contexto, explorar o codebase (opcional), rascunhar as fatias verticais com arestas de bloqueio, submeter o fatiamento ao usuário e só então publicar.
+
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
 The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
@@ -103,3 +128,20 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 </issue-template>
 
 In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+
+## Limites e riscos
+- Skill de invocação apenas explícita (`disable-model-invocation: true` no frontmatter): não disparar automaticamente.
+- Referência sem alvo neste repo: `/setup-matt-pocock-skills`, citada no corpo como pré-requisito de configuração do tracker, NÃO existe neste repositório (verificado no espelho/catalogo em 2026-11-29). Sem tracker configurado por outra via, parar e avisar o usuário em vez de publicar.
+- Nunca fechar nem modificar a issue pai (regra do passo 5).
+- Evitar caminhos de arquivo e trechos de código nos tickets — ficam obsoletos rápido; exceção apenas para snippet de protótipo que codifica uma decisão melhor que a prosa (ver o fim do corpo).
+- Refactors amplos (wide refactors) não seguem o fatiamento vertical: usar a sequência expand–contract descrita no passo 3.
+- Status DOCUMENTED: método documentado, não testado nem certificado nesta auditoria.
+
+## Critérios de aceite
+- Cada ticket é uma fatia vertical completa (schema, API, UI, testes), demoável/verificável sozinho e dimensionado para uma única janela de contexto nova.
+- Arestas de bloqueio declaradas para todos os tickets e fatiamento aprovado pelo usuário no passo 4 antes da publicação.
+- Tickets publicados em ordem de dependência (bloqueadores primeiro), um por arquivo/issue, com critérios de aceite em checklist nos templates abaixo.
+
+## Evidências e testes
+- Os templates `<local-ticket-template>` e `<issue-template>` do corpo são modelos, não evidência de teste executado.
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
