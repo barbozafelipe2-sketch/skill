@@ -2,15 +2,20 @@
 
 - **ID:** SKILL-CC-PKG-28
 - **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_LEASE_CONTROL_ETAPA_28.zip` (pacote .zip já-skill)
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita controlar o ciclo de vida de leases de operações em execução no store unificado: `lease_control.py` introduz `LeaseStore(UnifiedStore)` — com renovação transacional de lease, cancelamento cooperativo e liquidação de reservas — e `Heartbeat`, que renova o lease em thread auxiliar numa conexão SQLite separada enquanto o host executa.
 
-## Quando usar (gatilho)
+## Quando usar
 - Quando uma execução pode durar mais que o lease e precisa renová-lo sem perder a operação para outro worker.
 - Quando um cancelamento precisa cancelar operações `QUEUED` na hora (liberando orçamento) ou marcar operações `RUNNING` para cancelamento cooperativo, rejeitando resultados tardios.
+
+## Quando NÃO usar
+- Não usar como parada forçada de subprocessos: o cancelamento de operação `RUNNING` não mata o processo em execução — apenas o resultado deixa de ser aceito.
+- Não usar em produção sem integração de lifecycle (o `Heartbeat` ainda não está integrado ao `UnifiedWorker`/`Supervisor`), testes de falhas e supervisão do subprocesso.
+- Não usar em cenários multi-host ou PostgreSQL: a implementação é SQLite local, sem testes nesses ambientes.
 
 ## Entradas
 - Banco SQLite do `UnifiedStore` (pacote herdado da etapa 27, pasta `skill_supervisor_step27/`); a migração aditiva cria a coluna `cancel_requested` se ausente.
@@ -31,13 +36,17 @@ Capacita controlar o ciclo de vida de leases de operações em execução no sto
 ## Ferramentas/permissões
 - Python 3.11+, SQLite local, threads; arquivo central: `lease_control.py`, sobre `unified_store.py`, `supervisor.py`, `integrated_executor.py` e o restante do pacote herdado.
 
-## Limites
+## Limites e riscos
 - Origem é um pacote de código já-skill — ETAPA 28 de um pipeline de 40 — e o zip reutiliza a pasta da etapa 27 (`skill_supervisor_step27/`), acrescentando `lease_control.py` e `test_lease28.py`.
 - Cancelamento de operação `RUNNING` **não mata** subprocessos: a função em execução pode continuar até o timeout; apenas o resultado deixa de ser aceito.
 - Heartbeat é componente disponível, **ainda não integrado automaticamente** ao `UnifiedWorker` nem ao `Supervisor` da etapa 27 na leitura feita; renovação não interrompe código antigo nem protege efeitos externos.
 - SQLite local, sem testes PostgreSQL/múltiplos hosts; `request_cancel` exige escopo tenant/realm autenticado pelo servidor, mas não autentica o chamador.
 - Não publicar em produção sem integração de lifecycle, testes de falhas e supervisão do subprocesso.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - `python -m unittest discover -q` passa integralmente (165/165 registrados no README).
 - `renew` falha com worker/epoch errados, lease expirado ou cancelamento pedido; cancelar `QUEUED` libera orçamento; `finalize` após cancelamento é rejeitado; heartbeat sinaliza `lost=True` ao perder o lease.
+
+## Evidências e testes
+- Suíte do pacote de origem: `python -m unittest discover -q` — o README registra 165/165 aprovados localmente na origem (151 anteriores + 14 novos de `test_lease28.py`).
+- Nesta auditoria (2026-11-29) nenhum teste foi reexecutado; o status permanece DOCUMENTED.
