@@ -1,8 +1,8 @@
 # SKILL-CC-PKG-12 — Controlled Local Skill Executor (Etapa 12)
 
 - **ID:** SKILL-CC-PKG-12
-- **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_CONTROLLED_EXECUTOR_ETAPA_12.zip` (pacote .zip já-skill)
-- **Versão:** 1.0.1
+- **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_CONTROLLED_EXECUTOR_ETAPA_12.zip` (pacote .zip já-skill) Conteúdo do pacote também versionado neste repo, na subpasta `pacote/` desta skill (descompactado do .zip e trazido do Drive em 2026-11-29; o Drive segue como origem).
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito

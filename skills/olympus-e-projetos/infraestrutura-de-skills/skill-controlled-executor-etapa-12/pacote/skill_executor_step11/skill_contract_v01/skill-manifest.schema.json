@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/skill-contract/v0.1/schema",
+  "title": "Skill Manifest v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "skill_id", "version", "title", "kind", "description", "input_schema", "output_schema", "permissions", "execution", "limits", "dependencies", "tests", "status"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "skill_id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$", "maxLength": 120},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$"},
+    "title": {"type": "string", "minLength": 3},
+    "kind": {"enum": ["knowledge", "workflow", "tool"]},
+    "description": {"type": "string", "minLength": 10},
+    "input_schema": {"type": "object", "required": ["type"], "properties": {"type": {"const": "object"}}},
+    "output_schema": {"type": "object", "required": ["type"], "properties": {"type": {"const": "object"}}},
+    "permissions": {"type": "object", "additionalProperties": false, "required": ["scopes", "approval_required", "data_classification"], "properties": {"scopes": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}, "approval_required": {"type": "boolean"}, "data_classification": {"enum": ["public", "internal", "confidential", "restricted"]}}},
+    "execution": {"type": "object", "additionalProperties": false, "required": ["mode", "idempotency", "side_effects"], "properties": {"mode": {"enum": ["reasoning", "sync", "async"]}, "idempotency": {"enum": ["not_applicable", "required", "best_effort"]}, "side_effects": {"type": "boolean"}}},
+    "limits": {"type": "object", "additionalProperties": false, "required": ["timeout_ms", "max_retries", "max_cost_usd"], "properties": {"timeout_ms": {"type": "integer", "minimum": 100, "maximum": 3600000}, "max_retries": {"type": "integer", "minimum": 0, "maximum": 10}, "max_cost_usd": {"type": "number", "minimum": 0}}},
+    "dependencies": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "tests": {"type": "array", "minItems": 3, "items": {"type": "object", "required": ["name", "type", "expected"], "properties": {"name": {"type": "string"}, "type": {"enum": ["positive", "negative", "regression", "security", "integration"]}, "expected": {"type": "string"}}}},
+    "status": {"enum": ["draft", "documented", "implemented", "tested", "certified", "deprecated"]},
+    "source_manuals": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 182}, "uniqueItems": true}
+  }
+}
