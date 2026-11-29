@@ -4,6 +4,33 @@ description: Turn a decision you can't fully answer into a questionnaire for som
 disable-model-invocation: true
 ---
 
+# To Questionnaire
+
+- **ID:** SKILL-HERMES-to-questionnaire
+- **Fonte:** github:mattpocock/skills (catalogo.json deste repo)
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Propósito
+Transformar uma decisão que o usuário não consegue responder sozinho num questionário Markdown para outra pessoa preencher — de forma assíncrona ou numa reunião — extraindo o conhecimento que só o destinatário detém.
+
+## Quando usar
+Quando a decisão depende de fatos ou decisões que estão com outra pessoa: entrevista-se o usuário apenas sobre o envio (para quem vai, o que precisa de volta) e as perguntas do documento miram a lacuna entre o que o destinatário sabe e o que o usuário precisa.
+
+## Quando NÃO usar
+- Quando o usuário consegue responder sozinho — sem lacuna de conhecimento de um terceiro, não há questionário a montar.
+- Sem um destinatário identificado que detenha o conhecimento buscado (o passo 1 fixa tom e contexto a partir de quem recebe).
+
+## Entradas
+- O destinatário: papel, expertise e relação com o usuário (passo 1).
+- O que o usuário precisa de volta: as decisões ou fatos concretos que não consegue resolver sozinho (passo 2).
+
+## Saídas
+- O questionário em Markdown, escrito em `to-questionnaire-<slug>.md` no diretório corrente, com o caminho reportado ao usuário, seguindo a estrutura de "Document structure" abaixo.
+
+## Procedimento
+Seguir os passos 1–3 abaixo: (1) para quem vai; (2) o que é preciso de volta; (3) escrever o questionário mirando a lacuna entre os dois.
+
 Turn something the user can't answer alone into a **questionnaire**: a Markdown document they hand to one person to fill in async, or fill out together over a meeting. The recipient holds knowledge the user lacks; the questionnaire pulls it out of them.
 
 **Grill the send, not the subject.** Interview the user only about the _send_, which they can always answer: who it goes to, and what they need back. The questions in the document then target the **gap** between what the recipient knows and what the user needs.
@@ -52,3 +79,18 @@ _Why this matters: it decides whether we provision for burst traffic now or defe
 A closing catch-all: anything we didn't ask that we should know?
 
 </questionnaire-template>
+
+## Limites e riscos
+- Skill de invocação apenas explícita (`disable-model-invocation: true` no frontmatter): não disparar automaticamente.
+- O questionário é desenhado para um único destinatário e uma única passagem assíncrona pode ser tudo o que se obtém — por isso as perguntas vão em ordem de importância (ver "Document structure").
+- Entrevistar o usuário somente sobre o envio, nunca sobre o assunto: as perguntas do documento miram a lacuna, não o que o usuário já sabe.
+- Status DOCUMENTED: método documentado, não testado nem certificado nesta auditoria.
+
+## Critérios de aceite
+- O arquivo `to-questionnaire-<slug>.md` existe no diretório corrente e o caminho foi reportado.
+- Cada item nomeado pelo usuário no passo 2 está coberto por uma pergunta do documento.
+- Perguntas de um só assunto por vez, agrupadas por tema quando há mais que algumas, com stub de resposta sob cada uma (ver template).
+
+## Evidências e testes
+- O `<question-example>` em "Document structure" é ilustrativo, não evidência de teste executado.
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
