@@ -1,0 +1,5 @@
+name: find-ad-angles
+title: SKILL-HERMES-MKT-016 — Find Winning Ad Angles
+description: Gera 5 ângulos de anúncio distintos (hook, problema, benefício, prova e CTA) usando os estágios de consciência de Schwartz, famílias de ângulos, filtro das Advertising Standards da Meta e uma matriz de teste com uma variável por vez.
+category: Marketing
+include_in_prompt: false
