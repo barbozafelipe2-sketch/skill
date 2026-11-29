@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-KAI-02
 - **Fonte:** Conhecimento Compartilhado (Drive) — `15_FINANCAS — KAIROS Buffett x História da Bolsa — Pesquisa 03-25 (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Auditar retornos históricos separando retorno nominal, retorno real, dividendos e juros, de modo que o Kairos guarde cada conceito com sua metodologia e proveniência e nunca some dividendos duas vezes, confunda bills com bonds de 10 anos ou apresente um retorno real sem medida de inflação identificada.
 
 ## Quando usar (gatilho)
@@ -13,11 +13,23 @@ Auditar retornos históricos separando retorno nominal, retorno real, dividendos
 - Ao montar ou validar um dataset de retornos que inclua inflação, T.Bills e Treasury 10-year.
 - Ao revisar cálculos que somam dividend yield a uma série que já inclui dividendos, ou que usam yield inicial de bond como retorno realizado.
 
+## Quando NÃO usar
+- Para somar dividendos duas vezes ou confundir bills com bonds de 10 anos.
+- Para apresentar retorno real sem medida de inflação identificada — exemplos com CPI de média anual não são retornos reais perfeitamente sincronizados com retornos de ano-calendário.
+- Como backtest — pesquisa documental com cálculo ilustrativo.
+- Para comparar sem moeda, duração, período e custos consistentes.
+
 ## Entradas
 - Série de retornos de Damodaran (NYU Stern), 1928–2025, com a confirmação de que "S&P 500 (includes dividends)" é retorno total nominal.
 - CPI-U (BLS): médias anuais e variações anuais, com a convenção de medida identificada (média anual ou dezembro/dezembro).
 - Metodologia de Damodaran (Equity Risk Premiums, appendix): dividendos incluídos no retorno das ações; retorno do Treasury 10-year inclui variação de preço e cupom.
 - Resultados da etapa 02/25 (base histórica e extremos) como pesquisa anterior interna.
+
+## Saídas
+- Fórmulas de retorno real, excesso contra bills e retorno total, com as convenções explicitadas.
+- Dois exemplos ilustrativos calculados (2022 e 2025) rotulados como aproximados/não sincronizados.
+- Contrato de dados reutilizável com regras de bloqueio e rejeição.
+- Lista de testes propostos T01–T10 (não executados).
 
 ## Procedimento
 1. Partir do princípio de que retorno nominal não equivale a retorno real; guardar separadamente retorno nominal, retorno real, metodologia do índice de inflação e proveniência.
@@ -30,25 +42,23 @@ Auditar retornos históricos separando retorno nominal, retorno real, dividendos
 8. Aplicar o contrato de dados reutilizável: `year; asset; nominal_total_return; dividends_included:boolean; inflation_index; inflation_measure:annual_average_yoy|december_yoy; inflation_value; real_return; bill_return; bond_total_return; source_uri; source_asof; revision; currency; caveats; validation_status`. Bloquear soma dupla de dividendos; rejeitar retorno real sem medida de inflação identificada; manter `null` quando indisponível.
 9. Manter como pendências declaradas: baixar a série anual completa e calcular o retorno real com CPI dezembro/dezembro alinhado; validar metodologia e séries de dividendos, bonds e bills por década; produzir testes automatizados contra dupla contagem, indexação temporal e revisões; medir CAGR real e drawdowns (nenhuma simulação realizada nesta etapa).
 
-## Saídas
-- Fórmulas de retorno real, excesso contra bills e retorno total, com as convenções explicitadas.
-- Dois exemplos ilustrativos calculados (2022 e 2025) rotulados como aproximados/não sincronizados.
-- Contrato de dados reutilizável com regras de bloqueio e rejeição.
-- Lista de testes propostos T01–T10 (não executados).
-
 ## Ferramentas/permissões
 Nenhuma ferramenta específica — conhecimento procedimental. Fontes citadas: páginas públicas de Damodaran/NYU Stern e do BLS (CPI-U).
 
-## Limites
+## Limites e riscos
 - Pesquisa documental com cálculo ilustrativo; não é backtest.
 - Exemplos com CPI de média anual não são retornos reais perfeitamente sincronizados com retornos de ano-calendário.
 - Não testado no documento: importação integral, código Kairos, fixtures, CI, testes de regressão, estratégia de investimento, performance e integração ao Trace Lab.
 - Hipótese registrada (não evidência): medidas de retorno real e de excesso temporalmente alinhadas ajudam a detectar conclusões enganosas no Kairos; requer validação independente.
 - Comparações exigem moeda, duração, período e custos consistentes.
 
-## Critério de pronto/teste
+## Critérios de aceite
 Aplicar os testes propostos no documento (declarados não executados):
 - T01 retorno 10% e inflação 10% ⇒ real 0%. T02 retorno −20% e inflação +10% ⇒ real ≈ −27,27%.
 - T03 `dividends_included=true` com tentativa de somar dividend yield ⇒ REJECT. T04 inflação sem convenção (média anual/dezembro) ⇒ INCONCLUSIVE. T05 yield inicial de bond usado como retorno total anual ⇒ REJECT.
 - T06 dados de inflação publicados após `decision_at` em replay causal ⇒ EXCLUDE. T07 CPI ausente ⇒ `real_return=null`, não zero.
 - T08 arredondamento de CPI documentado e tolerância numérica registrada. T09 índices de preço sem dividendos não rotulados como total return. T10 dados de 2025 carregam a nota de limitação de coleta do CPI.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Resultados e critérios reproduzem o documento de origem; testes de aceitação, CI e integração seguem não executados, conforme os Limites do item.
