@@ -2,20 +2,33 @@
 
 - **ID:** SKILL-SL-061
 - **Fonte:** Skills Library (Hermes) — manual local `Etsy Selling`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Open and run an Etsy shop as the additional storefront beside Felipe's own-link store: one coherent catalogue, listings written in the buyer's own search language, print and digital editions listed separately with honest expectations, prices built from the full cost stack, and a monthly review that turns buyer questions into permanent listing fixes.
 
 ## Quando usar (gatilho)
 When opening Felipe's Etsy shop, building or revising a listing (print or digital), pricing an Etsy product, setting shop policies, preparing a test purchase, or running the monthly listing review.
+
+## Quando NÃO usar
+
+- Como loja principal ou única porta — Etsy é canal adicional ao lado da loja de link próprio (regra das duas portas: link próprio primeiro, Etsy depois).
+- Precificando por taxa lembrada de vídeo ou do próprio manual — taxa se lê na documentação oficial atual da Etsy a cada setup e a cada repricing.
+- Anunciando a loja antes do Gate 2 — prova física aprovada e caminho de compra testado.
+- Com loja comprada, emprestada ou em nome de terceiro — first-party sempre, nos dados do próprio Felipe.
 
 ## Entradas
 - Felipe's own name and tax details for a first-party shop, and the payout account
 - The current Etsy Seller Policy and fees documentation, read at setup and at each repricing
 - An approved physical proof of the product (Gate 2 precondition)
 - The product evidence sheet (contents, age range, page count, language) and the supplier's real production and shipping times
+
+## Saídas
+- A first-party Etsy shop with a written catalogue boundary
+- Separate print and digital listings with buyer-language titles, honest production/delivery windows, and prices derived from cost stacks
+- Shop policies matching real production and Etsy's current rules
+- A listing changelog fed by the monthly review of messages, reviews, fees, and search terms
 
 ## Procedimento
 1. Open the shop first-party, in Felipe's own name and tax details, and read the current Etsy Seller Policy and fees documentation before listing anything. No borrowed or purchased shops, ever.
@@ -29,22 +42,16 @@ When opening Felipe's Etsy shop, building or revising a listing (print or digita
 9. Feed the shop from the channels, not the reverse: channel demos point to Etsy as one of two doors, with the own-link store always the other (two-door rule: own link first, then Etsy).
 10. Run a monthly listing review: read every buyer message and review of the month, harvest each question or complaint into a listing edit, re-check fees and policies for changes, and re-read the search terms buyers actually used.
 
-## Saídas
-- A first-party Etsy shop with a written catalogue boundary
-- Separate print and digital listings with buyer-language titles, honest production/delivery windows, and prices derived from cost stacks
-- Shop policies matching real production and Etsy's current rules
-- A listing changelog fed by the monthly review of messages, reviews, fees, and search terms
-
 ## Ferramentas/permissões
 Etsy (shop, listings, policies) and the Etsy Seller Handbook and official fees page as the only fee authority; the print-on-demand production partner (BookVault or Lulu) behind the listings.
 
-## Limites
+## Limites e riscos
 - Etsy is a channel, not the business: if the shop closed tomorrow, the own-link store and the subscription club must still stand.
 - Fees are read, not remembered: no fee figure from memory, a video, or the source manual sets a price.
 - No promoted purchase path before Gate 2: physical proof approved and the buying path tested.
 - No Etsy shop of Felipe's is live yet, so search behaviour, conversion split, fee impact, and review dynamics are unproven hypotheses.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Shop opened first-party under Felipe's own details; current seller policy and fees read at setup
 - Catalogue boundary written down and respected
 - Buyer-language keyword list collected before titles and tags were written
@@ -56,3 +63,7 @@ Etsy (shop, listings, policies) and the Etsy Seller Handbook and official fees p
 - Test purchase path walked before any channel announcement; test order compared against the listing on arrival, differences fixed before promotion
 - Etsy presented everywhere as one door beside the own-link store, never the only door
 - Monthly review scheduled: messages and reviews harvested into listing edits, fees re-checked
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
