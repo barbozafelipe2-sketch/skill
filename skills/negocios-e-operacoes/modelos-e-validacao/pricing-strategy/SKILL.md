@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-048
 - **Fonte:** Skills Library (Hermes) — manual local "Pricing Strategy"
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Set prices from audited costs and contribution math — never from competitor envy or feel: build the true cost stack, compute the cost floor, model candidate prices and formats in parallel on contribution per unit, check the family anchors, and run the chosen price as a testable hypothesis with a threshold and checkpoint.
 
 ## Quando usar (gatilho)
@@ -14,11 +14,23 @@ Set prices from audited costs and contribution math — never from competitor en
 - A cost stack moved (print cost, fees, shipping drift) and prices need revisiting
 - A price change is proposed for existing subscribers or a series entry price is being set
 
+## Quando NÃO usar
+
+- Precificando por inveja de concorrente ou por sensação — o preço sai da pilha de custos auditada e da margem de contribuição por unidade.
+- Mudando preço, formato e canal ao mesmo tempo — destrói a informação que o teste devia produzir.
+- Com desconto reativo fora do calendário escrito — promoção reativa treina a espera e envenena testes de preço futuros.
+- Aplicando reajuste a assinante existente sem protocolo — grandfathering ou janela longa de aviso, uma mudança por ciclo, tudo logado.
+
 ## Entradas
 - Audited supplier numbers: print cost per unit, platform royalty/fee, payment processing, shipping borne by the seller, packaging, returns/replacements allowance
 - Candidate formats and prices to model in parallel
 - The product family's anchor prices (book, subscription, digital edition, other volumes)
 - Willingness-to-pay evidence from conversations with real target buyers
+
+## Saídas
+- A price-test card per product/format: candidate price, itemized cost stack, contribution per unit, expected volume, success threshold, checkpoint date, decision
+- A format comparison table (print cost, shelf price, contribution per unit, notes including proof result)
+- An anchor check across the product family and a price-change log
 
 ## Procedimento
 1. Build the true cost stack: print cost per unit, platform royalty or fee, payment processing, shipping paid by you (not the customer), packaging, and a realistic allowance for returns/replacements — from audited supplier numbers, not list prices.
@@ -32,16 +44,11 @@ Set prices from audited costs and contribution math — never from competitor en
 9. Write the price-change protocol before the first change is needed: existing subscribers and club members are grandfathered or given a long notice window; changes apply to new buyers first; one change per product per checkpoint cycle; every change is logged with date, old and new price, and the cohort it applies to.
 10. Revisit prices when the cost stack moves, not when sales feel slow: a price that was right at launch can slide under the floor on cost drift alone; a slow week is usually a traffic or conversion problem that a price cut would misdiagnose.
 
-## Saídas
-- A price-test card per product/format: candidate price, itemized cost stack, contribution per unit, expected volume, success threshold, checkpoint date, decision
-- A format comparison table (print cost, shelf price, contribution per unit, notes including proof result)
-- An anchor check across the product family and a price-change log
-
 ## Ferramentas/permissões
 - Amazon KDP official help (paperback royalty calculation and print-cost schedules) and Stripe official pricing documentation — verify figures against the current pages before use
 - Willingness-to-pay conversations with real target buyers (5-question guide in the manual)
 
-## Limites
+## Limites e riscos
 - Cost is the floor, value is the ceiling, and neither is the price by itself; compare contribution per unit, never revenue
 - One price change at a time: changing price, format, and channel together destroys the information the test was supposed to produce
 - Discounts are a cost with a memory: promotions live in a written, predictable calendar (launch windows, bundles); reactive sales train waiting and poison future price tests
@@ -49,7 +56,7 @@ Set prices from audited costs and contribution math — never from competitor en
 - For a series, price the ladder, not the book: sketch the whole series' price ladder before the first price is finalized
 - .99 endings and other psychological price-point effects are heuristics, unproven for this audience; actual willingness to pay at candidate price points is a hypothesis until pilot sales data exists
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Cost stack built from audited supplier figures, including fees and replacements
 - Cost floor calculated and written down
 - Candidate prices compared on contribution per unit, not revenue
@@ -120,3 +127,7 @@ Quando a tarefa exigir estratégia de precificação, com fontes e ferramentas a
 - Qualidade: rastreabilidade de fontes e resultados, comparação com requisitos, erros e limites declarados, evidência de autorização, nenhuma alegação de execução não realizada. Nenhum teste foi executado no lote de origem — os cenários são especificações futuras.
 
 > **Nota (fusão 2026-11-20):** a aplicação desta skill a serviços locais (ficha de precificação de limpeza da Angela Brown + Diagnóstico 4L) está no anexo RAD-10 fundido em `business-models`.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
