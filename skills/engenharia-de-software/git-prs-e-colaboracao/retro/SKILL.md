@@ -4,6 +4,32 @@ description: "Conduct a retrospective on a coding session."
 disable-model-invocation: true
 ---
 
+# Retro — Retrospective on a coding session
+
+- **ID:** SKILL-HERMES-retro
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Propósito
+Conduct a retrospective on a coding session, suggesting improvements to the coding agent's environment to improve future runs.
+
+## Quando usar
+Quando o usuário pede uma retrospective de uma sessão de codificação (a especificada por ele ou, por padrão, a sessão atual).
+
+## Quando NÃO usar
+- Quando o usuário não pediu uma retrospective — a skill é `disable-model-invocation: true`, invocada pelo usuário.
+- Para auditar código ou PRs em si: o foco aqui é o ambiente do agente (navegação, checks, standards, acesso a informação), não a revisão do diff.
+
+## Entradas
+- A sessão a analisar (logs da sessão nesta máquina; por padrão, a sessão atual).
+- Os arquivos de steering e standards do repo (`CLAUDE.md`/`AGENTS.md`, `CODING_STANDARDS.md`, docs e skills), e o comando de check do próprio repo (`package.json`/build-tool, CI workflow).
+
+## Saídas
+Candidates for improvement apresentados ao usuário, in order of severity, nas categorias de Navigation, Automated checks, Coding standards, Global AGENTS.md, Tool economy, No-ops e Information access.
+
+## Procedimento
+Ver Steps abaixo.
+
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
 
 ## Steps
@@ -42,3 +68,14 @@ You have access to several files in the repo:
 - `CODING_STANDARDS.md`: this file is read during review, not implementation. Add **navigation pointers** to docs folders if the standards file gets more than 1,000 lines long.
 - Docs: use docs as references files, pointed to by other files. Look for existing docs before writing new ones.
 - Skills: use skills for docs (since their description goes into the agent's context window), or for user-invoked commands. Follow the advice in the `writing-for-agents` skill.
+
+## Limites e riscos
+- `CLAUDE.md`/`AGENTS.md` devem ser usados com extrema parcimônia, geralmente só como navigation pointers; `CODING_STANDARDS.md` é lido na review, não na implementation.
+- Violações mecânicas pedem um check determinístico (linter customizado, pre-commit hook ou CI job), não uma regra escrita; `CODING_STANDARDS.md` fica reservado a judgement calls.
+- Referência interna pendente: o Step 1 chama a skill `writing-for-agents`, que não foi localizada neste repositório (verificado no espelho/catálogo em 2026-11-29) — tratar como referência quebrada até ela existir.
+
+## Critérios de aceite
+Candidates apresentados ao usuário em ordem de severidade, fundamentados nas fontes primárias da sessão analisada e, para automated checks, no comando de check real do repo lido antes de propor qualquer check novo.
+
+## Evidências e testes
+Nenhum teste executado registrado nesta skill — status DOCUMENTED. A evidência são os candidates fundamentados nos logs da sessão e nos arquivos do repo citados.
