@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-KAI-03
 - **Fonte:** Conhecimento Compartilhado (Drive) — `15_FINANCAS — KAIROS Buffett x História da Bolsa — Pesquisa 04-25 (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Calcular e interpretar a distribuição estatística completa dos retornos anuais do S&P 500 com dividendos (1928–2025) — frequência de sinais, média aritmética, mediana, desvio-padrão, CAGR, percentis, faixas e transições após anos negativos/positivos — distinguindo média aritmética de crescimento composto e sem transformar frequência histórica em previsão.
 
 ## Quando usar (gatilho)
@@ -13,9 +13,21 @@ Calcular e interpretar a distribuição estatística completa dos retornos anuai
 - Ao responder quanto o S&P 500 rendeu "em média" e precisar separar média aritmética (≈11,86%) de CAGR (≈10,02%).
 - Ao avaliar alegações do tipo "depois de um ano negativo o mercado costuma subir", com os números de transição e suas ressalvas.
 
+## Quando NÃO usar
+- Para transformar frequência histórica em previsão ou probabilidade condicional confiável de regime futuro sem validação fora da amostra.
+- Para afirmar que value investing superaria o mercado — os resultados não provam isso.
+- Como backtest ou teste de estratégia Buffett — é análise estatística exploratória calculada sobre a série agregada.
+- Sem distinguir média aritmética de crescimento composto.
+
 ## Entradas
 - Fonte primária: Damodaran, NYU Stern, *Historical Returns on Stocks, Bonds and Bills: 1928–2025* (atualizado 05/01/2026), coluna "S&P 500 (includes dividends)".
 - Vetor de 98 retornos anuais percentuais, 1928–2025, sem lacunas, arredondados a 0,01 ponto percentual (transcrição operacional registrada no documento de origem, na ordem 1928→2025).
+
+## Saídas
+- Estatísticas descritivas completas dos 98 anos (N, sinais, média, mediana, desvio, CAGR, percentis, faixas, mínimo/máximo).
+- Frequências de transição após anos negativos e positivos, com ressalvas.
+- Vetor anual transcrito registrado para reprodutibilidade.
+- Interpretação documentada da diferença entre média aritmética e CAGR.
 
 ## Procedimento
 1. Ordenar os anos 1928..2025 sem lacunas, garantir exatamente 98 linhas e parsear o retorno total nominal como decimal r = porcentagem/100.
@@ -28,16 +40,10 @@ Calcular e interpretar a distribuição estatística completa dos retornos anuai
 8. Interpretar com os limites do documento: a diferença média vs. CAGR reflete composição e volatilidade (ex.: queda de 40% exige +66,67% para voltar ao valor inicial); a frequência após ano negativo não implica reversão estatisticamente demonstrada (há dependência temporal e regimes variados); a frequência de alta não autoriza previsão do ano seguinte.
 9. Manter como pendências declaradas: comparar a transcrição com o XLS original por verificação programática independente; registrar hash, revisão e licença do dataset; construir intervalos de confiança robustos e análise por subperíodos; implementar fixtures no Kairos e validar CI; cruzar com os critérios dos três livros nas etapas 11–15.
 
-## Saídas
-- Estatísticas descritivas completas dos 98 anos (N, sinais, média, mediana, desvio, CAGR, percentis, faixas, mínimo/máximo).
-- Frequências de transição após anos negativos e positivos, com ressalvas.
-- Vetor anual transcrito registrado para reprodutibilidade.
-- Interpretação documentada da diferença entre média aritmética e CAGR.
-
 ## Ferramentas/permissões
 Cálculo em Python local (execução registrada no documento, com percentis por interpolação linear numpy). A transcrição é operacional e não substitui a fonte; antes de integração comercial, auditar direitos de uso da série de Damodaran.
 
-## Limites
+## Limites e riscos
 - Análise estatística exploratória calculada; sem backtest e sem teste de estratégia Buffett.
 - Série nominal em dólares: não desconta inflação, taxas de gestão, impostos, custos de negociação nem custos de implementação.
 - Cálculos usam valores publicados arredondados a 0,01 p.p. e podem divergir marginalmente dos valores internos não arredondados.
@@ -45,8 +51,12 @@ Cálculo em Python local (execução registrada no documento, com percentis por 
 - Frequências históricas não são probabilidades condicionais confiáveis de um regime futuro sem validação fora da amostra; os resultados não provam que value investing superaria o mercado.
 - Não testado no documento: importação automática do XLS original, precisão da transcrição por dupla entrada, integração com Kairos, backtest, capacidade preditiva e deploy.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Série com exatamente 98 linhas contínuas (1928–2025), sem lacunas nem duplicados.
 - Estatísticas reproduzem os valores de referência do documento (média ≈ +11,8553%, CAGR ≈ +10,0183%, desvio ≈ 19,4039 p.p., 72 positivos / 26 negativos).
 - Extremos e CAGR conferidos contra a coluna de valor acumulado do provedor, com diferenças de arredondamento preservadas e explicadas.
 - Nenhuma frequência apresentada como previsão ou probabilidade de regime futuro sem validação fora da amostra.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Resultados e critérios reproduzem o documento de origem; testes de aceitação, CI e integração seguem não executados, conforme os Limites do item.
