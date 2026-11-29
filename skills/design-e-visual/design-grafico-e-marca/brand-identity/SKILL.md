@@ -2,19 +2,31 @@
 
 - **ID:** SKILL-SL-066
 - **Fonte:** Skills Library (Hermes) — manual local `Brand Identity`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Build and govern a brand identity system — marks, palette with codes and roles, type system, imagery style, voice notes, and a forbidden list — recorded in one governing kit file per brand, so that assets produced by different hands (Hermes, Athena, Felipe) still read as one author, recognizable in under a second by its audience, and so Felipe's three brands (Olympus Adventures, Blue Blood, Hercules Hub) never bleed into each other.
 
 ## Quando usar (gatilho)
 When defining or amending a brand's identity kit, producing any branded asset (page, cover, post, video), auditing an asset before it ships, or resolving a conflict between a written brief and an approved reference.
 
+## Quando NÃO usar
+
+- Misturando elementos entre marcas — um kit por marca, um público, uma promessa; uma paleta infantil na saga adulta (ou o inverso) destrói as duas.
+- Sobrepondo um brief escrito a uma referência aprovada quando discordam — a referência aprovada vence e o kit é atualizado.
+- Diagnosticando lançamento fraco como problema de identidade sem evidência — auditar primeiro se o kit foi seguido, depois oferta e distribuição; identidade por último.
+- Decorando em vez de diferenciar — elementos de identidade existem para serem reconhecidos e distinguidos de concorrentes num relance.
+
 ## Entradas
 - The brand's audience and promise, writable in one line each
 - Existing approved artifacts and reference files for the brand (the approved artifact governs over any brief)
 - The brand's current governing kit file, if one exists
+
+## Saídas
+- One governing kit file per brand with marks, coded palette and roles, type system, imagery style, voice notes, forbidden list, and approved references
+- A recognition test card per brand: smallest real use (thumbnail/favicon), worst real condition (grayscale, low light, cheap print), fastest real exposure (one-second feed scroll), with test dates and results
+- A kit amendment log: date · element changed · old rule → new rule · approved by Felipe · assets that must be redone
 
 ## Procedimento
 1. Name the audience and promise in one line each. If the line cannot be written, the identity work is not ready to start.
@@ -26,22 +38,17 @@ When defining or amending a brand's identity kit, producing any branded asset (p
 7. Record the kit in one governing file per brand: promise line, audience line, marks, palette (hex + role), type, imagery style, voice notes, the forbidden list (tones, imagery, claims, and cross-brand borrowings the brand never uses), and the approved reference files.
 8. Audit outputs against the kit before any asset ships: palette exact, marks correct, style matched, voice on-brand, and the five-second question — "could this be mistaken for one of the other brands?" Drift is corrected at the asset; when the same "drift" is approved three times, either amend the kit in writing (Felipe-approved, logged, listing assets to redo) or stop approving it — never amend silently.
 
-## Saídas
-- One governing kit file per brand with marks, coded palette and roles, type system, imagery style, voice notes, forbidden list, and approved references
-- A recognition test card per brand: smallest real use (thumbnail/favicon), worst real condition (grayscale, low light, cheap print), fastest real exposure (one-second feed scroll), with test dates and results
-- A kit amendment log: date · element changed · old rule → new rule · approved by Felipe · assets that must be redone
-
 ## Ferramentas/permissões
 nenhuma ferramenta específica — conhecimento procedimental (supported by each brand's own approved artifacts and governing kit file, which outrank all general literature)
 
-## Limites
+## Limites e riscos
 - One brand, one audience, one promise: the kits must never bleed into each other — a children's palette on the adult saga (or vice versa) destroys both.
 - Where a written brief and an approved reference disagree, the approved reference wins; the kit is updated to match what was approved.
 - Identity elements exist to be told apart from competitors at a glance — distinctiveness over decoration.
 - Identity is rarely the cause of a weak launch: audit first (was the kit actually followed?), offer and distribution second, identity last — and only with evidence.
 - That the Olympus Adventures cover system alone will carry shelf recognition for later volumes is a hypothesis until volumes 2+ ship in the same frame and readers identify the series unaided.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Audience and promise written in one line each, per brand
 - Core marks fixed, with clear-space and minimum-size rules, tested at thumbnail size and in grayscale
 - Palette locked with hex codes and assigned roles
@@ -52,3 +59,7 @@ nenhuma ferramenta específica — conhecimento procedimental (supported by each
 - One governing kit file per brand, pointing at the approved references
 - Every outgoing asset checked against the kit before it ships
 - Brand kits kept separate — no element crosses between the children's, adult, and fitness brands without a decision
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
