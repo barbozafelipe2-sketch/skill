@@ -1,0 +1,5 @@
+name: fix-underperforming-ad
+title: SKILL-HERMES-MKT-017 — Fix Underperforming Ad
+description: Diagnostica um anúncio fraco por uma árvore de métricas (CTR, CVR/message match, CPM/leilão e frequência/fadiga), ordena as 3 maiores fraquezas pelo gargalo causal e reescreve o anúncio atacando uma variável por vez.
+category: Marketing
+include_in_prompt: false
