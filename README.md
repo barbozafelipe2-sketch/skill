@@ -10,6 +10,27 @@ Fontes consolidadas: Skills Library (SL), Conhecimento Compartilhado (CC — sé
 
 O índice máquina-legível está em [`catalogo.json`](catalogo.json) (nome, categoria, subcategoria, fonte, caminho).
 
+## Athena Skill Loader (read-only)
+
+A biblioteca agora possui um adaptador para seleção de skills sob demanda,
+sem carregar todos os manuais no contexto e sem executar scripts:
+
+```bash
+python -m pip install .
+olyskill-context search "anatomia exercícios" --limit 5
+olyskill-context load anatomia-funcional-exercicios
+```
+
+O comando `search` retorna metadados classificados; `load` retorna
+um `SKILL.md` específico com integridade SHA-256 verificada. Consulte
+[AGENTS.md](AGENTS.md) e [docs/ATHENA_SKILL_LOADER.md](docs/ATHENA_SKILL_LOADER.md).
+
+**Importante:** isso não instala skills permanentemente dentro do ChatGPT.
+O GitHub não altera o modelo hospedado. Para uso automático entre conversas,
+é necessário conectar um serviço privado que exponha essas duas operações
+como ferramentas autenticadas. Skills experimentais ficam bloqueadas por
+padrão e todo conteúdo recuperado é tratado como referência não confiável.
+
 ## Como instalar
 
 ### Claude Code / agentes compatíveis com SKILL.md
