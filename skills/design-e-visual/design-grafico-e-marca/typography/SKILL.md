@@ -2,20 +2,32 @@
 
 - **ID:** SKILL-SL-067
 - **Fonte:** Skills Library (Hermes) — manual local `Typography`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Choose, set, and check type across Felipe's print and screen work so text is legible for its actual reader — early-reader workbook pages a 5-year-old can work on, functional answer keys a parent can scan, covers that carry the brand — using each brand's locked type pair, deliberate size/line-height/line-length settings, real type set in layout (never baked into generated art), and a final-size paper proof as the judge.
 
 ## Quando usar (gatilho)
 When setting any text-bearing asset: workbook pages, covers, captions, sales pages, saga prose, or digital club pages — and when adopting a typeface or auditing a page's typography before approval.
+
+## Quando NÃO usar
+
+- Trocando legibilidade por personalidade — quando a fonte display conflita com a leitura do corpo, a legibilidade vence.
+- Com fontes condensadas, decorativas ou faux-handwriting em texto instrucional pra leitor iniciante (early readers pedem letterforms claros: a e g de um andar, I/l/1 distintos, aberturas abertas).
+- Com lettering de display embutido na arte gerada — display é tipografia real composta no layout, nunca baked-in (irreprodutível e ineditável).
+- Presumindo que os settings do Book 01 (Fredoka, line-height ~1.8) escalam sem ajuste pra leitores mais velhos (Year 2, 6+) — é hipótese do manual, não testada até uma página Year 2 ser composta e provada.
 
 ## Entradas
 - The brand's locked type pair (display face + body face) from the Brand Identity kit
 - The text to be set, classified by purpose
 - The production geometry (page grid, margins, safe zones) for print work
 - A printer for the final-size paper proof
+
+## Saídas
+- Set pages/assets using only the brand's locked faces, with class-appropriate size, line-height, and line length
+- A type audit line per asset: face(s) used · classes present · line-height of body class · line length of longest block · conventions checked · proof size and date
+- A paper proof at final size that passes the three-second hierarchy test
 
 ## Procedimento
 1. Classify the text: display (cover titles, headings), instructional (activity instructions), narrative (story prose), functional (page numbers, answer keys, captions). Each class gets its own settings.
@@ -27,22 +39,17 @@ When setting any text-bearing asset: workbook pages, covers, captions, sales pag
 7. Apply the small conventions once, in the production template: series quote style (double curly quotes), punctuation, capitalization, and number conventions — so every page inherits them instead of re-deciding them.
 8. Proof at final size, on paper: check hierarchy at a glance, letterform clarity, and that no text sits where a child must write. Run the three-second test — glance at the proof for three seconds, look away, and state what the page asks the child to do; if the answer is not instant, the settings change, not the wording. Fix settings, not symptoms.
 
-## Saídas
-- Set pages/assets using only the brand's locked faces, with class-appropriate size, line-height, and line length
-- A type audit line per asset: face(s) used · classes present · line-height of body class · line length of longest block · conventions checked · proof size and date
-- A paper proof at final size that passes the three-second hierarchy test
-
 ## Ferramentas/permissões
 The layout/production pipeline (for Olympus Adventures: text-free generated art + real type set in HTML/CSS, rendered to print masters); Fredoka is the workbook's production face per the manual's tested record.
 
-## Limites
+## Limites e riscos
 - Legibility before personality: when display character and body legibility conflict, legibility wins.
 - Early readers: clear letterforms (single-story a and g preferred, distinct I/l/1, open apertures), no condensed or decorative faces, no faux-handwriting for instructional text.
 - Display lettering is set as real type in layout — never baked into generated art (unreliable, uneditable, unreproducible).
 - Screen settings must survive the smallest target device (Lorenzo's tablet, a parent's phone); print settings are fixed at proof.
 - That Book 01's settings (Fredoka, ~1.8 line-height) scale unchanged to older readers (Year 2, ages 6+) is a hypothesis — the adjustment schedule is untested until a Year 2 page is set and proofed.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Text classified (display / instructional / narrative / functional) before setting
 - Only the brand's locked typefaces used; full PT/EN/ES character support verified with a worst-case test paragraph
 - Early-reader text: large size, line-height ≈1.8, short lines, ragged right
@@ -51,3 +58,7 @@ The layout/production pipeline (for Olympus Adventures: text-free generated art 
 - Hierarchy readable at a glance on the proof (title > instruction > body); three-second test passed
 - Page proof printed at final size and checked before approval
 - Quote style and punctuation conventions consistent (series style: double curly quotes), inherited from the production template
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
