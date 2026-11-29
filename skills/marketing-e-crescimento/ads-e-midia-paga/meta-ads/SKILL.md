@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-054
 - **Fonte:** Skills Library (Hermes) — manual local `Meta Ads`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a rodar campanhas pagas no Meta (Ads Manager) como amplificador do funil orgânico, somente após o Gate 2: fundações verificadas no Business Manager, Pixel/Conversions API com evento Purchase real, campanhas de prospecção e retargeting separadas, criativos vindos de material orgânico comprovado, orçamento de teste com kill rule prévia, reconciliação contra pedidos reais antes de qualquer escala e log de testes.
 
 ## Quando usar (gatilho)
@@ -14,11 +14,21 @@ Capacita a rodar campanhas pagas no Meta (Ads Manager) como amplificador do funi
 - Um vencedor será avaliado para escala gradual de orçamento.
 - A frequência do retargeting ou a fadiga de criativo precisa de rotação planejada.
 
+## Quando NÃO usar
+- Antes do Gate 2: nunca anunciar sem prova física aprovada e checkout testado ponta a ponta; mudança de preço, formato ou fulfillment reinicia o gate (ver Limites e riscos).
+- Para segmentar produto infantil para crianças — o anúncio é dirigido ao adulto comprador (ver Limites e riscos).
+- Para escalar com base só na atribuição da plataforma: em divergência, o livro de pedidos reais vence (ver Limites e riscos).
+
 ## Entradas
 - Conta de anúncios, método de pagamento e domínio de vendas sob o negócio do próprio Felipe, com domínio verificado.
 - Pixel instalado e, quando disponível, Conversions API; evento Purchase testado com pedido real (uma vez por pedido, com valor e moeda).
 - Gate 2 confirmado por escrito.
 - 3–5 variantes de criativo derivadas de posts orgânicos comprovados.
+
+## Saídas
+- Campanhas estruturadas e separadas por objetivo (prospecção e retargeting), com convenção de nome `Project_Objective_Audience_Creative_Date`.
+- Log de testes com data, criativo, audiência, gasto, pedidos reconciliados e decisão (kill/iterate/scale).
+- Decisão de escala tomada somente contra pedidos reais, com click path auditado no celular.
 
 ## Procedimento
 1. Verify the foundations in Business Manager: correct ad account ownership under Felipe's own business, payment method, domain verification for the sales domain, and aggregated events configured.
@@ -34,22 +44,17 @@ Capacita a rodar campanhas pagas no Meta (Ads Manager) como amplificador do funi
 11. Audit the click path end to end before the first scale decision. On a phone: tap the ad, land on the page, read the first screen against the ad's promise, complete a purchase. Any mismatch, slow load, or surprise is fixed before more budget.
 12. Plan the creative refresh cadence in advance. The refresh pipeline (next organic winners promoted to ads, new proof angles from real buyer questions) is scheduled alongside the campaigns.
 
-## Saídas
-- Campanhas estruturadas e separadas por objetivo (prospecção e retargeting), com convenção de nome `Project_Objective_Audience_Creative_Date`.
-- Log de testes com data, criativo, audiência, gasto, pedidos reconciliados e decisão (kill/iterate/scale).
-- Decisão de escala tomada somente contra pedidos reais, com click path auditado no celular.
-
 ## Ferramentas/permissões
 Ferramentas citadas no item: Meta Business Manager / Ads Manager, Meta Pixel e Conversions API, e documentação oficial Meta for Business Help Center, Meta Ads Help/Guide e Instagram Help Center. Gastos seguem a regra do Gate 2 e a separação entre decisão de teste e decisão de escala.
 
-## Limites
+## Limites e riscos
 - Nunca anunciar antes da prova física e do checkout passarem no Gate 2; qualquer mudança de preço, formato ou fulfillment reinicia o gate.
 - Produto infantil é anunciado ao adulto comprador, nunca segmentado para crianças; o criativo não pede que a criança queira, clique ou persuada.
 - Orçamento de teste compra informação; orçamento de escala só é liberado contra pedidos reconciliados — as duas decisões têm barras de evidência diferentes.
 - Atribuição da plataforma (janelas e dados modelados) não decide dinheiro: em divergência, o livro de pedidos vence.
 - Hipótese: prospecção Meta para pais converter com lucro na escala piloto do workbook — não provado até o primeiro teste gated rodar com pedidos reais.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Business Manager, ad account, and payment method are under Felipe's own business
 - Domain verified and Purchase event tested end to end with a real order
 - Gate 2 confirmed: physical proof approved and checkout tested
@@ -62,3 +67,7 @@ Ferramentas citadas no item: Meta Business Manager / Ads Manager, Meta Pixel e C
 - Click path audited on a phone (ad promise = page first screen = checkout total) before scaling
 - Retargeting frequency monitored; proof creative rotated before decay
 - Creative refresh pipeline scheduled from proven organic winners
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- A hipótese registrada em Limites e riscos (prospecção Meta para pais converter com lucro na escala piloto do workbook) segue não provada até o primeiro teste gated rodar com pedidos reais.
