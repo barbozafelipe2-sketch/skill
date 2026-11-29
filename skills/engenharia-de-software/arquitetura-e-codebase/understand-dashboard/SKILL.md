@@ -4,6 +4,12 @@ description: Launch the interactive web dashboard to visualize a codebase's know
 argument-hint: "[project-path]"
 ---
 
+> **Identification (SKILL-HERMES standard)**
+> - **Name / ID:** understand-dashboard
+> - **Origin:** Imported from GitHub: Egonex-AI/Understand-Anything — per `skill.yaml` in this folder
+> - **Version:** 1.0
+> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
+
 # /understand-dashboard
 
 Start the Understand Anything dashboard to visualize the knowledge graph for the current project.
@@ -160,3 +166,40 @@ Start the Understand Anything dashboard to visualize the knowledge graph for the
 - The dashboard auto-opens in the default browser (both the viewer and Vite's `--open`)
 - If port 5173 is already in use, the next available port is picked (both paths)
 - In the fallback, the `GRAPH_DIR` environment variable tells the dev server where to find the knowledge graph
+
+## Propósito
+
+Launch the interactive Understand-Anything web dashboard that visualizes a project's knowledge graph, following the resolution, fast-path and fallback steps in the instructions above.
+
+## Quando usar
+
+- The user wants to visualize or explore a project's knowledge graph in the dashboard, and a graph already exists for the project.
+
+## Quando NÃO usar
+
+- No knowledge graph exists for the project — the instructions above direct the user to run `/understand` first.
+- Environments with no network access and no prebuilt dashboard available: the fast path downloads the viewer (see "Limites e riscos") and the fallback requires installing dependencies.
+
+## Entradas
+
+- An optional project path (the skill's argument); otherwise the current working directory.
+- The project's knowledge graph (`$UA_DIR/knowledge-graph.json`) and the dashboard code from the Understand-Anything plugin installation.
+
+## Saídas
+
+- A running local dashboard (viewer or Vite dev server, on `127.0.0.1`) and the full tokenized dashboard URL reported to the user, as required by step 8 of the instructions.
+
+## Limites e riscos
+
+- The dashboard code and plugin root are NOT contained in this repository — only this SKILL.md is. The skill depends on an external Understand-Anything plugin installation found through the paths listed in step 3.
+- The fast path (step 4) downloads a version-pinned viewer tarball from the Understand-Anything GitHub releases and runs it with `npx --yes` — an outbound network call executing externally published code; the fallback installs dependencies with `pnpm install`. Neither step is offline.
+- The access token in the dashboard URL is a credential for the graph data: the full `?token=` URL must be reported to the user (step 8), and it must not be published or shared beyond the user.
+
+## Critérios de aceite
+
+- The reported URL includes the `?token=` parameter and opens the dashboard showing the project's `$UA_DIR/knowledge-graph.json`.
+- The dashboard process is running in the background and the user was told how to stop it.
+
+## Evidências e testes
+
+No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
