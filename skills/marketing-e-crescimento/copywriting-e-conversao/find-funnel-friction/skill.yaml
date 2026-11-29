@@ -1,0 +1,5 @@
+name: find-funnel-friction
+title: SKILL-HERMES-MKT-027 — Find Funnel Friction
+description: Audita um funil página por página (landing, formulário, checkout, obrigado) para inventariar hesitações e abandonos, classificando cada fricção pelos seis fatores de habilidade do Fogg Behavior Model (B=MAP), pelas heurísticas de Nielsen e pelos motivos documentados de abandono do Baymard Institute.
+category: Marketing
+include_in_prompt: false
