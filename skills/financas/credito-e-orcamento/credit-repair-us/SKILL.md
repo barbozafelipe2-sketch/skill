@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-081
 - **Fonte:** Skills Library (Hermes) — manual local `Credit Repair (US)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a executar reparo de crédito nos EUA por procedimento: inventariar os três relatórios oficiais, verificar cada dívida diretamente com o credor original antes de qualquer pagamento, disputar apenas erros com evidência, atacar utilização e negociar acordos por escrito — deixando o tempo e os pagamentos em dia fazerem o restante.
 
 ## Quando usar (gatilho)
@@ -13,11 +13,22 @@ Capacita a executar reparo de crédito nos EUA por procedimento: inventariar os 
 - Ao receber carta de cobrança (collection) — antes de contatar o cobrador ou pagar.
 - Ao preparar o perfil de crédito para um financiamento relevante (ex.: treinamento profissional).
 
+## Quando NÃO usar
+- Para pagar qualquer dívida antes de verificar com o credor original e ter os termos do acordo por escrito.
+- Para disputar histórico negativo preciso — disputa é para erro, incompletude ou item inverificável, com evidência; quem promete remover informação precisa mediante pagamento é sinal de alerta.
+- Para pagar parcela de dívida antiga sem checar idade e regras estaduais — em alguns estados, pode reiniciar o relógio de cobrança judicial.
+
 ## Entradas
 - Relatórios dos três bureaus (Equifax, Experian, TransUnion) obtidos em AnnualCreditReport.com, com cópias datadas.
 - Cartas de cobrança recebidas, com datas e referências.
 - Lista de cartões com limites, saldos reportados e datas de fechamento.
 - Tracker de disputas/dívidas para registrar cada item.
+
+## Saídas
+- Inventário completo de itens negativos com credor, valor e status.
+- Cartas de validação e disputas escritas com evidência e prazos agendados.
+- Ordem de paydown de utilização e acordos escritos antes de qualquer pagamento.
+- Resumo mensal de progresso com figuras datadas e verificação pós-acordo nos relatórios.
 
 ## Procedimento
 1. Puxe os três relatórios em AnnualCreditReport.com e salve cópias datadas — este é o inventário-base.
@@ -33,19 +44,13 @@ Capacita a executar reparo de crédito nos EUA por procedimento: inventariar os 
 11. Após qualquer acordo/quitação, verifique o follow-through: re-puxe o relatório no ciclo seguinte e confirme saldo zero (ou settled) e status conforme o acordo escrito; se divergir, envie cópia do acordo ao bureau com disputa de correção.
 12. Considere freeze de segurança gratuito em cada bureau como camada de proteção durante o reparo; pode ser levantado temporariamente para aplicação legítima planejada.
 
-## Saídas
-- Inventário completo de itens negativos com credor, valor e status.
-- Cartas de validação e disputas escritas com evidência e prazos agendados.
-- Ordem de paydown de utilização e acordos escritos antes de qualquer pagamento.
-- Resumo mensal de progresso com figuras datadas e verificação pós-acordo nos relatórios.
-
 ## Ferramentas/permissões
 - AnnualCreditReport.com — fonte federal autorizada dos três relatórios.
 - Modelos de cartas do CFPB (validação e disputa).
 - Tracker (planilha/documento) e pasta permanente de evidências.
 - Nenhuma ferramenta específica além disso — conhecimento procedimental ancorado em FCRA/FDCPA e guias do CFPB/FTC.
 
-## Limites
+## Limites e riscos
 - Disputar erros, não histórico: informação negativa precisa geralmente não pode ser removida; quem promete isso mediante pagamento é sinal de alerta.
 - Nenhum pagamento antes de verificação com o credor original e termos escritos.
 - Pagamento parcial em dívida antiga pode, em alguns estados, reiniciar o relógio de cobrança judicial — verificar idade e regras estaduais antes.
@@ -53,7 +58,7 @@ Capacita a executar reparo de crédito nos EUA por procedimento: inventariar os 
 - Manter os cartões mais antigos abertos e levemente ativos; fechar cartões antigos encurta histórico e eleva utilização.
 - Score de app gratuito é bússola, não o número que o credor verá (FICO vs VantageScore e versões por produto diferem).
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Os três relatórios puxados da fonte federal autorizada e datados.
 - Todo item negativo inventariado com credor, valor e status.
 - Todo cobrador cruzado e confirmado com o credor original.
@@ -62,3 +67,7 @@ Capacita a executar reparo de crédito nos EUA por procedimento: inventariar os 
 - Utilização de cartões listada e ordem de paydown definida.
 - Nenhum pagamento feito antes de existirem termos de acordo por escrito.
 - Autopay de mínimos ativo; data de re-pull de relatórios definida.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
