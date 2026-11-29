@@ -11,6 +11,11 @@ Use this skill when a repo needs a project-specific ECC surface instead of the d
 
 The goal is not to guess what "feels useful." The goal is to classify ECC components with evidence from the actual codebase.
 
+## Identificação (auditoria 2026-11-29)
+- **Origem:** skill de terceiro (frontmatter `origin: ECC`), incorporada ao catálogo Olympus
+- **Versão:** 1.0.1 (padronização da auditoria; corpo original preservado)
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
 ## When to Use
 
 - A project only needs a subset of ECC and full installs are too noisy
@@ -214,3 +219,27 @@ INSTALL PLAN
 VERIFICATION
 - checks run and remaining gaps
 ```
+
+## Quando NÃO usar
+- Para classificar por preferência genérica em vez de evidência do repositório atual — toda decisão DAILY exige evidência concreta do repo.
+- Para instalar hooks, rules ou scripts que o repositório atual não pode usar.
+- Para tratar LIBRARY como deletar — LIBRARY é manter acessível sem carregar por padrão.
+- Para introduzir um segundo sistema de instalação — preferir as superfícies nativas do ECC.
+
+## Entradas
+- Repositório alvo e seu stack real (extensões de arquivo, package managers e lockfiles, configs de framework, CI e hooks, scripts de build/teste, imports e manifestos de dependência).
+- Inventário de componentes candidatos (agents, skills, commands, rules, hooks/scripts e extras).
+
+## Limites e riscos
+- Classificação sem evidência do repo vira opinião — o método exige a tabela de evidências antes de qualquer decisão.
+- Instalar superfície incompatível (hooks de outro SO, rules de linguagem ausente) polui toda sessão futura do projeto.
+- Aplicar o plano sem a verificação final deixa rules de linguagem obsoleta ativas.
+
+## Critérios de aceite
+- Tabela de evidências com componente, tipo, bucket, evidência do repo e justificativa para cada superfície classificada.
+- Todo item DAILY existe onde esperado após aplicar o plano; rules obsoletas não ficaram ativas; hooks incompatíveis não foram instalados.
+- Relatório final com contagens DAILY/LIBRARY, superfícies obsoletas removidas e perguntas abertas.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
