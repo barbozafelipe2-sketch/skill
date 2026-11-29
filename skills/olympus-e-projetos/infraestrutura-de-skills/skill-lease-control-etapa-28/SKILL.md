@@ -1,8 +1,8 @@
 # SKILL-CC-PKG-28 — Skill Lease Control: Renovação de Leases e Cancelamento Cooperativo (Etapa 28)
 
 - **ID:** SKILL-CC-PKG-28
-- **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_LEASE_CONTROL_ETAPA_28.zip` (pacote .zip já-skill)
-- **Versão:** 1.0.1
+- **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_LEASE_CONTROL_ETAPA_28.zip` (pacote .zip já-skill) Conteúdo do pacote também versionado neste repo, na subpasta `pacote/` desta skill (descompactado do .zip e trazido do Drive em 2026-11-29; o Drive segue como origem).
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
