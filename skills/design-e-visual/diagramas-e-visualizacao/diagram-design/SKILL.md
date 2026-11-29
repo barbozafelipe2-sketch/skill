@@ -8,6 +8,33 @@ metadata:
 
 # Diagram Design
 
+- **ID:** SKILL-HERMES-diagram-design
+- **Fonte:** GitHub cathrynlavery/diagram-design (MIT) — importada pro catálogo via Skill Factory; referências, assets e scripts na pasta
+- **Versão:** 1.0.1
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Propósito
+Criar diagramas com design editorial — 51 tipos visuais (arquitetura, fluxos, sequência, ER/dados, timeline, Sankey, Wardley, jornadas e mais) como HTML/SVG/PNG autocontidos, com sistema de design próprio, import de .drawio/Mermaid/.excalidraw/PlantUML e filosofia de deleção: o diagrama está pronto quando nada mais pode ser removido.
+
+## Quando usar
+- Quando um leitor aprende mais com um visual do que com prosa, tabela ou bullets — e o assunto cabe num dos 51 tipos.
+- Pra diagramas de sistemas e processos dos projetos do Felipe com acabamento editorial consistente (style guide do projeto aplicado).
+
+## Quando NÃO usar
+- Pra diagrama rápido em unicode/texto — a skill não traz essa ferramenta; usar texto puro.
+- Pra listas de coisas (tabela ou bullets) ou before/after só de atributos (tabela; mudança de topologia é Architecture delta).
+- Pra "diagrama" de uma forma só — escrever a frase.
+
+## Entradas
+O sistema/processo/assunto a diagramar; o style guide do projeto (marcador `.diagram-design` ou tokens customizados — gate de primeira execução); diagramas existentes pra import (.drawio, Mermaid, .excalidraw, PlantUML).
+
+## Saídas
+Arquivo HTML autocontido com SVG inline (e export PNG/SVG), no sistema de design do projeto, com contrato de acessibilidade do SVG.
+
+## Procedimento
+Seguir o procedimento original abaixo: resolver o gate de style guide na primeira execução do projeto, escolher padrão semântico e tipo visual, compor pelos primitivos e regras de conector, e passar o checklist de saída (§9) antes de entregar.
+
+
 Create diagrams as self-contained HTML files with inline SVG and an editorial design system.
 
 Fifty visual types. Semantic patterns describe behavior; type references describe layout.
@@ -383,3 +410,17 @@ Every diagram is an accessible figure by default (long form: [primitives-core.md
 When the user asks to export, save, rasterize, or convert a generated diagram to `.png` or `.svg`, load [`references/export.md`](references/export.md) and follow the procedure there. Run the packaged helpers `scripts/export_svg.py` and `scripts/export_png.py`; the reference owns their arguments and availability checks. Both formats deliver the diagram only (the `<svg>` node) — editorial wrappers like cards and headers are dropped by design. Export is **manual** — never produce export files unprompted. The scratch preview from the render-and-look step (§10) is not an export: it stays in a temporary folder.
 
 For an imported diagram, pixel dimensions come from the `viewBox` × scale factor, so its size decision belongs to §11, not to export. For any diagram that needs an exact frame (an OG card or a slide image), see [`export.md` § Sizing the export](references/export.md).
+
+## Limites e riscos
+- Skill de terceiro (MIT, cathrynlavery), versão de origem 2.6 — DOCUMENTED e não testada no ambiente do Felipe.
+- Primeira execução num projeto novo exige resolver o style guide (gate da §0): não despachar diagrama com skin default silenciosamente num projeto com marca.
+- Orçamento de complexidade da própria skill: densidade alvo 4/10; acima de 9 nós, provavelmente são dois diagramas.
+- Sobreposição de domínio com `archify` (diagramas de arquitetura/fluxo): esta é a opção editorial/branded; archify é a opção com gates de validação por schema — escolher uma por entrega, não misturar os sistemas.
+
+## Critérios de aceite
+- Style guide resolvido (customizado, perfil salvo ou default escolhido explicitamente pelo usuário).
+- Checklist pré-saída (§9, Taste Gate) percorrido; conectores conforme as regras mandatórias da §6.
+- SVG acessível conforme o contrato da §12 e export no formato pedido.
+
+## Evidências e testes
+Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED. A evidência exigida pela própria skill é o checklist de saída (§9) aplicado a cada diagrama.
