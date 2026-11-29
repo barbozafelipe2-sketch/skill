@@ -4,6 +4,12 @@ description: Use when you need a deep-dive explanation of a specific file, funct
 argument-hint: "[file-path]"
 ---
 
+> **Identification (SKILL-HERMES standard)**
+> - **Name / ID:** understand-explain
+> - **Origin:** Imported from GitHub: Egonex-AI/Understand-Anything — per `skill.yaml` in this folder
+> - **Version:** 1.0
+> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
+
 # /understand-explain
 
 Provide a thorough, in-depth explanation of a specific code component.
@@ -71,3 +77,39 @@ The knowledge graph JSON has this structure:
    - Data flow (inputs → processing → outputs — from source code)
    - Explain clearly, assuming the reader may not know the programming language
    - Highlight any patterns, idioms, or complexity worth understanding
+
+## Propósito
+
+Provide a thorough, in-depth explanation of a specific file, function or module, grounded in the project's knowledge graph and in the component's actual source code, following the instructions above.
+
+## Quando usar
+
+- The user wants a deep-dive explanation of one specific component of a codebase that has a knowledge graph.
+
+## Quando NÃO usar
+
+- No knowledge graph exists for the project — the instructions above direct the user to run `/understand` first.
+- Broad codebase questions not tied to a specific component (the chat-style sibling skill covers those).
+
+## Entradas
+
+- The target component (the skill's argument): a file path, or a function identified by file path and name.
+- The project's knowledge graph file in the resolved data directory (`$UA_DIR/knowledge-graph.json`), the component's source file, and git metadata for the freshness check.
+
+## Saídas
+
+- An explanation covering the component's role and layer, internal structure, external connections, and data flow (inputs → processing → outputs), as defined in step 8 of the instructions.
+
+## Limites e riscos
+
+- This skill consumes the knowledge graph produced by `/understand`; that generator skill and the Understand-Anything plugin code it relies on (plugin root, `packages/`, `agents/` definitions) are NOT contained in this repository — only this SKILL.md is. Without that plugin installed in the host environment, the procedure above cannot run as written.
+- Graph-derived answers are only as current as the graph: the freshness check in the instructions above must run first, and any staleness warning must be passed to the user.
+
+## Critérios de aceite
+
+- The freshness check ran before graph-derived context was used, and any staleness was warned about.
+- The explanation is grounded in both the graph (node, edges, layer) and the actual source file read in step 7 — not in the graph summary alone.
+
+## Evidências e testes
+
+No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
