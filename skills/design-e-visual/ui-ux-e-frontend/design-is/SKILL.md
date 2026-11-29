@@ -5,6 +5,33 @@ description: Audit a design against Dieter Rams' ten "Good design is..." princip
 
 # Design Is
 
+- **ID:** SKILL-HERMES-design-is
+- **Fonte:** GitHub thedotmack/claude-mem (ecossistema claude-mem) — importada pro catálogo via Skill Factory
+- **Versão:** 1.0.1
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Propósito
+Auditar um design contra os dez princípios "Good design is..." de Dieter Rams, pontuando cada princípio com evidência citada, decidindo um veredito único (NEW / REFINE / REDESIGN) e entregando um prompt de handoff pronto pro planejamento da correção.
+
+## Quando usar
+- Quando o usuário pede auditoria/crítica de design: "audit this design", "design review", "check this UI against Rams", "is this UI good", "critique this design", "design audit" — ou uma crítica que deve virar plano.
+- Pra julgar telas dos projetos do Felipe (consoles do Olympus, Hercules Hub, Mundo do Lorenzo) com scorecard reproduzível antes de redesenhar.
+
+## Quando NÃO usar
+- Pra code review de UI de rotina → revisão de código comum (no ecossistema de origem, `/review`).
+- Pra edição pura de copy → passada de copy separada.
+- Pra ideação pré-design sem artefato — começar direto pelo plano.
+
+## Entradas
+O artefato a auditar: URL, caminhos de componentes, telas ou screenshots — com o escopo travado na Phase 0.
+
+## Saídas
+Pasta `DESIGN-IS-<YYYY-MM-DD>/` com 00-scope.md, 01-evidence.md, 02-scorecard.md (0–3 por princípio, com justificativa), 03-verdict.md e 04-handoff-prompt.md.
+
+## Procedimento
+Seguir as fases originais abaixo: Phase 0 (scope lock) → Phase 1 (coleta de evidência com subagentes sob contrato de relatório) → Phase 2 (scorecard do orquestrador) → Phase 3 (veredito mecânico a partir do scorecard) → Phase 4 (handoff). A skill é orquestradora: não escreve código de implementação.
+
+
 ## Do not use for
 
 - Routine UI code reviews → use `/review`
@@ -310,3 +337,16 @@ Anti-patterns to guard against (specific to REDESIGN):
 - **Hedging across verdicts** — "could be REFINE or REDESIGN depending on..." — pick one
 - **Score inflation to match a desired verdict** — score the evidence, then read the verdict off the rule
 - **Letting Phase 0 user preference override Phase 3 evidence** — the user can disagree with the verdict, but the audit reports what the evidence says
+
+## Limites e riscos
+- Skill de terceiro do ecossistema claude-mem (thedotmack): os comandos `/make-plan`, `/review` e `/do` citados no texto são desse ecossistema e NÃO existem como comandos neste ambiente — o handoff se adapta pra um prompt de plano comum, preservado o conteúdo (veredito + top moves citados).
+- Pontuar sem evidência é o modo de falha central que a própria skill manda prevenir: score sem citação (file:line, região de screenshot, valor medido) se rejeita e se refaz.
+- O veredito segue mecanicamente o scorecard depois de escrito — nunca re-pontuar pra chegar ao veredito preferido; preferência do usuário na Phase 0 não sobrescreve a evidência da Phase 3.
+
+## Critérios de aceite
+- Os dez princípios pontuados 0–3, cada um com ≥1 evidência citada.
+- Um único veredito (NEW, REFINE ou REDESIGN), derivado da regra da Phase 3.
+- Artefatos 00–04 gravados, com o prompt de handoff citando o veredito e os top moves.
+
+## Evidências e testes
+Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED. A evidência exigida pela própria skill é o pacote de artefatos DESIGN-IS com scorecard citado.
