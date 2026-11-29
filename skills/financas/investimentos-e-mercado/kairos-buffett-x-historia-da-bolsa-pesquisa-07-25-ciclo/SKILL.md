@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-KAI-06
 - **Fonte:** Conhecimento Compartilhado (Drive) — `15_FINANCAS — KAIROS Buffett x História da Bolsa — Pesquisa 07-25 Ciclos de Mercado (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Medir a duração dos ciclos pela contagem de sequências de anos positivos e negativos e seus ganhos compostos na série anual do S&P 500 1928–2025, separando três conceitos que não se confundem — sequência anual, drawdown/recuperação e bull/bear market convencional — e especificar um classificador de regimes multidimensional (tendência, valuation, risco, macro) que retorna UNKNOWN quando falta evidência, em vez de um único rótulo.
 
 ## Quando usar (gatilho)
@@ -13,9 +13,19 @@ Medir a duração dos ciclos pela contagem de sequências de anos positivos e ne
 - Ao revisar uma alegação de "bull/bear market" feita a partir de dados anuais (esta série não sustenta essa contagem).
 - Ao desenhar ou revisar o classificador de regimes especificado no documento para o Kairos.
 
+## Quando NÃO usar
+- Para equiparar sequências anuais a ciclos bull/bear convencionais medidos por preço diário e limiares de 20% — são conceitos distintos.
+- Para classificação preditiva ou inferência de causalidade — é cálculo descritivo sobre série anual transcrita, sem validação independente do dataset.
+- Para rotular regime quando falta evidência — o classificador multidimensional especificado retorna UNKNOWN.
+
 ## Entradas
 - Para as sequências: vetor de 98 retornos anuais nominais do S&P 500 com dividendos, 1928–2025 (Damodaran/NYU Stern, via vetor reaberto da pesquisa 04/25; método de drawdown da pesquisa 06/25 como referência).
 - Para o classificador de regimes, conforme a especificação do documento: `point_in_time_market_data, decision_at, instrument, valuation_indicators, trend_features, realized_volatility, drawdown, rates, inflation, data_license, tenant_scope`.
+
+## Saídas
+- Contagem, duração e ganho composto das sequências positivas e negativas, com as mais longas datadas.
+- Declaração explícita do que a série anual sustenta e do que não sustenta (sem contagem de bull/bear convencionais).
+- Para o classificador: vetor de regime por dimensão com incerteza, insumos faltantes e referências de evidência.
 
 ## Procedimento
 1. Aplicar a definição operacional: sequência positiva = intervalo máximo de anos contíguos com retorno anual ≥ 0; sequência negativa = intervalo máximo de anos com retorno anual < 0 (nenhum retorno exatamente zero foi observado nesta série; a convenção para zeros deve ficar documentada).
@@ -27,15 +37,10 @@ Medir a duração dos ciclos pela contagem de sequências de anos positivos e ne
 7. Não inferir o regime apenas pelo resultado do ano completo que ainda não aconteceu; não atribuir estratégia de market timing a Buffett sem evidência; não confundir qualidade de empresa com desempenho do índice.
 8. Manter como pendências declaradas: validar a transcrição com o XLS original e os direitos de uso; incorporar dados diários ou mensais para bull/bear convencional; definir limiares de regime e calibrar somente no conjunto de treino; executar testes em staging, holdout e revisão independente; integrar ao Trace Lab com flag e rollback.
 
-## Saídas
-- Contagem, duração e ganho composto das sequências positivas e negativas, com as mais longas datadas.
-- Declaração explícita do que a série anual sustenta e do que não sustenta (sem contagem de bull/bear convencionais).
-- Para o classificador: vetor de regime por dimensão com incerteza, insumos faltantes e referências de evidência.
-
 ## Ferramentas/permissões
 Nenhuma ferramenta específica — conhecimento procedimental. Fontes citadas: Damodaran/NYU Stern e documentos internos KAIROS 04/25 e 06/25.
 
-## Limites
+## Limites e riscos
 - Cálculo descritivo sobre série anual transcrita; sem validação independente do dataset e sem integração Kairos.
 - As sequências NÃO equivalem a ciclos bull/bear convencionais medidos por preço diário e limiares de 20%.
 - Resultados não controlam inflação, custos, impostos ou mudanças na composição do índice; amostra truncada nas extremidades.
@@ -43,8 +48,12 @@ Nenhuma ferramenta específica — conhecimento procedimental. Fontes citadas: D
 - Hipótese registrada (não evidência): um classificador multidimensional com UNKNOWN explícito pode reduzir o excesso de confiança do Kairos; necessita medição fora da amostra.
 - Testes de aceitação propostos, mas NÃO executados.
 
-## Critério de pronto/teste
+## Critérios de aceite
 Aplicar os testes de aceitação propostos no documento (declarados não executados):
 - T01 sequência de 3 anos positivos + 1 negativo ⇒ uma sequência positiva de 3. T02 composição +20% e −20% ⇒ −4%, não 0%. T03 série terminando em alta ⇒ última sequência censurada à direita para duração futura. T04 1928 no começo da amostra ⇒ censura à esquerda. T05 retornos iguais a zero seguem a convenção documentada.
 - T06 dados macro publicados depois de `decision_at` ⇒ excluídos. T07 valuation faltante ⇒ UNKNOWN, não NEUTRAL. T08 série de preço e retorno total não misturadas. T09 tenant incorreto ⇒ DENY. T10 dataset e modelo idênticos ⇒ resultado determinístico. T11 índice com composição histórica alterada ⇒ registrar metodologia e viés. T12 nenhuma recomendação de ordem real gerada pela skill.
 - Contagens reproduzem o documento: 19 sequências positivas, 18 negativas; maiores altas de 9 anos (1991–1999 e 2009–2017); maior sequência de perdas de 4 anos (1929–1932).
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Resultados e critérios reproduzem o documento de origem; testes de aceitação, CI e integração seguem não executados, conforme os Limites do item.
