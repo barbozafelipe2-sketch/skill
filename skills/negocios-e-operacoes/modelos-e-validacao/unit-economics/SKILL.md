@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-045
 - **Fonte:** Skills Library (Hermes) — manual local "Unit Economics"
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Answer, per sale and per channel, whether the business keeps money or loses it: compute contribution margin, CAC, LTV (on contribution), LTV:CAC, payback, and break-even volume from verified current costs, with pre-written decision rules and cohort tracking so pricing and channel decisions rest on numbers instead of revenue impressions.
 
 ## Quando usar (gatilho)
@@ -14,12 +14,24 @@ Answer, per sale and per channel, whether the business keeps money or loses it: 
 - Deciding whether to scale, pause, or reprice a channel
 - The monthly economics review
 
+## Quando NÃO usar
+
+- Misturando canais na média — canal lucrativo não subsidia canal perdedor invisivelmente.
+- Calculando LTV sobre receita bruta contra CAC totalmente carregado — infla o LTV:CAC e lisonjeia toda decisão.
+- Tratando LTV:CAC 3:1 e payback abaixo de 12 meses como lei — são heurísticas da literatura de SaaS; operação solo enxuta costuma exigir payback mais rápido.
+- Decidindo preço com número de memória — custos e taxas se verificam nas páginas oficiais vigentes do fornecedor.
+
 ## Entradas
 - Current vendor figures: print cost, shipping charged vs. paid, payment processing fees, marketplace fees — verified against live vendor pages
 - Fixed monthly costs
 - Acquisition spend per channel per period and new-customer counts per channel
 - A consistent owner-time policy (count production time in CAC, in fixed costs, or not at all), chosen in advance
 - Decision rules written per channel before the numbers arrive
+
+## Saídas
+- A per-channel worksheet: price, itemized variable costs, contribution, CAC, LTV, LTV:CAC, payback, break-even volume
+- A sensitivity table identifying the most-sensitive variable, placed on the weekly watch list
+- A monthly review one-pager: contribution and CAC by channel, break-even vs. actual, cohort note, decision rules triggered, actions taken
 
 ## Procedimento
 1. List every variable cost per unit, per channel: for a POD book — print cost, shipping charged vs. shipping paid, payment processing fee (percentage + fixed per transaction), marketplace fee if any, refund/replacement allowance.
@@ -33,16 +45,11 @@ Answer, per sale and per channel, whether the business keeps money or loses it: 
 9. Start cohort tracking from the first sale: tag every customer with acquisition month and channel; retroactive cohorts cannot be rebuilt from memory.
 10. Review monthly: recompute contribution, CAC, and break-even per channel, check them against the decision rules from step 8, and end with the actions the rules dictate.
 
-## Saídas
-- A per-channel worksheet: price, itemized variable costs, contribution, CAC, LTV, LTV:CAC, payback, break-even volume
-- A sensitivity table identifying the most-sensitive variable, placed on the weekly watch list
-- A monthly review one-pager: contribution and CAC by channel, break-even vs. actual, cohort note, decision rules triggered, actions taken
-
 ## Ferramentas/permissões
 - A simple spreadsheet for the per-channel worksheet and cohort tags (from day one)
 - Current official fee documentation: Stripe (processing) and Etsy (marketplace fees) — always verify against live fee pages before pricing
 
-## Limites
+## Limites e riscos
 - Never average channels together: a profitable channel must not subsidize a losing one invisibly
 - LTV is only meaningful net of costs; revenue-based LTV against fully loaded CAC inflates LTV:CAC and flatters every decision
 - The LTV:CAC 3:1 and payback-under-12-months figures are heuristics (rules of thumb from SaaS/startup literature), not laws or guarantees; a bootstrapped solo business should usually demand faster payback
@@ -50,7 +57,7 @@ Answer, per sale and per channel, whether the business keeps money or loses it: 
 - A negative-contribution layer can be right only if named and measured as an acquisition layer with tracked flow-through to a profitable layer; otherwise it is a leak
 - Hypothesis for this project: the actual input values (POD print cost at the chosen spec, real shipping, achievable CAC, subscriber lifespan) are unknown until the pilot sells
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Fees/print costs verified against current vendor pages
 - Contribution per channel recomputed (never averaged across channels)
 - CAC per channel recomputed, with the owner-time policy applied consistently
@@ -161,3 +168,6 @@ Capacita a validar uma ideia de negócio antes de escalar — provando que algu�
 - Checklist do item completo: problema/cliente em uma frase, três entrevistas sobre a dor realizadas, oferta testada com dinheiro real, planilha com CAC, ticket, margem e churn, e critério de decisão escrito antes do teste.
 - Payback do CAC comparado explicitamente à vida média do cliente.
 
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
