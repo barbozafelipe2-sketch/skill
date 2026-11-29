@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-038
 - **Fonte:** Skills Library (Hermes) — manual local `Print-on-Demand (BookVault & Lulu)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Run print-on-demand sold through Felipe's own link (BookVault and Lulu as vendors) as an operating discipline: edition defined once, imprint-owned ISBN, dated live print-cost quotes, spec-built files with exact spine, price set from contribution, physical proof before the link opens, author copies as a separate supply line, and distribution as a separate decision.
 
 ## Quando usar (gatilho)
@@ -13,11 +13,21 @@ Run print-on-demand sold through Felipe's own link (BookVault and Lulu as vendor
 - Comparing BookVault vs. Lulu for an identical spec, or preparing a fallback vendor.
 - Ordering proofs/author copies, handling a failed proof or defective copy, or reconciling a first sales cycle.
 
+## Quando NÃO usar
+
+- Abrindo o link de venda antes da prova física aprovada — prova reprovada bloqueia o link; preview de tela não é prova.
+- Precificando de memória ou pelo custo do concorrente — preço sai da cotação viva e datada dos dois fornecedores pro spec idêntico, contra o piso de contribuição do Felipe.
+- Reusando lombada ou cotação após mudar páginas, papel ou cor — mudança de spec é evento de edição nova: lombada nova, cotação nova, prova nova.
+- Esperando que o POD traga tráfego — POD é contrato de fulfillment, não vitrine; tráfego e conversão seguem trabalho do Felipe.
+
 ## Entradas
 - Edition spec: trim, paper, color, page count.
 - ISBN registered under Felipe's imprint.
 - Both vendors' current calculators/documentation (quotes are dated and expire) and Felipe's approved contribution floor.
 - Approved art, versioned print files (version, date, one-line change note; exactly one version marked current per vendor).
+
+## Saídas
+- An edition record with dated vendor comparison, versioned print files, approved proof sign-off, a live sales link mapped to the fulfilling vendor per channel, an author-copy reorder point, and first-cycle reconciliation.
 
 ## Procedimento
 1. Define the edition once: trim, paper, color, page count — every downstream file, price and proof depends on it.
@@ -36,21 +46,22 @@ Run print-on-demand sold through Felipe's own link (BookVault and Lulu as vendor
 14. Set the damaged-and-defective procedure before it is needed: per vendor, how a mis-trimmed/mis-bound/damaged copy is reported, what evidence is required, and who contacts the customer — executable from the record alone.
 15. Reconcile the first sales cycle: compare quoted vs. invoiced print cost per order and expected vs. received contribution; investigate any variance before the next price or promotion decision.
 
-## Saídas
-- An edition record with dated vendor comparison, versioned print files, approved proof sign-off, a live sales link mapped to the fulfilling vendor per channel, an author-copy reorder point, and first-cycle reconciliation.
-
 ## Ferramentas/permissões
 nenhuma ferramenta específica — conhecimento procedimental (usa calculadoras e documentação oficiais atuais de BookVault e Lulu)
 
-## Limites
+## Limites e riscos
 - POD is a fulfillment contract, not a storefront: traffic and conversion remain Felipe's job.
 - Never price from memory or a competitor's cost; never treat screen preview as proof; never open the link before the physical proof is approved.
 - Changing page count, paper or color is a new edition event (new spine, new quote, new proof); the customer-facing delivery promise comes from the vendor's realistic performance, not its best case.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Edition record fixed (trim, paper, color, page count); ISBN owned by Felipe's imprint and recorded.
 - Dated print-cost quotes pulled from both vendors for the identical spec; interior PDF built to vendor spec; wraparound cover built to the exact spine width for this paper and page count.
 - Price set from live quote with contribution above Felipe's floor; physical proof ordered, inspected and approved before the link opens.
 - Sales link live and mapped to the correct fulfilling vendor per channel; distribution into retailers decided and recorded as a separate switch.
 - Author-copy reorder point set; test order placed through the live link and compared against the approved proof on arrival.
 - Damaged/defective reporting procedure recorded per vendor before sales open; first-cycle reconciliation done (quoted vs. invoiced print cost, expected vs. received contribution); print files versioned with exactly one version marked current per vendor.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
