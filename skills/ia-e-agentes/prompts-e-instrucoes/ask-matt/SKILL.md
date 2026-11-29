@@ -10,6 +10,11 @@ You don't remember every skill, so ask.
 
 Before stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.
 
+## Identificação (auditoria 2026-11-29)
+- **Origem:** skill de terceiro (frontmatter; router do ecossistema de skills de Matt Pocock), incorporada ao catálogo Olympus
+- **Versão:** 1.0.1 (padronização da auditoria; corpo original preservado)
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
 A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
 
 ## The main flow: idea → ship
@@ -95,3 +100,26 @@ Off the main flow entirely.
 ## Precondition
 
 **`/setup-matt-pocock-skills`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.
+
+## Quando NÃO usar
+- Quando você já sabe qual skill ou fluxo se aplica — o router existe pra quem não lembra o mapa.
+- Como substituto de ler o SKILL.md da skill recomendada — os resumos deste arquivo são orientação, não a skill (o próprio corpo manda ler antes de afirmar o que uma skill faz).
+
+## Entradas
+- A situação ou pergunta de quem não sabe por onde começar.
+- O conjunto de skills instalado neste repo (o mapa roteia só sobre skills que existem aqui).
+
+## Saídas
+- O fluxo ou skill recomendado pro estágio da situação (main flow, on-ramp, standalone ou camada de vocabulário) e o próximo passo.
+
+## Limites e riscos
+- O mapa reflete o ecossistema de origem: cada fluxo referencia skills irmãs pelo nome — referência a skill ausente deste repo quebra o fluxo naquela etapa.
+- O arquivo irmão `PHASE-BOUNDARIES.md` (linkado no corpo) faz parte da skill; mover ou renomear um sem o outro quebra a referência.
+
+## Critérios de aceite
+- A recomendação casa com o estágio real da situação (ideia → ship, on-ramp de triage/diagnóstico/wayfinder, standalone ou vocabulário).
+- Antes de descrever o que uma skill faz ou de recomendar pular uma etapa, o SKILL.md dela foi lido.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo documento de origem, não executados.
