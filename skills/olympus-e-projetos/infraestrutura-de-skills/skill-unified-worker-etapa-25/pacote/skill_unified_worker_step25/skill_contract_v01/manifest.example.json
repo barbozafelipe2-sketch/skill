@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1.0",
+  "skill_id": "olympus.unit-economics",
+  "version": "0.1.0",
+  "title": "Unit Economics",
+  "kind": "workflow",
+  "description": "Calcula cenários de economia unitária com dados explicitamente fornecidos.",
+  "input_schema": {"type": "object", "properties": {"revenue": {"type": "number"}, "variable_cost": {"type": "number"}}, "required": ["revenue", "variable_cost"], "additionalProperties": false},
+  "output_schema": {"type": "object", "properties": {"contribution": {"type": "number"}}, "required": ["contribution"]},
+  "permissions": {"scopes": [], "approval_required": false, "data_classification": "internal"},
+  "execution": {"mode": "reasoning", "idempotency": "not_applicable", "side_effects": false},
+  "limits": {"timeout_ms": 30000, "max_retries": 0, "max_cost_usd": 0},
+  "dependencies": [],
+  "tests": [
+    {"name": "valid-numbers", "type": "positive", "expected": "contribution equals revenue minus variable_cost"},
+    {"name": "missing-input", "type": "negative", "expected": "validation rejects missing revenue"},
+    {"name": "zero-revenue", "type": "regression", "expected": "negative contribution is preserved"}
+  ],
+  "status": "documented",
+  "source_manuals": [39, 105]
+}
