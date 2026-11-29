@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-KAI-20
 - **Fonte:** Conhecimento Compartilhado (Drive) — `15_FINANCAS — KAIROS Buffett x História da Bolsa — Pesquisa 21-25 Taxonomia de Erros e Acertos (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Avaliar decisões separando qualidade ex ante (processo, evidência, risco, consistência com regras) de resultado ex post (retorno, perda, benchmark, eventos), usando matriz de quadrantes, taxonomia operacional de 16 falhas e 8 categorias de acerto, para não confundir sorte, habilidade e causalidade.
 
 ## Quando usar (gatilho)
@@ -13,11 +13,22 @@ Avaliar decisões separando qualidade ex ante (processo, evidência, risco, cons
 - Ao classificar um erro ou acerto sem reescrever a justificativa original.
 - Ao auditar calibração, atribuição e aprendizado a partir de decisões registradas.
 
+## Quando NÃO usar
+- Para confundir resultado com qualidade de decisão — lucro não valida método e perda não prova erro de processo.
+- Para atribuir causalidade sem contrafactual plausível — nesse caso, UNKNOWN.
+- Para reescrever a justificativa original após o desfecho — o registro ex post é append-only e não altera o ex ante.
+- Para atribuir as categorias literalmente a Graham ou Buffett — é desenho operacional proposto pro Kairos.
+
 ## Entradas
 - ex_ante_snapshot congelado em decision_at, decision_at, data_lineage, policy_version
 - paper_execution_log, evaluation_horizon, ex_post_market_data, benchmark, costs
 - risk_constraints, source_license, tenant_scope
 - Referências: Pesquisa 15/25 (falhas de tese/value traps) e 20/25 (walk-forward/holdout/hindsight)
+
+## Saídas
+- process_quality_findings, outcome_findings, error_codes, success_codes
+- causal_uncertainty, calibration_diagnostics, counterfactual_limits, corrective_actions
+- trace_id, reproducibility_hash, status (PENDING_OUTCOME, INCONCLUSIVE, PROCESS_COMPLIANT, PROCESS_DEFECT, REVIEW_REQUIRED, VALIDATED — processo e resultado modelados separadamente)
 
 ## Procedimento
 1. Congelar e preservar o registro ex ante com os campos do modelo: decision_id, tenant_id, strategy_version, decision_at, source_snapshot_ids, published_at, input_hashes, thesis, counter_thesis, alternatives, intrinsic_value_scenarios, uncertainty, confidence_definition, expected_horizon, risk_budget, position_limits, invalidation_triggers, proposed_paper_action, approval_policy, analyst_version. Dados ausentes ficam explícitos.
@@ -28,18 +39,17 @@ Avaliar decisões separando qualidade ex ante (processo, evidência, risco, cons
 6. Aplicar as regras de atribuição R01–R12: revisar processo por critérios ex ante e desfecho separado; ex post só propõe nova hipótese; separar falhas técnicas objetivas de perdas de mercado; calibração exige previsões probabilísticas comparáveis, horizonte e amostra suficiente (Brier/log loss quando apropriado); diferenciar previsão de direção, retorno esperado e alocação; causalidade exige contrafactual plausível, senão UNKNOWN; estratégia nova passa por walk-forward/holdout antes de promoção; registrar experimentos malsucedidos e custo de oportunidade; separar erros corrigíveis de choques imprevisíveis; não recompensar por P&L bruto isolado; revisão adversarial aponta contraprovas; nunca executar ordens reais.
 7. Emitir achados de processo e de resultado em estados separados, com ações corretivas e hash de reprodutibilidade.
 
-## Saídas
-- process_quality_findings, outcome_findings, error_codes, success_codes
-- causal_uncertainty, calibration_diagnostics, counterfactual_limits, corrective_actions
-- trace_id, reproducibility_hash, status (PENDING_OUTCOME, INCONCLUSIVE, PROCESS_COMPLIANT, PROCESS_DEFECT, REVIEW_REQUIRED, VALIDATED — processo e resultado modelados separadamente)
-
 ## Ferramentas/permissões
 - Nenhuma ferramenta específica — conhecimento procedimental. Governança: registros append-only, acesso por tenant, licenças, replay determinístico, sem ordens reais.
 
-## Limites
+## Limites e riscos
 - Estado do documento: taxonomia, protocolo de atribuição e testes propostos; SEM casos históricos classificados, backtest ou integração. Etapas 05/25 e 16/25 pendentes na data.
 - Taxonomia é desenho operacional proposto para o Kairos; não atribuir as categorias literalmente a Graham ou Buffett.
 - Não confundir correlação com causalidade nem desfecho negativo com falha metodológica. Hipóteses H1–H6 não testadas.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Testes de aceitação propostos T01–T25 (não executados), incluindo: processo adequado + perda não marca erro automático; processo inadequado + lucro não marca qualidade alta; falta de evidência => INCONCLUSIVE; não maturado => PENDING_OUTCOME; alteração ex post da tese bloqueada; documento posterior a decision_at => LOOKAHEAD; exclusão de delisted => SURVIVORSHIP; cotação sem timestamp => DATA_ERROR; split/dividendo ou paper order duplicados => erro tipado; benchmark em moeda diferente => BENCHMARK_ERROR; ganho bruto não prova alpha; revisão adversarial inclui contraevidência; holdout consultado para otimizar => OVERFITTING; tenant divergente => DENY; hash/snapshot preservam replay; nenhuma ordem real.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
