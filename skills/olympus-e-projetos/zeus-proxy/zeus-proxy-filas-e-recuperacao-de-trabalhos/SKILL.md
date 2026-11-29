@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-176
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_176 — Zeus Proxy — Filas e recuperação de trabalhos (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Operar e recuperar trabalhos em segundo plano do Zeus Proxy — jobs, snapshots, progresso, worker leases com fencing, retomada e idempotência — distinguindo as duas arquiteturas existentes (background do chat Olympus e fila do Code Agent em Postgres) e nunca tratando aceite (202) ou timeout como conclusão ou como autorização para reexecutar.
 
 ## Quando usar (gatilho)
@@ -13,6 +13,11 @@ Operar e recuperar trabalhos em segundo plano do Zeus Proxy — jobs, snapshots,
 - O browser recebeu 202/timeout de uma função background e é preciso saber o estado real sem duplicar a execução.
 - Submissão repetida do mesmo pedido precisa retornar o job existente (replayed).
 - Cancelamento, retomada a partir de snapshot ou reconciliação de um efeito externo incerto (commit, artefato) após falha.
+
+## Quando NÃO usar
+- Para tratar aceite (202) ou timeout como conclusão — ou como autorização para reexecutar: antes de repetir, consultar executionId/jobId, estado, tokens de dispatch, lease e eventos, e reconciliar o efeito remoto.
+- Para prometer exactly-once distribuído ou fairness global da fila: a FIFO é por owner e exactly-once não é prometido.
+- Para declarar "cancelado" durante COMMITTING ou com efeito externo incerto, sem reconciliar antes.
 
 ## Entradas
 - run_id/requestId, project_id, owner, modelo/ferramenta, versão, contexto e limites.
@@ -42,12 +47,15 @@ Operar e recuperar trabalhos em segundo plano do Zeus Proxy — jobs, snapshots,
 - Não registrar prompts brutos, tokens ou PII; owner scope obrigatório; workerToken apenas interno; segredos server-side.
 - Interfaces futuras citadas como proposta (queue.submit/inspect/events/cancel_plan/lease.health/recover/reconcile_external/checkpoint.verify/metrics/audit) — não são endpoints existentes.
 
-## Limites
+## Limites e riscos
 - Estado do item: documentação e código identificados; os dois caminhos de background não compartilham uma fila única.
 - Eventos do Code Agent em code_agent_job_events não significam que o Trace Lab T1/T2 já ingira esses eventos.
 - Risco de segurança do item: ownerId no payload não é prova de identidade e o header x-olympus-execute não pode ser a única barreira — homologar requireUser, isolamento multiusuário, escopo do dispatch interno, CSRF em aprovação/escrita, RLS quando aplicável, limites por owner e proteção contra replay antes de acesso público.
 - Cancelar não declara rollback externo inexistente; falha de Blob não declara checkpoint salvo.
 - Os 35 testes Q01–Q35 são especificados, não executados.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Checklist derivado dos testes do item: requestId inválido rejeitado e replay de requestId retorna o mesmo job; owner distinto não compartilha job e conversa fora do projeto é rejeitada; branch malformada e requestText vazio rejeitados; fila por owner preserva sequence e lock impede dois ativos por owner; dispatchToken inválido não reclama job, claim gera workerToken e incrementa attempt_count, lease padrão é 240000 ms; renovação exige token correto, lease expirado não permite checkpoint e worker antigo não grava progresso; transição inválida rejeitada; checkpoint salva plano e snapshot com evento persistido; AWAITING_APPROVAL libera lease, aprovação exige estado correto e reencaminha; plano JSON inválido falha e plano limita fases; COMMITTING expirado marca commit_recovery e a recuperação verifica o commit remoto antes de duplicar; GET recovery não dispara provider e backgroundPayload exclui cookies/tokens; 202 não vira COMPLETED e falha de dispatch tem recuperação; retry respeita orçamento; Trace Lab não confunde evento com prova de deploy; smoke E2E em staging com falha de worker, lease expirado, retry e aprovação. Teste de aceite da auditoria: worker zumbi não finaliza após perder o lease; crash entre efeito e persistência não duplica cobrança.
+
+## Evidências e testes
+- Status DOCUMENTED: os 35 testes Q01–Q35 são especificados, não executados; nenhum teste foi reexecutado nesta auditoria (2026-11-29).
