@@ -3,6 +3,12 @@ name: deprecation-and-migration
 description: Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when migrating a database schema in production, such as renaming or dropping a column without downtime (expand/contract). Use when deciding whether to maintain or sunset existing code.
 ---
 
+> **Identification (SKILL-HERMES standard)**
+> - **Name / ID:** deprecation-and-migration
+> - **Origin:** Imported from GitHub: addyosmani/agent-skills — per `skill.yaml` in this folder
+> - **Version:** 1.0
+> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
+
 # Deprecation and Migration
 
 ## Overview
@@ -250,3 +256,35 @@ After a database schema migration:
 - [ ] Old and new code are both valid against the schema at every deploy step
 - [ ] Each migration has a tested down path; backfills run in throttled batches
 - [ ] Destructive steps (drop/rename) ship in their own deploy after no code references the old shape
+
+## Quando NÃO usar
+
+- When the system still provides unique value and no replacement exists — maintain it instead; the Deprecation Decision above requires a working alternative before deprecation starts.
+- To announce a removal without migration tooling, documentation and support — compulsory deprecation without those is one of the red flags listed above.
+
+## Entradas
+
+- The system, API, feature or schema to be deprecated or migrated, with its quantified consumers/usage.
+- The replacement (or the plan to build it first), its documentation and migration guide.
+- For database schema changes, the current schema and the proposed expand/contract phases, each with a tested down path.
+
+## Saídas
+
+- A deprecation decision (maintain, advisory deprecation or compulsory deprecation) with the answers to the five questions in "The Deprecation Decision".
+- A migration carried out incrementally per consumer, and — after verification of zero active usage — the old system, its tests, documentation and configuration removed.
+- For schema migrations, the change shipped in additive phases (expand → backfill → contract), with destructive steps in their own later deploy.
+
+## Limites e riscos
+
+- Default to advisory deprecation; compulsory deprecation (hard deadline) is only justified when maintenance cost or risk requires it, and it obliges the owner to provide migration tooling, documentation and support (the Churn Rule).
+- Never change a column in place and never ship a schema change and the code that depends on it in the same deploy — during rollout old and new code run together; use expand/contract as specified above.
+- A migration without a tested down path is a deploy that cannot be rolled back; backfills must run in throttled batches off the hot path, not as a single locking update.
+- This text references the `incremental-implementation` skill for thin vertical slices; that skill was not found in this repository at audit time, so the reference has no internal target here.
+
+## Critérios de aceite
+
+- The checklists in "Verification" above are fully satisfied: for a deprecation, the replacement is production-proven, all active consumers are migrated (verified by metrics/logs) and no references to the deprecated system remain; for a schema migration, every phase is independently deployable/reversible and destructive steps ship alone after no code references the old shape.
+
+## Evidências e testes
+
+No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above (the original "Verification" checklists) are the acceptance test to run before any promotion of this skill's status.
