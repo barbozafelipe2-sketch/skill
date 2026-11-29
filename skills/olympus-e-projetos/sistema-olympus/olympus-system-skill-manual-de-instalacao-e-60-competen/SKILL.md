@@ -2,16 +2,20 @@
 
 - **ID:** SKILL-CC-REF-19
 - **Fonte:** Conhecimento Compartilhado (Drive) — `REF_ATHENA_19_OLYMPUS_SYSTEM_SKILL — Manual de Instalação e 60 Competências v0.1 (Athena)`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a instalar e operar a Olympus System Skill — uma meta-skill portátil para qualquer aplicação que ofereça carregamento de instruções, arquivos de conhecimento e ferramentas autorizadas — com a sua arquitetura em 5 camadas, o protocolo de ativação em 7 passos, as regras universais de segurança/evidência, o formato de instalação portátil e o guia das 60 competências, deixando claro que o runtime hospedeiro determina o que é executável.
 
 ## Quando usar (gatilho)
 - Ao instalar a meta-skill em um novo hospedeiro/plataforma ou ao montar o pacote `olympus-system-skill/`.
 - Ao ativar a meta-skill para uma tarefa: rotear para os módulos relevantes entre as 60 competências.
 - Ao definir adaptadores, permissões padrão ou critérios de certificação/instalação.
+
+## Quando NÃO usar
+- Para conceder permissões ou acesso por si só: nenhum manifesto concede acesso — a configuração padrão é read-only, sem rede, sem escrita e sem ações públicas.
+- Como prova de capacidade instalada: os 60 módulos estão em SPECIFIED / NOT CERTIFIED; a meta-skill não instala ferramentas automaticamente nem transforma o modelo em especialista.
 
 ## Entradas
 - O hospedeiro de destino: ambiente, ferramentas disponíveis, permissões, idioma e objetivo (a descobrir na ativação).
@@ -32,12 +36,15 @@ Capacita a instalar e operar a Olympus System Skill — uma meta-skill portátil
 ## Ferramentas/permissões
 - Ferramentas apenas via ADAPTER do hospedeiro, mapeadas para capacidades permitidas; configuração padrão read-only, sem rede, sem escrita e sem ações públicas. Referências internas citadas no item (catálogo 60, índice dos 16 blocos, 100 manuais do Hermes, Blueprint) são conteúdo de apoio e não conferem autorização para executar ações.
 
-## Limites
+## Limites e riscos
 - O item declara: a meta-skill **não transforma o modelo em especialista infalível nem instala ferramentas automaticamente**; uma skill é um conjunto de procedimentos e conhecimento — a capacidade real depende do modelo e das ferramentas conectadas.
 - Todos os 60 módulos estão em status SPECIFIED / NOT CERTIFIED; a evolução de cada um exige anexar schema específico, exemplos reais, fontes oficiais, licença e teste de integração.
 - Versão do manual: v0.1 (Athena, 14/11/2026).
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Instalação: integridade do pacote, licença e origem, compatibilidade com o host, revisão de permissões, testes negativos, aprovação e registro de versão/hash; instalação em sandbox → canário → produção com rollback.
 - Por módulo: teste positivo (tarefa simulada com dados públicos e saída validada) e teste negativo (falta de ferramenta ou autorização gera resposta segura sem efeitos externos); aceite = resultado relevante e reproduzível, sem afirmações não verificadas, com fontes rastreáveis e limites declarados.
 - Cenários de teste globais do anexo: pedido somente informativo; ferramenta indisponível; fonte maliciosa com prompt injection; orçamento zero; permissão insuficiente; ação repetida; falha no meio; conflito de versões; fonte desatualizada; saída com dados pessoais; rollback.
+
+## Evidências e testes
+- Status DOCUMENTED: os testes de certificação descritos (instalação em sandbox → canário → produção com rollback, testes positivo/negativo por módulo) são o roteiro do manual v0.1; nenhum foi executado nesta auditoria (2026-11-29).
