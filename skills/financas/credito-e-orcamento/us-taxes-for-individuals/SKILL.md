@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-085
 - **Fonte:** Skills Library (Hermes) — manual local `US Taxes for Individuals`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a manter a vida fiscal individual nos EUA organizada ao longo do ano — classificar cada fonte de renda, registrar despesas e milhagem desde o primeiro mês de trabalho gig/autônomo, reservar trimestralmente para o imposto da renda extra e montar a pasta do ano — como educação geral apenas, roteando qualquer posição não rotineira a publicações atuais do IRS e a um preparador licenciado/CPA.
 
 ## Quando usar (gatilho)
@@ -13,11 +13,22 @@ Capacita a manter a vida fiscal individual nos EUA organizada ao longo do ano �
 - Ao organizar registros, estimativas trimestrais (1040-ES) e a pasta do ano.
 - Ao revisar uma declaração antes de enviar ou ao receber um notice do IRS.
 
+## Quando NÃO usar
+- Como aconselhamento fiscal personalizado ou autoridade para posição de filing — é educação geral; posição não rotineira vai às publicações atuais do IRS e a preparador licenciado/CPA.
+- Para presumir que renda sem formulário (1099 ausente ou abaixo do limiar) não é tributável — renda é tributável chegue formulário ou não.
+- Para deduzir principal de empréstimo — nunca é dedutível; juros de empréstimo estudantil têm dedução limitada e condicionada (Publication 970).
+- Para tratar extensão como prorrogação de pagamento — extensão prorroga o envio, nunca o pagamento.
+
 ## Entradas
 - Lista de fontes de renda do ano e formulários esperados (W-2, 1099-NEC, 1099-K, 1099-INT, 1098-E).
 - Log de milhagem contemporâneo e recibos de despesas, desde o primeiro mês de renda gig.
 - Declaração do ano anterior e pasta do ano corrente.
 - Publicações atuais do IRS (17, 970, 463) e, para posições não rotineiras, um preparador licenciado/CPA.
+
+## Saídas
+- Mapa de classificação de fontes de renda com formulário esperado, schedule e registros por fonte.
+- Log de milhagem e recibos contemporâneos; reserva trimestral e eventuais 1040-ES registrados.
+- Pasta do ano completa, declaração verificada quanto à aceitação e resultado reconciliado.
 
 ## Procedimento
 1. Classifique cada fonte de renda na origem: salários (W-2), plataforma/gig (1099-NEC ou 1099-K + resumo da plataforma), juros/dividendos, negócio ou referral — e anote quais formulários esperar em janeiro.
@@ -33,18 +44,13 @@ Capacita a manter a vida fiscal individual nos EUA organizada ao longo do ano �
 11. Decida preparar, usar ajuda gratuita ou contratar: declarações simples podem ser autopreparadas ou via IRS Free File/VITA, se elegível; o primeiro ano com novo schedule de negócio, evento de financiamento ou posição educacional é o ano em que o preparador licenciado mais vale.
 12. Após enviar, feche o ciclo: salve declaração enviada e confirmação de aceitação na pasta do ano, anote confirmações de pagamento de saldo e defina a reserva trimestral do próximo ano a partir do custo real da renda extra deste ano.
 
-## Saídas
-- Mapa de classificação de fontes de renda com formulário esperado, schedule e registros por fonte.
-- Log de milhagem e recibos contemporâneos; reserva trimestral e eventuais 1040-ES registrados.
-- Pasta do ano completa, declaração verificada quanto à aceitação e resultado reconciliado.
-
 ## Ferramentas/permissões
 - IRS.gov: Publications 17, 970, 463, 334; Gig Economy Tax Center; Tax Withholding Estimator; Free File/VITA.
 - Florida Department of Revenue — documentação de inexistência de imposto de renda estadual para indivíduos.
 - Preparer licenciado/CPA para posições não rotineiras.
 - Hermes não prepara, assina nem envia declarações — apenas organiza e educa.
 
-## Limites
+## Limites e riscos
 - Educação geral apenas — não é aconselhamento fiscal personalizado nem autoridade para posição de filing.
 - Flórida não ter imposto de renda estadual não reduz em nada as obrigações federais; renda de fonte em outro estado pode criar obrigação lá.
 - Renda é tributável chegue formulário ou não; 1099 ausente ou abaixo do limiar não torna a renda não tributável — reporte dos próprios registros.
@@ -53,7 +59,7 @@ Capacita a manter a vida fiscal individual nos EUA organizada ao longo do ano �
 - IRS contata primeiro por correio; chamadas exigindo pagamento imediato são padrão conhecido de golpe. Notice se lê, cruza com a declaração e responde por escrito no prazo.
 - Guardar declarações e registros por anos (geralmente ao menos 3 anos do envio, mais em algumas situações), conforme orientação do IRS.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Toda fonte de renda classificada, com formulário informativo esperado anotado.
 - Confirmado: Flórida não tributa renda individual — obrigações federais aplicam integralmente.
 - Log de milhagem e recibos mantidos desde o primeiro mês de trabalho gig.
@@ -63,3 +69,7 @@ Capacita a manter a vida fiscal individual nos EUA organizada ao longo do ano �
 - Posições não rotineiras confirmadas com preparador licenciado ou CPA antes do filing.
 - Aceitação do e-file verificada e refund/saldo reconciliado.
 - Este manual tratado como educação apenas — nunca como autoridade para posição fiscal.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
