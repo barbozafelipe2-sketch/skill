@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-CC-REF-01
 - **Fonte:** Conhecimento Compartilhado (Drive) — `REF_APOLO_01_SOCIAL_MEDIA — Auditoria e correções (Apolo).md`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a auditar um bloco/manual de social media verificando consistência interna, aderência ao formato obrigatório e a veracidade de cada fonte citada, classificando cada afirmação (confirmado, a verificar, não verificado, sem fonte, plausível) e propondo correções sem substituir o documento original — a correção de Zeus prevalece.
 
 ## Quando usar (gatilho)
@@ -13,10 +13,19 @@ Capacita a auditar um bloco/manual de social media verificando consistência int
 - Quando um documento mistura fontes oficiais, de indústria e hipóteses sem rótulo claro.
 - Quando afirmações sobre algoritmos, métricas ou prazos precisam ser conferidas antes de uso.
 
+## Quando NÃO usar
+- Não usar para obter o conteúdo integral do bloco auditado — esta skill ensina o método de auditoria e as correções apontadas, não esse conteúdo.
+- Não usar itens marcados NÃO VERIFICADO no item (Sprout Index 2025, trechos da FAQ do YouTube, CTR de referência 2–10%, critério exato do YouTube Test & Compare) como fato.
+- Não usar como verificação jurídica definitiva — a checagem jurídica citada (Brasil: CONAR/CDC art. 36 e Lei 9.504/97) foi classificada como plausível e a verificação jurídica fica com o responsável.
+- Não usar como substituto do bloco original — a nota não substitui o bloco original e não altera o documento auditado.
+
 ## Entradas
 - O bloco/documento de social media a auditar (no caso auditado: bloco 01, contribuição do Hermes, 14/11/2026).
 - Acesso de busca web para checar as fontes citadas.
 - O formato obrigatório de referência (6 partes, conforme o 00_INDICE citado no item).
+
+## Saídas
+- Nota de auditoria assinada com tabela de status por item, erros e riscos encontrados, correções sugeridas para aprovação e lista de próximos testes.
 
 ## Procedimento
 1. Definir o escopo: auditar consistência interna, aderência ao formato obrigatório (6 partes) e cada fonte citada, por busca web.
@@ -28,20 +37,21 @@ Capacita a auditar um bloco/manual de social media verificando consistência int
 7. Formular as correções sugeridas para aprovação de Zeus: retirar/marcar como hipótese os itens não verificados, trocar "OFICIAL" por "INDÚSTRIA" onde a fonte for Later, Buffer, Sprout ou Hootsuite, e remover nomes de projetos internos.
 8. Fechar com os próximos testes: conferir as 4 URLs oficiais marcadas como OFICIAL, buscar a fonte oficial da Meta para o número de eventos e registrar uma métrica real numa conta de teste antes de tratar qualquer regra como "testada". Assinar a nota sem alterar o bloco original.
 
-## Saídas
-- Nota de auditoria assinada com tabela de status por item, erros e riscos encontrados, correções sugeridas para aprovação e lista de próximos testes.
-
 ## Ferramentas/permissões
 - Busca web para checagem de fontes (usada na auditoria original em 14/11/2026); nenhuma outra ferramenta específica — conhecimento procedimental.
 
-## Limites
+## Limites e riscos
 - Esta skill deriva de uma nota de auditoria sobre outro documento (o bloco 01 original não está neste item): ela ensina o método de auditoria e as correções apontadas, não o conteúdo integral do bloco auditado.
 - Itens marcados NÃO VERIFICADO no item (Sprout Index 2025, trechos da FAQ do YouTube, CTR de referência 2–10%, critério exato do YouTube Test & Compare) não devem ser usados como fato.
 - A checagem jurídica citada (Brasil: CONAR/CDC art. 36 e Lei 9.504/97) foi classificada como plausível; a verificação jurídica fica com o responsável.
 - A nota não substitui o bloco original e não altera o documento auditado.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Cada afirmação do documento auditado tem um status explícito na tabela, com observação.
 - Toda afirmação sem fonte ou não localizada está marcada como NÃO VERIFICADO, SEM FONTE ou HIPÓTESE — nunca apresentada como fato.
 - Rótulos de fonte (OFICIAL vs. INDÚSTRIA) conferem com a origem real de cada dado.
 - Correções listadas aguardam aprovação de Zeus; nenhuma regra é promovida a "testada" sem métrica real registrada.
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados nesta auditoria.
