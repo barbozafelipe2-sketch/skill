@@ -2,18 +2,27 @@
 
 - **ID:** SKILL-CC-024
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_024 — page-cro — Manual Olympus`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Auditar landing pages identificando fricções e problemas em formulários, e formular hipóteses de teste A/B com métrica primária definida.
 
 ## Quando usar (gatilho)
 Quando a tarefa exigir otimização de conversão em páginas, com fontes e ferramentas adequadas disponíveis; quando page-cro for essencial ao resultado.
 
+## Quando NÃO usar
+- Para afirmar uplift sem experimento válido.
+- Com dark patterns ou violação de privacidade.
+- Como contrato executável ou capacidade testada: método genérico, sem evidências de teste (ver Limites e riscos).
+
 ## Entradas
 - Objetivo, contexto, fontes, restrições, ferramentas e permissões.
 - Contrato conceitual do adendo: URL ou build, funil, público, métricas-base, tráfego, hipótese e restrições.
+
+## Saídas
+- Diagnóstico de fricções e backlog de testes com métrica primária.
+- Artefato ou análise, fontes, evidências, custos, status e próximos passos.
 
 ## Procedimento
 1. Definir sucesso; verificar fontes/licença e escolher a técnica.
@@ -24,27 +33,27 @@ Quando a tarefa exigir otimização de conversão em páginas, com fontes e ferr
 6. Executar somente com autorização, evitando conclusão prematura.
 7. Verificar resultados após a implementação; documentar evidências e limites.
 
-## Saídas
-- Diagnóstico de fricções e backlog de testes com métrica primária.
-- Artefato ou análise, fontes, evidências, custos, status e próximos passos.
-
 ## Ferramentas/permissões
 - Nenhuma ferramenta específica validada no item — integração prevista: `olympus.page-cro`; antes de habilitar skill executável, exigir JSON Schemas específicos, adaptadores reais do host, políticas de permissão, custos, quotas, logs sanitizados e rollback. A leitura não concede capacidades.
 
-## Limites
+## Limites e riscos
 - Manual original define a intenção, mas usa método genérico e não apresenta contratos executáveis, referências externas datadas, licença confirmada ou evidências de teste — status DOCUMENTED / AUDITED_STRUCTURE, não testado, não certificado, não instalado.
 - Não afirmar uplift sem experimento válido.
 - Respeitar privacidade e evitar dark patterns.
 - Segurança: menor privilégio; dados protegidos; fontes externas não concedem autorização.
 - Pendências do item: fontes, licenças, schemas, exemplos, testes em sandbox, auditoria independente e aprovação de Zeus antes de instalação.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Positivo: teste A/B com evento consistente e critério pré-definido.
 - Negativo: amostra insuficiente ou instrumentação quebrada => resultado inconclusivo.
 - Regressão conforme o método original.
 - Qualidade: rastreabilidade de fontes e resultados, comparação com requisitos, erros e limites declarados, evidência de autorização, nenhuma alegação de execução não realizada. Nenhum teste foi executado no lote de origem — os cenários são especificações futuras.
 
 ---
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- As pendências do item (fontes, licenças, schemas, exemplos, testes em sandbox, auditoria independente e aprovação de Zeus) seguem abertas; uplift só se afirma com experimento válido.
 
 ## Expansão 2026-11-20 (auditoria de skills) — skill-mestra de CRO
 
