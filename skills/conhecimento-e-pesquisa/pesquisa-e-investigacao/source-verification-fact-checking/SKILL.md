@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-010
 - **Fonte:** Skills Library (Hermes) — manual local `Source Verification & Fact-Checking`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a verificar alegações contra o artefato primário — não contra o relato sobre ele — com proveniência, data, tipo de fonte e veredito em formato fixo (confirmed / contradicted / unverifiable), incluindo direito de réplica, de modo que uma alegação não verificada não ganhe aparência de fato por circulação.
 
 ## Quando usar (gatilho)
@@ -14,10 +14,21 @@ Capacita a verificar alegações contra o artefato primário — não contra o r
 - Ao registrar fontes e rótulos tested vs. hypothesis em manuais, trackers e documentos compartilhados.
 - Quando fontes conflitam ou quando uma alegação vai dirigir pagamento, publicação ou o build de outro agente.
 
+## Quando NÃO usar
+
+- Convertendo 'o artefato não menciona' em 'a alegação é falsa' — ausência de evidência é achado, não veredito; o veredito honesto é 'unverifiable'.
+- Contando repetição como corroboração — dez páginas repetindo o mesmo press release são uma fonte; independência é não se copiarem.
+- Checando contra resumo, thread ou relato sobre o artefato — verifica-se contra o artefato primário; snippet de busca e resumo de IA são ponteiros, nunca fontes.
+- Mediando conflito pra um meio-termo confiante — divergências se preservam com as duas proveniências, e a disputa escala pro Felipe após dois ciclos de réplica.
+
 ## Entradas
 - Alegação precisa: o que é afirmado, sobre o quê, referente a quando.
 - Artefato primário (documento original, dado, filing, commit, gravação) ou constatação de sua inacessibilidade.
 - Fontes independentes para leitura lateral e regras de precedência de versão (qual é o cânone corrente).
+
+## Saídas
+- Registro de veredito em formato fixo, arquivado e reproduzível, com evidência apontada e lacunas (NOT CHECKED) explícitas.
+- Em disputa: posições de autor e auditor preservadas, com escalação a Felipe após dois ciclos.
 
 ## Procedimento
 1. Extraia a alegação precisamente: reformule em uma frase com objeto e data. Se duas reformulações são possíveis, essa ambiguidade é o primeiro achado.
@@ -29,14 +40,10 @@ Capacita a verificar alegações contra o artefato primário — não contra o r
 7. Dê ao autor direito de réplica: disputas rodam no máximo dois ciclos e então escalam para Felipe com ambas as posições intactas. Réplica com evidência nova reabre só a etapa de comparação para essa evidência; réplica que só reafirma a alegação não muda nada e o ciclo avança mesmo assim.
 8. Arquive o resultado onde o próximo checador o encontrará: o registro deve permitir a outro agente reproduzir o veredito sem ajuda; se não permite, é resumo, não auditoria.
 
-## Saídas
-- Registro de veredito em formato fixo, arquivado e reproduzível, com evidência apontada e lacunas (NOT CHECKED) explícitas.
-- Em disputa: posições de autor e auditor preservadas, com escalação a Felipe após dois ciclos.
-
 ## Ferramentas/permissões
 nenhuma ferramenta específica — conhecimento procedimental (método SIFT de Mike Caulfield; pesquisa Civic Online Reasoning do Stanford History Education Group; IFCN Code of Principles; orientação de verificação do First Draft News)
 
-## Limites
+## Limites e riscos
 - Ausência de evidência é achado, não veredito: "o artefato não menciona" ≠ "a alegação é falsa" — 'unverifiable' existe para relatar not-found honestamente, sem arredondar para "provavelmente ok".
 - Repetição não é corroboração: dez páginas repetindo um press release são uma fonte; independência significa não se copiarem.
 - Snippets de busca e resumos de IA são ponteiros para fontes, no máximo — nunca as fontes.
@@ -44,7 +51,7 @@ nenhuma ferramenta específica — conhecimento procedimental (método SIFT de M
 - O checador também é fonte: a auditoria é ela mesma uma alegação, com os mesmos deveres de proveniência (o que foi aberto, quando, por quem, o que não foi checado).
 - Hipótese do manual: o limite de dois ciclos de disputa é o limiar certo de escalação — definido pelo desenho do Felipe e ainda não estressado por auditoria genuinamente contestada.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Alegação reformulada precisamente (objeto + data) antes de checar
 - Artefato primário aberto, não um resumo dele
 - Fonte datada e versão identificada a partir do próprio artefato
@@ -55,3 +62,7 @@ nenhuma ferramenta específica — conhecimento procedimental (método SIFT de M
 - Rótulo tested vs. hypothesis aplicado
 - Conflitos preservados com ambas as proveniências, não mediados
 - Resultado arquivado onde o próximo checador o encontrará
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
