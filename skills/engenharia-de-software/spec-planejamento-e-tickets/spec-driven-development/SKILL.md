@@ -5,6 +5,31 @@ description: Creates specs before coding. Use when starting a new project, featu
 
 # Spec-Driven Development
 
+- **ID:** SKILL-HERMES-spec-driven-development
+- **Fonte:** github:addyosmani/agent-skills (catalogo.json deste repo)
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Propósito
+Escrever uma especificação estruturada antes de qualquer código: a spec é a fonte de verdade compartilhada entre agente e humano — define o que será construído, por quê e como saber que terminou (ver Overview).
+
+## Quando usar
+Ver "When to Use": projeto ou feature nova, requisitos ambíguos ou incompletos, mudança que toca vários arquivos/módulos, decisão arquitetural iminente ou tarefa com mais de ~30 minutos de implementação.
+
+## Quando NÃO usar
+Correções de uma linha, typos ou mudanças cujos requisitos são inequívocos e autocontidos (ver "When NOT to use" em "When to Use").
+
+## Entradas
+- O pedido/projeto a especificar, com as respostas do humano às perguntas de esclarecimento da Phase 1.
+- As suposições explicitadas e corrigidas pelo humano antes da escrita (ver Phase 1: Specify).
+
+## Saídas
+- O documento de spec no template da Phase 1 (ou o capability map aprovado em `spec/capability-map.md` + specs por módulo, na Phase 0), salvo no repositório e aprovado pelo humano antes de qualquer plano ou código.
+- Para mudanças pós-entrega: uma delta spec separada, depois incorporada à spec original (ver "Spec Evolution").
+
+## Procedimento
+Seguir "The Gated Workflow" abaixo (Phase 0 Scope Check → Phase 1 Specify → Phase 2 Plan → Phase 3 Tasks → Phase 4 Implement), sem avançar de fase sem validação da atual e encerrando o turno após salvar a spec.
+
 ## Overview
 
 Write a structured specification before writing any code. The spec is the shared source of truth between you and the human engineer — it defines what we're building, why, and how we'll know it's done. Code without a spec is guessing.
@@ -305,3 +330,16 @@ Before proceeding to implementation, confirm:
 - [ ] If this is a change to a shipped spec, it is a delta spec referencing the original, not a rewrite of it
 - [ ] If the request bundles several independently testable capabilities, a capability map (module ids, dependency direction, build order) was approved before any module spec was written
 - [ ] Every module spec traces to a module id in the approved map
+
+## Limites e riscos
+- Nunca avançar de fase sem a validação da fase atual; escrever a spec e começar plano ou código no mesmo turno é sinal de alerta (ver Red Flags).
+- Referências a skills sem alvo neste repo: `planning-and-task-breakdown` e `api-and-interface-design`, citadas no corpo como fonte canônica de mechanics e de design de interfaces, NÃO existem neste repositório; idem os caminhos `skills/incremental-implementation/SKILL.md`, `skills/test-driven-development/SKILL.md` e `skills/context-engineering/SKILL.md` citados na Phase 4 (verificado no espelho/catalogo em 2026-11-29). Enquanto não forem importadas, aplicar as regras resumidas no próprio corpo desta skill e tratar as referências como externas.
+- Se o projeto já usa uma ferramenta externa de specs (ex.: OpenSpec), manter o formato e o armazenamento dela em vez de duplicar um `SPEC.md` (ver Phase 1).
+- Status DOCUMENTED: método documentado, não testado nem certificado nesta auditoria.
+
+## Critérios de aceite
+- Os itens da seção "Verification" abaixo estão satisfeitos antes de prosseguir para a implementação: spec cobrindo as seis áreas centrais, aprovação humana em turno posterior ao da escrita, critérios de sucesso específicos e testáveis, fronteiras Always/Ask First/Never definidas e spec salva no repositório.
+
+## Evidências e testes
+- Os templates e exemplos do corpo (capability map, spec, delta spec) são modelos ilustrativos, não evidência de teste executado.
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
