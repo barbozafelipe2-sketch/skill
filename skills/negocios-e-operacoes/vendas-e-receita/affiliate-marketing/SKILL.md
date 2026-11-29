@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-SL-058
 - **Fonte:** Skills Library (Hermes) — manual local `Affiliate Marketing`
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
-## Objetivo
+## Propósito
 Capacita a operar marketing de afiliados como segunda linha de receita honesta: promover somente produtos que o conteúdo realmente usa, via programas próprios/redes respeitáveis em contas first-party no nome de Felipe, com disclosure claro antes do link, links rastreados por placement, aprovação prévia de cada post, revisão mensal de atribuição, re-auditoria trimestral de termos/disclosure e procedimento pull-and-correct para produto que degradar.
 
 ## Quando usar (gatilho)
@@ -15,11 +15,24 @@ Capacita a operar marketing de afiliados como segunda linha de receita honesta: 
 - É hora da revisão mensal por placement ou da re-auditoria trimestral.
 - A elegibilidade da conta (seguidores/standing/região) precisa ser verificada antes de construir conteúdo em torno de um link.
 
+## Quando NÃO usar
+
+- Sem disclosure claro antes do link — disclosure é inegociável: claro, conspícuo, no idioma do canal, nunca enterrado em hashtags.
+- Promovendo produto que o conteúdo não usa de verdade — o teste zero-commission filtra cada candidato: mostraria a 0%? Fora da lista de uso real, não entra.
+- Com conta comprada, revendida ou emprestada, ou comprando pelos próprios links — proibido pelos termos dos programas.
+- Publicando post de afiliado sem a aprovação prévia do Felipe da cópia e da mídia exatas — a regra permanente de publicação vale também aqui.
+
 ## Entradas
 - Inventário do que o conteúdo já usa de fato — e somente essa lista é o pool de candidatos.
 - Termos de cada programa (disclosure, placements proibidos, regra de auto-compra, janela de atribuição, threshold de pagamento, restrições de conteúdo).
 - Disclosure escrita no idioma do canal.
 - Tracker de links com identificador por placement.
+
+## Saídas
+- Programas ingressados em nome próprio, com regras registradas no tracker (program vetting card completa).
+- Posts publicados com disclosure antes do link e link tagueado por programa, peça e data.
+- Relatório mensal de atribuição por placement e re-auditoria trimestral agendada.
+- Receita de afiliados em linha própria do ledger.
 
 ## Procedimento
 1. Inventory what the content already uses: equipment in the exercise bank, ingredients and tools in the meal bank, software in the production stack. This list — and only this list — is the candidate pool.
@@ -35,16 +48,10 @@ Capacita a operar marketing de afiliados como segunda linha de receita honesta: 
 11. Check eligibility before building content around a program. Verify follower/standing/region thresholds first; until met, the content strategy is audience-building with non-linked product appearances, and no script depends on a link the account cannot yet post.
 12. Handle the negative case in advance. If a promoted product turns out to be poor, or a merchant degrades it, the placement is pulled and — where the audience bought on the recommendation — the correction is published in the same channel that carried the promotion.
 
-## Saídas
-- Programas ingressados em nome próprio, com regras registradas no tracker (program vetting card completa).
-- Posts publicados com disclosure antes do link e link tagueado por programa, peça e data.
-- Relatório mensal de atribuição por placement e re-auditoria trimestral agendada.
-- Receita de afiliados em linha própria do ledger.
-
 ## Ferramentas/permissões
 Referências citadas no item: FTC Endorsement Guides e .com Disclosures (padrão de disclosure), Amazon Associates Program Operating Agreement (exemplo de referência de termos de programa) e políticas oficiais de branded content/afiliados de Meta e YouTube. Publicação segue a regra permanente: Felipe aprova a cópia exata e a mídia antes de sair. Comissões não são citadas — são lidas nos termos atuais de cada programa ao ingressar.
 
-## Limites
+## Limites e riscos
 - Disclosure é inegociável e vem primeiro: claro, conspícuo, compreensível ao espectador comum, antes do link — nunca enterrado em hashtags.
 - Contas compradas, revendidas ou emprestadas são proibidas pelos termos dos programas e são exatamente o esquema que a vetting de reels sinalizou.
 - Comprar pelos próprios links é proibido pelos termos dos programas.
@@ -52,7 +59,7 @@ Referências citadas no item: FTC Endorsement Guides e .com Disclosures (padrão
 - Termos de programa são um piso móvel: mudança no meio do trimestre dispara re-auditoria imediata, não na data trimestral.
 - Hipótese: receita de afiliados de produtos genuinamente usados virar linha significativa para o Hercules Hub no tamanho atual de audiência — não provada até o tracker mostrar receita por placement ao longo de um trimestre completo.
 
-## Critério de pronto/teste
+## Critérios de aceite
 - Candidate products come only from what the content genuinely uses
 - Program joined in Felipe's own name, terms read before acceptance
 - Self-purchase and placement restrictions recorded in the tracker
@@ -66,3 +73,7 @@ Referências citadas no item: FTC Endorsement Guides e .com Disclosures (padrão
 - Platform eligibility (follower/standing thresholds for link anchoring) verified before content is built around a link
 - Pull-and-correct procedure agreed for any promoted product that degrades
 - Affiliate revenue kept in its own ledger line, reviewed monthly per placement
+
+## Evidências e testes
+- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- Os casos e critérios acima são propostos pelo manual de origem, não executados.
