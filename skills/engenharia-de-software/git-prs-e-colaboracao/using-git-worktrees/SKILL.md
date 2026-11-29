@@ -5,6 +5,31 @@ description: Use when starting feature work that needs isolation from current wo
 
 # Using Git Worktrees
 
+- **ID:** SKILL-HERMES-using-git-worktrees
+- **Versão:** 1.0
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## Propósito
+Ensure work happens in an isolated workspace, preferring the platform's native worktree tools and falling back to manual git worktrees only when no native tool is available.
+
+## Quando usar
+Use when starting feature work that needs isolation from current workspace or before executing implementation plans — ensures an isolated workspace exists via native tools or git worktree fallback.
+
+## Quando NÃO usar
+- Quando já se está num linked worktree (Step 0 detecta) — não criar outro worktree.
+- Quando o usuário recusa o consentimento para criar o worktree — trabalhar no lugar e ir ao Step 2.
+- Quando há uma ferramenta nativa de worktree disponível — não usar `git worktree add` manualmente (Step 1a antes do 1b).
+
+## Entradas
+- Estado git do workspace atual (`git rev-parse --git-dir`, `--git-common-dir`, branch atual e guarda de submodule).
+- Preferência de worktree já declarada pelo usuário/instruções, ou o consentimento dele; diretório de worktrees do projeto (`.worktrees/` ou `worktrees/`), quando existir.
+
+## Saídas
+- Workspace isolado pronto (ou trabalho no lugar, com consentimento/sandbox fallback declarados), setup do projeto executado e baseline de testes verificado, relatados no formato do Report do Step 3.
+
+## Procedimento
+Ver Step 0 a Step 3 abaixo.
+
 ## Overview
 
 Ensure work happens in an isolated workspace. Prefer your platform's native worktree tools. Fall back to manual git worktrees only when no native tool is available.
@@ -165,3 +190,14 @@ Ready to implement <feature-name>
 | "The worktree directory is surely ignored already" | Run `git check-ignore`. An unignored worktree directory commits the whole tree into the repo. |
 | "Any directory name works" | Explicit instructions beat an existing project-local directory, which beats the `.worktrees/` default. |
 | "The workspace is fresh — baseline tests can wait" | A dirty baseline makes every later failure ambiguous. Run the tests now; proceeding past failures is your human partner's call. |
+
+## Limites e riscos
+- Nunca lutar contra o harness: ferramentas nativas têm prioridade; worktree manual com ferramenta nativa disponível cria phantom state que o harness não vê nem gerencia.
+- Diretório project-local de worktrees precisa ser verificado com `git check-ignore` antes de criar o worktree; se não for ignorado, adicionar ao .gitignore e commitar antes de prosseguir.
+- Se `git worktree add` falhar por permissão (sandbox), declarar o bloqueio, trabalhar no diretório atual e rodar setup e baseline no lugar.
+
+## Critérios de aceite
+Baseline limpo verificado no Step 3 (testes passando, ou falhas relatadas com a decisão do usuário de prosseguir ou investigar) e Report final com path completo, resultado dos testes e feature pronta para implementar.
+
+## Evidências e testes
+Evidência exigida pelo próprio procedimento: a detecção do Step 0, a verificação `git check-ignore` e o resultado da baseline de testes do Step 3. Nenhum teste executado registrado nesta skill — status DOCUMENTED.
