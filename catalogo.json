@@ -396,6 +396,17 @@
   "library_status": "aprovado"
  },
  {
+  "name": "codebase-design",
+  "title": "Codebase Design",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "codebase-design",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/codebase-design",
+  "library_status": "aprovado"
+ },
+ {
   "name": "documentation-and-adrs",
   "title": "Documentation and ADRs",
   "category": "engenharia-de-software",
@@ -404,6 +415,17 @@
   "group": "GH",
   "original_name": "documentation-and-adrs",
   "path": "skills/engenharia-de-software/arquitetura-e-codebase/documentation-and-adrs",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "domain-modeling",
+  "title": "Domain Modeling",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "domain-modeling",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/domain-modeling",
   "library_status": "aprovado"
  },
  {
@@ -1900,6 +1922,17 @@
   "group": "RAD",
   "original_name": "SKILL-RAD-02-prompts-e-engenharia-de-prompt",
   "path": "skills/ia-e-agentes/prompts-e-instrucoes/prompts-e-engenharia-de-prompt",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "writing-for-agents",
+  "title": "Writing for Agents",
+  "category": "ia-e-agentes",
+  "subcategory": "prompts-e-instrucoes",
+  "source": "github:mattpocock/skills",
+  "group": "GH",
+  "original_name": "writing-for-agents",
+  "path": "skills/ia-e-agentes/prompts-e-instrucoes/writing-for-agents",
   "library_status": "aprovado"
  },
  {
