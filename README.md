@@ -1,6 +1,6 @@
 # skill — Biblioteca Única de Skills do Olympus
 
-Repositório único e instalável com **todas as skills de Felipe Barboza Cavalcante (Olympus)**: **433 skills únicas**, deduplicadas e organizadas por categoria/subcategoria em `skills/<categoria>/<subcategoria>/<skill>/SKILL.md`.
+Repositório único e instalável com **todas as skills de Felipe Barboza Cavalcante (Olympus)**: **436 skills únicas**, deduplicadas e organizadas por categoria/subcategoria em `skills/<categoria>/<subcategoria>/<skill>/SKILL.md`.
 
 Fontes consolidadas: Skills Library (SL), Conhecimento Compartilhado (CC — séries Manual Olympus, Zeus Proxy, REF, KAIROS, pacotes ETAPA), Radar de Criadores (RAD), skills de sistema do Muse, skills customizadas Hermes e as skills públicas mais populares do GitHub (via auditoria Top-200 de 2026-11-20).
 
@@ -28,11 +28,11 @@ Skills são arquivos Markdown (`SKILL.md`). Para usar em outra IA: (1) abra o `S
 
 | Categoria | Skills | Subcategorias |
 |---|---:|---|
-| Engenharia de Software (`engenharia-de-software`) | 59 | arquitetura-e-codebase (14), deployment-e-verificacao (1), git-prs-e-colaboracao (5), implementacao-e-refatoracao (15), performance-e-otimizacao (1), seguranca (5), spec-planejamento-e-tickets (11), testes-e-qualidade (7) |
+| Engenharia de Software (`engenharia-de-software`) | 61 | arquitetura-e-codebase (16), deployment-e-verificacao (1), git-prs-e-colaboracao (5), implementacao-e-refatoracao (15), performance-e-otimizacao (1), seguranca (5), spec-planejamento-e-tickets (11), testes-e-qualidade (7) |
 | Olympus & Projetos (`olympus-e-projetos`) | 61 | infraestrutura-de-skills (30), interfaces-e-agentes-pessoais (2), muse-e-produto (4), sistema-olympus (3), zeus-proxy (22) |
 | Marketing & Crescimento (`marketing-e-crescimento`) | 83 | ads-e-midia-paga (10), copywriting-e-conversao (14), email-e-retencao (6), pesquisa-e-estrategia (20), seo-e-conteudo (8), social-media-e-canais (25) |
 | Finanças (`financas`) | 45 | aviacao-e-carreira (4), credito-e-orcamento (9), investimentos-e-mercado (32) |
-| IA & Agentes (`ia-e-agentes`) | 37 | arquitetura-e-orquestracao (10), automacao-e-workflows (9), memoria-e-contexto (7), modelos-e-avaliacao (5), prompts-e-instrucoes (6) |
+| IA & Agentes (`ia-e-agentes`) | 38 | arquitetura-e-orquestracao (10), automacao-e-workflows (9), memoria-e-contexto (7), modelos-e-avaliacao (5), prompts-e-instrucoes (7) |
 | Negócios & Operações (`negocios-e-operacoes`) | 27 | ecommerce-e-marketplaces (7), modelos-e-validacao (6), operacoes-e-produtividade (5), servicos-locais-e-imoveis (1), vendas-e-receita (8) |
 | Vida, Viagens & Casa (`vida-viagens-e-casa`) | 36 | casa-e-dispositivos (3), compras-e-alimentacao (6), comunicacao-e-rotina (6), saude-e-fitness (13), viagens-e-hospedagem (8) |
 | Design & Visual (`design-e-visual`) | 33 | design-grafico-e-marca (11), diagramas-e-visualizacao (4), imagem-e-direcao-visual (4), modelagem-e-impressao-3d (10), ui-ux-e-frontend (4) |
@@ -47,3 +47,7 @@ Skills são arquivos Markdown (`SKILL.md`). Para usar em outra IA: (1) abra o `S
 - **Pendentes:** `agent-payment-x402` e `cloud-sync` (GitHub) foram colocados em quarentena pela revisão de segurança da instalação de 2026-11-20 e não estão neste repositório.
 - **Privacidade:** este repositório contém material interno do Olympus (série Zeus Proxy, cânone de Olympus Adventures e Blue Blood) e exemplos com contexto pessoal. **Mantenha o repositório privado.** Nenhuma credencial ou segredo foi incluído (varredura automática em 2026-11-20).
 - **Skills de terceiros (GitHub):** mantêm autoria e licenças dos repositórios de origem, registrados no campo `source` do `catalogo.json`.
+
+## Curadoria Athena — 2026-12-01
+
+Auditoria estática complementar de 90 skills populares: 3 referências documentais MIT incorporadas, 13 já existentes, 56 condicionais, 6 bloqueadas por licença, 10 sem fonte localizável e 2 não priorizadas. Ver [`docs/audits/OLYMPUS_SKILLS_TOP90_2026-12-01.md`](docs/audits/OLYMPUS_SKILLS_TOP90_2026-12-01.md). Inclusão documental (`DOCUMENTED`), sem homologação de execução.
