@@ -4794,5 +4794,16 @@
   "original_name": "improve-sales-email",
   "path": "skills/marketing-e-crescimento/email-e-retencao/improve-sales-email",
   "library_status": "aprovado"
+ },
+ {
+  "name": "auditoria-de-livro",
+  "title": "SKILL-HERMES-BOOK-001 — Auditoria de Livro (originalidade · potencial de marketing · cirurgias críticas)",
+  "category": "livros-e-publicacao",
+  "subcategory": "escrita-e-storytelling",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-BOOK-001-auditoria-de-livro",
+  "path": "skills/livros-e-publicacao/escrita-e-storytelling/auditoria-de-livro",
+  "library_status": "aprovado"
  }
 ]
