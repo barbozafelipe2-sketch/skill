@@ -1,6 +1,6 @@
 # skill — Biblioteca Única de Skills do Olympus
 
-Repositório único e instalável com **todas as skills de Felipe Barboza Cavalcante (Olympus)**: **437 skills únicas**, deduplicadas e organizadas por categoria/subcategoria em `skills/<categoria>/<subcategoria>/<skill>/SKILL.md`.
+Repositório único e instalável com **todas as skills de Felipe Barboza Cavalcante (Olympus)**: **438 skills únicas**, deduplicadas e organizadas por categoria/subcategoria em `skills/<categoria>/<subcategoria>/<skill>/SKILL.md`.
 
 Fontes consolidadas: Skills Library (SL), Conhecimento Compartilhado (CC — séries Manual Olympus, Zeus Proxy, REF, KAIROS, pacotes ETAPA), Radar de Criadores (RAD), skills de sistema do Muse, skills customizadas Hermes e as skills públicas mais populares do GitHub (via auditoria Top-200 de 2026-11-20).
 
