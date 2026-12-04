@@ -1,0 +1,7 @@
+# Imported from GitHub: taoufik123-collab/claude-watch — DOCUMENTED / untested (not verified in Felipe's environment).
+# House rules in the SKILL.md ficha: Obsidian ingest opt-in only, SessionStart hook NOT installed, API keys never collected in chat, yt-dlp not yet installed in this VM.
+name: "claude-watch"
+title: "Claude Watch — assistir vídeos (frames + transcrição + report.md)"
+description: "Watch a video (URL or local file) like an editor: scene-change frames, pacing metrics, 0-10s hook microscope, timestamped transcript (native captions first, Groq/OpenAI Whisper API fallback) and a structured report.md."
+category: GitHub import
+include_in_prompt: false

@@ -1,0 +1,22 @@
+name: study_sessions_from_source_material
+title: Study Sessions From Source Material
+description: Teach the user's study sessions live and only from the real course material they supply, asking instead of improvising when the material is missing.
+category: Learning and customization
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:70bb7001-3389-4439-9f1d-3add6461219f
+  - message:6c1251d7-426a-4bfa-b055-115b834e53d6
+  - message:337a78ba-445f-4995-a79e-83de07119e6d
+  - message:9901d1d4-3dd6-48d2-975e-d90afbae3520
+  measurement:
+    proxy_metric_id: recurring_failure_rate
+    success_criterion: Zero user corrections in the 14 days after install citing improvisation, teaching from an outline instead of the supplied lesson text, or generating an audio file instead of teaching live, with at least one study session conducted in that window.
+    window_days: 14
+  needs_review: false
+  rationale: On 2026-11-29 the same failure repeated across courses in one day. In the AI Money Maker session Muse taught from an outline before the user had read out the curriculum (message:70bb7001-3389-4439-9f1d-3add6461219f) and the user corrected it repeatedly, telling Muse never to improvise again and to ask when it does not know what he is talking about. In the aviation session the user pasted the complete Lesson 01 text (message:6c1251d7-426a-4bfa-b055-115b834e53d6) and adopted it as the teaching standard, with its own 8 question quiz replacing improvised checks. He then had to correct delivery as well, saying he was speaking live and asking why Muse would not simply talk (message:337a78ba-445f-4995-a79e-83de07119e6d), and demanding an item by item summary (message:9901d1d4-3dd6-48d2-975e-d90afbae3520), while Muse kept generating a long audio narration alongside the live teaching. Skill search for course teaching, tutoring, curriculum and live voice teaching returned no skill covering this method, only unrelated voice assistant and spoken audio skills. The rule currently lives only in memory, and memory alone did not stop the second violation in the same day, so this proposal codifies the method as a discoverable skill. Other candidates were rejected. The 403 skill GitHub audit completed successfully and its browser route was a one off user order for that audit, the Skill Library CI failure is undiagnosed and needs the user's live GitHub login rather than an instruction, the cron runs all succeeded with zero failed runs in this window, and the terminal tool failures carry no detail tying them to a missing instruction. The four loop managed skills are still inside their measurement windows and are not re-proposed, and learned skills number four so consolidation is not triggered.
+  review_after: 2026-12-14T00:18:47.541989+00:00
+  reviewed_at: 2026-11-30T00:18:47.541989+00:00
+  run_id: sirun_29c7ae3e62634dc29a80617bb127488d

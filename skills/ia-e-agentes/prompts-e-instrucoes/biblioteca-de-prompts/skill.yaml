@@ -1,0 +1,7 @@
+name: biblioteca-de-prompts
+title: Biblioteca de Prompts
+description: "Felipe's unified prompt library (the 2026-11-22 Intercom inventory of 12 sets plus the 2026-11-23–30 additions, 10 sets), organized by category and subcategory in the skill, with full texts in reference files and each set carrying its fidelity label (VERBATIM, RECONSTRUÇÃO ROTULADA, FORMATO + EXEMPLOS, SUMMARY). Includes a context-routing table: before or while using another skill, check the routing table and apply the prompt set that matches the work context. Use alongside Intelligent Shortcuts whenever Felipe asks for a prompt, asks to reuse one he sent before, or says \"usa aquele prompt de...\"."
+category: "Work and knowledge"
+include_in_prompt: true
+version: "1.0.1"
+status: "TESTED"

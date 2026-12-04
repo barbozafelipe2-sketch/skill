@@ -4816,5 +4816,192 @@
   "original_name": "SKILL-HERMES-ESC-001-escrita-universal",
   "path": "skills/livros-e-publicacao/escrita-e-storytelling/escrita-universal",
   "library_status": "aprovado"
+ },
+ {
+  "name": "ancora",
+  "title": "SKILL-HERMES-ANCORA-001 — ÂNCORA (estado vivo por frente de trabalho)",
+  "category": "ia-e-agentes",
+  "subcategory": "memoria-e-contexto",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-ANCORA-001-ancora",
+  "path": "skills/ia-e-agentes/memoria-e-contexto/ancora",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "captura-do-radar",
+  "title": "SKILL-HERMES-CAP-001 — Captura do Radar (material bruto arquivado antes da análise)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-CAP-001-captura-do-radar",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/captura-do-radar",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "dossie-de-decisao",
+  "title": "SKILL-HERMES-DEC-001 — Dossiê de Decisão com Prazo",
+  "category": "negocios-e-operacoes",
+  "subcategory": "operacoes-e-produtividade",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-DEC-001-dossie-de-decisao",
+  "path": "skills/negocios-e-operacoes/operacoes-e-produtividade/dossie-de-decisao",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "homologacao-real",
+  "title": "SKILL-HERMES-HOM-001 — Homologação Real (DOCUMENTED → TESTED)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-HOM-001-homologacao-real",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/homologacao-real",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "mesa-de-pesquisa-cientifica",
+  "title": "SKILL-HERMES-PESQ-001 — Mesa de Pesquisa Científica (consenso · mapa · fonte primária)",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "pesquisa-e-investigacao",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-PESQ-001-mesa-de-pesquisa-cientifica",
+  "path": "skills/conhecimento-e-pesquisa/pesquisa-e-investigacao/mesa-de-pesquisa-cientifica",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "pericia-de-seguranca-e-evidencia",
+  "title": "SKILL-HERMES-SEC-001 — Perícia de Segurança e Evidência (links · arquivos · vazamentos · provas)",
+  "category": "engenharia-de-software",
+  "subcategory": "seguranca",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-SEC-001-pericia-de-seguranca-e-evidencia",
+  "path": "skills/engenharia-de-software/seguranca/pericia-de-seguranca-e-evidencia",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "portao-de-claims-dos-canais",
+  "title": "SKILL-HERMES-PUB-001 — Portão de Claims dos Canais",
+  "category": "marketing-e-crescimento",
+  "subcategory": "social-media-e-canais",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-PUB-001-portao-de-claims-dos-canais",
+  "path": "skills/marketing-e-crescimento/social-media-e-canais/portao-de-claims-dos-canais",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "radar-de-trials-e-renovacoes",
+  "title": "SKILL-HERMES-FIN-001 — Radar de Trials e Renovações",
+  "category": "financas",
+  "subcategory": "credito-e-orcamento",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-FIN-001-radar-de-trials-e-renovacoes",
+  "path": "skills/financas/credito-e-orcamento/radar-de-trials-e-renovacoes",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "teste-de-ideia-48h",
+  "title": "SKILL-HERMES-IDEA-001 — Teste de Ideia em 48 Horas",
+  "category": "negocios-e-operacoes",
+  "subcategory": "modelos-e-validacao",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-IDEA-001-teste-de-ideia-48h",
+  "path": "skills/negocios-e-operacoes/modelos-e-validacao/teste-de-ideia-48h",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "traducao-de-livros",
+  "title": "SKILL-HERMES-TRAD-001 — Tradução de Livros (sentido · registro · cultura)",
+  "category": "livros-e-publicacao",
+  "subcategory": "publicacao-e-formatos",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-TRAD-001-traducao-de-livros",
+  "path": "skills/livros-e-publicacao/publicacao-e-formatos/traducao-de-livros",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "vigia",
+  "title": "SKILL-HERMES-VIGIA-001 — VIGIA (jobs longos com vigia, CONTINUAR.md, portão e fila)",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-VIGIA-001-vigia",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/vigia",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "biblioteca-de-prompts",
+  "title": "Biblioteca de Prompts",
+  "category": "ia-e-agentes",
+  "subcategory": "prompts-e-instrucoes",
+  "source": "local:custom-skills",
+  "group": "CUSTOM",
+  "original_name": "biblioteca-de-prompts",
+  "path": "skills/ia-e-agentes/prompts-e-instrucoes/biblioteca-de-prompts",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "brag",
+  "title": "/brag — launch video from project website (Hyperframes)",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "local:custom-skills",
+  "group": "CUSTOM",
+  "original_name": "brag",
+  "path": "skills/video-audio-e-midia/video-e-edicao/brag",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "claude-watch",
+  "title": "watch — video analysis like an editor (claude-watch)",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "local:custom-skills",
+  "group": "CUSTOM",
+  "original_name": "claude-watch",
+  "path": "skills/video-audio-e-midia/video-e-edicao/claude-watch",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "public_model_facts",
+  "title": "Public Model Facts",
+  "category": "ia-e-agentes",
+  "subcategory": "modelos-e-avaliacao",
+  "source": "local:custom-skills",
+  "group": "CUSTOM",
+  "original_name": "public_model_facts",
+  "path": "skills/ia-e-agentes/modelos-e-avaliacao/public_model_facts",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "study_sessions_from_source_material",
+  "title": "Study Sessions From Source Material",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "aprendizado-e-ensino",
+  "source": "local:custom-skills",
+  "group": "CUSTOM",
+  "original_name": "study_sessions_from_source_material",
+  "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/study_sessions_from_source_material",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "untangle-codebase",
+  "title": "Untangle Codebase",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "local:custom-skills",
+  "group": "CUSTOM",
+  "original_name": "untangle-codebase",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/untangle-codebase",
+  "library_status": "aprovado"
  }
 ]

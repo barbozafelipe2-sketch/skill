@@ -1,0 +1,7 @@
+name: vigia
+title: "SKILL-HERMES-VIGIA-001 — VIGIA (jobs longos com vigia, CONTINUAR.md, portão e fila)"
+description: "Formalização do método VIGIA de Nei Maldaner (@inema.tds, 2026-11-25), adotado pelo Felipe no Olympus em 2026-12-03: rodar trabalhos longos de agente sem segurar a sessão aberta, com três peças — Vigia (loop curto ou rotina agendada que supervisiona e dispara a próxima unidade), CONTINUAR.md (arquivo de estado: feito, falta, próximo passo, travas) e Fila (um registro por unidade com status pendente/rodando/aguardando aprovação/concluído/falhou) — mais o Portão de aprovação humana obrigatório antes de gastar, publicar ou executar passo irreversível. Inclui montagem do programa (pasta com fila + CONTINUAR.md + procedimento), ciclo do vigia com retomada de unidades interrompidas (nunca do zero), modelo de CONTINUAR.md, checklist por rodada, critérios de aceite (agente novo continua só lendo os arquivos) e encerramento com remoção da própria rotina. Regras irmãs: teto de custo anti-swarm declarado antes de começar, um vigia por programa, relatório nunca à frente do estado. Preparada pro Pegasus a pedido do Felipe."
+category: Operations
+version: "1.0.1"
+status: DOCUMENTED
+include_in_prompt: false

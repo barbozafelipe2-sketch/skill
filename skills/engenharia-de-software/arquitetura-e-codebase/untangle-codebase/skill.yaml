@@ -1,0 +1,8 @@
+# Imported from GitHub: caldoai/skills (MIT, by Maze) — DOCUMENTED / untested (not verified in Felipe's environment).
+# SkillSpector v2.12.0 scan 2026-12-03: score 0/100, LOW, SAFE (static analysis; LLM semantic stage unavailable). Report: ~/workspace/tools/skillspector-reports/untangle-codebase.json
+# NOTE: high-impact by design — a planned whole-codebase refactor that edits many files. The skill itself requires a branch, green checks before starting, and user picks (Comments/Tests) before changes. Invoke deliberately, never casually.
+name: "untangle-codebase"
+title: "untangle-codebase"
+description: "Untangle a whole codebase in one pass, so agents working in it read less per change, break less without noticing, and debug faster."
+category: GitHub import
+include_in_prompt: false

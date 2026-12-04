@@ -1,0 +1,9 @@
+# Imported from GitHub: latent-spaces/brag — DOCUMENTED / untested (not verified in Felipe's environment).
+# Full /brag mode depends on Hyperframes (telemetry caveat on file) — do not run full mode without Felipe's decision. brag-slim (slim.md) is the cleared local path.
+name: "brag"
+title: "Brag — vídeo de lançamento a partir do projeto"
+description: "Turn a project directory or website into a short, shareable launch video with music, motion and share copy (latent-spaces/brag, MIT). House-cleared path: brag-slim, built locally with ffmpeg + headless browser."
+category: GitHub import
+include_in_prompt: false
+version: "1.0.1"
+status: "DOCUMENTED"

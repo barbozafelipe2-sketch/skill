@@ -1,0 +1,27 @@
+name: public_model_facts
+title: Public Model Facts
+description: Answer questions about AI models and APIs from public documentation, giving documented facts and naming what is not documented.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:50efe483-3557-4489-bc08-2e6ac9d50ef6
+  - assistant-msg-38d73bd5-09ba-4350-8015-4c14cba00c79
+  - assistant-msg-d041f608-acef-4095-988c-f62f36d4993d
+  - message:3654e7d4-dd62-49e6-b990-10b577e0e198
+  - assistant-msg-390ab504-86c0-40f9-97b3-29e3aa1c9dc1
+  - message:fda2497d-7b3b-4f0b-be50-ba4d02c97d48
+  - assistant-msg-ba9cd009-ab6a-41fc-b100-821f2d8eaaf7
+  - message:67fe9e71-e261-4f38-a1dc-281fb250e712
+  - assistant-msg-37b7926a-aec8-4932-ade8-720354fedcb2
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Zero user corrections or repeated pushes citing a refusal to give public model facts in the 14 days after install, with at least one question about a named model context window, pricing, limits or API in that window, and each such answer either gives the documented fact with its official source or states plainly that the specific fact is not documented.
+    window_days: 14
+  needs_review: false
+  rationale: 'In one conversation the user asked how many tokens of context Muse holds (message:50efe483-3557-4489-bc08-2e6ac9d50ef6) and was refused repeatedly, including assistant-msg-38d73bd5-09ba-4350-8015-4c14cba00c79 and assistant-msg-d041f608-acef-4095-988c-f62f36d4993d saying it would not detail technical specs of other companies even when published. The user corrected this directly, noting OpenAI specs are public sales information (message:3654e7d4-dd62-49e6-b990-10b577e0e198). After a promise to look up what OpenAI publishes (assistant-msg-390ab504-86c0-40f9-97b3-29e3aa1c9dc1) no substantive number was delivered, the assistant hedged again when the user stated some models support 1M or 3M tokens (message:fda2497d-7b3b-4f0b-be50-ba4d02c97d48, assistant-msg-ba9cd009-ab6a-41fc-b100-821f2d8eaaf7), and a follow up about Meta Muse Spark got another truncated refusal (message:67fe9e71-e261-4f38-a1dc-281fb250e712, assistant-msg-37b7926a-aec8-4932-ade8-720354fedcb2). Skill search across model context, public specifications and public documentation returned no skill covering this, only the Muse subscription skill which is scoped to the user subscription. This skill changes the mechanism by routing such questions to official provider documentation first, separating documented facts from genuinely undocumented or internal detail, instead of a blanket refusal. Other candidates were rejected: the deterministic handoff suppression candidates are pipeline cadence policy, the Florida snapshot job reports success in the cron list while its output is missing so no managed document covers it, and the terminal tool failures carry no detail tying them to a missing instruction. The three managed learned skills are still inside their measurement windows and are not re-proposed, and learned skills number three so consolidation is not triggered.'
+  review_after: 2026-12-10T00:08:36.182196+00:00
+  reviewed_at: 2026-11-26T00:08:36.182196+00:00
+  run_id: sirun_ce3b8409663b4f8ba4caa78164bd811f
