@@ -5003,5 +5003,104 @@
   "original_name": "untangle-codebase",
   "path": "skills/engenharia-de-software/arquitetura-e-codebase/untangle-codebase",
   "library_status": "aprovado"
+ },
+ {
+  "name": "infograficos",
+  "title": "Infográficos — SKILL-HERMES-INFO-001",
+  "category": "design-e-visual",
+  "subcategory": "diagramas-e-visualizacao",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-INFO-001-infograficos",
+  "path": "skills/design-e-visual/diagramas-e-visualizacao/infograficos",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "video-cinematografico",
+  "title": "Vídeo Cinematográfico — SKILL-HERMES-VID-001",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-VID-001-video-cinematografico",
+  "path": "skills/video-audio-e-midia/video-e-edicao/video-cinematografico",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "video-com-avatares",
+  "title": "Vídeo com Avatares — SKILL-HERMES-VID-002",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-VID-002-video-com-avatares",
+  "path": "skills/video-audio-e-midia/video-e-edicao/video-com-avatares",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "anuncios-em-video",
+  "title": "Anúncios em Vídeo — SKILL-HERMES-VID-003",
+  "category": "video-audio-e-midia",
+  "subcategory": "video-e-edicao",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-VID-003-anuncios-em-video",
+  "path": "skills/video-audio-e-midia/video-e-edicao/anuncios-em-video",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "3d-virtual-tour",
+  "title": "3D Virtual Tour",
+  "category": "design-e-visual",
+  "subcategory": "ui-ux-e-frontend",
+  "source": "github:MengTo/Skills@83f7342",
+  "group": "GH",
+  "original_name": "3d-virtual-tour",
+  "path": "skills/design-e-visual/ui-ux-e-frontend/3d-virtual-tour",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "3d-sky-background",
+  "title": "3D Sky Background",
+  "category": "design-e-visual",
+  "subcategory": "ui-ux-e-frontend",
+  "source": "github:MengTo/Skills@83f7342",
+  "group": "GH",
+  "original_name": "3d-sky-background",
+  "path": "skills/design-e-visual/ui-ux-e-frontend/3d-sky-background",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "3d-high-resolution-textures",
+  "title": "3D High-Resolution Textures",
+  "category": "design-e-visual",
+  "subcategory": "ui-ux-e-frontend",
+  "source": "github:MengTo/Skills@83f7342",
+  "group": "GH",
+  "original_name": "3d-high-resolution-textures",
+  "path": "skills/design-e-visual/ui-ux-e-frontend/3d-high-resolution-textures",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "3d-high-poly-models",
+  "title": "3D High-Poly Models",
+  "category": "design-e-visual",
+  "subcategory": "ui-ux-e-frontend",
+  "source": "github:MengTo/Skills@83f7342",
+  "group": "GH",
+  "original_name": "3d-high-poly-models",
+  "path": "skills/design-e-visual/ui-ux-e-frontend/3d-high-poly-models",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "scroll-fisheye-dolly-zoom",
+  "title": "Scroll a rider-locked fisheye lens",
+  "category": "design-e-visual",
+  "subcategory": "ui-ux-e-frontend",
+  "source": "github:MengTo/Skills@83f7342",
+  "group": "GH",
+  "original_name": "scroll-fisheye-dolly-zoom",
+  "path": "skills/design-e-visual/ui-ux-e-frontend/scroll-fisheye-dolly-zoom",
+  "library_status": "aprovado"
  }
 ]
