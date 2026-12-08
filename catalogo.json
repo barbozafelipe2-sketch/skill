@@ -5005,6 +5005,17 @@
   "library_status": "aprovado"
  },
  {
+  "name": "sandbox-de-execucao",
+  "title": "SKILL-HERMES-SEG-001 — Sandbox de Execução (código de agente roda isolado, ou não roda)",
+  "category": "engenharia-de-software",
+  "subcategory": "seguranca",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-SEG-001-sandbox-de-execucao",
+  "path": "skills/engenharia-de-software/seguranca/sandbox-de-execucao",
+  "library_status": "aprovado"
+ },
+ {
   "name": "infograficos",
   "title": "Infográficos — SKILL-HERMES-INFO-001",
   "category": "design-e-visual",
