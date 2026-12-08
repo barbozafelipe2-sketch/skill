@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-SL-021
 - **Fonte:** Skills Library (Hermes) — manual local `YouTube Shorts Strategy`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -43,6 +43,7 @@ Use YouTube Shorts as the discovery layer for long episodes: recut two self-cont
 - Do not launch separate PT, EN, and ES channels (that splits the monetization threshold three ways), and do not post all six Shorts the day the episode drops.
 - Judging Shorts by their own view counts alone is a mistake; retention and onward movement come first. When a Short outperforms its episode, do not re-cut the episode to chase it.
 - The two-beats-per-episode rule, the alternating-language schedule, and the assumption that Shorts viewers convert into episode viewers are unproven until the pilot's first episodes publish and their analytics can be read.
+- Não confundir com a produção de Blue Blood Shorts como teasers (caps. 1–11, ~30 s, 720×1280, sem áudio embutido, narração = voz clonada do Felipe): essa é governada por `video-cinematografico` (SKILL-HERMES-VID-001) e está PARADA por ordem do Felipe (2026-12-03). Esta skill (SL-021) cobre a camada de Shorts recortados de episódios longos do piloto trilíngue — formato planejado, ainda não em produção.
 
 ## Critérios de aceite
 - Two Short beats marked in the episode script; beats available as clean narration in PT, EN, and ES; vertical 1080×1920 recuts built only from episode assets; captions burned in each Short's language.
@@ -55,3 +56,5 @@ Use YouTube Shorts as the discovery layer for long episodes: recut two self-cont
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** adicionada a distinção entre esta camada (recortes do piloto trilíngue) e os Blue Blood Shorts-teaser da SKILL-HERMES-VID-001, com o registro da parada de produção. Método preservado.

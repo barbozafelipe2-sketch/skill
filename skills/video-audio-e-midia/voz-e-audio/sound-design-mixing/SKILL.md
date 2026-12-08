@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-SL-014
 - **Fonte:** Skills Library (Hermes) — manual local `Sound Design & Mixing`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -70,6 +70,12 @@ Mix narration-led videos so the voice stays intelligible on a phone speaker whil
 - True-peak ceiling respected in the loudness pass; measurement saved with the project
 - Full listen-through on phone and headphones, plus quiet QC
 
+## Referência cruzada
+
+- A narração que esta skill mixa é produzida por `voice-cloning-tts-production` (SKILL-SL-006) — beats, léxico de pronúncia e configurações de voz moram lá; a receita de loudnorm é a mesma (alvo −16 LUFS). Esta skill é a passada de mixagem/masterização sobre o material montado.
+
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** adicionada a Referência cruzada pra SKILL-SL-006, delimitando produção de narração × mixagem. Método preservado.

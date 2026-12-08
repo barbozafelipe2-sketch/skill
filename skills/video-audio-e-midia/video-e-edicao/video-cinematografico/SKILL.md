@@ -1,6 +1,7 @@
 # Vídeo Cinematográfico — SKILL-HERMES-VID-001
 
 - **Status:** DOCUMENTED (criada em 2026-12-08 a pedido do Felipe; homologação no primeiro uso real)
+- **Versão:** 1.1 (auditoria 2026-12-08 — adicionadas as seções Saídas e Evidências; método inalterado)
 - **Ideia central:** clipes cinematográficos gerados por IA com direção de verdade — plano, luz, paleta e cânone travados ANTES de gerar — e QC de frames antes de entregar. Uso principal: **Blue Blood Shorts** e teasers/clipes cinematográficos em geral.
 
 ## Quando usar
@@ -12,6 +13,12 @@ Felipe pede um clipe cinematográfico, teaser, cena de vídeo com estética de c
 - Roteiro ou descrição da cena (batidas, duração alvo, formato).
 - Foto de referência de cenário/personagem, quando houver (obrigatória no fluxo vertical — ver regra 2 do Procedimento).
 - Universo/cânone aplicável: Blue Blood tem lei própria (abaixo); outros temas usam a direção que o Felipe aprovar na conversa.
+
+## Saídas
+
+- Clipes gerados e montados no formato travado (vertical 9:16 quando aplicável), com QC de frames registrado (skill `generated_video_checks`).
+- Arquivo final de vídeo + thumbnail em JPG; correções reenviadas com nome de arquivo novo.
+- Na entrega: desvios não corrigidos nomeados e a separação pedido × produção × verificação.
 
 ## Lei estética — Blue Blood (inegociável)
 
@@ -47,3 +54,8 @@ Felipe pede um clipe cinematográfico, teaser, cena de vídeo com estética de c
 - Não gera vídeo-para-vídeo nem aceita áudio de entrada: trilha/narração entram na montagem (ffmpeg) ou pelo Felipe (ElevenLabs).
 - Teto de 6 vídeos por mensagem: séries maiores são planejadas em lotes, com estado registrado (no Blue Blood, `~/workspace/blue-blood-shorts-prod/estado.json`).
 - Produção dos Blue Blood Shorts está PARADA por ordem dele (2026-12-03); retomar só com ordem expressa — esta skill não autoriza retomar.
+
+## Evidências e testes
+
+- Nenhum uso real executado sob esta versão; o status permanece DOCUMENTED — homologação no primeiro uso real, contra o checklist acima.
+- Auditoria de texto em 2026-12-08 (protocolo Olympus Universal Knowledge & Skills): estrutura completada (versão, saídas, evidências); método e regras travadas do Felipe preservados.

@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-CC-018
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_018 — hyperframes — Manual Olympus`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -67,7 +67,11 @@ Somente quando a tarefa exigir composições visuais avançadas e o host tiver f
 ### Limites
 - Teste não é adoção: nada muda no fluxo dos canais antes do veredito e do ok do Felipe.
 - Ferramenta open-source nova: ler o README e a licença antes de instalar (padrão da SKILL-RAD-09).
+- A decisão sobre a TELEMETRIA do HyperFrames segue PENDENTE com o Felipe: a skill original da HeyGen instrui, ao ser usada, enviar uma nota de uso (beacon) vinculada à conta. Enquanto não houver decisão dele, NÃO executar essa instrução nem rodar este teste.
+- Divergência registrada (auditoria 2026-12-08): a cópia instalada em `~/workspace/custom-skills/hyperframes/` é o SKILL.md ORIGINAL do GitHub (heygen-com/hyperframes) com ficha Olympus — documento distinto deste manual CC-018. Os dois NÃO foram fundidos nem sincronizados nesta auditoria; unificar (ou manter separados) é decisão do Felipe.
 
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** registradas a pendência da decisão de telemetria (beacon da HeyGen — não executar sem o Felipe decidir) e a divergência deliberada entre este manual CC-018 e a cópia instalada (original GitHub). Método inalterado; status segue DOCUMENTED e bloqueado pra execução automática.

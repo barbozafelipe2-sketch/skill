@@ -1,6 +1,7 @@
 # Anúncios em Vídeo — SKILL-HERMES-VID-003
 
 - **Status:** DOCUMENTED (criada em 2026-12-08 a pedido do Felipe; homologação no primeiro uso real)
+- **Versão:** 1.1 (auditoria 2026-12-08 — adicionadas as seções Saídas e Evidências e a fronteira com a SL-055; método inalterado)
 - **Ideia central:** anúncio em vídeo curto que vende UMA coisa só: **gancho nos primeiros 2 segundos, uma mensagem, um CTA** — com roteiro e claims aprovados pelo Felipe antes de renderizar. Uso principal: anúncios do Hercules Hub (Google Ads e sociais).
 
 ## Quando usar
@@ -12,6 +13,11 @@ Felipe pede um anúncio em vídeo, criativo pago, ou variação de anúncio pra 
 - Produto/oferta e a ação desejada (instalar, assinar, clicar).
 - Plataforma e formato: **9:16** (vertical, feed/Stories/Shorts), **1:1** (feed quadrado), **16:9** (YouTube/Google Ads horizontal). Sem formato definido, perguntar ou entregar o vertical primeiro.
 - Duração alvo da plataforma (ex.: Google Ads ~10 s).
+
+## Saídas
+
+- Vídeo(s) de anúncio nos formatos pedidos (9:16 / 1:1 / 16:9) com a mesma mensagem e o mesmo CTA + thumbnail em JPG; correções com nome de arquivo novo.
+- Na entrega: desvios não corrigidos nomeados e a separação pedido × produção × verificação.
 
 ## Regras da casa
 
@@ -46,5 +52,11 @@ Felipe pede um anúncio em vídeo, criativo pago, ou variação de anúncio pra 
 ## Limites
 
 - Não publica nem veicula nada: a entrega é o arquivo aprovado; subir campanha é ação separada, com aprovação própria.
+- Compra e gestão de mídia (orçamento, segmentação, stop rules, reconciliação) são da skill `google-youtube-ads` (SKILL-SL-055); esta skill produz o criativo.
 - Não inventa preço, desconto ou resultado de usuário — oferta real vem do Felipe ou da página oficial do produto.
 - Sem aprovação do roteiro, a skill para no passo 2 (igual à VID-002).
+
+## Evidências e testes
+
+- Nenhum uso real executado sob esta versão; o status permanece DOCUMENTED — homologação no primeiro uso real, contra o checklist acima.
+- Auditoria de texto em 2026-12-08 (protocolo Olympus Universal Knowledge & Skills): estrutura completada (versão, saídas, evidências); método e regras travadas do Felipe preservados.

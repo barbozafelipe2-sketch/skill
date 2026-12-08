@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-SL-018
 - **Fonte:** Skills Library (Hermes) — manual local `Animation Production Workflows`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -67,6 +67,15 @@ Produce animated/narrated video within a generation budget: decide in stills wit
 - Master watched full-speed and muted before approval routing
 - Prompts, recipes, and stitch settings archived with the project
 
+## Referências cruzadas
+
+- Movimento de câmera sobre placas e o animatic (passo 4): `ken-burns-photo-animation` (SKILL-SL-012).
+- Direção de clipes gerados (âncoras, um movimento por clipe): `ai-video-generation-direction` (SKILL-SL-004); neste workspace, a direção operacional é `video-cinematografico` (SKILL-HERMES-VID-001).
+- QC de frames dos clipes gerados (passo 6): `generated_video_checks`; dentro do cânone Olympus Adventures, `olympus_adventures_animation`.
+- Grade uniforme da costura (passo 7): `color-grading` (SKILL-SL-013); cama de áudio e loudnorm: `sound-design-mixing` (SKILL-SL-014).
+
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** adicionada a seção Referências cruzadas ligando os passos 4, 6 e 7 às skills donas de cada método (SL-012, SL-004/VID-001, `generated_video_checks`, SL-013, SL-014). Método preservado.

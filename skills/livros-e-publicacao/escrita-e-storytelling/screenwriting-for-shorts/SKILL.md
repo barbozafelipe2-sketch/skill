@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-SL-032
 - **Fonte:** Skills Library (Hermes) — manual local `Screenwriting for Shorts`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -40,6 +40,12 @@ Write a narration-led short vertical video script (under a minute) that lands as
 ## Ferramentas/permissões
 nenhuma ferramenta específica — conhecimento procedimental
 
+## Referências cruzadas
+
+- Quando o curto é ANÚNCIO (produto, CTA de conversão): `anuncios-em-video` (SKILL-HERMES-VID-003) manda no criativo; esta skill dá a estrutura de roteiro.
+- Corte e edição do roteiro aprovado: `short-form-video-editing` (SKILL-SL-011).
+- Roteiro LONGO de YouTube (não curto): `youtube-scriptwriting` (SKILL-CC-047).
+
 ## Limites e riscos
 - One short, one idea, one destination — never two ideas or two CTAs.
 - Never narrate/summarize the whole chapter or episode, and never explain the mystery the source withholds; if the strongest fact is a spoiler, build honestly around the strongest permitted fact or move the idea to later content.
@@ -56,3 +62,5 @@ nenhuma ferramenta específica — conhecimento procedimental
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** adicionada a seção Referências cruzadas delimitando anúncio (VID-003), edição (SL-011) e roteiro longo (CC-047). Método preservado.

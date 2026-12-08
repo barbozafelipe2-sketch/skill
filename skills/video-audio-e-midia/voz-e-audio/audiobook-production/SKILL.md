@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-SL-042
 - **Fonte:** Skills Library (Hermes) — manual local "Audiobook Production"
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -53,6 +53,10 @@ Produce a retail audiobook edition from a frozen manuscript in Felipe's own clon
 - ElevenLabs voice cloning (Felipe's own voice, with his consent)
 - Distribution platforms: ACX/Audible and Findaway (Spotify) — verify current terms and technical requirements before production and again before submission
 
+## Referência cruzada
+
+- A bíblia de pronúncia deste audiobook e o léxico de pronúncia do canal (`voice-cloning-tts-production`, SKILL-SL-006) cobrem o mesmo universo (Blue Blood): manter as formas aprovadas consistentes entre os dois artefatos — divergência de pronúncia entre canal e audiobook é defeito de cânone.
+
 ## Limites e riscos
 - No audiobook work before the PT manuscript closes (Felipe's standing rule), and channel episodes never narrate whole chapters
 - Files outside the published spec are rejected, not fixed — check current requirements before recording a single chapter
@@ -79,3 +83,5 @@ Produce a retail audiobook edition from a frozen manuscript in Felipe's own clon
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** adicionada a Referência cruzada pra SKILL-SL-006 exigindo consistência entre a bíblia de pronúncia do audiobook e o léxico do canal. Método preservado.

@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-SL-004
 - **Fonte:** Skills Library (Hermes) — manual local `AI Video Generation Direction`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -26,6 +26,7 @@ Capacita a dirigir vídeo gerado por IA com âncoras, invariantes e um único mo
 - Still âncora aprovado por cena (capa, plate, character sheet) ou necessidade de gerá-lo/aprová-lo primeiro.
 - Invariantes do projeto: design, paleta, era, figurino; elementos estáticos a compor em pós.
 - Orçamento de geração (quota/dinheiro) e duração alvo por clipe (5–15s).
+- Envelope do gerador DESTE workspace, quando a produção é aqui: `media.generate_video` aceita só texto + imagem (sem áudio de entrada, sem vídeo-para-vídeo, sem lip-sync com áudio fornecido), gera clipes de ~10 s e tem teto de 6 vídeos com sucesso por mensagem do usuário — a shot list nasce dentro desse envelope e a montagem é via ffmpeg.
 
 ## Saídas
 - Shot list, prompts congelados por tipo de cena e clipes aprovados.
@@ -70,6 +71,8 @@ Ferramentas de geração de vídeo citadas nas fontes do manual (Runway Gen-4 im
 ## Anexo fundido — `video-e-voz-por-ia-producao` (fusão 2026-11-20, auditoria de skills)
 
 Anexo de fontes do Radar (ex-SKILL-RAD-05): produção de vídeo/voz por IA conforme vetada pelo Radar (Higgsfield via MCP e presets). O MAPA DE FERRAMENTAS vivo (HeyGen/Kling/ElevenLabs, com datas e estados) vive na SKILL-RAD-09 (`ferramentas-e-novidades-de-ia`) — consultar lá antes de produzir.
+
+> **Nota de auditoria (2026-12-08) — anexo DESATUALIZADO como rota viva:** o Felipe **cancelou o Higgsfield em 2026-12-05**, após testes reais. O texto do anexo abaixo fica preservado como registro de fonte do Radar, NÃO como recomendação de produção. O mapa de ferramentas vivo é a SKILL-RAD-09 (`ferramentas-e-novidades-de-ia`); neste workspace, a skill operacional de direção de vídeo é `video-cinematografico` (SKILL-HERMES-VID-001) e o QC de frames é `generated_video_checks`.
 
 Texto preservado da skill fundida:
 
@@ -121,3 +124,5 @@ Claude, servidor MCP oficial do Higgsfield (mcp.higgsfield.ai) e seus presets (/
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** nota de envelope do gerador local (`media.generate_video`) nas Entradas; anexo Higgsfield (SKILL-RAD-05) marcado como desatualizado — cancelado pelo Felipe em 2026-12-05 — e rebaixado a registro de fonte, com referências cruzadas pra SKILL-HERMES-VID-001 e `generated_video_checks`. Método preservado.

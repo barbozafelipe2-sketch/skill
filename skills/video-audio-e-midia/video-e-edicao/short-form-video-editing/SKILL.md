@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-SL-011
 - **Fonte:** Skills Library (Hermes) — manual local `Short-Form Video Editing`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -29,6 +29,7 @@ Edit vertical short-form videos (Shorts/Reels) that deliver one complete beat �
 
 ## Saídas
 - A finished vertical MP4 (1080×1920, H.264) with hook, one beat, captions, sound bed and loop/door ending.
+- Exceção de projeto — Blue Blood Shorts: o formato travado é o da `video-cinematografico` (SKILL-HERMES-VID-001): ~30 s, 720×1280, SEM áudio embutido (a narração é a voz clonada do Felipe, gerada e adicionada por ele). O padrão 1080×1920 acima vale pras demais frentes.
 - A batch log entry for series work (source timecodes, hook, payoff, door).
 
 ## Procedimento
@@ -74,3 +75,5 @@ Edit vertical short-form videos (Shorts/Reels) that deliver one complete beat �
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** adicionada a exceção de formato dos Blue Blood Shorts (720×1280, sem áudio — SKILL-HERMES-VID-001) nas Saídas, resolvendo a divergência aparente com o padrão 1080×1920. Método preservado.

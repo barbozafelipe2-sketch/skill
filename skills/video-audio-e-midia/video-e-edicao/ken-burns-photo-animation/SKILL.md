@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-SL-012
 - **Fonte:** Skills Library (Hermes) — manual local `Ken Burns & Photo Animation`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -65,6 +65,14 @@ Turn finished stills (workbook pages, engraved story plates) into narrated video
 - Subtitles phrase-matched and legible at phone size
 - Muted review, audio-only review, and phone-size review all passed
 
+## Referências cruzadas
+
+- O animatic de stills dentro do fluxo de episódio: `animation-production-workflows` (SKILL-SL-018, passo 4).
+- Uso deste movimento em cortes curtos verticais: `short-form-video-editing` (SKILL-SL-011, passo 6).
+- Render determinístico via FFmpeg (zoompan/xfade): skill `ffmpeg` (SKILL-CC-014).
+
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** adicionada a seção Referências cruzadas (SL-018, SL-011, ffmpeg CC-014). Método preservado.

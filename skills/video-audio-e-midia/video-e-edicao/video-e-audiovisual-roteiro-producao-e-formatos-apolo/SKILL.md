@@ -2,8 +2,10 @@
 
 - **ID:** SKILL-CC-REF-08
 - **Fonte:** Conhecimento Compartilhado (Drive) — `REF_APOLO_08_VIDEO_E_AUDIOVISUAL — Roteiro, produção e formatos (Apolo).md`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+> **Nota de auditoria (2026-12-08):** este item é um DIGEST DE REFERÊNCIA (rascunho do Apolo), não um procedimento operacional. Os procedimentos vivos deste workspace são: roteiro de curtos = `screenwriting-for-shorts` (SKILL-SL-032); edição de curtos verticais = `short-form-video-editing` (SKILL-SL-011); anúncio em vídeo = `anuncios-em-video` (SKILL-HERMES-VID-003); legenda/localização = `subtitles-localization` (SKILL-SL-015). Em conflito, valem as skills operacionais e as regras travadas do Felipe (ex.: gancho ≤2 s é regra operacional da VID-003; neste digest ele segue registrado como hipótese de indústria).
 
 ## Propósito
 Capacita a produzir vídeos com gancho nos primeiros segundos, produção em lote, legenda revisada, formato correto por plataforma (vertical 9:16 para feed curto; horizontal 16:9 para YouTube) e direitos de música, imagem e clipes verificados antes da publicação.
@@ -51,3 +53,5 @@ Capacita a produzir vídeos com gancho nos primeiros segundos, produção em lot
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** adicionada a Nota de auditoria delimitando o item como digest de referência e apontando as skills operacionais donas de cada procedimento. Conteúdo preservado.

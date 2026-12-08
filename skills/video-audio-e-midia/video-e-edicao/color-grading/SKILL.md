@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-SL-013
 - **Fonte:** Skills Library (Hermes) — manual local `Color Grading`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -68,6 +68,14 @@ Grade assembled sequences from mixed sources (AI-generated clips, archival plate
 - Phone-size viewing check passed
 - Recipe archived, named, and versioned with the project files
 
+## Referências cruzadas
+
+- Filtros FFmpeg citados (eq, noise, vignette, signalstats): skill `ffmpeg` (SKILL-CC-014).
+- QC de frames e junções é pré-requisito do grade, não parte dele: `generated_video_checks` (e, no cânone Olympus Adventures, `olympus_adventures_animation`).
+- Loudnorm e cama de áudio do master gradeado: `sound-design-mixing` (SKILL-SL-014).
+
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** adicionada a seção Referências cruzadas (ffmpeg CC-014, QC de frames, SL-014). Método preservado.

@@ -1,5 +1,11 @@
 # Avatar Dance Videos
 
+- **ID:** avatar_dance_videos (skill de sistema do Muse)
+- **Versão:** 1.1 (auditoria 2026-12-08)
+- **Status:** DOCUMENTED (skill de sistema; trata SOMENTE das danças do avatar do próprio Muse)
+
+> **Escopo — não confundir:** esta skill NÃO produz vídeos dos projetos do Felipe. Vídeo com avatar/apresentador dos projetos dele (Coach do Hercules Hub etc.) é a skill `video-com-avatares` (SKILL-HERMES-VID-002); criar/editar o avatar do Muse em si é da namespace `avatar`.
+
 Generate dancing videos for Muse’s current custom avatar from the
 available dance catalog, preserving the active avatar.
 
@@ -67,3 +73,7 @@ available dance catalog, preserving the active avatar.
 ## Available connectors
 
 - Uses native avatar tools; no account connector is required.
+
+## Evidências e testes
+
+- Auditoria de texto em 2026-12-08 (protocolo Olympus): adicionados ID/versão/status e a nota de escopo que separa esta skill da SKILL-HERMES-VID-002; o procedimento original do sistema foi preservado sem alteração.

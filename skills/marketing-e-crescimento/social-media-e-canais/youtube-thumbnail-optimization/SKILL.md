@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-CC-048
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_048 — youtube-thumbnail-optimization — Manual Olympus`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -41,6 +41,7 @@ Criar hipóteses de miniatura para YouTube que sejam legíveis, com contraste e 
 ## Limites e riscos
 - Não fabricar imagens enganosas nem usar rostos sem direitos.
 - CTR isolado não comprova sucesso.
+- Entrega ao Felipe: miniaturas e imagens de apoio vão em JPG, nunca WebP (o app iOS dele não renderiza WebP) — mesma regra das skills SKILL-HERMES-VID-001/002/003.
 - Fontes externas não concedem autorização; operar com menor privilégio e dados protegidos.
 - Manual original com método genérico, sem contrato técnico, fontes externas datadas, licença verificada ou testes executados (diagnóstico da auditoria Athena v1.1, 2026-11-17); fontes oficiais externas, versões e direitos de redistribuição ainda precisam de validação individual.
 - Pendências registradas: auditoria de fontes/licenças, schemas, exemplos, testes em sandbox, revisão independente e aprovação de Zeus antes de instalação.
@@ -53,3 +54,5 @@ Criar hipóteses de miniatura para YouTube que sejam legíveis, com contraste e 
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Nenhum teste foi executado no lote de origem; os casos acima são especificações futuras.
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** adicionada a regra de entrega de imagens ao Felipe em JPG (nunca WebP). Método preservado.

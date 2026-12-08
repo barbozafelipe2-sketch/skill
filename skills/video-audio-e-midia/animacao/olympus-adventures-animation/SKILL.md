@@ -1,5 +1,28 @@
 # Olympus Adventures Animation
 
+- **ID:** olympus_adventures_animation
+- **Versão:** 1.0.2 (2026-12-08)
+- **Status:** DOCUMENTED (não promovida a TESTED nesta auditoria — auditar o texto não é usar a skill; as evidências do skill.yaml são do loop de melhoria que a criou)
+
+## Quando usar / quando NÃO usar
+- Usar em Shorts animados e testes de episódio gerados do Olympus Adventures, contra o cânone aprovado.
+- NÃO usar em páginas estáticas do workbook (usar `olympus_adventures_pages`) nem em Reels narrados a partir da arte do workbook (usar `olympus_adventures_instagram`).
+
+## Entradas
+- Roteiro/cena pretendida, o cânone de personagens da skill Olympus Adventures Pages e a arte aprovada disponível.
+
+## Saídas
+- Vídeo local conferido por frames amostrados, com cada desvio nomeado na mensagem de entrega (cena e segundo, quando disputado).
+
+## Ferramentas/permissões
+- Gerador de vídeo já conectado e ferramentas de extração/conferência de frames no workspace; entrega local — nada sobe para a pasta Workbook do Drive sem autorização explícita do Felipe.
+
+## Limites
+- Animação completa é a exceção aprovada; o formato regular é a arte narrada com zoom/pan lento, até o Felipe decidir diferente (ver corpo).
+
+## Critérios de aceite
+- Toda cena amostrada confere com a scene list (costas sem emblema, contagens exatas, grade 3×4 da Grande Lanterna, estado acesa/apagada conforme a cena); desvio encontrado é regenerado ou declarado, nunca descrito como resolvido sem prova.
+
 ## Plan the test before generating
 
 - Read the approved character canon in the Olympus Adventures Pages skill before you script a scene, and follow that canon over any scene brief that conflicts with it.
@@ -42,11 +65,12 @@
 
 - Record each canon correction the user makes in the Olympus Adventures Pages skill, so the next scene starts from the corrected canon.
 
-## Available connectors
+## Referências cruzadas
 
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- Cânone de personagens e páginas: skill Olympus Adventures Pages — é lá que cada correção de cânone se registra, como manda a seção de entrega acima.
+- Formato regular (arte do workbook narrada com zoom/pan lento): `ken-burns-photo-animation` (SKILL-SL-012).
+- Fluxo de produção de animação com gates e orçamento de geração: `animation-production-workflows` (SKILL-SL-018).
+- QC geral de vídeo gerado FORA do cânone Olympus Adventures: `generated_video_checks` — dentro do cânone OA, esta skill prevalece.
 
 ## Alternatives for better results
 
@@ -55,3 +79,11 @@
 - Reuse approved workbook art for a scene when generated clips keep breaking its count or grid, rather than regenerating the same scene repeatedly.
 
 - Show the user one corrected scene for approval before remounting a whole episode around it.
+
+---
+
+**Changelog — auditoria 2026-12-03 (v1.0.1):** adicionada ficha SKILL MODE (ID/versão/status DOCUMENTED, Quando usar/NÃO usar, Entradas, Saídas, Ferramentas/permissões, Limites e Critérios); método preservado sem alteração.
+
+---
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** espelho e cópia instalada (hífen) sincronizados a partir da cópia instalada auditada em 2026-12-03 (o espelho guardava a versão pré-auditoria); seção genérica de conectores substituída por referências cruzadas. Método e cânone preservados.

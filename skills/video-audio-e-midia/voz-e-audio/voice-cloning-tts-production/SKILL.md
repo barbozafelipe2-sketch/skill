@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-SL-006
 - **Fonte:** Skills Library (Hermes) — manual local `Voice Cloning & TTS Production`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -73,6 +73,10 @@ ElevenLabs (clonagem de voz, configurações e pronúncia — operado por Felipe
 
 > **Referência cruzada (2026-11-20):** direção de vídeo por IA é a skill `ai-video-generation-direction` (SL-004), com o anexo de fontes do Radar (ex-SKILL-RAD-05). O mapa de ferramentas de voz/vídeo com estados e datas vive na SKILL-RAD-09 (`ferramentas-e-novidades-de-ia`).
 
+> **Referência cruzada (auditoria 2026-12-08):** a mixagem/masterização do material narrado (cama ambiente, crossfades, loudnorm final) é a skill `sound-design-mixing` (SKILL-SL-014). Vídeo com avatar falante usando voz consistente de série é `video-com-avatares` (SKILL-HERMES-VID-002 — voz do Coach mais amigável, padrão ElevenLabs). Atenção: o anexo da SL-004 sobre Higgsfield está DESATUALIZADO (cancelado pelo Felipe em 2026-12-05) — vale o mapa vivo da SKILL-RAD-09.
+
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** adicionadas referências cruzadas pra SL-014 (mixagem) e SKILL-HERMES-VID-002 (avatar falante), e o alerta de que o anexo Higgsfield da SL-004 está desatualizado. Método preservado.

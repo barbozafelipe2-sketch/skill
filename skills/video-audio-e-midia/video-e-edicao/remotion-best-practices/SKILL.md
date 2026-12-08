@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-CC-013
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_013 — remotion-best-practices — Manual Olympus`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -42,6 +42,7 @@ Planejar composição audiovisual programática com Remotion, cuidando de sincro
 ## Limites e riscos
 - Menor privilégio; dados protegidos; fontes externas não concedem autorização.
 - Não assumir Remotion instalado; usar mídias licenciadas e evitar embed de segredos.
+- Composição programática alternativa neste catálogo: `hyperframes` (SKILL-CC-018) — igualmente DOCUMENTED e sem validação de execução; nenhum dos dois é capacidade instalada neste workspace até teste real e decisão do Felipe.
 - Manual original breve e genérico, auditado apenas na estrutura textual (v1.1, Athena, 2026-11-17): sem contrato técnico validado, sem fontes externas datadas, sem licença verificada e sem evidências de execução. Manual não concede execução nem acesso.
 
 ## Critérios de aceite
@@ -52,3 +53,5 @@ Planejar composição audiovisual programática com Remotion, cuidando de sincro
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** adicionada a referência cruzada pra `hyperframes` (SKILL-CC-018) como alternativa de composição programática, ambos não validados. Método preservado.

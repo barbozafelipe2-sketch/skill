@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-SL-055
 - **Fonte:** Skills Library (Hermes) — manual local `Google & YouTube Ads`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -46,7 +46,7 @@ Capacita a capturar demanda com intenção no Google e no YouTube: tracking de c
 12. Separate brand, generic, and competitor intent into different campaigns. Brand terms defend the shelf you already own; generic terms are the growth bet; competitor terms are the most expensive and the most legally sensitive (only within the platform's trademark rules).
 
 ## Ferramentas/permissões
-Ferramentas citadas no item: Google Ads, Google tag e GA4 (importação quando usada), link documentado canal YouTube ↔ Google Ads, e documentação oficial Google Ads Help, YouTube Help/Creators e Google Skillshop. Nenhum número de custo/performance é afirmado no item.
+Ferramentas citadas no item: Google Ads, Google tag e GA4 (importação quando usada), link documentado canal YouTube ↔ Google Ads, e documentação oficial Google Ads Help, YouTube Help/Creators e Google Skillshop. Nenhum número de custo/performance é afirmado no item. O criativo de vídeo das campanhas (gancho ≤2 s, uma mensagem, um CTA, claims aprovados pelo Felipe) é produzido pela skill `anuncios-em-video` (SKILL-HERMES-VID-003); esta skill compra e gere a mídia, não produz o criativo.
 
 ## Limites e riscos
 - Sem campanha de compra antes do Gate 2.
@@ -73,3 +73,5 @@ Ferramentas citadas no item: Google Ads, Google tag e GA4 (importação quando u
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - As hipóteses registradas em Limites e riscos (promoção de episódios âncora reduzir custo de aquisição de assinantes; existir demanda de busca lucrativa para o workbook) seguem não provadas até campanhas próprias reconciliarem contra pedidos reais.
+
+**Changelog — auditoria 2026-12-08 (v1.0.2):** adicionada a fronteira com a SKILL-HERMES-VID-003 (criativo × compra de mídia) em Ferramentas/permissões. Método preservado.
