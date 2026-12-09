@@ -119,3 +119,6 @@ Contrato operacional complementar: Distinguir diagnóstico read-only de reparo; 
 Teste de aceite proposto (não executado): Doctor detecta falha sem alterar estado; build falho bloqueia release.
 Evidências obrigatórias antes de VERIFIED: fonte e versão atual do código, adapter real e permissões, schemas, receipts e logs sem dados sensíveis, testes de concorrência/falha, custos, rollback e revisão independente.
 Estados: DOCUMENTED = especificação; HYPOTHESIS = não demonstrado; BLOCKED = dependência/autorização ausente; VERIFIED apenas com prova reproduzível. Manual não concede acesso nem instala skill. Separar preparado, implementado, testado, commitado, publicado e homologado.
+
+## Revisão Athena — 2026-12-08
+Este é o manual de origem. Para aplicar a revisão v1.1.0 de critérios e testes de auditoria, consultar a [skill canônica](../../../skills/olympus-e-projetos/zeus-proxy/zeus-proxy-system-doctor-e-release-gates/SKILL.md) no mesmo commit da biblioteca. Se não estiver disponível, declarar a versão limitada e não alegar aplicação da revisão. Status DOCUMENTED; sem teste runtime.
