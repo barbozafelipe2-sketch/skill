@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-CC-KAI-29
 - **Fonte:** Conhecimento Compartilhado (Drive) — `15_FINANCAS — Skill de Replay Causal e Auditoria Antivazamento (Athena) — v1.0`
-- **Versão:** 1.0.1
+- **Versão:** 1.1.0 (2026-12-08 — revisão Athena; histórico anterior preservado nos commits)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -47,3 +47,11 @@ Checklist de uso completo: escopo/consentimento/licença verificados; cutoff e t
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+## Revisão Athena — 2026-12-08
+Status da revisão: DOCUMENTED. Procedimento ampliado; nenhum teste de runtime ou homologação independente executado nesta revisão. Preservar o conteúdo anterior e aplicar este adendo como refinamento de critérios, sem ampliar permissões.
+
+### Fortalecimento de validade causal e estatística v1.1
+- Pré-registrar universo elegível, benchmark, critérios, estratégia e splits temporais antes dos resultados; controlar survivorship bias, delistings, corporate actions point-in-time, fusos/DST e calendário. Exigir lineage por observação e congelar versões e hashes.
+- Usar walk-forward com separação temporal; purgar sobreposição de rótulos e aplicar embargo quando pertinente. Registrar todas as tentativas, inclusive falhas, ajustes múltiplos e seleção de modelo; apresentar incerteza e sensibilidade a custos/latência/liquidez. Holdout contaminado perde validade e não pode ser reutilizado como independente.
+- Comparar retorno líquido e risco em condições equivalentes; resultado histórico não prova causalidade ou capacidade futura. Se timestamps, custos ou execução faltarem, classificar a métrica afetada INCONCLUSIVE; não preencher com zero. Preservar dados licenciados e isolamento do tenant.
+- Fixtures adicionais NOT_RUN: empresa delistada excluída indevidamente; split ajustado com dado futuro; janelas de treino/teste sobrepostas; estratégia vencedora selecionada entre múltiplas tentativas sem registro; DST deslocando cutoff; falta de custo ou liquidez. Anexar manifesto, saída esperada/observada e recibos; nenhuma ordem real.
