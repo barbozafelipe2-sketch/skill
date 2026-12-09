@@ -2,7 +2,10 @@
 
 - **ID:** olympus_adventures_animation
 - **Versão:** 1.0.2 (2026-12-08)
-- **Status:** DOCUMENTED (não promovida a TESTED nesta auditoria — auditar o texto não é usar a skill; as evidências do skill.yaml são do loop de melhoria que a criou)
+- **Status:** TESTED (homologada em 2026-12-09 pelo programa horário — teste real com entregável, ver Evidências)
+
+## Evidências de homologação
+- 2026-12-09: teste curto próprio desta cópia instalada — scene list prévia a partir do cânone de `olympus_adventures_pages`, vídeo por código 720×1280/24 fps/6,0 s com Grande Lanterna como overlay de geometria fixa 3×4=12; QC por script nos frames amostrados do MP4 (1,5 s: emblema dourado na frente e lanterna 0/12; 4,5 s: costas com 0 px dourados e lanterna exatamente 1/12 na célula central) PASS; fixture negativa (emblema nas costas + grade 3×5) reprovada nos dois desvios. Relatório: `~/workspace/skill-testing/olympus-adventures-animation-underscore-test/REPORT.md`; entregável: `deliver/oa-animation-underscore-test_back-front_v1.mp4` na mesma pasta.
 
 ## Quando usar / quando NÃO usar
 - Usar em Shorts animados e testes de episódio gerados do Olympus Adventures, contra o cânone aprovado.

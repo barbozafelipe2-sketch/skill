@@ -1,5 +1,8 @@
 # Olympus Adventures Pages
 
+- **Versão:** 1.0.1 (2026-12-03)
+- **Status:** TESTED (homologated on 2026-12-03 — evidence: used to produce real Olympus Adventures workbook pages under the approved canon, with the pre-delivery QC check applied)
+
 ## Start from the approved pages
 
 - Read the approved pages and the model sheets before you draft a new page.
@@ -75,3 +78,24 @@
 - Audit a candidate against the approved pages and name each concrete deviation before you revise it.
 
 - Ask the user to settle a canon conflict before you build the next page when the approved pages disagree with each other.
+
+---
+
+## Ficha SKILL MODE — auditoria 2026-12-03 (v1.0.1)
+
+- **ID:** olympus_adventures_pages
+- **Entradas:** páginas aprovadas e model sheets (cânone de fato), brief da página nova e wording oficial.
+- **Saídas:** página local (PDF + fontes editáveis de texto e vetor ao lado), relatório de QC com desvios nomeados e o veredito do Felipe registrado (selecionada/ciente/indefinida).
+- **Ferramentas/permissões:** geração/edição de arte e PDF no workspace; entrega local — nada sobe para a pasta Workbook do Drive sem autorização explícita do Felipe.
+- **Limites:** o cânone aprovado governa sobre o brief em conflito; contagem nunca é corrigida "em palavras" — arte com contagem errada é regenerada.
+- **Critérios de aceite:** a conferência do corpo (Letter 612×792 pt, raster 2550×3300, margens, texto caractere a caractere, rodapé com identificador e número) passada antes da entrega.
+- **Status:** TESTED pré-existente (homologação de 2026-12-03 registrada no topo) — preservado, não promovido por esta auditoria.
+
+**Changelog — auditoria 2026-12-03 (v1.0.1):** adicionados versão e esta ficha SKILL MODE (Entradas, Saídas, Ferramentas/permissões, Limites e Critérios); cânone e método preservados sem alteração.
+
+## Evidência de homologação — programa horário 2026-12-09
+
+- **Status:** TESTED (revalidado em 2026-12-09 pelo programa horário de testes).
+- **Teste:** página nova P-TEST-01 "COUNT THE LANTERN LIGHTS" produzida pelo método da skill — cânone aplicado (Zeus topete marrom, raio dourado só na frente do colete; Athena duas tranças sem louro; Apolo emblema de sol; criança meia branca com listra e velcro; sem props no chão), Grande Lanterna como vetor editável 3×4=12 com 5 acesas, fontes editáveis de texto e SVG ao lado do PDF, entrega só local.
+- **QC:** 11/11 por script (Letter 612×792 pt, raster 2550×3300, margens 0,75"/0,625", texto caractere a caractere contra a fonte, rodapé com identificador+número, contagens 12/5 medidas nos vetores do PDF e do SVG) + inspeção visual PASS. Veredito do Felipe sobre a página de teste: indefinido.
+- **Relatório:** ~/workspace/skill-testing/olympus-adventures-pages-test/REPORT.md

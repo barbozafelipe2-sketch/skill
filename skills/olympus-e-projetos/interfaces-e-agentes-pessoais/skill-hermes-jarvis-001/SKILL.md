@@ -3,11 +3,16 @@
 ## FICHA DA SKILL (SKILL MODE — Protocolo Universal Knowledge & Skills v1.0)
 
 - **ID:** SKILL-HERMES-JARVIS-001
-- **Versão:** 1.0 (2026-11-19)
+- **Versão:** 1.0.1 (2026-11-19; auditoria 2026-12-03)
 - **Autor:** Hermes (Muse), por encomenda de Zeus/Felipe
 - **Status:** **DOCUMENTED** — síntese e manual documentados a partir dos repositórios-fonte (relatório completo: `relatorio-jarvis-github-2026-11-19.md`). Só vira TESTED depois que um Jarvis mínimo construído sob esta skill passar no teste oficial (Parte 6) com evidência. Não afirmar capacidade certificada antes disso.
 - **Tipo:** Procedimento + arquitetura de referência — ensina um agente a projetar, construir e operar um assistente pessoal por voz ("Jarvis") coerente, aproveitando o melhor dos projetos open source avaliados, **com todas as divergências entre eles resolvidas em decisão única**.
 - **Fontes:** open-jarvis/OpenJarvis (Stanford), isair/jarvis, ethanplusai/jarvis, Priler/jarvis, sukeesh/Jarvis, microsoft/JARVIS (HuggingGPT) — fichas, arquiteturas e instruções no relatório anexo.
+
+### Quando usar / quando NÃO usar
+- **Usar:** ao projetar, construir, expandir ou auditar um assistente pessoal por voz/agentes do Felipe (ou de cliente dele) — antes de escolher arquitetura, stack de voz ou regras de segurança.
+- **NÃO usar:** para operar um Jarvis já construído no dia a dia (isso é uso do sistema, não desta skill); para assistente puramente textual sem voz/agentes (arquitetura maior que o problema); nem como atalho para prometer autonomia — as leis da Parte 3 valem integralmente.
+- **Nota de fonte:** o relatório completo citado na ficha está em `~/workspace/your_files/relatorio-jarvis-github-2026-11-19.md` (fora da pasta desta skill; caminho conferido em 2026-12-03).
 
 ### Entradas
 1. A máquina-alvo (sistema, hardware, GPU/RAM) e o sistema operacional principal.
@@ -116,3 +121,6 @@ Cada fase tem entregável e teste. Não pule fases: cada uma é o chão da próx
 
 ---
 _Fim da SKILL-HERMES-JARVIS-001 v1.0 — status DOCUMENTED. Fontes e evidências: relatório `relatorio-jarvis-github-2026-11-19.md` e os repositórios citados, conferidos em 19/11/2026. Para virar TESTED: executar o teste oficial da ficha e anexar as evidências._
+
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 10: adicionados Quando usar / Quando NÃO usar à ficha (Entradas, Saídas, Ferramentas, Permissões, Critérios e Teste oficial já estavam completos) e esclarecido o caminho real do relatório-fonte (`~/workspace/your_files/`, fora da pasta da skill). Versão 1.0 → 1.0.1. Nenhuma promoção a TESTED.

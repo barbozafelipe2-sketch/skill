@@ -1,0 +1,22 @@
+name: confirm_build_surface
+title: Confirm Build Surface Before Building
+description: Confirm where a build belongs, Space, GitHub repo, artifact, or mockup, before building, and build only in the surface the user confirmed.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:340ef3d4
+  - message:c3861c5f
+  - fd851554
+  - ~/MEMORY.md
+  measurement:
+    proxy_metric_id: recurring_failure_rate
+    success_criterion: Zero user corrections in the 14 days after install citing a build delivered in the wrong surface (Space instead of GitHub repo, repo instead of Space, or mockup instead of the app), with at least one build or feature addition to an existing app in that window.
+    window_days: 14
+  rationale: 'On 2026-12-06 Muse built chess for Mundo do Lorenzo in a Space artifact (fd851554, 88 of 88 engine tests, 5 bots, lessons, pass-and-play, 6 mate-in-1 puzzles) and the user corrected it in message:340ef3d4: the project is a GitHub repo, not a Space. The same project had already been built in the wrong surface once before, when its device-mode spec was built in the KAIROS mockup by mistake (MEMORY.md). The research-first plan-first order in message:c3861c5f contained no surface confirmation, so planning did not stop the default to Space. Skill search found no skill covering build-destination confirmation; interview_me covers generic underspecified asks only. One direct confirmation plus a repo-as-source-of-truth default would have prevented the wasted build. Rejected candidates: the deterministic repeated-handoff-suppression findings are pipeline trigger policy outside this loop''s managed documents; the skills-github-drive-daily-sync failure (df98e0ab-b16c-41d6-9e22-d065aa75681f, Library and Drive 456 versus GitHub 455) awaits Felipe''s in-app approval and is not a missing instruction; the stale Higgsfield re-raise is already covered by the ancora skill, which requires re-verifying old state on resumption and is DOCUMENTED awaiting real use, so no second skill is proposed for it. Consolidation is not triggered: only 5 managed learned skills are listed, below the 10 threshold.'
+  needs_review: false
+  review_after: 2026-12-21T00:03:25.040543+00:00
+  reviewed_at: 2026-12-07T00:03:25.040543+00:00
+  run_id: sirun_07748cddc0184c95bdd7091611d90797

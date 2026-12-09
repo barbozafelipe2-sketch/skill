@@ -1,5 +1,21 @@
 # Olympus Adventures Instagram
 
+- **ID:** olympus_adventures_instagram
+- **Versão:** 1.0.1 (2026-12-03)
+- **Status:** TESTED (homologada em 2026-12-09 pelo programa horário — plano social completo + Reel demo real da P09 com material aprovado, QC 16/16 + frames; relatório em ~/workspace/skill-testing/olympus-adventures-instagram-test/REPORT.md)
+
+## Entradas
+- Material aprovado do Olympus Adventures (páginas aprovadas, character sheets, capa aprovada do Book 01) e o plano social/cadência registrados.
+
+## Saídas
+- Reels, carrosséis e Stories planejados ou produzidos no formato do corpo (9:16, 1080×1920), com legenda e prompt de envio; nada publicado sem aprovação do Felipe do texto, mídia, conta e horário exatos.
+
+## Ferramentas/permissões
+- Conectores Instagram e Canva (ver Available connectors); respostas a comentários em nome do Felipe só com aprovação dele.
+
+## Critérios de aceite
+- Post dentro do cânone aprovado, sem página imprimível completa nem gabarito, sem marca d'água de outra plataforma; revisão semanal de Insights e Account Status conforme o corpo.
+
 ## Scope this channel
 
 - Use this skill only for the Olympus Adventures workbook channel, the channel for children whose product is the workbook.
@@ -86,3 +102,12 @@
 - Repurpose one approved page into three native posts, a narrated Reel, a still carousel and a Story poll, instead of producing new art for every post.
 
 - Compare a Ken Burns narrated version against an animated version of the same scene before committing a whole series to one format.
+
+---
+
+**Changelog — auditoria 2026-12-03 (v1.0.1):** adicionada ficha SKILL MODE (ID/versão/status DOCUMENTED, Entradas, Saídas, Ferramentas/permissões e Critérios); o Quando NÃO usar já estava no corpo (escopo: só o canal Olympus Adventures, sem Blue Blood); método preservado sem alteração.
+
+
+---
+
+**Evidência de homologação — 2026-12-09 (programa horário de testes):** TESTED. Plano social gravado antes de produzir (cadência 2 Reels + 1 carrossel/semana, rotação dos 3 tipos, Highlights, revisão semanal Insights/Account Status, portão de aprovação) e Reel demo de atividade produzido de material aprovado real (folha do Zeus aprovada + P09 selecionada + capa aprovada do Book 01): 1080×1920, 12,00 s (faixa de teaser 7–15 s), rosto do Zeus na abertura, crop parcial da P09 0,62×0,55 (página completa e gabarito nunca exibidos), legenda de 116 caracteres nomeando personagem/atividade/livro com prompt de envio, sem marca d'água nem outro projeto no escopo; QC por script 16/16 + inspeção visual de frames. Nada publicado — post PREPARED aguardando aprovação do Felipe. Entregáveis em ~/workspace/skill-testing/olympus-adventures-instagram-test/ (PLAN.md + deliver/). Sem espelho em skill-repo (verificado nesta rodada).

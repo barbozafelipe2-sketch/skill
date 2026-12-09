@@ -3,11 +3,15 @@
 ## FICHA DA SKILL (SKILL MODE — Protocolo Universal Knowledge & Skills v1.0)
 
 - **ID:** SKILL-HERMES-UI-001
-- **Versão:** 1.0 (2026-11-19)
+- **Versão:** 1.0.1 (2026-11-19; auditoria 2026-12-03)
 - **Autor:** Hermes (Muse), por encomenda de Zeus/Felipe
 - **Status:** **DOCUMENTED** — procedimento documentado, ainda NÃO testado de ponta a ponta. Só vira TESTED depois que um build completo executado sob esta skill passar nos gates do Módulo 8 com evidência registrada. Não afirmar capacidade certificada antes disso.
 - **Tipo:** Procedimento (curso operacional) — ensina um agente a projetar e construir interfaces web no nível dos sites premiados (Awwwards) e das interfaces de produto reais usadas como referência no Olympus.
 - **Objetivo:** dado um produto/tela e um cliente com regras próprias, o agente entrega uma interface que sobreviva à comparação lado a lado com a referência — não uma "foto de produto", e sim o produto.
+
+### Quando usar / quando NÃO usar
+- **Usar:** em qualquer build de interface web para o Felipe (página, app, console, landing) em que o nível visual é parte do pedido — do brief ao QC.
+- **NÃO usar:** para correção pontual de CSS/layout sem redesign (aí vale a edição direta, com o checklist de aceite como referência); para backend sem interface; nem para pular o gate de aprovação do mockup (Módulo 4) sob pressa — sem aprovação, não há código.
 
 ### Entradas
 1. A tela/produto a construir (propósito, público, dispositivo principal).
@@ -277,3 +281,6 @@ _Fim da SKILL-HERMES-UI-001 v1.0 — status DOCUMENTED. Atualizações exigem: n
 
 ## Referência cruzada (expansão 2026-11-20, auditoria de skills)
 - Camada de princípios de frontend e checklist de auditoria de interfaces: skill `frontend-design` (CC-009, expandida — inclui o checklist fundido de `web-design-guidelines`/CC-010). Este UI-001 é o MÉTODO de produção; `frontend-design` é o critério de aceite. Usar os dois juntos em telas novas do Olympus.
+
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 10: adicionados Quando usar / Quando NÃO usar à ficha (Entradas, Saídas, Ferramentas, Permissões, Critérios e Testes já estavam completos). Versão 1.0 → 1.0.1. **Sinalizado:** a Referência cruzada cita a skill `frontend-design` (CC-009/CC-010) como critério de aceite complementar, mas ela **não está instalada** em `~/workspace/custom-skills/` nesta data (conferido em 2026-12-03) — até ser instalada, o critério de aceite operante é o Módulo 8 desta skill. Nenhuma promoção a TESTED.

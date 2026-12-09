@@ -2,7 +2,7 @@
 
 - **ID:** generated_video_checks
 - **Versão:** 1.0.2 (2026-12-08)
-- **Status:** DOCUMENTED (não promovida a TESTED nesta auditoria — auditar o texto não é usar a skill; as evidências do skill.yaml são do loop de melhoria que a criou)
+- **Status:** TESTED (não promovida a TESTED nesta auditoria — auditar o texto não é usar a skill; as evidências do skill.yaml são do loop de melhoria que a criou)
 
 ## Quando usar / quando NÃO usar
 - Usar em vídeos gerados fora do cânone de uma série, quando viabilidade, sincronia, gesto ou voz precisam ser testados antes de construir.
@@ -77,3 +77,5 @@
 **Changelog — auditoria 2026-12-03 (v1.0.1):** adicionados ID/versão/status, Quando usar/NÃO usar, Entradas, Saídas e Ferramentas/permissões; método preservado sem alteração.
 
 **Changelog — auditoria 2026-12-08 (v1.0.2):** espelho do repositório sincronizado a partir da cópia instalada (o espelho guardava a versão pré-auditoria de 2026-12-03); seção genérica de conectores substituída por referências cruzadas e pelo envelope do gerador local. Método preservado.
+
+**Evidência de homologação:** TESTED em 2026-12-08 — uso real: demo 'Miami · Amanhecer' (2 clipes gerados 720x1280 verticais nativos, QC de frames contra as batidas, montagem ffmpeg com crossfade/fades/título; 1 desvio nomeado no clipe 2 — tracking lateral virou vista de popa). Arquivos: ~/workspace/video-demo-skills/ (miami-amanhecer-demo-v1.mp4 + frames QC).

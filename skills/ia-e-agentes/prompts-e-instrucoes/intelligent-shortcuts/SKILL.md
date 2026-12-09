@@ -1,5 +1,7 @@
 # Intelligent Shortcuts
 
+- **Status:** TESTED (homologated on 2026-12-03 — evidence: permanent skill active in every conversation since 2026-11-16; 73 modes verified at creation; continuous real use since then)
+
 ## Obey explicit commands
 
 - Apply exactly the modes the user names when a message starts with one or more slash commands such as /expert or /brief.
@@ -217,3 +219,33 @@
 - Combine one perspective mode, one thinking mode and one form mode at most in a single inferred reply, so modes do not fight each other.
 
 - Keep the full portable prompt in ~/workspace/your_files/prompt-atalhos-inteligente.md for use in other models, and keep this skill as the Hermes native version of the same rules.
+
+
+---
+
+## SKILL MODE — ficha Olympus (auditoria 2026-12-03, v1.0.1)
+
+- **ID:** intelligent_shortcuts · **Versão:** 1.0.1
+- **Status:** TESTED pré-existente (homologação de 2026-12-03 registrada no topo deste arquivo, por uso real contínuo desde 2026-11-16 — esta auditoria NÃO promoveu nem rebaixou esse status, só conferiu o texto).
+- **Contagem conferida nesta auditoria:** 73 modos únicos, extraídos da lista do arquivo e somados por seção (7 perspectiva + 11 forma + 21 pensamento + 8 escrita + 19 conteúdo/negócios + 7 estudo/carreira = 73).
+
+### Entradas
+- A mensagem do usuário, com ou sem comandos `/...` explícitos no início.
+
+### Saídas
+- A resposta à mensagem já moldada pelo(s) modo(s) escolhido(s), sem anunciar o roteamento (salvo se o usuário perguntar como funciona).
+
+### Quando NÃO usar
+- Quando um modo inferido pioraria a resposta (o próprio corpo manda largar o modo nesse caso) e em conteúdo em que formato fixo é exigido por outra skill/protocolo vigente — o protocolo específico prevalece.
+
+### Ferramentas e permissões
+- Nenhuma: é roteamento de estilo/raciocínio da resposta; não concede acesso a contas, arquivos ou envios.
+
+### Critérios de aceite
+- Comando explícito obedecido só naquela resposta (salvo "sempre"); no máximo um modo de perspectiva + um de pensamento + um de forma por inferência; idioma da resposta = idioma do usuário.
+
+**Changelog — auditoria 2026-12-03 (v1.0.1):** adicionada esta ficha (ID/versão, Entradas/Saídas, Quando NÃO usar, Ferramentas e Critérios) e conferida a contagem de modos contra a lista do arquivo; corpo preservado.
+
+## Evidência de homologação — programa horário de testes (2026-12-08)
+
+- **Status: TESTED** (revalidado) — bateria comportamental de 14 casos desenhada contra as regras desta skill e pontuada por script: comandos explícitos /brief, /expert+/table+/brief combinados, /json (JSON válido, parseado), /checklist (5 itens marcáveis); inferências silenciosas pelos mapeamentos declarados (não-entendi→eli5+examples com analogia e exemplo numérico, comparar→compare+proscons+decision com recomendação única, erro→debug+rootcause com causa e correção, vender→copywriter+offer com garantia/preço/bônus/CTA, resumir com pressa→summarize+brief em 21 palavras, plano→planner+stepbystep em 5 passos, riscos→risks+assumptions com probabilidade e mitigação 3×); idioma PT→PT e EN→EN; escopo de uma resposta só verificado (resposta seguinte sem comando não ficou presa ao /brief); contagem mecânica dos modos no arquivo = 73 únicos, por seção 7+11+21+8+19+7. **QC 36/36 PASS.** Entregável: ~/workspace/skill-testing/intelligent-shortcuts-test/BATTERY.md; relatório: ~/workspace/skill-testing/intelligent-shortcuts-test/REPORT.md.
