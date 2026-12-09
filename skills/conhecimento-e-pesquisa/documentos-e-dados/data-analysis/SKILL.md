@@ -1,8 +1,14 @@
+---
+name: data-analysis
+description: >
+  Produce reproducible data analysis that informs a specific decision, with provenance, frozen metric definitions, logged cleaning, and confidence labels (verified/pending/hypothesis). Ensures two analysts reach the same answer from the same extract. Use for product readiness, platform metrics, inventory sweeps, or reconciling disagreeing numbers. Triggers: "analyze these metrics", "why do the numbers differ", "report on this data", "decision based on data".
+---
+
 # SKILL-SL-074 — Data Analysis
 
 - **ID:** SKILL-SL-074
 - **Fonte:** Skills Library (Hermes) — manual local `Data Analysis`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -14,7 +20,6 @@ Produce reproducible analysis that informs a specific decision for Felipe — wi
 - When a metric will be reported repeatedly over time
 
 ## Quando NÃO usar
-
 - Deduplicando por nome ou título de exibição — dedupe é por chave de conteúdo ou ID único de verdade.
 - Reportando o contador de vitrine da plataforma como verdade quando a API devolve outro conjunto — reportam-se os dois números e o gap.
 - Emendando tendência através de mudança silenciosa de definição de métrica ou de schema de exportação — versiona-se a definição e recomeça-se a série com nota.
@@ -70,3 +75,13 @@ Produce reproducible analysis that informs a specific decision for Felipe — wi
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+## Verification checklist
+- [ ] Decision written in one sentence.
+- [ ] Sources inventoried with extraction time and timezone.
+- [ ] Profile completed before cleaning; anomalies flagged.
+- [ ] Metrics frozen in table.
+- [ ] Cleaning logged; raw preserved.
+- [ ] Sensitivity checks performed; fragility noted if present.
+- [ ] Provenance line on every reported figure.
+- [ ] Prior numbers reconciled.
