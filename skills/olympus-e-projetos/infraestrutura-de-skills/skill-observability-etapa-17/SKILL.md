@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-CC-PKG-17
 - **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_OBSERVABILITY_ETAPA_17.zip` (pacote .zip já-skill) Conteúdo do pacote também versionado neste repo, na subpasta `pacote/` desta skill (descompactado do .zip e trazido do Drive em 2026-11-29; o Drive segue como origem).
-- **Versão:** 1.0.2
+- **Versão:** 1.1.0 (2026-12-08 — revisão Athena)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -49,3 +49,12 @@ Capacita auditar e medir o pipeline local de skills: `audit.py` instala triggers
 ## Evidências e testes
 - Suíte do pacote de origem: `python -m unittest discover -p 'test_*.py' -q`, incluindo `test_audit.py`.
 - Nesta auditoria (2026-11-29) nenhum teste foi reexecutado; o status permanece DOCUMENTED.
+
+## Revisão Athena — 2026-12-08
+Status DOCUMENTED; nenhum teste de runtime executado.
+
+### Auditoria da trilha e limites de evidência v1.1
+- Fixar versão do pacote, schema, configuração SQLite e ambiente; conferir triggers reais e plano de migração antes de inicializar, pois inicialização modifica schema. Backup autorizado e teste em cópia descartável; nenhuma mudança silenciosa em produção.
+- Testar atomicidade sob rollback, claim concorrente, lease/epoch obsoleto, retries, falha após persistência, reinício, isolamento tenant/realm, paginação e mascaramento de worker/error. Detectar lacunas e transições ilegais, sem reconstruir eventos históricos como se fossem originais.
+- Registrar evidência por teste (comando, exit code, versão, banco de teste e saída sanitizada); métricas de erro e custo exigem definição de janela, denominador e cobertura. SQLite local não prova trilha imutável ou produção distribuída.
+- Fixtures adicionais NOT_RUN; o pacote de código não foi alterado. Validar antes de qualquer promoção de status.
