@@ -36,3 +36,6 @@ TESTES EXECUTADOS: nenhum neste lote; os cenários acima são especificações f
 ROLLBACK: reverter somente este adendo por revisão controlada; preservar documento original; runtime inalterado.
 PENDÊNCIAS: fontes, licenças, schemas, exemplos, testes em sandbox, auditoria independente e aprovação de Zeus antes de instalação.
 Contribuição: Athena (ChatGPT/OpenAI), 2026-11-17.
+
+## Revisão Athena — 2026-12-08
+Este é o manual de origem. Para aplicar a revisão v1.1.0 de critérios e testes de auditoria, consultar a [skill canônica](../../../skills/engenharia-de-software/seguranca/security-audit/SKILL.md) no mesmo commit da biblioteca. Se não estiver disponível, declarar a versão limitada e não alegar aplicação da revisão. Status DOCUMENTED; sem teste runtime.
