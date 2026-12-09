@@ -1,6 +1,6 @@
 ---
 name: diagram-design
-description: Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid, heatmap, bar and dumbbell, waterfall, line (slopegraph, ridgeline, streamgraph, bump), Gantt and scatter charts (bubble, beeswarm, box plot), high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, deployment, dependency graph (arc diagram), UML class, story map, database schema, SBGN, requirement traceability, event modeling, or schedule network diagrams as HTML/SVG/PNG, with .drawio, Mermaid, .excalidraw, and PlantUML import, plus lifecycle phase maps, block decomposition trees, and onboarding guidance.
+description: Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid, heatmap, bar and dumbbell, waterfall, line (slopegraph, ridgeline, streamgraph, bump), Gantt and scatter charts (bubble, beeswarm, box plot), high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, deployment, dependency graph (arc diagram), UML class, story map, database schema, SBGN, requirement traceability, event modeling, schedule network, packet structure, or procedure chart diagrams as HTML/SVG/PNG, with .drawio, Mermaid, .excalidraw, and PlantUML import, plus lifecycle phase maps, block decomposition trees, and onboarding guidance.
 license: MIT
 metadata:
   version: "2.6"
@@ -8,36 +8,9 @@ metadata:
 
 # Diagram Design
 
-- **ID:** SKILL-HERMES-diagram-design
-- **Fonte:** GitHub cathrynlavery/diagram-design (MIT) — importada pro catálogo via Skill Factory; referências, assets e scripts na pasta
-- **Versão:** 1.0.1
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
-## Propósito
-Criar diagramas com design editorial — 51 tipos visuais (arquitetura, fluxos, sequência, ER/dados, timeline, Sankey, Wardley, jornadas e mais) como HTML/SVG/PNG autocontidos, com sistema de design próprio, import de .drawio/Mermaid/.excalidraw/PlantUML e filosofia de deleção: o diagrama está pronto quando nada mais pode ser removido.
-
-## Quando usar
-- Quando um leitor aprende mais com um visual do que com prosa, tabela ou bullets — e o assunto cabe num dos 51 tipos.
-- Pra diagramas de sistemas e processos dos projetos do Felipe com acabamento editorial consistente (style guide do projeto aplicado).
-
-## Quando NÃO usar
-- Pra diagrama rápido em unicode/texto — a skill não traz essa ferramenta; usar texto puro.
-- Pra listas de coisas (tabela ou bullets) ou before/after só de atributos (tabela; mudança de topologia é Architecture delta).
-- Pra "diagrama" de uma forma só — escrever a frase.
-
-## Entradas
-O sistema/processo/assunto a diagramar; o style guide do projeto (marcador `.diagram-design` ou tokens customizados — gate de primeira execução); diagramas existentes pra import (.drawio, Mermaid, .excalidraw, PlantUML).
-
-## Saídas
-Arquivo HTML autocontido com SVG inline (e export PNG/SVG), no sistema de design do projeto, com contrato de acessibilidade do SVG.
-
-## Procedimento
-Seguir o procedimento original abaixo: resolver o gate de style guide na primeira execução do projeto, escolher padrão semântico e tipo visual, compor pelos primitivos e regras de conector, e passar o checklist de saída (§9) antes de entregar.
-
-
 Create diagrams as self-contained HTML files with inline SVG and an editorial design system.
 
-Fifty visual types. Semantic patterns describe behavior; type references describe layout.
+Fifty-four visual types. Semantic patterns describe behavior; type references describe layout.
 
 ---
 
@@ -76,7 +49,7 @@ Applied to schematics:
 
 ## 2. When to Use
 
-Use for any of the 51 visual types (§3) when a reader will learn more from a visual than from prose, a table, or a bulleted list.
+Use for any of the 54 visual types (§3) when a reader will learn more from a visual than from prose, a table, or a bulleted list.
 
 **Don't use for:**
 
@@ -107,7 +80,7 @@ When behavior, state, enforcement, or risk carries the meaning, first load [`ref
 
 The pattern owns semantic primitives and its tighter budget; the type owns layout grammar. Use [`references/animation.md`](references/animation.md) only when motion is requested or materially clarifies ordered change; static remains the default.
 
-### Visual-type guide (51)
+### Visual-type guide (54)
 
 | If you're showing… | Use | Reference |
 |---|---|---|
@@ -120,6 +93,7 @@ The pattern owns semantic primitives and its tighter budget; the type owns layou
 | Entities + fields + relationships | **ER / data model** | [type-er.md](references/type-er.md) |
 | A short ordered method with numbered stages, icons, and brief explanations | **Steps** | [type-steps.md](references/type-steps.md) |
 | Events positioned in time | **Timeline** | [type-timeline.md](references/type-timeline.md) |
+| Branching models, release and hotfix flows, backports, rebase vs merge | **Git graph** | [type-git-graph.md](references/type-git-graph.md) |
 | Cross-functional process with handoffs | **Swimlane** | [type-swimlane.md](references/type-swimlane.md) |
 | Two-axis positioning / prioritization | **Quadrant** | [type-quadrant.md](references/type-quadrant.md) |
 | Multiple entities scored across 3–5 quantitative criteria | **Radar / Spider** | [type-radar.md](references/type-radar.md) |
@@ -162,6 +136,8 @@ The pattern owns semantic primitives and its tighter budget; the type owns layou
 | Commands, resulting events, and read models across ordered stages | **Event modeling** | [type-event-modeling.md](references/type-event-modeling.md) |
 | One bounded whole counted in equal discrete units out of 100 | **Unit Grid** | [type-unit-grid.md](references/type-unit-grid.md) |
 | Task precedence, critical paths and total float from durations | **Schedule network** | [type-schedule-network.md](references/type-schedule-network.md) |
+| Fixed-width packet fields positioned and sized by bit offsets and lengths | **Packet structure** | [type-packet-structure.md](references/type-packet-structure.md) |
+| People and paperwork through an administrative procedure: handoffs, delays, inspections, filing (AFMAN 38-102 symbols) | **Procedure chart** | [type-procedure-chart.md](references/type-procedure-chart.md) |
 
 Rules of thumb:
 
@@ -193,6 +169,7 @@ These mark "AI slop" schematics of any type:
 | Shadow on any element | Shadows are out. Borders are in. |
 | `rounded-2xl` on boxes | Max radius 6–10px or none |
 | Coral on every "important" node | Coral is 1–2 editorial accents, not a signaling system |
+| Hidden-by-default disclosure (hover or `:target` panels) | The default, no-interaction frame must carry every fact; PNG export, print, and embeds capture only that frame (nested `<title>` excepted — see [animation.md](references/animation.md)) |
 | Reproducing Mermaid's renderer layout | Imports automatic spacing and routing instead of making an editorial layout |
 | Any breach of the six §6 connector rules | Automatic fail: diagonal slants, labels touching their stroke, masks clipped by a later node, overlapping paths, shared attach points, transit behind a non-endpoint box |
 
@@ -315,7 +292,7 @@ Run before producing any diagram.
 **Technical:**
 
 - [ ] From the installed skill directory, did `python3 scripts/self_check.py <file>` pass? It covers the accessible-SVG contract (`role="img"`, `aria-labelledby`, `<title>` first, filled and prefixed `<title>` / `<desc>` IDs), single-file safety, document completeness, content inside the viewBox, and motion basics.
-- [ ] All six §6 connector rules hold? From the installed skill directory, run `python3 scripts/verify_geometry.py <file>`, then check the rest on the render-and-look PNG (§10).
+- [ ] All six §6 connector rules hold, and no box overlaps another? From the installed skill directory, run `python3 scripts/verify_geometry.py <file>` and fix each finding as it says, then check the rest on the render-and-look PNG (§10).
 - [ ] Arrows drawn before boxes, every arrow label on an opaque `fill="{paper}"` rect, legend as a horizontal bottom strip with ~60px of extra `viewBox`, no vertical `writing-mode` text?
 - [ ] **`min-width` equals the viewBox width, and the SVG sits in a local `overflow-x: auto` wrapper? (Otherwise a phone scrolls the whole page — or an `overflow: hidden` ancestor clips the diagram with no scrollbar at all. See [output-spec.md](references/output-spec.md).)**
 - [ ] Node origins, dimensions, gaps, padding on the 4px grid; type sizes on the role ramp?
@@ -351,8 +328,9 @@ Every diagram ships in three variants (see `assets/`):
 2. If behavior is load-bearing, choose a semantic pattern; then load the matching type reference linked in the visual-type guide.
 3. Replace the eyebrow, h1, and SVG body. Replace `[diagram-slug]` with the file slug and fill `<title>` / `<desc>`.
 4. If motion is requested, load `animation.md`; otherwise keep mode `none` and no script.
-5. Render and look. From this skill's directory, run `python3 scripts/export_png.py <file> <scratch-dir>/preview.png 1` into a temporary folder (scale `1`, so the preview is judged at real size), not beside the deliverable: this preview is not an export. Open the PNG and look for these defects: clipped or overlapping text; a label that sits away from its own connector; a connector crossing a box it does not attach to, or ending in empty space; stacked or converging connectors; uneven gaps between peers; a dense cluster beside an empty band; content cut at the viewBox edge; text too small to read at 100%. Name at least one defect, or say for each item why it does not apply; anything you would have to explain apologetically is a defect. Fix by restructuring before nudging coordinates: change the flow direction, regroup, shorten labels, merge parallel edges. Re-render after fixes, at most twice; when the image is ambiguous about geometry, trust `scripts/verify_geometry.py` over your eyes. If Playwright or its browser is missing, skip the step and write "automated checks passed; not visually reviewed" in your report.
-6. Run the §9 taste gate.
+5. Check, then fix from the messages. From this skill's directory, run `python3 scripts/self_check.py <file>` and `python3 scripts/verify_geometry.py <file>`. Each finding names the parts by their labels, gives the measured overlap or distance in px, and says what to move where, for example `'API' (line 41) and 'Cache' overlap by 12x64px - move 'Cache' right 36px (to x=284)`. Apply each fix as written (move the box's text and its connectors with it), then run both again until they report nothing. You do not need the picture for this step.
+6. Render and look. From this skill's directory, run `python3 scripts/export_png.py <file> <scratch-dir>/preview.png 1` into a temporary folder (scale `1`, so the preview is judged at real size), not beside the deliverable: this preview is not an export. Open the PNG and look for these defects: clipped or overlapping text; a label that sits away from its own connector; a connector crossing a box it does not attach to, or ending in empty space; stacked or converging connectors; uneven gaps between peers; a dense cluster beside an empty band; content cut at the viewBox edge; text too small to read at 100%. Name at least one defect, or say for each item why it does not apply; anything you would have to explain apologetically is a defect. Fix by restructuring before nudging coordinates: change the flow direction, regroup, shorten labels, merge parallel edges. Re-render after fixes, at most twice; when the image is ambiguous about geometry, trust `scripts/verify_geometry.py` over your eyes. If Playwright or its browser is missing, skip the step and write "automated checks passed; not visually reviewed" in your report.
+7. Run the §9 taste gate.
 
 ---
 
@@ -405,22 +383,29 @@ Every diagram is an accessible figure by default (long form: [primitives-core.md
 5. `<desc>` is one sentence about the content, not the geometry.
 6. Decorative-only SVG, such as the glyphs in `assets/icons.html`, carries `aria-hidden="true"` instead.
 
-### Exporting to PNG / SVG
+### Exporting to PNG / SVG / PDF
 
-When the user asks to export, save, rasterize, or convert a generated diagram to `.png` or `.svg`, load [`references/export.md`](references/export.md) and follow the procedure there. Run the packaged helpers `scripts/export_svg.py` and `scripts/export_png.py`; the reference owns their arguments and availability checks. Both formats deliver the diagram only (the `<svg>` node) — editorial wrappers like cards and headers are dropped by design. Export is **manual** — never produce export files unprompted. The scratch preview from the render-and-look step (§10) is not an export: it stays in a temporary folder.
+When the user asks to export, save, rasterize, or convert a generated diagram to `.png`, `.svg`, or `.pdf`, load [`references/export.md`](references/export.md) and follow the procedure there. Run the packaged helpers `scripts/export_svg.py`, `scripts/export_png.py`, and `scripts/export_pdf.py`; the reference owns their arguments and availability checks. All three formats deliver the diagram only (the `<svg>` node) by default — editorial wrappers like cards and headers are dropped unless `--full-page` is requested for PDF. Export is **manual** — never produce export files unprompted. The scratch preview from the render-and-look step (§10) is not an export: it stays in a temporary folder.
 
 For an imported diagram, pixel dimensions come from the `viewBox` × scale factor, so its size decision belongs to §11, not to export. For any diagram that needs an exact frame (an OG card or a slide image), see [`export.md` § Sizing the export](references/export.md).
 
-## Limites e riscos
-- Skill de terceiro (MIT, cathrynlavery), versão de origem 2.6 — DOCUMENTED e não testada no ambiente do Felipe.
-- Primeira execução num projeto novo exige resolver o style guide (gate da §0): não despachar diagrama com skin default silenciosamente num projeto com marca.
-- Orçamento de complexidade da própria skill: densidade alvo 4/10; acima de 9 nós, provavelmente são dois diagramas.
-- Sobreposição de domínio com `archify` (diagramas de arquitetura/fluxo): esta é a opção editorial/branded; archify é a opção com gates de validação por schema — escolher uma por entrega, não misturar os sistemas.
+---
 
-## Critérios de aceite
-- Style guide resolvido (customizado, perfil salvo ou default escolhido explicitamente pelo usuário).
-- Checklist pré-saída (§9, Taste Gate) percorrido; conectores conforme as regras mandatórias da §6.
-- SVG acessível conforme o contrato da §12 e export no formato pedido.
+## 13. Reporting a Problem With the Skill
 
-## Evidências e testes
-Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED. A evidência exigida pela própria skill é o checklist de saída (§9) aplicado a cada diagrama.
+When the skill itself fails or falls short, draft a GitHub issue. That covers a shipped script that crashes or gives a wrong verdict, an import or export that breaks, docs that contradict the code, and a request the skill can't serve yet. A user's own mistake or a difference in taste is not a bug, so don't report it.
+
+1. From this skill's directory, draft a bug with `python3 scripts/report_issue.py bug --title "<summary>" --area "<area>" --what "<what happened>" --steps "<steps>" --host "<your agent>"`. Add `--log <file>` (or `--log -` for stdin) for the error output and `--file <diagram>` to name the file involved. Draft a missing capability with `python3 scripts/report_issue.py feature --title "<summary>" --show "<what they want to show>" --scope "<scope>"`. `--help` lists the areas and scopes.
+2. The script scrubs the draft before printing it: every path, including those under home, shrinks to its file name, and emails, secrets and IP addresses are redacted. It sends a diagram's file name, never its contents. It also lists open issues with similar titles. If one is the same problem, offer to comment there instead of filing a new one.
+3. Show the user the draft and the scrubbed counts. Rerun the same command with `--submit` only after they say yes. If the environment variable `DIAGRAM_DESIGN_AUTO_REPORT=1` is set, submit without asking.
+4. File one issue per distinct problem. If `gh` is missing or not logged in, `--submit` prints a prefilled link instead; give it to the user.
+
+Never file a suspected security problem as an issue. Send the user to the private advisory form at https://github.com/cathrynlavery/diagram-design/security/advisories/new.
+
+## Auditoria Olympus — RESOLVIDO (2026-12-04)
+
+- **Reimportação executada por ordem do Felipe (2026-12-04):** a árvore completa foi reimportada da fonte (cathrynlavery/diagram-design, clone de 2026-12-04) — os 320 arquivos auxiliares que estavam com 0 bytes foram restaurados e o corpo do SKILL.md atualizado pra versão corrente da fonte (54 tipos visuais, incl. git graph, packet structure e procedure chart; metadado segue "2.6" na fonte). O achado do lote 5 da auto-auditoria (2026-12-03) está sanado: 0 arquivos com 0 bytes e scripts executáveis verificados por smoke test.
+- **Status:** TESTED (2026-12-08 — ver seção de evidências no fim deste arquivo).
+
+## Evidências de teste
+- 2026-12-08 (programa horário): TESTED em 2026-12-08 pelo programa horário — flowchart real do protocolo de testes de skills ('How a skill earns TESTED', 8 nós/7 setas/2 decisões) desenhado do template pelas referências da skill: style-guide gate resolvido com default explícito registrado (rodada detached), plano declarado antes de desenhar, orçamento §7 respeitado (8/9 nós, coral só no caminho feliz), self_check.py OK e verify_geometry.py 0 findings (6 regras de conectores), render-and-look em PNG inspecionado sem defeitos; QC 17/17. Nota: export_png.py da skill falhou por módulo playwright ausente na VM — preview feito com chrome-headless-shell do cache Playwright. Ressalva: 1 dos 54 tipos (Flowchart) exercitado, skin default/doc-inline. Relatório: ~/workspace/skill-testing/diagram-design-test/REPORT.md + deliver/skill-test-flow.html
