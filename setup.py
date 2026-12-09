@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import shutil
+from runpy import run_path
 from pathlib import Path
 
 from setuptools import setup
@@ -21,7 +22,9 @@ class BuildCanonicalSkills(BaseBuildPy):
         # Isolated PEP 517 builds cannot import the source package reliably.
         # Build the immutable manifest directly from the canonical source files.
         import hashlib
-        import re
+        rules = run_path(str(ROOT / "skill_library" / "_catalog_paths.py"))
+        valid_id = rules["valid_id"]
+        valid_parts = rules["valid_parts"]
 
         records = json.loads((ROOT / "catalogo.json").read_text(encoding="utf-8"))
         if not isinstance(records, list):
@@ -30,13 +33,12 @@ class BuildCanonicalSkills(BaseBuildPy):
         seen_ids, seen_paths = set(), set()
         for original in records:
             slug, path = original.get("name"), original.get("path")
-            if not isinstance(slug, str) or not re.fullmatch(r"[a-z][a-z0-9-]{1,80}", slug):
+            if not valid_id(slug):
                 raise RuntimeError(f"Invalid skill id: {slug}")
             if not isinstance(path, str) or "\\" in path:
                 raise RuntimeError(f"Invalid skill path: {path}")
             parts = path.split("/")
-            if (len(parts) != 4 or parts[0] != "skills" or parts[-1] != slug
-                    or any(not re.fullmatch(r"[a-z][a-z0-9-]{1,80}", p) for p in parts[1:])):
+            if not valid_parts(parts, slug):
                 raise RuntimeError(f"Unsafe skill path: {path}")
             if slug in seen_ids or path in seen_paths:
                 raise RuntimeError(f"Duplicate skill: {slug}")

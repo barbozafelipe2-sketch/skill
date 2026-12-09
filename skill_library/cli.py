@@ -1,6 +1,6 @@
 """Offline-first Olympus skill installer backed by the canonical root catalog.
 
-Source checkout and installed wheel use the same 391-entry catalog.  The wheel
+Source checkout and installed wheel use the same canonical catalog.  The wheel
 contains a build-time SHA-256 manifest. No skill code is ever executed here.
 """
 from __future__ import annotations
@@ -9,13 +9,12 @@ import argparse
 import hashlib
 import json
 import os
-import re
 import sys
 import tempfile
 from importlib.resources import files
 from pathlib import Path
 
-ID = re.compile(r"^[a-z][a-z0-9-]{1,80}$")
+from ._catalog_paths import valid_id, valid_parts
 ALLOWED_STATUS = {"documented", "tested", "experimental"}
 QUARANTINED = {"agent-payment-x402", "cloud-sync"}
 MAX_SKILL_BYTES = 3_000_000
@@ -44,14 +43,14 @@ def data_root():
 def _validate_path(entry):
     slug = entry.get("id")
     path = entry.get("path")
-    if not isinstance(slug, str) or not ID.fullmatch(slug):
+    if not valid_id(slug):
         raise SkillError(f"Invalid skill id: {slug!r}")
     if not isinstance(path, str) or "\\" in path:
         raise SkillError(f"Invalid path for {slug}")
     parts = path.split("/")
     if len(parts) != 4 or parts[0] != "skills" or parts[-1] != slug:
         raise SkillError(f"Noncanonical path for {slug}: {path}")
-    if any(not ID.fullmatch(part) for part in parts[1:]):
+    if not valid_parts(parts, slug):
         raise SkillError(f"Unsafe skill path: {path}")
     if entry.get("status") not in ALLOWED_STATUS or entry.get("kind") != "skill":
         raise SkillError(f"Invalid status or kind for {slug}")

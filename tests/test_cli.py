@@ -17,6 +17,28 @@ class CliTests(unittest.TestCase):
         self.assertEqual({s["path"] for s in entries}, {s["path"] for s in canonical})
         self.assertGreaterEqual(len(entries), 391)
 
+    def test_catalog_accepts_legacy_ids_without_renaming(self):
+        for slug in ("public_model_facts", "study_sessions_from_source_material",
+                     "3d-virtual-tour", "3d-sky-background",
+                     "3d-high-resolution-textures", "3d-high-poly-models"):
+            with self.subTest(slug=slug):
+                self.assertEqual(cli._validate_path({
+                    "id": slug, "path": f"skills/example/example/{slug}",
+                    "status": "documented", "kind": "skill",
+                })[-1], slug)
+
+    def test_legacy_exception_does_not_relax_path_validation(self):
+        slug = "public_model_facts"
+        for path in (f"skills/../example/{slug}", f"skills/{slug}/example/{slug}",
+                     f"skills/example/example/{slug}/extra", f"skills/example/example/{slug}\\x",
+                     f"/skills/example/example/{slug}", "skills/example/example/other"):
+            with self.subTest(path=path), self.assertRaises(cli.SkillError):
+                cli._validate_path({"id": slug, "path": path,
+                                    "status": "documented", "kind": "skill"})
+        with self.assertRaises(cli.SkillError):
+            cli._validate_path({"id": "other_legacy", "path": "skills/example/example/other_legacy",
+                                "status": "documented", "kind": "skill"})
+
     def test_verify_all_canonical(self):
         self.assertEqual(cli.validate_all(cli.catalog()), len(cli.catalog()))
 
