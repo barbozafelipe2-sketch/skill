@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-CC-KAI-24
 - **Fonte:** Conhecimento Compartilhado (Drive) — `15_FINANCAS — KAIROS Buffett x História da Bolsa — Pesquisa 25-25 Auditoria Final e Gates de Integração (Athena)`
-- **Versão:** 1.0.1
+- **Versão:** 1.1.0 (2026-12-08 — revisão Athena)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -54,3 +54,12 @@ Auditar documentalmente a série KAIROS 25 etapas, inventariar lacunas por sever
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+## Revisão Athena — 2026-12-08
+Status DOCUMENTED; nenhum teste de runtime executado.
+
+### Revalidação de gates v1.1
+- Os estados e percentuais anteriores são históricos: reconstruir inventário a partir de artefatos atuais fixados por SHA/revisão, sem presumir que 25/25 documentos continua verdadeiro. Manter requisitos por gate com estado PASS/FAIL/NOT_RUN/N/A motivado e recibo individual.
+- Exigir rastreabilidade da hipótese ao dataset point-in-time, universo, custos, estratégia congelada, todos os experimentos, holdout e decisão. Validar ausência de vazamento, viés de sobrevivência, múltiplos testes e comparabilidade do benchmark; resultados negativos permanecem no ledger. Reabrir gate quando código/dataset/hipótese muda.
+- G1–G6 só fecham mediante execução verificável e aprovação pertinente; sem evidência obrigatória não aprovar integração. Um relatório documental não autoriza negociação real, deploy ou custos. Reportar risco residual e dono do reteste.
+- Fixtures NOT_RUN: inventário antigo divergente, dataset sem licença, holdout usado em tuning, CI de SHA diferente, custo omitido, resultado negativo ocultado e gate anteriormente aprovado com versão alterada.
