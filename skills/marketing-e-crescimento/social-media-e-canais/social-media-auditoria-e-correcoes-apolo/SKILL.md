@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-CC-REF-01
 - **Fonte:** Conhecimento Compartilhado (Drive) — `REF_APOLO_01_SOCIAL_MEDIA — Auditoria e correções (Apolo).md`
-- **Versão:** 1.0.1
+- **Versão:** 1.1.0 (2026-12-08 — revisão Athena; histórico anterior preservado nos commits)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -55,3 +55,11 @@ Capacita a auditar um bloco/manual de social media verificando consistência int
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados nesta auditoria.
+## Revisão Athena — 2026-12-08
+Status da revisão: DOCUMENTED. Procedimento ampliado; nenhum teste de runtime ou homologação independente executado nesta revisão. Preservar o conteúdo anterior e aplicar este adendo como refinamento de critérios, sem ampliar permissões.
+
+### Auditoria de conteúdo e desempenho v1.1
+- Congelar plataforma, conta autorizada, período, fuso, público, objetivo e formato. Verificar regras oficiais atuais, data de publicação/consulta, mercado e tipo de conta; números históricos da nota original não são regras atuais. Fonte indisponível fica NÃO VERIFICADO.
+- Separar auditoria editorial (gancho, legibilidade, retenção narrativa, acessibilidade, CTA, coerência de marca, direitos/licença e claims) da auditoria de performance (alcance, visualizações, retenção, cliques e conversões). Não atribuir causalidade a mera correlação; registrar denominadores, orgânico/pago, janela, coorte e amostra; sem analytics, avaliar apenas material disponível.
+- Para cada achado: ID, post/trecho, evidência, severidade, confiança, sugestão concreta, métrica-alvo e teste. Pré-definir hipótese, variante/controle, critério e janela para experimentos; não inventar benchmark universal nem prometer viralização. Não publicar, alterar anúncios, gastar ou acessar dados privados sem autorização.
+- Fixtures NOT_RUN: estatística sem fonte; regra desatualizada; métricas com denominadores incompatíveis; vídeo com legenda ausente; comparação pago/orgânico; A/B sem controle; claim de saúde sem sustentação. Preservar original e emitir parecer com lacunas.
