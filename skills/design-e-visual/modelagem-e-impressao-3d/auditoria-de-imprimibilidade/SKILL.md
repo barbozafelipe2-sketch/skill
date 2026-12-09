@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-3D-004
 - **Fonte:** Proposta Athena nº 24 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.0
+- **Versão:** 1.1 (2026-12-08 — revisão Athena; histórico anterior preservado nos commits)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Objetivo
@@ -46,3 +46,11 @@ Auditoria geométrica completa exige ferramenta de análise de malha conectada (
 - Toda região abaixo da espessura mínima listada com valor medido ou marcada como não medida.
 - Escala/unidade e encaixe no volume da máquina conferidos explicitamente.
 - Cada achado tem correção acionável ou encaminhamento para a skill dona da correção.
+## Revisão Athena — 2026-12-08
+Status da revisão: DOCUMENTED. Procedimento ampliado; nenhum teste de runtime ou homologação independente executado nesta revisão. Preservar o conteúdo anterior e aplicar este adendo como refinamento de critérios, sem ampliar permissões.
+
+### Validação geométrica orientada ao processo v1.1
+- Fixar arquivo/hash, unidade, material, impressora, perfil do fatiador, largura real de linha, camada, tolerância e uso da peça. Os números do procedimento original são heurísticas de triagem, não limites universais; substituir por parâmetros do fabricante/perfil e teste de cupom quando disponíveis.
+- Verificar auto-interseções, faces degeneradas/duplicadas, componentes desconectados, cavidades, paredes finas, tolerâncias de encaixe, anisotropia e orientação de carga; para resina, drenagem e ventilação de cavidades, ilhas e riscos de resina presa. Distinguir análise de malha, preview de fatiamento e impressão física.
+- Achado: ID, coordenada/região ou imagem marcada, valor, unidade, método/resolução da medição, limiar e fonte, impacto, ação e reteste. Registrar área não mensurada e margem de erro. Peças críticas de segurança ou contato alimentar exigem validação especializada de projeto/material/processo; não certificar por geometria.
+- Fixtures NOT_RUN: STL sem unidade, malha não-manifold, parede fina localizada, peça maior que volume útil, encaixe sem folga, cavidade fechada em resina e geometria sem arquivo. Não declarar imprimível se bloqueador aberto ou parâmetro obrigatório desconhecido.
