@@ -1,5 +1,5 @@
 name: preparacao-fdm
 title: SKILL-HERMES-3D-005 — Preparação para Impressão FDM
-description: Turns an audit-approved model into a complete FDM slicing specification: orientation for strength and clean functional faces, layer height, wall count before infill, supports, adhesion strategy, seam placement, and per-material starting temperatures (PLA, PETG, ABS/ASA, TPU) labelled as starting points that need calibration. Delivers a settings sheet; generating G-code needs a connected slicer.
+description: "Turns an audit-approved model into a complete FDM slicing specification: orientation for strength and clean functional faces, layer height, wall count before infill, supports, adhesion strategy, seam placement, and per-material starting temperatures (PLA, PETG, ABS/ASA, TPU) labelled as starting points that need calibration. Delivers a settings sheet; generating G-code needs a connected slicer."
 category: Design & Visual
 include_in_prompt: false

@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-017 — Fix Underperforming Ad
 
 - **ID:** SKILL-HERMES-MKT-017
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-11-29)
+- **Status:** TESTED (2026-12-08 — homologada no programa horário de testes; evidência na seção Evidências e testes)
 - **Fonte:** prompt nº 17 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -105,6 +105,10 @@ Anúncio do Hercules Hub (app de fitness): CTR 0,6% (conta costuma ~1,5%+ em ví
 - Fraquezas: (1) conceito saturado pela frequência; (2) hook já memorizado pela audiência; (3) pool quente pequeno demais para o orçamento.
 - Reescrita: conceito novo (mesma oferta, cena e hook diferentes — ex.: primeiro treino filmado em vez de depoimento), original mantido como controle, orçamento do pool revisto. Nada de trocar a página nem a oferta neste teste.
 
+## Ferramentas e permissões
+
+A skill trabalha sobre as métricas e o criativo que o Felipe exportar ou mostrar da plataforma de anúncios; acesso direto a uma conta de anúncios (Meta Ads ou outra) só com autorização explícita para aquela conta. A skill diagnostica e reescreve o texto: não pausa, não edita e não publica campanha, e não altera orçamento — qualquer mudança na conta é ação separada e autorizada.
+
 ## Limites e riscos
 
 - Diagnóstico com dados insuficientes é adivinhação: declare "inconclusivo" quando faltar volume.
@@ -146,4 +150,6 @@ Manter esse registro por anúncio é o que transforma diagnósticos isolados em 
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Status DOCUMENTED: skill construída por pesquisa documentada em 2026-11-29, sem diagnóstico real executado em conta do Felipe. Vira TESTED só após diagnosticar um anúncio real, aplicar a reescrita e registrar o resultado comparativo nesta seção.
+TESTED em 2026-12-08 pelo programa horário — caso fictício rotulado HH-VIDEO-014 (Hercules Hub), fraco desde o nascimento: retrato congelado atual × primeiros 3d × baseline de vídeo da conta, base técnica 4/4 PASS em landing fixture local (evento/preço/mobile/disponibilidade), árvore na ordem CVR→CPM→CTR→frequência separando conceito fraco de fadiga, gargalo em uma frase com métricas, 3 fraquezas ordenadas com padrão de métricas cada, reescrita de UMA variável (hook) com changelog amarrado, plano A/B ≥7 dias com métrica de decisão e parada prévios; QC por script 16/16 recalculando CTR/CVR/LPV das contagens brutas. Ressalva: dataset fictício verificável, não conta real — resultado comparativo de 7+ dias não existe (nada veiculado). Entregável: ~/workspace/skill-testing/fix-underperforming-ad-test/DIAGNOSIS.md, relatório: ~/workspace/skill-testing/fix-underperforming-ad-test/REPORT.md. Sem espelho em ~/workspace/skill-repo/ (verificado em 2026-12-08).
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 6): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

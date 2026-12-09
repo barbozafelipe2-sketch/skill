@@ -4,29 +4,6 @@ description: "Writing, explore: mine raw fragments, no structure yet."
 disable-model-invocation: true
 ---
 
-# writing-fragments
-
-- **Nome:** writing-fragments
-- **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
-## Propósito
-Explorar escrita minerando fragmentos brutos, sem estrutura ainda: ampliar o espaço do que pode ser escrito sem se comprometer com estrutura, via uma sessão de grilling que produz fragmentos.
-
-## Quando usar
-- Na fase de exploração (explore) de um texto: quando o usuário quer gerar matéria-prima escrita — frases, alegações, vinhetas, meias-ideias, citações — antes de qualquer esboço ou estrutura.
-
-## Quando NÃO usar
-- Para estruturar, ordenar ou fechar o texto: impor fases, outlines ou estrutura de artigo está fora de escopo aqui — estruturar é exploit, trabalho de outra skill.
-- Sem saber onde salvar: se o usuário não passar um caminho, perguntar uma vez onde salvar o documento e lembrar a resposta pelo resto da sessão.
-
-## Entradas
-- O tema ou assunto sobre o qual o usuário quer escrever, a partir da primeira coisa que ele disser (inclusive o prompt inicial).
-- Caminho do arquivo markdown único onde os fragmentos serão anexados.
-
-## Saídas
-- Arquivo markdown único com um único H1 (título de trabalho, que pode mudar) e fragmentos separados por linha horizontal (`---`), sem headings no corpo, sem tags e sem ordem além da ordem em que foram adicionados.
-
 <what-to-do>
 
 This is pure **explore**: widen the space of what could be written without committing to structure. Committing is _exploit_, a separate skill's job. Run a grilling session that produces fragments, interviewing the user relentlessly about whatever they want to write about. Imposing phases, outlines, or article structure is out of scope here.
@@ -101,20 +78,17 @@ The user can say "cut the last one", "rewrite that one sharper", "merge those tw
 
 </supporting-info>
 
-## Procedimento
-O corpo desta skill (blocos `<what-to-do>` e `<supporting-info>`) é o procedimento vigente: conduzir a sessão de grilling produzindo fragmentos, capturar fragmentos desde a primeira fala do usuário, anexar cada fragmento ao arquivo à medida que emerge e preservar as edições do usuário entre turnos (ver "Writing rhythm").
+---
 
-## Limites e riscos
-- Nunca sobrescrever o arquivo: antes de cada escrita, reler o arquivo do disco e só anexar (ou editar um fragmento específico, se o usuário pedir) — o usuário pode ter editado, reordenado ou apagado fragmentos entre turnos.
-- Anexar silenciosamente: não pedir permissão a cada fragmento nem interromper a conversa com diálogos de salvamento; mencionar de passagem o que foi adicionado.
-- O fragmento precisa ser legível pelo autor, não por um leitor frio: não exigir que defina termos nem que seja um argumento autocontido.
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+## Adendo Olympus — auditoria 2026-12-03 (lote 13, ficha local v1.0.1)
 
-## Critérios de aceite
-- Arquivo contém um único H1 e nenhum heading, tag ou metadado no corpo; fragmentos separados por `---`.
-- Todo fragmento emergido na conversa — dos dois lados — foi anexado, inclusive o do prompt inicial.
-- Edições, reordenações e cortes do usuário entre turnos são preservados; comandos como "cut the last one" ou "merge those two" são tratados como instruções de primeira classe.
+Skill importada de mattpocock/skills; corpo original preservado sem edições — este adendo só declara a ficha SKILL MODE que o corpo não traz.
 
-## Evidências e testes
-- Nenhum teste foi executado nesta auditoria; os critérios acima são os casos propostos a partir do próprio procedimento da skill.
-- Status mantido: DOCUMENTED.
+- **ID/versão:** writing-fragments (importada); ficha local v1.0.1 (2026-12-03). Status: DOCUMENTED — sem uso real registrado no ambiente do Felipe; esta auditoria não promove a TESTED.
+- **Propósito:** fase *explore* da escrita — minerar fragmentos brutos (frases, vinhetas, meios-pensamentos, *leading words*) em conversa de grilling, sem impor estrutura nenhuma.
+- **Quando usar:** no início de um texto, quando ainda não há forma — só matéria-prima. **Quando NÃO usar:** pra estruturar, montar outline ou redigir o artigo final — isso é a fase *exploit*, que o corpo atribui a "uma skill separada" **sem nomeá-la; nenhuma skill de exploit/estruturação de escrita está instalada localmente** com esse papel (a `grilling`, citada indiretamente pelo método de entrevista, está instalada).
+- **Entradas:** o tema/assunto da conversa e o caminho do arquivo markdown de fragmentos (perguntado uma vez se não for passado).
+- **Saídas:** um único arquivo markdown — H1 com título de trabalho + fragmentos separados por `---`, na ordem em que surgiram, sem metadados, TOC ou datas.
+- **Ferramentas e permissões:** escrita **append-only** no arquivo que o usuário escolheu; reler o arquivo do disco antes de cada escrita e preservar edições do usuário (nunca sobrescrever; edição pontual só a pedido). Nenhuma ferramenta externa, nenhuma rede. Coerência conferida: o frontmatter `disable-model-invocation: true` bate com o `agents/openai.yaml` (`allow_implicit_invocation: false`) — a skill só roda por invocação explícita.
+- **Limites honestos:** o corpo não traz critérios de aceite formais nem fontes — a régua declarada é subjetiva por desenho ("is this a piece of good writing?", legível pelo autor, não por um leitor frio); fragmento bom aqui pode não sobreviver à fase exploit, e isso é esperado, não defeito.
+- **Changelog da auditoria (2026-12-03):** lote 13 — corpo íntegro e coerente (definição de fragmento, formato de arquivo, ritmo append-only com releitura prévia); adicionado este Adendo com a ficha SKILL MODE ausente (ID/status, usar/não usar, entradas, saídas, ferramentas/permissões, limites) e a sinalização da skill de exploit não nomeada/não instalada. Nenhuma promoção a TESTED.

@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-010 — Clarify Brand Positioning
 
 - **ID:** SKILL-HERMES-MKT-010
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-11-29; auditoria 2026-12-03)
+- **Status:** TESTED (2026-12-08 — ver seção Evidências e testes)
 - **Fonte:** prompt nº 10 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 - **Prompt-tema original:** "Clarify My Positioning — Define who [brand] serves, what problem it solves, and why customers should choose it."
@@ -245,6 +245,14 @@ Negócio: limpeza de turnover de STR (Airbnb) em Miami — serviço local do Fel
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED a partir de
-pesquisa nas fontes da seção Fontes (páginas abertas e lidas em 2026-11-29).
-Só vira TESTED após ser executada numa tarefa real de posicionamento, com a ficha produzida e o resultado registrados.
+TESTED em 2026-12-08 pelo programa horário — ficha Dunford completa pro negócio real do Felipe (turnover STR Miami, pré-lançamento) reusando evidência documentada das rodadas avatar/concorrentes (S1–S6 + corpus de 3 concorrentes): 5 componentes na ordem com selos DADO/HIPÓTESE/SEM PROVA, alternativas incl. status quo, 3 temas de valor, segmento com 3 exemplos reais de fontes públicas, categoria 'turnover com garantia de check-in' escolhida × 'empresa de limpeza' rejeitada, Moore com teste de troca reprovando a alternativa, mapa atributo→valor→prova, exclusões, 3 testes pendentes e revisão 2027-03-08 — QC script 11/11 — ~/workspace/skill-testing/clarify-brand-positioning-test/REPORT.md + POSITIONING.md
+
+---
+
+## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
+
+- **ID:** SKILL-HERMES-MKT-010 · **Versão:** 1.0.1 · **Status:** DOCUMENTED (não promovida a TESTED nesta auditoria).
+- **Ferramentas/permissões:** nenhuma ferramenta própria; usa somente evidência de cliente e material que o usuário fornecer, em leitura. Não publica posicionamento, não altera páginas/ofertas e não transforma a ficha interna em decisão — componente sem evidência sai selado HIPÓTESE/SEM PROVA.
+
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 3: adicionada a única lacuna SKILL MODE (Ferramentas/permissões); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

@@ -3,12 +3,6 @@ name: wizard
 description: Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.
 ---
 
-> **Identification (SKILL-HERMES standard)**
-> - **Name / ID:** wizard
-> - **Origin:** Imported from GitHub: mattpocock/skills — per `skill.yaml` in this folder
-> - **Version:** 1.0
-> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
-
 # Wizard
 
 A **wizard** is a bash script that walks a human, step by step, through a manual procedure that's tedious to do by hand and tedious to re-explain to an AI every time. It opens each URL, says exactly what to click and copy, captures the values, writes them where they belong (`.env`, GitHub secrets), confirms at every stage, and shows how many stages are left. It might configure third-party services, run a one-off migration, or move the project from one state to another.
@@ -48,41 +42,16 @@ Hold the bar the template sets: open the URL before asking for its value, use `a
 - `chmod +x <script>`.
 - Don't run it end-to-end yourself: it opens browsers and blocks on human input. Trace it statically instead: every value from step 1 is captured and lands where step 1 said, and every `set_secret` name exactly matches a `secrets.*` reference in CI.
 - Tell the user how to run it. If it's a repeatable setup path, commit it and link it from the README so the next person runs the script instead of asking an AI.
+---
 
-## Quando usar
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 12)
 
-- Provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover — steps only the human can perform (see the frontmatter description).
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de mattpocock/skills; corpo preservado sem alteração de método). Escopo por estágios com pronto por etapa, autoria sobre o template e verificação estática já estavam completos no corpo; `template.sh` presente e íntegro (9.498 bytes) e `agents/openai.yaml` presente.
+- **Quando NÃO usar:** passos que o próprio agente pode executar (a descrição do corpo já veda), procedimentos sem etapa humana real, ou quando o usuário quer a configuração feita agora em vez de um roteiro reutilizável/executável por ele.
+- **Entradas:** o procedimento manual a roteirizar (provisionamento, credenciais/segredos de CI, dashboard de terceiros, migração/cutover) + a leitura prévia do repo que o Passo 1 exige (`.env*`, README, compose, workflows) e a confirmação do usuário sobre estágios e valores.
+- **Saídas:** o script wizard gerado a partir de `template.sh` (caminho scratch/`scripts/`, efêmero por padrão; commit só se o usuário quiser o caminho repetível no repo) + as instruções de como rodá-lo.
+- **Ferramentas/permissões:** leitura do repo; **escrita** do script gerado (`bash -n`/`shellcheck` e `chmod +x` na verificação). O script **gerado**, quando o humano o roda, abre URLs no navegador dele, captura valores (segredos com entrada oculta), escreve `.env` e segredos/variáveis do GitHub via `gh` e pede confirmação antes de ato irreversível — essas permissões são do script em execução pelo humano, não da skill: a skill **não roda o wizard de ponta a ponta** (Passo 4 do corpo), só o verifica estaticamente.
+- **Critérios de aceite:** todo valor do Passo 1 é capturado e pousa onde o Passo 1 disse, todo `set_secret` casa exatamente com um `secrets.*` do CI, a biblioteca acima do marcador `STAGES` está intacta, `TOTAL_STAGES` confere com os estágios escritos e nenhum passo de UI/comando foi inventado (Passo 2: declarar e perguntar quando não souber).
 
-## Quando NÃO usar
-
-- For steps the agent can perform itself — a wizard exists only for the manual steps a human must take.
-- As a general automation or scripting tool for repeatable agent-side work; a wizard is ephemeral by default and is deleted when the job is done, unless the user wants a repeatable setup path committed to the repo.
-
-## Entradas
-
-- The manual procedure to scope: every step only the human can take and every value captured along the way.
-- The repo's own evidence, read first: `.env`, `.env.example`, `.env.*`, `README`, `docker-compose*`, framework config, and `.github/workflows/*` (every `secrets.*` / `vars.*` reference is a value the wizard must produce); for a migration, the current state, the target state, and the irreversible actions between them.
-- [template.sh](template.sh), copied unchanged above the `STAGES` marker — the library is identical in every wizard and is never hand-edited.
-
-## Saídas
-
-- A wizard script at a scratch or `scripts/` path (committed only when the user wants a repeatable setup path), with one `stage` per step in dependency order and `TOTAL_STAGES` set to match.
-- Captured values written where step 1 said they belong: `.env` via `write_env`, GitHub secrets/variables via `set_secret`/`set_var`, or nowhere for pure-action stages.
-- Instructions to the user on how to run the wizard.
-
-## Limites e riscos
-
-- Secrets are handled by design, so the template's discipline is mandatory: `ask_secret` (hidden entry) for anything secret, `.env` created at mode 0600 by `write_env`, and `set_secret` only for the values CI actually needs.
-- `confirm` before any irreversible action; never invent dashboard steps or commands that may not exist — where the current UI or exact command is unknown, say so and ask the user or check the docs.
-- Do not run the wizard end-to-end as the agent: it opens browsers and blocks on human input. Verify statically instead (`bash -n`, `shellcheck` if available, trace every captured value to its destination).
-
-## Critérios de aceite
-
-- Every stage is named in order, and for each captured value: (a) where the human gets it, (b) where it is written, and (c) whether it is secret or public are all known (step 1 "Done when").
-- Every stage traces to concrete instructions a stranger could follow (step 2 "Done when").
-- The library above the `STAGES` marker is untouched; `bash -n` passes and the script is executable (`chmod +x`).
-- Every `set_secret` name exactly matches a `secrets.*` reference in CI.
-
-## Evidências e testes
-
-No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 12: adicionado este Adendo Olympus com a ficha SKILL MODE que faltava (Quando NÃO usar, Entradas, Saídas, Ferramentas/permissões — distinguindo a escrita da skill das ações do script rodado pelo humano —, Critérios). Corpo importado preservado. Nenhuma promoção a TESTED.

@@ -4,12 +4,6 @@ description: Extract business domain knowledge from a codebase and generate an i
 argument-hint: "[--full]"
 ---
 
-> **Identification (SKILL-HERMES standard)**
-> - **Name / ID:** understand-domain
-> - **Origin:** Imported from GitHub: Egonex-AI/Understand-Anything — per `skill.yaml` in this folder
-> - **Version:** 1.0
-> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
-
 # /understand-domain
 
 Extracts business domain knowledge — domains, business flows, and process steps — from a codebase and produces an interactive horizontal flow graph in the dashboard.
@@ -169,41 +163,17 @@ The preprocessing script does NOT produce a domain graph — it produces **raw m
 
 1. Auto-trigger `/understand-dashboard` to visualize the domain graph
 2. The dashboard will detect `domain-graph.json` and show the domain view by default
+---
 
-## Propósito
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 12)
 
-Extract business domain knowledge (domains, business flows and process steps) from a codebase and produce an interactive domain flow graph (`domain-graph.json`) for the dashboard, either by deriving it from an existing knowledge graph or by a lightweight standalone scan, following the phases above.
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de Egonex-AI/Understand-Anything; corpo preservado sem alteração de método). Fases 0–6, resolução de `PROJECT_ROOT`/`PLUGIN_ROOT`, checagem de frescor e os dois caminhos (scan leve ou derivação do grafo) já estavam completos no corpo; o script `extract-domain-context.py` está presente nesta instalação (16.273 bytes, não vazio).
+- **Quando NÃO usar:** quando o que se quer é a explicação de um componente ou o onboarding (irmãs `understand-explain`/`understand-onboard`), ou quando não há projeto local acessível para varrer/derivar.
+- **Entradas:** o projeto (raiz resolvida na Fase 0) e o flag opcional `--full`; grafo existente em `$UA_DIR/knowledge-graph.json`, quando houver.
+- **Saídas:** `$UA_DIR/domain-graph.json` validado + abertura do dashboard na vista de domínio (Fase 6); os intermediários de `$UA_DIR/intermediate/` são apagados na Fase 5.
+- **Ferramentas/permissões:** leitura do projeto e do grafo; **execução** do script Python empacotado e despacho de subagente com o prompt `domain-analyzer` do plugin; **escritas** apenas dentro de `$UA_DIR/` (intermediários + `domain-graph.json`). Nenhuma rede, nenhum commit, nenhum toque em código-fonte.
+- **Sinalizado:** a Fase 4 lê `agents/domain-analyzer.md` de um `PLUGIN_ROOT` do Understand-Anything — sem o plugin instalado, a resolução da Fase 0 falha e a skill para com o erro declarado no corpo; e a geradora `/understand`, citada na checagem de frescor como caminho de renovação do grafo, **não está instalada** nesta instalação local (conferido em 2026-12-03; removida da coleção em 2026-11-24) — o caminho standalone (Fase 2, scan leve) não depende dela. A irmã `understand-dashboard`, auto-disparada na Fase 6, está instalada.
+- **Critérios de aceite:** `domain-graph.json` gravado e validado pelo pipeline do corpo (erros tolerados só como warnings registrados), contagens do grafo relatadas ao usuário e intermediários removidos.
 
-## Quando usar
-
-- The user wants the business-domain view of a codebase: its domains, flows and steps, with or without an existing `/understand` knowledge graph.
-
-## Quando NÃO usar
-
-- When only code-level architecture, dependencies or component explanations are wanted — those are covered by the graph itself and the sibling understand-* skills, not by domain extraction.
-
-## Entradas
-
-- The project root (current working directory, with the worktree redirect of Phase 0 applied).
-- Optionally the `--full` flag to force a fresh scan; otherwise an existing, freshness-checked knowledge graph when one is present.
-- The bundled preprocessing script `extract-domain-context.py` in this skill's folder (present in this repository) and the `domain-analyzer` agent definition from the plugin root.
-
-## Saídas
-
-- `$UA_DIR/domain-graph.json`, validated by the standard graph validation pipeline, and the dashboard opened on the domain view (Phase 6).
-- Intermediate files (`domain-context.json`, `domain-analysis.json`) are cleaned up in Phase 5.
-
-## Limites e riscos
-
-- The plugin root and the `agents/domain-analyzer.md` definition it dispatches are NOT contained in this repository — only this SKILL.md and `extract-domain-context.py` are. Without the Understand-Anything plugin installed, Phases 4–6 cannot run as written.
-- When deriving from an existing graph, the freshness check of Phase 1 must run first; a stale graph means the domain extraction may omit recent changes.
-- Validation failures do not block saving: warnings are logged and what is valid is saved (Phase 5), so the saved graph may be partial and the warnings must be reported.
-
-## Critérios de aceite
-
-- `domain-graph.json` exists in the resolved data directory and passed the validation pipeline, with any warnings reported to the user.
-- Intermediate files were removed and the dashboard was launched on the domain view (or its failure reported).
-
-## Evidências e testes
-
-No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 12: adicionado este Adendo Olympus com a ficha SKILL MODE que faltava (Quando NÃO usar, Entradas, Saídas, Ferramentas/permissões, Critérios) e as sinalizações do `PLUGIN_ROOT`/`domain-analyzer` e do `/understand` ausente. Corpo importado preservado. Nenhuma promoção a TESTED.

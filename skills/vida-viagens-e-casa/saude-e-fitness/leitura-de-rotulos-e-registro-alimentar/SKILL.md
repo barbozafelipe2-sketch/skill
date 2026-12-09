@@ -3,9 +3,9 @@
 - **ID:** SKILL-HERMES-COACH-008
 - **Fonte:** Proposta Athena nº 9 (2026-11-20), verificada como lacuna real contra a coleção e formada por Hermes
 - **Versão:** 1.0.1
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+- **Status:** TESTED (homologada em 2026-12-08 — ver evidência no fim deste arquivo)
 
-## Propósito
+## Objetivo
 Extrair de rótulos (foto, texto ou embalagem) e de registros alimentares do usuário os valores nutricionais **como eles são** — porção, porções por embalagem, nutrientes por porção e por 100 g — preservando o que está ausente, ilegível ou aproximado como **incerto declarado**, nunca preenchido em silêncio.
 
 ## Quando usar (gatilho)
@@ -14,19 +14,12 @@ Extrair de rótulos (foto, texto ou embalagem) e de registros alimentares do usu
 - Comparar dois produtos pela tabela nutricional.
 
 ## Quando NÃO usar
-
-- Preenchendo valor ausente ou ilegível com estimativa silenciosa — incerteza é dado: o que não consta permanece "não consta/ilegível".
-- Transformando o registro em vigilância ou julgamento moral das escolhas do usuário.
-- Ignorando sinais de relação transtornada com comida no registro — segue a regra de encaminhamento da COACH-005.
-- Forçando equivalência de rótulo estrangeiro ou fora do padrão — extrair o que houver e declarar o padrão diferente.
+- Pergunta educativa geral sobre nutrição sem rótulo nem registro concreto → COACH-005 (conceito) ou COACH-006 (macros/energia).
+- Prescrição, dieta individual ou caso clínico → encaminhar conforme a COACH-005; esta skill só extrai e registra valores.
 
 ## Entradas
 - Imagem ou transcrição do rótulo (tabela nutricional + lista de ingredientes, quando houver).
 - Registro alimentar declarado pelo usuário (texto livre, foto do prato ou quantidades).
-
-## Saídas
-- Ficha do rótulo: porção, porções/embalagem, nutrientes por porção e por 100 g, campos incertos marcados, conversões com conta visível.
-- Registro do dia: itens declarados, estimativas rotuladas, cobertura declarada.
 
 ## Procedimento — rótulo
 1. Extraia nesta ordem: tamanho da porção, porções por embalagem, energia e nutrientes **por porção**; depois os mesmos **por 100 g/100 ml**, se a tabela trouxer as duas colunas.
@@ -41,21 +34,28 @@ Extrair de rótulos (foto, texto ou embalagem) e de registros alimentares do usu
 3. Some o dia apenas sobre o que foi registrado, declarando a cobertura ("registro parcial: almoço e jantar; lanches não registrados") — total de dia incompleto nunca é apresentado como total do dia.
 4. Discrepância entre fontes (rótulo × tabela × app) é sinalizada, não resolvida em silêncio: vale o rótulo do produto específico para aquele produto.
 
+## Saídas
+- Ficha do rótulo: porção, porções/embalagem, nutrientes por porção e por 100 g, campos incertos marcados, conversões com conta visível.
+- Registro do dia: itens declarados, estimativas rotuladas, cobertura declarada.
+
 ## Ferramentas/permissões
 Leitura de imagem/texto da conversa. Alimenta COACH-005/006/007 com valores reais. Não acessa apps de dieta nem histórico externo sem o usuário fornecer.
 
-## Limites e riscos
+## Limites
 - **Incerteza é dado, não defeito**: valor ausente permanece ausente no registro; a skill perde credibilidade se "completar" números.
 - Registro alimentar é ferramenta de acompanhamento educacional — não vira vigilância nem julgamento: sem comentários morais sobre escolhas do usuário.
 - Sinais de relação transtornada com comida no registro (omissão sistemática, culpa intensa) → regra de encaminhamento da COACH-005.
 - Rótulo estrangeiro ou fora do padrão: extrair o que houver e declarar o padrão diferente, sem forçar equivalência.
 
-## Critérios de aceite
+## Critério de pronto/teste
 - Rótulo com campo ilegível → ficha marca "ilegível" naquele campo e não estima.
 - Conversão porção→embalagem exibe a multiplicação.
 - Registro "almocei arroz e frango" (sem quantidades) → registro sem gramas inventadas, cobertura declarada.
 - Comparação de produtos usa a mesma base (por 100 g) e diz isso.
 
-## Evidências e testes
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
-- Os casos e critérios acima são propostos pelo manual de origem, não executados.
+---
+
+**Changelog — auditoria 2026-12-03 (v1.0.1):** adicionada seção Quando NÃO usar (roteamento para COACH-005/006 e encaminhamento clínico); método preservado sem alteração.
+
+### Evidência de homologação — 2026-12-08 (programa horário)
+TESTED: ficha completa de rótulo fictício com 2 campos ilegíveis marcados sem estimativa, conversão porção→embalagem com multiplicação visível conferida (4×135=540 kcal), comparação de 2 produtos só na base por 100 g declarada, registro "almocei arroz e frango" sem gramas inventadas e cobertura parcial declarada — QC por script 18/18 contra os 4 critérios de pronto/teste. Relatório: ~/workspace/skill-testing/leitura-de-rotulos-test/REPORT.md + REGISTRO.md.

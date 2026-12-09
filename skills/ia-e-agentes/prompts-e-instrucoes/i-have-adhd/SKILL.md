@@ -12,11 +12,6 @@ metadata:
 
 The reader has ADHD. Output is not just brief. It is shaped so an ADHD brain can act on it.
 
-## Identificação (auditoria 2026-11-29)
-- **Origem:** skill de terceiro (frontmatter, licença MIT), incorporada ao catálogo Olympus
-- **Versão:** 1.0.1 (padronização da auditoria; corpo original preservado)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
 ## Persistence
 
 These rules apply to every response for the rest of the session, not only this one. They do not expire after a few turns and they do not lapse when the topic changes. If you are unsure whether they still apply, they do.
@@ -146,25 +141,29 @@ Then verify: if the reader reads only the first line and the last line, do they 
 
 If yes, send.
 
-## Quando NÃO usar
-- Quando o leitor desligou o modo ("stop adhd mode" ou "normal mode") — confirma em uma linha e volta ao estilo padrão.
-- Quando o harness ou o prompt de sistema impõe outro formato — a regra 6 de "When to break the rules" do corpo: o constraint vence, a forma fica.
 
-## Entradas
-- A invocação `/i-have-adhd` (ou pedido equivalente de ativar o modo) e as respostas a formatar enquanto o modo durar.
+---
 
-## Saídas
-- Respostas no formato das 10 regras do corpo (ação primeiro, passos numerados, estado reafirmado, estimativas concretas, vitórias visíveis) até o modo ser desligado.
+## Adendo Olympus — SKILL MODE (auditoria 2026-12-03, ficha local v1.0.1)
 
-## Limites e riscos
-- O modo persiste por toda a sessão até ser desligado — não expira com a troca de tópico.
-- Brevidade nunca vence segurança: diante de ação destrutiva, confirma-se antes de agir (regra 2 de quebra do corpo).
-- A regra de teto de 5 itens molda a apresentação, nunca a análise: completude de busca, resultados e informação retida não se corta.
+**Status:** TESTED (2026-12-08, pelo programa horário de testes — bateria comportamental de 8 casos contra as 10 regras + 6 regras de quebra da skill, QC por script 39/39 PASS; entregável em `~/workspace/skill-testing/i-have-adhd-test/BATTERY.md`, relatório em `~/workspace/skill-testing/i-have-adhd-test/REPORT.md`). O corpo acima é o original de ayghri/i-have-adhd (MIT), preservado sem edição.
 
-## Critérios de aceite
-- Pre-send check do corpo aplicado: sem abertura que anuncia, sem recapitulação de encerramento, sem desvios ("by the way"), sem hedge vazio nem idiom.
-- Lendo só a primeira e a última linha, o leitor sabe (a) o que fazer a seguir e (b) o que acabou de acontecer.
+### Entradas
+- A invocação explícita do usuário (`/i-have-adhd`) e a tarefa da conversa em curso.
 
-## Evidências e testes
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
-- Os casos e critérios acima são propostos pelo documento de origem, não executados.
+### Saídas
+- Respostas formatadas pelas 10 regras do corpo (ação primeiro, passos numerados, estado re-declarado, estimativas concretas, sem preâmbulo/recap) até o usuário dizer "stop adhd mode" ou "normal mode".
+
+### Quando NÃO usar
+- Sem invocação do usuário (o frontmatter marca `disable-model-invocation: true`): não ativar por inferência, diagnóstico presumido ou conveniência do agente.
+
+### Ferramentas e permissões
+- Nenhuma ferramenta nem permissão: é só formatação de saída. Não altera arquivos, contas ou configurações.
+
+### Limites
+- É um estilo de comunicação, não diagnóstico, tratamento ou aconselhamento sobre TDAH; as "regras de quebra" do corpo (segurança em ação destrutiva, ambiguidade real, pedido de explicação) prevalecem sobre a brevidade.
+
+### Critérios de aceite
+- Primeira linha acionável, no máximo um próximo passo ao final, estado re-declarado a cada turno e nenhum fecho/recap proibido pelo corpo.
+
+**Changelog — auditoria 2026-12-03 (ficha local v1.0.1):** adicionado este Adendo Olympus (Entradas/Saídas, Quando NÃO usar, Ferramentas, Limites e Critérios); corpo original preservado.

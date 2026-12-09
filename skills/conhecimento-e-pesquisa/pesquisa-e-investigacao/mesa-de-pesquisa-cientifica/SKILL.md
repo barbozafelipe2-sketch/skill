@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-PESQ-001
 - **Versão:** 1.0 (2026-12-04)
-- **Status:** DOCUMENTED (criada a pedido do Felipe em 2026-12-04, a partir da lista "50 sites úteis" do post de @linojpx/@dicascomluciano no Threads; nasce documentada — vira TESTED após a primeira pesquisa real executada com este procedimento, com evidência registrada e veredito do Felipe)
+- **Status:** TESTED (2026-12-08, programa horário de testes: funil completo em varredura rápida sobre claim real do Hercules Hub — creatina + treino de resistência — com ficha de claim entregue, 2 textos completos PMC lidos além do abstract, COI do position stand declarado na ficha e QC 19/19; evidência em ~/workspace/skill-testing/mesa-de-pesquisa-cientifica-test/REPORT.md + FICHA.md)
 - **Fonte:** cinco ferramentas de pesquisa acadêmica assistida da lista citada (Elicit, Consensus, Semantic Scholar, Connected Papers, SciSpace), combinadas sob a disciplina de evidência do Olympus (fonte primária ou não é fato).
 
 ## Propósito
@@ -89,5 +89,9 @@ Primeira pergunta real do Felipe (um claim do Hub, do Radar ou dos cursos) respo
 - Lista de origem: "50 sites úteis" — post de @linojpx (Lino Yt) no Threads, 2026-12-03, carrossel creditado a @dicascomluciano; itens usados: #34 Elicit, #35 Consensus, #36 Connected Papers, #37 Semantic Scholar, #38 SciSpace.
 - Natureza de cada ferramenta conforme sua página pública oficial (consulta gratuita com limites, sem login pra uso básico).
 
+## Evidências de homologação
+- **2026-12-08 — TESTED:** pesquisa real executada por este funil (varredura rápida): pergunta testável sobre creatina monohidratada + treino de resistência; consenso registrado com contagens (agregador público, com ressalva de que consensus.app não foi operado com login); mapa reconstruído por linhagem de citações com dispensa justificada do grafo interativo; fontes primárias abertas e lidas além do abstract — Kreider et al. 2017 (JISSN, DOI 10.1186/s12970-017-0173-z, PMC5469049, incl. Funding/Competing interests) e Chilibeck et al. 2017 (OAJSM, DOI 10.2147/OAJSM.S123529, PMC5679696, métodos/resultados/sensibilidade), Harris et al. 1992 como raiz do campo; ficha com classificação CONSENSO FORTE, afirmação permitida ancorada em +1,37 kg [0,97–1,76], afirmações proibidas, lacunas e COI; QC por script 19/19. Entregável: ~/workspace/skill-testing/mesa-de-pesquisa-cientifica-test/FICHA.md; relatório: ~/workspace/skill-testing/mesa-de-pesquisa-cientifica-test/REPORT.md.
+
 ## Changelog
 - **v1.0 (2026-12-04):** criação da skill (ideia nº 1 da seleção feita a partir da lista dos 50 sites, aprovada pelo Felipe). Nasce DOCUMENTED.
+- **2026-12-08:** promovida a TESTED pelo programa horário de testes (evidência acima). Sem espelho em ~/workspace/skill-repo/ para esta skill — verificado nesta rodada.

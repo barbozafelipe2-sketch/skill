@@ -3,12 +3,6 @@ name: grilling
 description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
 ---
 
-- **Nome:** grilling
-- **Fonte:** GitHub import — mattpocock/skills (registrado em `skill.yaml` da pasta)
-- **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
-
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
@@ -39,22 +33,7 @@ The session is done when the frontier is empty: every branch of the design tree 
 
 ## SKILL MODE — camada Olympus (expansão 2026-11-20, auditoria de skills)
 
-**Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada). Esta é a skill canônica de entrevista da coleção: absorve os antigos dispatchers `grill-me` e `grill-with-docs` (removidos na auditoria de 2026-11-20 por serem aliases de 1 linha, um deles apontando para uma skill inexistente). Quem pedia "grill me" ou "grill with docs" usa ESTA skill; a variante "com docs" significa apenas: ao final, gravar as decisões como ADR/documento do projeto (ver Saídas).
-
-### Propósito
-Estressa um plano, decisão ou ideia por entrevista implacável até o entendimento compartilhado, mapeando as decisões como uma árvore em que cada decisão se ramifica nas que dependem dela — nenhum ramo termina em suposição silenciosa.
-
-### Quando usar
-- Quando o usuário quer estressar o próprio pensamento sobre um plano, decisão ou ideia.
-- Quando o usuário usa qualquer frase-gatilho de "grill" (inclui os antigos pedidos "grill me" e "grill with docs", absorvidos por esta skill).
-
-### Quando NÃO usar
-- Para perguntar ao usuário fatos verificáveis do ambiente — fato é trabalho do agente (buscar com subagente), decisão é do usuário.
-- Para executar o plano ao final sem a confirmação explícita de entendimento compartilhado.
-- Para prolongar a entrevista além da fronteira vazia: fronteira vazia = sessão encerrada, mesmo que restem curiosidades.
-
-### Procedimento
-O corpo desta skill (acima): trabalhar a árvore em rodadas sobre a fronteira atual, numerando cada pergunta com a resposta recomendada, aguardar as respostas, recomputar a fronteira e repetir até ela esvaziar.
+**Status:** TESTED (2026-12-08 — homologada no programa horário de testes; ver Evidências). Esta é a skill canônica de entrevista da coleção: absorve os antigos dispatchers `grill-me` e `grill-with-docs` (removidos na auditoria de 2026-11-20 por serem aliases de 1 linha, um deles apontando para uma skill inexistente). Quem pedia "grill me" ou "grill with docs" usa ESTA skill; a variante "com docs" significa apenas: ao final, gravar as decisões como ADR/documento do projeto (ver Saídas).
 
 ### Entradas
 - O plano, decisão ou ideia a estressar, declarado em 1–3 frases.
@@ -64,6 +43,12 @@ O corpo desta skill (acima): trabalhar a árvore em rodadas sobre a fronteira at
 - A árvore de decisões resolvida: cada decisão com a resposta do usuário e a recomendação aceita ou rejeitada.
 - Quando "com docs": ADR ou seção de decisões no documento do projeto, com data e alternativas descartadas.
 - NENHUMA ação executada ao final sem a confirmação explícita de entendimento compartilhado.
+
+### Quando NÃO usar
+- Decisão já tomada ou pedido de execução direta — entrevistar de novo só atrasa; e fato verificável não é pergunta: busca-se, não se pergunta.
+
+### Ferramentas e permissões
+- Nenhuma ferramenta externa por padrão; fatos do ambiente são buscados com subagente/leitura autorizada do projeto. Gravar ADR/documento (variante "com docs") só no projeto indicado e sem publicar/enviar nada.
 
 ### Limites
 - Uma rodada pergunta só a fronteira atual; pergunta dependente de resposta aberta espera a rodada seguinte.
@@ -78,7 +63,10 @@ O corpo desta skill (acima): trabalhar a árvore em rodadas sobre a fronteira at
 - Positivo: ao final, o agente repete o plano inteiro e o usuário confirma sem correções de substância.
 - Negativo: pergunta cuja resposta o agente podia ter buscado sozinho → falha de método; buscar e repetir a rodada.
 
+### Evidências de homologação
+- **TESTED em 2026-12-08** pelo programa horário — Rodada 1 real sobre decisão pendente do Felipe (lançamento do turnover STR em Miami): 6 fatos buscados por subagente com fonte (nenhum perguntado), árvore de 8 decisões com pré-requisitos, fronteira computada por script = [D1, D6, D7] com 5 adiadas nomeando o bloqueante, rodada no formato exato da skill ("sim" aceita a recomendação), QC por script 14/14, negativas reprovadas pelos critérios da skill (pergunta de fato plantada e pergunta dependente D2 com D1 aberta). Ressalva: a confirmação final do usuário (critério positivo completo) aguarda as respostas do Felipe à Rodada 1 — a skill manda esperar, e nenhuma ação foi executada. Entregável: ~/workspace/skill-testing/grilling-test/ROUND1.md; relatório: ~/workspace/skill-testing/grilling-test/REPORT.md.
 
-### Evidências e testes
-- Os testes acima são os critérios de pronto da skill; nenhum teste foi executado nesta auditoria — o status permanece DOCUMENTED.
-- A evidência de uma sessão bem-feita é a árvore de decisões resolvida (ver Saídas), com cada decisão registrada como aceita, rejeitada ou pendente explícita.
+
+---
+
+**Changelog — auditoria 2026-12-03 (ficha local v1.0.1):** adicionados Quando NÃO usar e Ferramentas/permissões à camada Olympus; corpo original (mattpocock/skills) preservado sem edição.

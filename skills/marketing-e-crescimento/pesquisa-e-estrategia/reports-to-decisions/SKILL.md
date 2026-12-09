@@ -1,7 +1,7 @@
 # SKILL-HERMES-MKT-030 — Turn Reports Into Decisions
 
 - **ID:** SKILL-HERMES-MKT-030
-- **Versão:** 1.0.0 (2026-11-29)
+- **Versão:** 1.0.1 (2026-11-29; auditoria 2026-12-03)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
 - **Fonte:** prompt nº 30 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
@@ -116,6 +116,12 @@ Uma pergunta só merece entrar nas 5 se puder ser **respondida por um dado nomea
 ### Por que 5/5/5 (e quando quebrar)
 O número é uma disciplina de foco, herdada do prompt-tema e compatível com o princípio das "poucas métricas críticas" de Kaushik [1] e com os 3–5 inputs da Amplitude [2]: listas longas diluem dono e prazo até virarem decoração. A Etapa 7 existe porque a disciplina tem limite: forçar 5 decisões num mês sem desvios relevantes fabrica trabalho. O formato é andaime; a evidência é o prédio.
 
+## Ferramentas e permissões
+
+- Nenhuma ferramenta externa é obrigatória: a skill opera sobre o relatório e os documentos que o usuário/agência fornecer (texto, planilha ou painel já montado pelas skills MKT-028/029).
+- Não inventar métricas nem buscar números em fontes não citadas no relatório: dado que falta vira pergunta da próxima revisão, não estimativa.
+- Publicar o documento de revisão, enviá-lo a terceiros ou agendar a cobrança (Etapa 8) só com aprovação de quem decide (Entrada 4).
+
 ## Fontes
 
 Nota de pesquisa (2026-11-29): as fontes abaixo foram localizadas via busca e **abertas** nesta sessão; o texto da skill apoia-se no conteúdo efetivamente lido delas.
@@ -155,3 +161,6 @@ Relatório do mês (resumo): Reels de demonstração de páginas tiveram 3× mai
 ## Evidências e testes
 
 Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED em 2026-11-29, construída por pesquisa nas fontes citadas. Só vira TESTED após conduzir uma revisão real completa (ex.: revisão mensal de um negócio do Felipe), com o documento 5/5/5 arquivado e cobrado na revisão seguinte — é a cobrança, não a primeira reunião, que comprova o método.
+
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 10: adicionada a seção Ferramentas e permissões (única lacuna do SKILL MODE; propósito, Quando usar/NÃO usar, Entradas, Saídas, Limites e Critérios já estavam completos). Versão 1.0.0 → 1.0.1. Nenhuma promoção a TESTED (auditar o texto não é usar a skill).

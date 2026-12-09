@@ -13,6 +13,12 @@ Preparar modelos para impressão em resina (MSLA/LCD/DLP): orientação anti-suc
 - Peça oca ou grande precisa de esvaziamento e drenos bem posicionados.
 - Falha anterior por sucção, ilha ou delaminação pede re-preparação (diagnóstico na SKILL-HERMES-3D-010).
 
+## Quando NÃO usar
+- Impressão FDM → SKILL-HERMES-3D-005.
+- Malha com defeitos (furos, não-manifold, normais) ainda não reparada → SKILL-HERMES-3D-003 antes desta.
+- Diagnosticar uma peça que já falhou na impressão → SKILL-HERMES-3D-010; esta skill é a re-preparação indicada por aquele diagnóstico.
+- Ajuste/tolerância de encaixe como problema isolado → SKILL-HERMES-3D-008.
+
 ## Entradas
 - Modelo + veredito da auditoria 004 (ilhas e áreas de sucção identificadas).
 - Impressora: tamanho/resolução da tela, altura útil; tipo de resina (padrão, tough, flexível, lavável em água, castable).
@@ -45,3 +51,6 @@ Preparar modelos para impressão em resina (MSLA/LCD/DLP): orientação anti-suc
 - Peça oca tem ≥ 2 furos (Ø ≥ 3 mm) com posição justificada.
 - Ilhas: zero sem suporte (verificado em ferramenta ou declarado como não verificado).
 - Exposição marcada como "partida — calibrar" e plano de calibração indicado.
+
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 9: adicionada a seção Quando NÃO usar (FDM → 3D-005; malha defeituosa → 3D-003; diagnóstico de falha já impressa → 3D-010, referência conferida e existente). Versão **Versão:** 1.0 → **Versão:** 1.0.1. Nenhuma promoção a TESTED (auditar o texto não é usar a skill).

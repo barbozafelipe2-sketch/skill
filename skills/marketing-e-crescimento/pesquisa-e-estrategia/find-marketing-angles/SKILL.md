@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-011 — Find Marketing Angles
 
 - **ID:** SKILL-HERMES-MKT-011
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-11-29)
+- **Status:** TESTED (2026-12-08 — homologada no programa horário de testes com matriz real para o negócio de turnover STR Miami do Felipe; evidência na seção Evidências e testes)
 - **Fonte:** prompt nº 11 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 - **Prompt-tema original:** "Find Marketing Angles — Generate 10 different marketing angles for [product] targeting [audience]."
@@ -211,6 +211,10 @@ Top 3 sugerido: 2 (desejo forte e público amplo), 1 (mecanismo diferencia de
 apps genéricos), 4 (prova para quem já conhece). Ângulo 3 fica para conteúdo
 orgânico frio — público unaware exige formato de história, não anúncio direto.
 
+## Ferramentas e permissões
+
+Nenhuma ferramenta externa é necessária: a skill produz texto (matriz de ângulos e priorização) a partir do brief, das dores e das provas fornecidas. Criar campanhas, subir criativos ou gastar verba numa plataforma de anúncios são ações separadas, fora desta skill, e exigem autorização explícita do dono do negócio para a conta e o orçamento concretos.
+
 ## Limites e riscos
 
 - Ângulo não salva produto sem performance real: a etapa 1 expõe isso cedo.
@@ -237,7 +241,6 @@ orgânico frio — público unaware exige formato de história, não anúncio di
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED a partir de
-pesquisa nas fontes da seção Fontes (páginas abertas e lidas em 2026-11-29).
-Só vira TESTED após gerar uma matriz real para um produto do Felipe, com os
-ângulos produzidos/testados e o resultado registrados.
+TESTED em 2026-12-08 pelo programa horário de testes — matriz real completa para o negócio do Felipe (turnover STR Miami, pré-lançamento, avatar Remote Rachel 2–5 imóveis): 8 performances em verbos, 5 desejos com cadeia de "por quê?" e linguagem do público das rodadas primárias de dores, pontuação U×P×A (dominante Segurança 27), suposição de estágios declarada, 18 candidatos gerados e filtrados para exatamente 10 ângulos com os 3 rótulos, 5 estágios e as 6 lentes, nenhum par idêntico nos 3 eixos, provas próprias ainda inexistentes marcadas PROVA FRACA (6 ocorrências), top 3 com justificativa + primeiro formato + destino coerente com o estágio, 8 descartados com motivo (incl. "5 estrelas garantidas" como promessa enganosa e território ocupado dos concorrentes); QC por script 42/42 contra os 6 critérios de aceite. Entregável: ~/workspace/skill-testing/find-marketing-angles-test/ANGLES.md; relatório: ~/workspace/skill-testing/find-marketing-angles-test/REPORT.md.
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 6): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

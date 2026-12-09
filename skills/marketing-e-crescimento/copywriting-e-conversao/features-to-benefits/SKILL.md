@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-008 — Features to Benefits
 
 - **ID:** SKILL-HERMES-MKT-008
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-12-03)
+- **Status:** TESTED (2026-12-08 — ver Evidências e testes)
 - **Fonte:** prompt nº 8 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -78,6 +78,10 @@ Funcional: desempenho, tempo, esforço, conveniência. Emocional: alívio, confi
 - (c) Rebaixada: lembrete de descanso é table stakes em apps de treino — fica na tabela de features, sem destaque.
 Corte aplicado: "treinos inteligentes com IA de última geração" — feature vaga, sem mecanismo nem prova; removida até virar fato verificável.
 
+## Ferramentas e permissões
+
+Nenhuma ferramenta externa é necessária: a skill produz texto (tabela FAB, frases finais e lista de cortes) a partir das entradas. Publicar a copy num canal ou plataforma é ação separada, fora desta skill, e exige a autorização do dono do negócio para o canal concreto.
+
 ## Limites e riscos
 - Benefício inventado é o risco central: laddering sem freio de prova gera promessa que o produto não cumpre, quebra confiança e, em categorias como saúde/fitness, pode esbarrar em regras de publicidade.
 - Benefício genérico ("economize tempo", "tenha paz de espírito") serve para qualquer produto e não vende nenhum: sem cena concreta e segmento, considere a linha reprovada.
@@ -148,4 +152,6 @@ REBAIXADAS / CORTADAS:
 - **Voz do cliente:** frases reais de reviews/entrevistas/suporte usadas como matéria-prima do benefício [1].
 
 ## Evidências e testes
-Nenhuma execução real ainda. Status DOCUMENTED: método pesquisado e documentado a partir das fontes citadas, sem teste em tarefa real do Felipe registrado. Vira TESTED só após aplicação em copy real com a tabela FAB e o resultado arquivados.
+TESTED em 2026-12-08 pelo programa horário — aplicação completa ao negócio real do Felipe (turnover STR Miami, pré-lançamento): tabela FAB de 7 linhas a partir das features literais da matriz de pacotes, segmentação A Remote Rachel × B anfitrião presencial com a linha 1 reescrita por segmento (F1-B), escada parada no degrau provado (linha 6 só funcional; frase absoluta cortada), dores com fontes documentadas e todos os benefícios de resultado com selo "direcional — não publicar como fato" (sem número próprio inventado), 4 frases finais lideradas pelo benefício com cena concreta (14h × check-in 15h); QC por script 72/72 contra os 7 critérios de aceite; falha real corrigida com regressão (F1-B sem cláusula de mecanismo → reescrita). Limite: teste do leitor externo aplicado como auto-teste documentado, a refazer com leitor real antes de publicar. Entregável: ~/workspace/skill-testing/features-to-benefits-test/FAB.md; relatório: ~/workspace/skill-testing/features-to-benefits-test/REPORT.md
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 5): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

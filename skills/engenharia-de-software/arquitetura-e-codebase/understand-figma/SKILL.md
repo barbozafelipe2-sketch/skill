@@ -4,12 +4,6 @@ description: Analyze a Figma file via the Figma REST API and generate an interac
 argument-hint: "<figma-file-url-or-key> [--language <lang>]"
 ---
 
-> **Identification (SKILL-HERMES standard)**
-> - **Name / ID:** understand-figma
-> - **Origin:** Imported from GitHub: Egonex-AI/Understand-Anything — per `skill.yaml` in this folder
-> - **Version:** 1.0
-> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
-
 # /understand-figma
 
 Analyzes a Figma file and produces an interactive design knowledge graph in the existing dashboard.
@@ -73,46 +67,17 @@ It combines `scan-manifest.json` + `analysis-batch-*.json`, runs `mergeDesignGra
    ```
 2. Report a summary: project name, counts by node type, edges by type, layers, tour steps, and the path `$UA_DIR/knowledge-graph.json`.
 3. Auto-launch the dashboard by invoking the `/understand-dashboard` skill.
+---
 
-## Propósito
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 12)
 
-Analyze a Figma file through the Figma REST API and generate an interactive design knowledge graph (pages, screens, components, component sets, instances and design tokens) viewable in the existing dashboard, following Phases 0–4 above.
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de Egonex-AI/Understand-Anything; corpo preservado sem alteração de método). Pré-requisitos, segurança do token e as Fases 0–4 já estavam no corpo; os scripts `figma-scan.mjs` (4.326 bytes) e `figma-merge.mjs` (1.780 bytes) estão presentes e não vazios nesta instalação.
+- **Quando NÃO usar:** sem `FIGMA_TOKEN` no ambiente (o corpo manda parar), sem autorização do usuário para a chamada externa à API do Figma, ou para analisar código — esta skill é só sobre arquivos de design do Figma.
+- **Entradas:** URL ou chave do arquivo Figma + flag opcional `--language <lang>`; `FIGMA_TOKEN` lido **só do ambiente** — nunca colar o valor em arquivo, log ou conversa.
+- **Saídas:** `$UA_DIR/knowledge-graph.json` + `meta.json` com `kind:"design"`, resumo de contagens e abertura do dashboard; intermediários removidos exceto `scan-manifest.json`.
+- **Ferramentas/permissões:** **rede** — chamadas a `api.figma.com` com o token no header `X-Figma-Token` (a única skill da família que não é offline; avisar o usuário uma vez, como o corpo exige); **execução** dos scripts Node empacotados e, se o core do plugin não estiver construído, `pnpm install` + build no `PLUGIN_ROOT` (Fase 0); despacho de subagentes `design-analyzer` em até 5 lotes concorrentes; **escritas** apenas dentro de `$UA_DIR/`.
+- **Sinalizado:** o agente `design-analyzer` e o core `@understand-anything/core` vêm do `PLUGIN_ROOT` do Understand-Anything — sem o plugin instalado, a Fase 0 não se completa e a skill para antes de qualquer chamada. A irmã `understand-dashboard`, invocada na Fase 4, está instalada.
+- **Critérios de aceite:** contagens do scan relatadas antes da análise, `knowledge-graph.json` mesclado com as estatísticas e issues não `auto-corrected` relatados, e nenhum rastro do token em grafo, `meta.json`, logs ou intermediários.
 
-## Quando usar
-
-- The user provides a Figma file URL or key and wants its design structure analyzed as a knowledge graph.
-
-## Quando NÃO usar
-
-- No `FIGMA_TOKEN` is available — Phase "Prerequisites" requires stopping and asking the user to set one instead of proceeding.
-- The user expects an offline analysis: this skill makes outbound calls to `api.figma.com` (see "Limites e riscos").
-- The design graph is already up to date for the file version (the scan prints `UP_TO_DATE`) and no rebuild was forced with `UNDERSTAND_FIGMA_FORCE=1`.
-
-## Entradas
-
-- A Figma file URL or bare file key (the skill's argument), with an optional `--language <lang>`.
-- The `FIGMA_TOKEN` environment variable (a Figma personal access token).
-- Node ≥ 22 and pnpm ≥ 10, the bundled scripts `figma-scan.mjs` and `figma-merge.mjs` in this skill's folder (present in this repository), and the plugin core build.
-
-## Saídas
-
-- `$UA_DIR/knowledge-graph.json` and `meta.json` for the design graph, a summary report (project name, counts by node type, edges by type, layers, tour steps), and the dashboard launched on the design view.
-- `scan-manifest.json` is kept in the intermediate directory; other intermediate files are removed in Phase 4.
-
-## Limites e riscos
-
-- The token is read only from the environment and travels only in the `X-Figma-Token` header; it must never be written to the graph, `meta.json`, logs or intermediate files (see "Prerequisites").
-- Unlike `/understand`, this skill is not fully offline: it calls `api.figma.com`, and the user must be told this once.
-- The plugin core (`packages/core/dist/figma/index.js`) and the `design-analyzer` agent definition are NOT contained in this repository — only this SKILL.md and the two bundled `.mjs` scripts are. Without the Understand-Anything plugin installed, Phase 0's build step and Phase 2 cannot run as written.
-- The Phase 4 cleanup deletes intermediate files with `rm -rf` scoped to `$UA_DIR/intermediate`, preserving only `scan-manifest.json`; `$UA_DIR` must be resolved exactly as Phase 0 prescribes before that command runs.
-- A failed analysis batch does not block the merge: the manifest alone is used as the base and the failure is logged as a warning (Phase 2), so the resulting graph may lack LLM enrichment for that batch.
-
-## Critérios de aceite
-
-- Node counts from the scan were relayed to the user, and the merge stats and any non-`auto-corrected` issues were reported.
-- `knowledge-graph.json` and `meta.json` exist in the resolved data directory, intermediate files other than `scan-manifest.json` were removed, and the summary report was delivered.
-- No token value appears in the graph, `meta.json`, logs or intermediate files.
-
-## Evidências e testes
-
-No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 12: adicionado este Adendo Olympus com a ficha SKILL MODE que faltava (Quando NÃO usar, Entradas, Saídas, Ferramentas/permissões — rede ao Figma, token só do ambiente, build via pnpm —, Critérios) e a sinalização da dependência do `PLUGIN_ROOT`. Corpo importado preservado. Nenhuma promoção a TESTED.

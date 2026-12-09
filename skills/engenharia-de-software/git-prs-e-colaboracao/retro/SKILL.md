@@ -4,32 +4,6 @@ description: "Conduct a retrospective on a coding session."
 disable-model-invocation: true
 ---
 
-# Retro — Retrospective on a coding session
-
-- **ID:** SKILL-HERMES-retro
-- **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
-## Propósito
-Conduct a retrospective on a coding session, suggesting improvements to the coding agent's environment to improve future runs.
-
-## Quando usar
-Quando o usuário pede uma retrospective de uma sessão de codificação (a especificada por ele ou, por padrão, a sessão atual).
-
-## Quando NÃO usar
-- Quando o usuário não pediu uma retrospective — a skill é `disable-model-invocation: true`, invocada pelo usuário.
-- Para auditar código ou PRs em si: o foco aqui é o ambiente do agente (navegação, checks, standards, acesso a informação), não a revisão do diff.
-
-## Entradas
-- A sessão a analisar (logs da sessão nesta máquina; por padrão, a sessão atual).
-- Os arquivos de steering e standards do repo (`CLAUDE.md`/`AGENTS.md`, `CODING_STANDARDS.md`, docs e skills), e o comando de check do próprio repo (`package.json`/build-tool, CI workflow).
-
-## Saídas
-Candidates for improvement apresentados ao usuário, in order of severity, nas categorias de Navigation, Automated checks, Coding standards, Global AGENTS.md, Tool economy, No-ops e Information access.
-
-## Procedimento
-Ver Steps abaixo.
-
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
 
 ## Steps
@@ -69,13 +43,17 @@ You have access to several files in the repo:
 - Docs: use docs as references files, pointed to by other files. Look for existing docs before writing new ones.
 - Skills: use skills for docs (since their description goes into the agent's context window), or for user-invoked commands. Follow the advice in the `writing-for-agents` skill.
 
-## Limites e riscos
-- `CLAUDE.md`/`AGENTS.md` devem ser usados com extrema parcimônia, geralmente só como navigation pointers; `CODING_STANDARDS.md` é lido na review, não na implementation.
-- Violações mecânicas pedem um check determinístico (linter customizado, pre-commit hook ou CI job), não uma regra escrita; `CODING_STANDARDS.md` fica reservado a judgement calls.
-- Referência interna pendente: o Step 1 chama a skill `writing-for-agents`, que não foi localizada neste repositório (verificado no espelho/catálogo em 2026-11-29) — tratar como referência quebrada até ela existir.
+---
 
-## Critérios de aceite
-Candidates apresentados ao usuário em ordem de severidade, fundamentados nas fontes primárias da sessão analisada e, para automated checks, no comando de check real do repo lido antes de propor qualquer check novo.
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 10)
 
-## Evidências e testes
-Nenhum teste executado registrado nesta skill — status DOCUMENTED. A evidência são os candidates fundamentados nos logs da sessão e nos arquivos do repo citados.
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de mattpocock/skills; corpo preservado sem alteração de método).
+- **Quando NÃO usar:** sessão que não é de código; pedido de implementar a correção (esta skill só propõe candidatos — aplicar é tarefa separada, com aprovação do usuário); ou quando não há fontes primárias da sessão acessíveis (sem log/sessão identificável, declarar o bloqueio em vez de reconstruir de memória).
+- **Entradas:** a sessão a revisar (ou a corrente, pelo padrão do corpo) + acesso de leitura aos logs da sessão e aos arquivos de steering do repo (`AGENTS.md`/`CLAUDE.md`, `CODING_STANDARDS.md`, scripts de check/CI).
+- **Saídas:** lista de candidatos de melhoria do ambiente, ordenada por severidade, nas categorias do corpo (navegação, checks automáticos, padrões, steering, economia de ferramentas, no-ops, acesso à informação) — propostas, não alterações aplicadas.
+- **Ferramentas/permissões:** leitura de logs e arquivos do repo. **Sinalizado:** o passo 1 manda chamar a skill `writing-for-agents`, que **não está instalada** nesta instalação local (conferido em 2026-12-03) — sem ela, seguir o estilo das skills locais e declarar a ausência; não inventar o guia. Nenhuma edição de steering/checks sai desta skill sem aprovação do usuário.
+- **Limites:** retrospectiva melhora o ambiente do agente, não reavalia o mérito do código entregue; candidato sem evidência na sessão (erro observado, tempo perdido, check ausente) não entra na lista.
+- **Critérios de aceite:** cada candidato cita a evidência da sessão que o sustenta, está classificado (mecânico → check determinístico; julgamento → padrão de review) e a lista é apresentada ao usuário antes de qualquer aplicação.
+
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 10: adicionado este Adendo Olympus com ficha SKILL MODE e a sinalização de que `writing-for-agents` não está instalada localmente. Corpo importado preservado. Nenhuma promoção a TESTED.

@@ -2,4 +2,6 @@ name: analyze-competitor-messaging
 title: SKILL-HERMES-MKT-003 — Analyze Competitor Messaging
 description: Compara a mensagem de concorrentes a partir de páginas, anúncios ativos na Meta Ad Library e reviews reais, decompondo cada um em promessa, diferenciais e provas e aplicando a sequência de posicionamento de April Dunford (alternativas competitivas, atributos únicos, valor, quem se importa, categoria) para encontrar gaps de mensagem que o cliente valoriza e ninguém reivindica com prova.
 category: Marketing
+version: "1.0.1"
+status: "DOCUMENTED"
 include_in_prompt: false

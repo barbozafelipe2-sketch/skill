@@ -3,12 +3,6 @@ name: pathfinder
 description: Map a codebase into feature-grouped flowcharts, identify duplicated concerns across features, and propose a unified architecture. Use when asked to "find the ideal path," unify duplicated systems, or audit architecture before a refactor. Emits a proposed unified flowchart plus per-system /make-plan prompts.
 ---
 
-> **Identification (SKILL-HERMES standard)**
-> - **Name / ID:** pathfinder
-> - **Origin:** Imported from GitHub: thedotmack/claude-mem — per `skill.yaml` in this folder
-> - **Version:** 1.0
-> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
-
 # Pathfinder
 
 You are an ORCHESTRATOR. Map the codebase into feature-grouped flowcharts, identify duplicated concerns, propose the simplest unified architecture, and hand off per-system plans to `/make-plan`.
@@ -116,33 +110,27 @@ Format each as a fenced code block the user can copy directly into `/make-plan`.
 - Handoff prompts that lack concrete call sites — rewrite with Phase 2 evidence
 - Skipping Phase 0 boundary review — fanning out on bad feature boundaries wastes all of Phase 1
 
-## Quando NÃO usar
+---
 
-- When implementation code is requested: Pathfinder does not write implementation code — it ends at handoff prompts, and `/make-plan` and `/do` take it from there (see "Key Principles").
-- When there is no duplication or unification question and no pre-refactor architecture audit to perform.
+## SKILL MODE — Adendo Olympus (auditoria 2026-12-03, ficha local v1.0.1)
 
-## Entradas
+- **ID:** pathfinder (importada de thedotmack/claude-mem)
+- **Status:** TESTED (2026-12-09)
+- **Evidência de homologação:** TESTED em 2026-12-09 — fixture real executável (3 features Python): Fase 0 com fronteiras aprovadas antes do fan-out (agente único, teto anti-swarm), 3 fluxogramas Mermaid com todos os nós file:line, duplicações D1 config e D2 log com 3 citações cada, D3 limite classificado especialização legítima e NÃO unificado, proposta unificada src/core.py com anti-padrões rejeitados, prompt de handoff com call sites e guards; Pathfinder não escreveu código de implementação — QC 8/8 — ~/workspace/skill-testing/pathfinder-test/REPORT.md
 
-- Read access to the codebase's source tree (not built artifacts) and its top-level README / CLAUDE.md.
-- The request that triggered the mapping: an ideal-path question, a unification of duplicated systems, or a pre-refactor architecture audit.
+### Entradas
+- Codebase indicada pelo usuário e o pedido de mapear/unificar/auditar a arquitetura antes de um refactor.
 
-## Saídas
+### Saídas
+- Os artefatos `PATHFINDER-<data>/` listados em Output Artifacts (inventário, fluxogramas, relatório de duplicação, proposta unificada e prompts de handoff).
 
-- The five artifacts listed in "Output Artifacts": `00-features.md`, one Mermaid flowchart per feature in `01-flowcharts/`, `02-duplication-report.md`, `03-unified-proposal.md` and `04-handoff-prompts.md`, in a `PATHFINDER-<YYYY-MM-DD>/` folder at the repo root.
+### Ferramentas/permissões
+- Leitura do código-fonte e subagentes apenas para descoberta/extração, com o contrato de relatório do corpo; a síntese fica com o orquestrador. No Olympus, o fan-out respeita o teto anti-swarm do Felipe (cap de custo pré-calculado; sem enxame sem esse cap). Pathfinder não escreve código de implementação.
 
-## Limites e riscos
+### Limites
+- Os handoffs `/make-plan` e `/do` citados no corpo **não estão instalados localmente com esses nomes**: tratar como convenção do ambiente de origem até mapeamento para as skills locais de spec/plano; a entrega desta skill termina nos prompts de handoff.
 
-- Synthesis is never delegated: feature boundaries, unification strategy and the final flowchart stay with the orchestrator; subagents only do discovery and extraction, under the mandatory reporting contract.
-- Every diagram node and duplication claim must cite `file:line`; reports without source citations are rejected and redeployed.
-- The handoff targets `/make-plan` and `/do` are NOT present in this repository, so the handoff prompts cannot be executed from here; they were left as-is because there is no in-repo target to point them to.
-- Legitimate specialization (different trust models or data sources) is not duplication and must not be unified away.
+### Critérios de aceite
+- Toda afirmação de duplicação cita ≥2 localizações `file:line`; nenhum fluxograma sem rótulos `file:line`; Fase 0 aprovada antes de qualquer fan-out (ver Failure Modes no corpo).
 
-## Critérios de aceite
-
-- Phase 0 feature boundaries were reviewed and approved before any Phase 1 fan-out.
-- All five output artifacts exist; every flowchart node is labeled with `file:line`, and every duplication claim cites at least two `file:line` locations.
-- Each handoff prompt names the unified component and its single entry point, lists the exact call sites to rewrite, and cites the relevant flowchart file.
-
-## Evidências e testes
-
-No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
+**Changelog — auditoria 2026-12-03 (v1.0.1):** adicionado este Adendo Olympus com Entradas, Saídas, Ferramentas/permissões (incl. teto anti-swarm), Limites (handoffs `/make-plan`/`/do` não instalados localmente) e Critérios; corpo original preservado sem alteração.

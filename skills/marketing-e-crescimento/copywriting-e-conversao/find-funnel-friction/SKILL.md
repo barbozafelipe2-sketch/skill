@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-027 — Find Funnel Friction
 
 - **ID:** SKILL-HERMES-MKT-027
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-11-29)
+- **Status:** TESTED (2026-12-08 — auditoria preventiva completa de funil fictício rotulado de 4 páginas do turnover STR Miami: 15 fricções Fogg/Nielsen, Baymard 8/10 presentes, top 5 com verificação; QC 29/29 — evidência em ~/workspace/skill-testing/find-funnel-friction-test/REPORT.md)
 - **Fonte:** prompt nº 27 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -209,6 +209,10 @@ Item 3 ensina o limite do método: prova fraca ataca motivação, não
 habilidade — entra no inventário, mas rotulada como tal, porque a
 correção é de copy/prova, não de fricção de uso.
 
+## Ferramentas e permissões
+
+A auditoria lê as páginas do funil (navegador, nas URLs que o Felipe indicar ou que forem públicas) e usa analytics, mapas de calor ou gravações de sessão apenas se ele fornecer o acesso ou os exportes — nenhuma conta é acessada sem autorização. A skill só diagnostica: não edita página, não publica correção e não roda teste A/B; implementar a correção mínima recomendada é ação separada e autorizada.
+
 ## Limites e riscos
 
 - Auditoria heurística encontra suspeitos, não culpados: severidade alta
@@ -233,7 +237,6 @@ correção é de copy/prova, não de fricção de uso.
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Status DOCUMENTED: construída por pesquisa
-nas fontes citadas em 2026-11-29, sem execução numa tarefa real do Felipe
-com evidência registrada. Só vira TESTED após uma auditoria real entregue
-e conferida.
+TESTED em 2026-12-08 pelo programa horário de testes: auditoria preventiva completa (passos 1–10) de funil fictício rotulado de 4 páginas (landing/formulário/checkout/obrigado) do negócio real do Felipe (turnover STR Miami, pré-lançamento) — ação-alvo por página, checklists passa/falha, formulário contado mecanicamente (18 campos: 7 agora / 7 depois / 3 nunca / 1 opcional), 10 motivos Baymard checados um a um (8 presentes), 15 fricções com Fogg/Nielsen e severidade por critério, top 5 com correção mínima + verificação, 5 descartes "não é fricção" e fricção intencional marcada; QC por script 29/29, aceite 6/6. Entregável: ~/workspace/skill-testing/find-funnel-friction-test/INVENTORY.md; relatório: ~/workspace/skill-testing/find-funnel-friction-test/REPORT.md. Sem espelho em skill-repo (verificado na rodada).
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 6): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

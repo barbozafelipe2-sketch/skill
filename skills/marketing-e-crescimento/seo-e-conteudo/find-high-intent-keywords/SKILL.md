@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-019 — Find High-Intent Keywords
 
 - **ID:** SKILL-HERMES-MKT-019
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-11-29)
+- **Status:** TESTED (2026-12-08 — execução real no negócio do Felipe, turnover STR Miami, com tabela de 30 keywords validada na SERP; evidência na seção Evidências e testes)
 - **Fonte:** prompt nº 19 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -188,6 +188,10 @@ Leitura: as 2 primeiras e a 5ª sustentam a tese do negócio (vender a
 garantia do check-in, não "faxina"): pricing e comparação respondem à
 objeção real do host antes da reserva seguinte.
 
+## Ferramentas e permissões
+
+Ferramentas de keyword (Ahrefs, Semrush, Google Keyword Planner ou similar) são opcionais e só nas contas/dados que o Felipe fornecer ou autorizar; a validação de intenção é feita na SERP pública via navegador. Sem ferramenta, volume e dificuldade não são estimados de memória — a lista sai qualitativa e marcada como não validada nesses campos. A skill não compra assinatura nem publica conteúdo.
+
 ## Limites e riscos
 
 - Classificação de intenção é probabilística: SERPs mudam, variam por
@@ -214,7 +218,16 @@ objeção real do host antes da reserva seguinte.
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Status DOCUMENTED: método pesquisado e
-documentado a partir das fontes acima, sem teste em tarefa real do Felipe
-registrado até 2026-11-29. Vira TESTED só após rodar para um negócio real,
-com a tabela entregue e a validação de SERP arquivada como evidência.
+**TESTED em 2026-12-08** pelo programa horário de homologação — aplicação
+completa ao negócio real do Felipe (turnover STR Miami, pré-lançamento):
+tabela de exatamente 30 keywords (T 16 · C 8 · I 6 · N 0 com lacuna
+declarada — negócio sem marca/site, navegacional de terceiro fora por
+regra), 10 buscas reais de SERP executadas e evidência anotada por linha
+(24 validadas/família, 6 marcadas explicitamente "não validada"), passo 5
+exercido com reclassificação pela SERP ("how much…cost" → Informacional,
+SERP de guias), prioridade ordenada por intenção sem nenhum número de
+volume inventado, QC por script 46/46 contra os critérios de aceite.
+Entregável: ~/workspace/skill-testing/find-high-intent-keywords-test/KEYWORDS.md;
+relatório: ~/workspace/skill-testing/find-high-intent-keywords-test/REPORT.md.
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 6): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

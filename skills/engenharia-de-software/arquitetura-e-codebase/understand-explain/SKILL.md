@@ -4,12 +4,6 @@ description: Use when you need a deep-dive explanation of a specific file, funct
 argument-hint: "[file-path]"
 ---
 
-> **Identification (SKILL-HERMES standard)**
-> - **Name / ID:** understand-explain
-> - **Origin:** Imported from GitHub: Egonex-AI/Understand-Anything — per `skill.yaml` in this folder
-> - **Version:** 1.0
-> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
-
 # /understand-explain
 
 Provide a thorough, in-depth explanation of a specific code component.
@@ -77,39 +71,17 @@ The knowledge graph JSON has this structure:
    - Data flow (inputs → processing → outputs — from source code)
    - Explain clearly, assuming the reader may not know the programming language
    - Highlight any patterns, idioms, or complexity worth understanding
+---
 
-## Propósito
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 12)
 
-Provide a thorough, in-depth explanation of a specific file, function or module, grounded in the project's knowledge graph and in the component's actual source code, following the instructions above.
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de Egonex-AI/Understand-Anything; corpo preservado sem alteração de método). Referência de estrutura do grafo, leitura eficiente por Grep e os 8 passos de explicação já estavam completos no corpo.
+- **Quando NÃO usar:** projeto sem `knowledge-graph.json` gerado, ou pergunta que se responde melhor lendo o arquivo direto sem o contexto do grafo (aí declarar que a explicação é de leitura direta, não derivada do grafo).
+- **Entradas:** o componente alvo (`[file-path]`, arquivo ou `arquivo:função`) + o grafo em `$UA_DIR/knowledge-graph.json` e o arquivo-fonte correspondente.
+- **Saídas:** a explicação em contexto do passo 8 (papel na arquitetura, estrutura interna, conexões, fluxo de dados, padrões/complexidade) — texto, sem artefato gravado.
+- **Ferramentas/permissões:** **só leitura** (Grep/Read no grafo e no código-fonte, comandos git somente de leitura na checagem de frescor). Nenhuma escrita, nenhuma rede, nenhum commit.
+- **Sinalizado:** a geradora `/understand`, que o passo 1 manda rodar quando o grafo não existe, **não está instalada** nesta instalação local (conferido em 2026-12-03; removida da coleção em 2026-11-24) — esta skill só explica sobre grafos gerados por outra instalação, e um grafo desatualizado (passo 2) limita a explicação ao estado que ele registra, com o aviso ao usuário como parte obrigatória da entrega.
+- **Critérios de aceite:** o nó alvo é localizado no grafo pelo `id` exato, as conexões citadas vêm de arestas reais (source/target), a camada vem da seção `layers` e a análise de fluxo vem do arquivo-fonte lido, não só do resumo do nó.
 
-## Quando usar
-
-- The user wants a deep-dive explanation of one specific component of a codebase that has a knowledge graph.
-
-## Quando NÃO usar
-
-- No knowledge graph exists for the project — the instructions above direct the user to run `/understand` first.
-- Broad codebase questions not tied to a specific component (the chat-style sibling skill covers those).
-
-## Entradas
-
-- The target component (the skill's argument): a file path, or a function identified by file path and name.
-- The project's knowledge graph file in the resolved data directory (`$UA_DIR/knowledge-graph.json`), the component's source file, and git metadata for the freshness check.
-
-## Saídas
-
-- An explanation covering the component's role and layer, internal structure, external connections, and data flow (inputs → processing → outputs), as defined in step 8 of the instructions.
-
-## Limites e riscos
-
-- This skill consumes the knowledge graph produced by `/understand`; that generator skill and the Understand-Anything plugin code it relies on (plugin root, `packages/`, `agents/` definitions) are NOT contained in this repository — only this SKILL.md is. Without that plugin installed in the host environment, the procedure above cannot run as written.
-- Graph-derived answers are only as current as the graph: the freshness check in the instructions above must run first, and any staleness warning must be passed to the user.
-
-## Critérios de aceite
-
-- The freshness check ran before graph-derived context was used, and any staleness was warned about.
-- The explanation is grounded in both the graph (node, edges, layer) and the actual source file read in step 7 — not in the graph summary alone.
-
-## Evidências e testes
-
-No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 12: adicionado este Adendo Olympus com a ficha SKILL MODE que faltava (Quando NÃO usar, Entradas, Saídas, Ferramentas/permissões — só leitura —, Critérios) e a sinalização do `/understand` ausente. Corpo importado preservado. Nenhuma promoção a TESTED.

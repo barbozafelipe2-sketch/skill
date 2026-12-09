@@ -2,8 +2,8 @@
 
 - **ID:** SKILL-HERMES-3D-009
 - **Fonte:** Proposta Athena nº 29 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+- **Versão:** 1.0.1
+- **Status:** TESTED (2026-12-09 — bandeja de 470 mm dividida em 3 peças com juntas lap/pinos/parafuso, cadeia de tolerâncias com junta de absorção ranhurada e montagem a seco digital sem interpenetração; QC 17/17; evidência em ~/workspace/skill-testing/pecas-e-montagens-3d-test/REPORT.md)
 
 ## Objetivo
 Dividir um objeto grande ou complexo em peças imprimíveis e projetar as juntas entre elas — alinhamento, fixação e ordem de montagem — para que o conjunto monte **uma única vez, certo**, sem força bruta, sem cola em tudo e sem descobrir no fim que a última peça não entra.
@@ -12,6 +12,10 @@ Dividir um objeto grande ou complexo em peças imprimíveis e projetar as juntas
 - O objeto excede o volume útil da impressora em algum eixo.
 - Regiões da mesma peça pedem orientações de impressão incompatíveis (dividir resolve).
 - O objeto tem partes móveis, substituíveis ou de materiais diferentes.
+
+## Quando NÃO usar
+- Peça única que já cabe no volume útil → preparação de impressão (SKILL-HERMES-3D-005/006), sem divisão.
+- Tolerância ou folga isolada de um encaixe → SKILL-HERMES-3D-008; reparo de malha → SKILL-HERMES-3D-003.
 
 ## Entradas
 - Modelo/objeto completo e volume útil da impressora alvo.
@@ -50,3 +54,16 @@ Planejamento e especificação sem ferramenta externa. **Dividir o arquivo e ger
 - Toda junta tem alinhamento mecânico (≥ 2 referências) e fixação definida — nenhuma junta "cola e alinha no olho".
 - Cadeia de tolerâncias calculada com junta de absorção identificada.
 - Sequência de montagem passa no teste de possibilidade passo a passo; BOM completa com medidas reais.
+
+---
+
+**Changelog — auditoria 2026-12-03 (v1.0.1):** adicionada seção Quando NÃO usar; skill.yaml teve a description posta entre aspas (YAML era inválido por ": " sem aspas, texto preservado); método preservado sem alteração.
+
+---
+
+## Evidências de homologação (2026-12-09)
+
+- **Teste:** bandeja longa fictícia 470 × 110 × 45 mm (excede o volume útil de 220 mm no X) dividida pelo procedimento completo em CadQuery 2.8.0: cortes por função nas fronteiras fechamento × canal reto (peças desiguais 170/190/150 mm), juntas em lap de meia-espessura com alinhamento mecânico (face do lap + 2 pinos-guia Ø6 mm) e fixação desmontável (2× M3 × 12 mm com porca cativa, bolso 5,7 mm), zero cola.
+- **QC 17/17 PASS** (`~/workspace/skill-testing/pecas-e-montagens-3d-test/qc.py`): toda peça cabe no volume útil na orientação de impressão com margem ≥ 5 mm/eixo (menor: 30 mm) e STL watertight; montagem a seco digital com total exato de 470,0 mm e volume da união = soma das peças (diff −0,03 mm³, sem interpenetração); cadeia de tolerâncias recalculada ±1,3 mm (3×0,3 + 2×0,2) absorvida pela J2 ranhurada (rasgos de 10,0 mm → ±1,8 mm), J1 redonda como referência.
+- **Limites do teste:** objeto fictício, montagem a seco digital (nenhuma impressão física); tolerância ±0,3 mm é premissa declarada da SKILL-HERMES-3D-008; hardware especificado na BOM, não comprado.
+- Relatório completo: `~/workspace/skill-testing/pecas-e-montagens-3d-test/REPORT.md`; entregáveis em `pecas-e-montagens-3d-test/PLAN.md` + `deliver/` (3 STLs das peças + STL da montagem).

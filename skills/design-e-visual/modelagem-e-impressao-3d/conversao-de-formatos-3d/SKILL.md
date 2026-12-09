@@ -2,8 +2,8 @@
 
 - **ID:** SKILL-HERMES-3D-007
 - **Fonte:** Proposta Athena nº 27 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+- **Versão:** 1.0.1
+- **Status:** TESTED (2026-12-08 — ver seção de evidências no fim deste arquivo)
 
 ## Objetivo
 Converter modelos entre formatos 3D (STL, OBJ, 3MF, STEP e vizinhos) sem perder o que importa: **unidade, escala, orientação e fidelidade geométrica** — registrando o que cada formato não consegue carregar, para a conversão nunca ser uma caixa-preta que devolve a peça 25,4× maior em silêncio.
@@ -12,6 +12,11 @@ Converter modelos entre formatos 3D (STL, OBJ, 3MF, STEP e vizinhos) sem perder 
 - O arquivo chegou num formato e o destino (fatiador, CAD, cliente) pede outro.
 - A peça abriu gigante ou minúscula no destino (sintoma clássico de unidade).
 - É preciso sair de malha para CAD (STEP) ou de CAD para impressão (3MF/STL).
+
+## Quando NÃO usar
+- O problema é a malha estar quebrada (buracos, normais, não-manifold), não o formato: reparar primeiro (SKILL-HERMES-3D-003) e só depois converter.
+- É preciso remodelar a peça com parâmetros editáveis desde o zero: isso é modelagem (SKILL-HERMES-3D-001), não conversão.
+- O destino é fatiar e imprimir já: com o arquivo num formato que o fatiador aceita, vá direto à preparação (FDM/resina); converter sem necessidade só adiciona perda.
 
 ## Entradas
 - Arquivo de origem e formato de destino.
@@ -50,3 +55,9 @@ Converter modelos entre formatos 3D (STL, OBJ, 3MF, STEP e vizinhos) sem perder 
 - Eixo para cima confirmado no destino.
 - Perdas do formato (unidade/cor/parametria) registradas no relatório da conversão.
 - Saída para impressão validada como malha fechada ou encaminhada ao reparo (003).
+
+## Changelog
+- 2026-12-03 — auditoria estrutural (lote 4): adicionada a seção Quando NÃO usar (única lacuna contra o SKILL MODE); corrigido o skill.yaml, que era YAML inválido (description sem aspas com ": " no meio) — aspas adicionadas com o texto preservado. Versão 1.0 → 1.0.1.
+
+## Evidências de homologação (2026-12-08)
+- TESTED pelo programa horário de testes em 2026-12-08 — 4 conversões reais com conversor conectado (trimesh 5.2.2 + CadQuery 2.8.0/OpenCascade): A) STL em polegadas sem unidade → 3MF/STL em mm com fator 25,4 diagnosticado pelas razões da caixa (25,4/25,4/25,4), bbox erro ~0,0 mm, volume = origem × 25,4³, unidade millimeter conferida no XML do 3MF; B) OBJ Y-up → STL Z-up por rotação −90° em X, bbox erro <0,000002 mm, volume invariante, perda do MTL registrada; C) STEP analítico → STL em 2 tessituras registradas (fina corda 0,05 mm/ângulo 10° = 72 segmentos, desvio medido 0,0095 mm, 284 faces; frouxa 0,80 mm/30° = 24 segmentos, 0,0856 mm, 92 faces); D) STL → STEP como reconstrução por componente (malha de 2 sólidos) — compound com bbox/volume idênticos e 204/204 faces PLANE na reimportação, sem superfície cilíndrica: perda paramétrica provada mecanicamente. QC por script 19/19. Falhas reais corrigidas com regressão: medição de desvio por vértice inválida (corrigida pro apótema da faceta), triangulação em cache do OCC devolvendo STL idêntico em tolerância diferente (sólido novo por exportação) e reconstrução de casca única perdendo o 2º sólido. Relatório: ~/workspace/skill-testing/conversao-de-formatos-3d-test/REPORT.md + CONVERSION-LOG.md + deliver/.

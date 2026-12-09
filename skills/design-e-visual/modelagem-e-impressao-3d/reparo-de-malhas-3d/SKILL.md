@@ -13,6 +13,12 @@ Diagnosticar e corrigir os defeitos de malha que impedem ou estragam uma impress
 - O modelo veio de scan, download ou conversão e nunca foi validado.
 - A auditoria de imprimibilidade (SKILL-HERMES-3D-004) reprovou a malha.
 
+## Quando NÃO usar
+- Malha íntegra cuja dúvida é imprimibilidade (parede fina, overhang, escala) → SKILL-HERMES-3D-004.
+- Scan com ruído pesado sem reparo fiel possível → reconstrução nas SKILL-HERMES-3D-001/002, como já indicado nos Limites.
+- Só converter formato/unidade (STL/OBJ/3MF/STEP) sem defeito de malha → SKILL-HERMES-3D-007.
+- Ajuste/tolerância de encaixe como problema isolado → SKILL-HERMES-3D-008.
+
 ## Entradas
 - Arquivo da malha (STL/OBJ/3MF/PLY) e sua origem (scan, CAD, download, conversão).
 - Finalidade: impressão FDM, impressão em resina ou apenas visual — o rigor do reparo muda.
@@ -45,3 +51,6 @@ Diagnosticar e corrigir os defeitos de malha que impedem ou estragam uma impress
 - Caixa envolvente e dimensões-chave dentro da tolerância declarada vs. original.
 - Arquivo original intacto; reparo entregue como cópia identificada.
 - Nenhuma operação invasiva (remesh voxel, reconstrução) aplicada sem estar declarada no relatório.
+
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 9: adicionada a seção Quando NÃO usar (imprimibilidade de malha íntegra → 3D-004; reconstrução de scan inviável → 3D-001/002; conversão de formato → 3D-007; tolerância → 3D-008). Versão **Versão:** 1.0 → **Versão:** 1.0.1. Nenhuma promoção a TESTED (auditar o texto não é usar a skill).

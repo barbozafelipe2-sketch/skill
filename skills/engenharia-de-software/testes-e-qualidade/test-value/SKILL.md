@@ -7,45 +7,7 @@ metadata:
 
 # Test Value
 
-- **Nome:** test-value
-- **Fonte:** Importada do GitHub — tt-a1i/archify (conforme `skill.yaml` da pasta); sem ID SKILL-CC/HERMES no original
-- **Versão:** 1.0.1
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
-## Propósito
-Julgar se um teste vale o seu custo: proteger resultados que merecem ser preservados a um custo proporcional ao risco, auditando testes lentos, instáveis, redundantes ou frágeis e decidindo testes durante a implementação ou antes de um commit/PR.
-
-
 Protect outcomes worth preserving at a cost proportionate to their risk. Test counts, coverage percentages and green runs are evidence, not substitutes for product judgment. When an AI writes both implementation and tests, check whether they share the same mistaken assumption.
-
-## Quando usar
-- Ao auditar testes lentos, instáveis (flaky), redundantes ou frágeis.
-- Ao escolher testes durante a implementação de uma mudança de comportamento.
-- Ao revisar mudanças de teste antes de um commit ou PR.
-
-## Quando NÃO usar
-- Para auditoria ampla de todo o repositório durante implementação comum ou uso pré-commit: nesses casos o escopo fica restrito ao comportamento afetado, não a uma auditoria de repositório inteiro.
-- Fora do escopo autorizado pelo usuário: auditoria é somente leitura, e revisar antes de um commit não autoriza commitar ou dar push.
-- Quando a mudança é puramente mecânica ou de texto e já está coberta efetivamente — pode não haver decisão de valor de teste a tomar.
-
-## Entradas
-- Escopo autorizado pelo usuário: auditoria de testes existentes (somente leitura), otimização (mudanças delimitadas), implementação/revisão pré-commit, ou diagnóstico de uma falha.
-- Os testes existentes e o seu custo (tempo de feedback, falsos alarmes, manutenção) e o comportamento sendo alterado com seus testes afetados.
-- A base independente de correção: requisitos do usuário, contratos públicos, compromissos de compatibilidade ou uma falha real.
-- Os comandos de teste reais do projeto, as regras de seleção do CI e as mudanças atuais.
-
-## Saídas
-- Decisão por teste ou fronteira de falha: adicionar, adaptar, reusar, consolidar, remover ou manter — com a proteção sobrevivente identificada quando algo é removido.
-- Relatório breve: comportamento protegido, mudanças de teste e justificativa, evidência executada ou reutilizada, skips e trade-offs de cobertura intencionais.
-- Em auditorias: candidatos contabilizados como alterados, mantidos ou aguardando evidência.
-
-## Procedimento
-1. Escolher o escopo (auditoria de testes existentes, implementação/revisão pré-commit ou diagnóstico de uma falha), preservando a autorização e os limites operacionais do usuário.
-2. Estabelecer a base independente de correção e responder às três perguntas da seção "Establish an independent basis for correctness" para cada teste adicionado ou alterado.
-3. Tomar a menor decisão de teste eficaz — adicionar, adaptar, reusar, consolidar, remover ou manter — conforme a tabela evidência→decisão da seção "Make the smallest effective testing decision".
-4. Verificar a capacidade de discriminação do teste com evidência proporcional ao risco (seção "Check the test's ability to discriminate").
-5. Controlar o custo de feedback: selecionar o menor conjunto de checagens que cobre o risco e confirmar que os testes pretendidos executaram de fato (seção "Control feedback cost").
-6. Aprender com o uso, quando aplicável (seção "Learn from use"), e relatar e parar (seção "Report and stop").
 
 ## Choose the scope
 
@@ -129,18 +91,16 @@ Briefly report the protected behavior, test changes and rationale, executed or r
 
 For audits, account for investigated candidates as changed, retained or awaiting evidence. A round can end when its high-value candidates are addressed and remaining candidates lack evidence or cost more than they save. The objective is neither endless deletion nor growing process. Keep focused, complete-suite, visual, platform and release acceptance claims distinct.
 
-## Limites e riscos
-- Revisar antes de um commit não autoriza, por si só, commitar ou dar push; auditoria é somente leitura e otimização permite só mudanças no escopo pedido.
-- Skips em massa, retries, tolerâncias mais largas ou snapshots atualizados não podem esconder regressões; simplificar checagens contra perda/corrupção de dados, falhas de permissão/fronteira de confiança, compatibilidade prometida, acessibilidade essencial, vazamento de recursos ou recuperação quebrada exige evidência de proteção sobrevivente.
-- Evidência simulada não substitui ambiente real (browser, sistema operacional ou pacote de distribuição); ambiente indisponível é uma lacuna de validação, não um passe.
-- Sondagens destrutivas só em cópias temporárias ou fixtures controladas, preservando as mudanças existentes do usuário.
-- Status DOCUMENTED: método documentado, não testado nem certificado neste ambiente.
+---
 
-## Critérios de aceite
-- Para cada teste adicionado ou alterado, as três perguntas da seção "Establish an independent basis for correctness" têm resposta: qual erro concreto o teste captura e qual a perda, se um refactor equivalente também falharia, e qual checagem existente já captura o mesmo erro.
-- Os testes pretendidos executaram de fato (filtros, coleta e skips conferidos): comando verde sem testes relevantes não é evidência.
-- Alegações de ganho de tempo só com medições comparáveis (mesma revisão, entradas, ambiente e estado de cache).
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 11)
 
-## Evidências e testes
-- Evidência proporcional ao risco: reproduzir a falha original e ver a correção passar (correção de bug), testar alternativa válida × resultado ruim original (asserção relaxada), ou rastrear os caminhos reais de chamada (consolidação/remoção).
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de GitHub — skill.yaml registra tt-a1i/archify; corpo preservado sem alteração de método). Escopo, base independente de correção, tabela de decisões, discriminação, custo de feedback e relatório já estavam completos no corpo; as referências `references/audit.md` e `references/decision-examples.md` estão presentes localmente com conteúdo (conferido em 2026-12-03).
+- **Quando NÃO usar:** auditoria repo-wide sem pedido (uso comum é escopado ao comportamento afetado); ou para justificar apagar teste de proteção crítica (perda de dados, permissão, compatibilidade prometida) sem evidência de proteção sobrevivente.
+- **Entradas:** o escopo pedido (auditoria, implementação/pré-commit ou diagnóstico de falha) + comandos reais de teste e regras de seleção de CI do projeto.
+- **Saídas:** decisão por teste candidato (adicionar, adaptar, reutilizar, consolidar, aposentar ou manter aguardando evidência) com a evidência executada ou reutilizada declarada — nunca "verde" de comando que não rodou o teste relevante.
+- **Ferramentas/permissões:** leitura do repo e execução dos comandos de teste do projeto dentro da autorização já dada pelo usuário; auditoria é somente leitura — otimizar/apagar testes exige pedido de mudança. A seção "Learn from use" do corpo NÃO autoriza autoedição desta skill fora das instruções do usuário nem sincronização para outras instalações; no Olympus, melhoria de skill segue o procedimento da Skill Factory.
+- **Critérios de aceite:** cada decisão responde às 3 perguntas do corpo (que erro concreto o teste pega, se um refactor válido também falharia, que check já cobre isso) e o relatório separa claims focais, de suíte completa e de aceitação de release.
+
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 11: adicionado este Adendo Olympus com a ficha SKILL MODE que faltava (Quando NÃO usar, Entradas, Saídas, Ferramentas/permissões, Critérios) e a trava de que "Learn from use" não autoriza autoedição/sincronização fora das instruções do usuário. Corpo importado preservado. Nenhuma promoção a TESTED.

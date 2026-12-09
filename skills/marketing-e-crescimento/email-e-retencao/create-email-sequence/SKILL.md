@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-022 — Create an Email Sequence
 
 - **ID:** SKILL-HERMES-MKT-022
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-12-03)
+- **Status:** TESTED (2026-12-08 — executada numa tarefa real com evidência registrada; ver Evidências e testes)
 - **Fonte:** prompt nº 22 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -191,6 +191,10 @@ para pais que baixaram a amostra grátis:
    comprar. Sem desconto inventado nem prazo falso.
 Saída: quem comprar em qualquer ponto sai do fluxo e entra no pós-compra.
 
+## Ferramentas e permissões
+
+A skill produz o plano e os textos da sequência; não acessa nem opera plataforma de e-mail. Verificar SPF/DKIM/DMARC e Postmaster Tools exige acesso de leitura ao DNS/plataforma do domínio — só com autorização do responsável. O envio real, a importação da lista e qualquer automação na plataforma são ações separadas, fora desta skill, e exigem aprovação explícita.
+
 ## Limites e riscos
 
 - Esta skill não é parecer jurídico: CAN-SPAM, GDPR e leis locais mudam e têm
@@ -214,6 +218,6 @@ Saída: quem comprar em qualquer ponto sai do fluxo e entra no pós-compra.
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED a partir da pesquisa
-citada em Fontes (páginas efetivamente abertas em 2026-11-29); só vira TESTED
-após ser usada numa sequência real, com o resultado registrado nesta seção.
+TESTED em 2026-12-08 pelo programa horário — welcome series completa de 4 e-mails (amostra grátis do Livro 01, Olympus Adventures) pelo procedimento da skill: fluxo classificado antes do copy, gatilho/filtro/saída declarados, checklist de entregabilidade preenchido com pendências reais (SPF/DKIM/DMARC/endereço sem acesso ao DNS — sequência marcada 'não sai' até resolver), arco entrega→valor→prova→oferta, função e CTA únicos por e-mail, cadência welcome (imediato/Dia 2/5/8), urgência zero por não haver prazo real, SEM PROVA SOCIAL declarada (e-mail 3 usa demonstração em vez de depoimento), preço A CONFIRMAR sem invenção, métrica principal + 1ª variável de teste; QC por script 29/29 contra os 7 critérios de aceite — ~/workspace/skill-testing/create-email-sequence-test/REPORT.md + SEQUENCE.md
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 4): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

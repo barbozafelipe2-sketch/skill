@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-020 — Find Content Gaps
 
 - **ID:** SKILL-HERMES-MKT-020
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-11-29)
+- **Status:** TESTED (2026-12-08 — execução real registrada na seção Evidências e testes)
 - **Fonte:** prompt nº 20 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -167,6 +167,10 @@ concorrentes. Comparação estrutural hipotética de método (o que procurar):
   produzir prova real após a prova física (Gate 2), nunca depoimento
   fabricado.
 
+## Ferramentas e permissões
+
+Ferramentas de SEO (Ahrefs Content Gap, Semrush Keyword Gap, Google Search Console) são opcionais e só são usadas nas contas/exportações que o Felipe fornecer ou autorizar; sem elas, vale o método manual (leitura das páginas e da SERP pública via navegador). A skill só lê e compara conteúdo público ou fornecido: não publica, não edita páginas do site e não compra ferramenta/assinatura — qualquer dessas ações é separada e exige autorização explícita.
+
 ## Limites e riscos
 
 - Gap ≠ obrigação: concorrente pode ranquear por autoridade de domínio,
@@ -191,7 +195,6 @@ concorrentes. Comparação estrutural hipotética de método (o que procurar):
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Status DOCUMENTED: método pesquisado e
-documentado a partir das fontes acima, sem teste em tarefa real do Felipe
-registrado até 2026-11-29. Vira TESTED só após rodar sobre uma página real,
-com a tabela de gaps e as ações executadas arquivadas como evidência.
+TESTED em 2026-12-08 pelo programa horário — método manual completo (etapas 1–8, sem Ahrefs/Semrush) aplicado à página de venda ainda não publicada do Book 01 do Olympus Adventures contra 3 concorrentes reais comparáveis coletados ao vivo (Baby Zeus/ChatStick no Google Play, Greek Mythology for Kids de Matt Clayton via resenha Cambridge/Journal of Classics Teaching, Greek Legends For Kids/History Brought Alive na Amazon; Greeking Out/NatGeo descartado como marca inalcançável): 10 gaps classificados tipo×nível com evidência, ação e prioridade, Top 5 por aderência/viabilidade, 5 descartes com motivo, gaps de prova (formato e prova física) condicionados a decisão/prova real sem nada fabricado — QC por script 12/12. Entregável: ~/workspace/skill-testing/find-content-gaps-test/GAPS.md; relatório: ~/workspace/skill-testing/find-content-gaps-test/REPORT.md
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 6): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

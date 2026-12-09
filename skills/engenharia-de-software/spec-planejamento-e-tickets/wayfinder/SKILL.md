@@ -4,32 +4,6 @@ description: Plan a huge chunk of work (more than one agent session can hold) as
 disable-model-invocation: true
 ---
 
-# wayfinder
-
-- **Nome:** wayfinder
-- **Versão:** 1.0.1
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
-## Propósito
-Planejar um bloco de trabalho grande demais para uma única sessão de agente como um mapa compartilhado de tickets de decisão no issue tracker, resolvendo-os um a um até o caminho até o destino ficar claro.
-
-## Quando usar
-- Quando chegar uma ideia vaga e grande demais para uma sessão, com o caminho até o destino ainda envolto em névoa (ver "Invocation": chart the map / work through the map).
-
-## Quando NÃO usar
-- Para executar o trabalho em si: por padrão a skill produz decisões, não entregáveis — execução só entra no mapa se as Notes do esforço determinarem isso explicitamente.
-- Quando o caminho até o destino já está claro e cabe numa sessão: não é preciso mapa (o próprio procedimento manda parar e perguntar ao usuário como prosseguir).
-- Sem tracker definido: onde mapa, tickets filhos, bloqueio e fronteira vivem é específico do tracker — sem tracker fornecido, usar o padrão local-markdown indicado no corpo; sem o mapeamento, pedir ao usuário que rode `/setup-matt-pocock-skills`.
-
-## Entradas
-- A ideia vaga inicial (modo chart) ou o mapa existente, por URL ou número (modo work).
-- Destino nomeado, Notes do esforço (domínio, skills a consultar, preferências permanentes) e configuração do issue tracker.
-
-## Saídas
-- Mapa: issue única com label `wayfinder:map`, com Destination, Notes, Decisions so far, Not yet specified e Out of scope.
-- Tickets de decisão como issues filhas com label `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`), ligados por bloqueio nativo do tracker.
-- A cada resolução: comentário de resolução no ticket, ticket fechado e uma linha-gist em Decisions so far do mapa.
-
 A loose idea has arrived, too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision tickets** (questions whose resolution is a decision, not slices of a build to execute) one at a time until the route is clear.
 
 The destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic: engineering work, course content, whatever fits the shape.
@@ -152,23 +126,17 @@ User invokes with a map (URL or number). A ticket is **optional**: without one, 
 5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
 
 The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently.
+---
 
-## Procedimento
-O corpo desta skill (seções "The Map", "Ticket Types", "Fog of war", "Out of scope" e "Invocation" — modos "Chart the map" e "Work through the map") é o procedimento vigente: nomear o destino, mapear a fronteira, criar o mapa e os tickets especificáveis, e resolver um ticket de decisão por sessão registrando a resolução no ticket e no mapa.
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 12)
 
-## Limites e riscos
-- Nunca resolver mais de um ticket por sessão, com a exceção de tickets de pesquisa.
-- Ticket HITL só se resolve pela troca ao vivo com o humano; o agente nunca responde pelo lado humano (um agente de grilling que responde às próprias perguntas quebra a regra).
-- Trabalho fora de escopo nunca "gradua": só volta se o destino for redesenhado, e como esforço novo.
-- Sessões paralelas podem editar o tracker ao mesmo tempo: reivindicar o ticket (assign) antes de qualquer trabalho.
-- Referências internas sem alvo neste repo: `research`, `prototype` e `domain-modeling` são citados no corpo, mas não há skill correspondente neste repositório (`grilling` existe); referências preservadas como estão, com a ausência registrada aqui.
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de mattpocock/skills; corpo preservado sem alteração de método). Mapa como índice, tipos de ticket HITL/AFK, névoa de guerra, fora de escopo e os dois modos de invocação já estavam completos no corpo; `agents/openai.yaml` presente (144 bytes, `allow_implicit_invocation: false`, coerente com o `disable-model-invocation: true` do corpo).
+- **Quando NÃO usar:** esforço que cabe numa sessão só (o próprio corpo manda parar e perguntar se não há névoa), ou execução direta — wayfinder planeja decisões; executar o destino é de outra skill/processo, salvo override nas Notes do mapa.
+- **Entradas:** uma ideia vaga (modo chart) ou um mapa existente por URL/número + ticket opcional (modo work); o tracker de issues do repo (ou o tracker local-markdown, padrão do corpo quando nenhum foi fornecido).
+- **Saídas:** no chart, o mapa (issue `wayfinder:map`) + tickets filhos com bloqueios ligados; no work, **um** ticket resolvido por sessão (exceção: research), com comentário de resolução, fechamento e a linha em Decisions-so-far.
+- **Ferramentas/permissões:** **escrita externa no tracker de issues** — criar/editar/fechar/comentar issues, atribuir (a atribuição é a reivindicação do ticket) e ligar bloqueios — sempre dentro do esforço que o usuário invocou; despacho de subagentes de research no chart (nesta instalação, sob o teto anti-swarm do Felipe). Nenhuma escrita em código: produzir decisões, não entregáveis, é a regra do corpo.
+- **Sinalizado:** três referências do corpo **não estão instaladas** nesta instalação local (conferido em 2026-12-03): `/setup-matt-pocock-skills` (que o corpo manda indicar quando falta o tracker), a skill `domain-modeling` (invocada no chart e nos tickets de grilling) e as skills `research` e `prototype` (tipos de ticket). A irmã `grilling`, invocada junto, está instalada. Sem `domain-modeling`, a etapa de nomear o destino roda só com `grilling` — declarar essa redução ao usuário ao chartar.
+- **Critérios de aceite:** destino nomeado antes de qualquer ticket, mapa como índice (decisão vive no ticket, não duplicada no mapa), tickets referidos por nome (nunca por id puro) no texto ao humano, no máximo um ticket resolvido por sessão e névoa graduada removida de Not yet specified ao virar ticket.
 
-## Critérios de aceite
-- Mapa criado com destino nomeado antes de qualquer ticket, fronteira inicial ticketada e névoa registrada em Not yet specified.
-- Cada ticket resolvido tem comentário de resolução, está fechado e aparece como uma linha em Decisions so far, referenciado pelo nome (nunca por id puro).
-- Nenhum ticket carrega label de triagem (ex.: `ready-for-agent`): tickets do mapa são decisões, não trabalho de implementação.
-
-## Evidências e testes
-- Nenhum teste foi executado nesta auditoria; os critérios acima são os casos propostos a partir do próprio procedimento da skill.
-- Status mantido: DOCUMENTED.
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 12: adicionado este Adendo Olympus com a ficha SKILL MODE que faltava (Quando NÃO usar, Entradas, Saídas, Ferramentas/permissões — escrita no tracker declarada —, Critérios) e sinalizadas as referências não instaladas (`/setup-matt-pocock-skills`, `domain-modeling`, `research`, `prototype`). Corpo importado preservado. Nenhuma promoção a TESTED.

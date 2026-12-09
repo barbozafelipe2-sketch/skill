@@ -11,11 +11,6 @@ Use this skill when a repo needs a project-specific ECC surface instead of the d
 
 The goal is not to guess what "feels useful." The goal is to classify ECC components with evidence from the actual codebase.
 
-## Identificação (auditoria 2026-11-29)
-- **Origem:** skill de terceiro (frontmatter `origin: ECC`), incorporada ao catálogo Olympus
-- **Versão:** 1.0.1 (padronização da auditoria; corpo original preservado)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
 ## When to Use
 
 - A project only needs a subset of ECC and full installs are too noisy
@@ -220,26 +215,21 @@ VERIFICATION
 - checks run and remaining gaps
 ```
 
-## Quando NÃO usar
-- Para classificar por preferência genérica em vez de evidência do repositório atual — toda decisão DAILY exige evidência concreta do repo.
-- Para instalar hooks, rules ou scripts que o repositório atual não pode usar.
-- Para tratar LIBRARY como deletar — LIBRARY é manter acessível sem carregar por padrão.
-- Para introduzir um segundo sistema de instalação — preferir as superfícies nativas do ECC.
+---
 
-## Entradas
-- Repositório alvo e seu stack real (extensões de arquivo, package managers e lockfiles, configs de framework, CI e hooks, scripts de build/teste, imports e manifestos de dependência).
-- Inventário de componentes candidatos (agents, skills, commands, rules, hooks/scripts e extras).
+## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
 
-## Limites e riscos
-- Classificação sem evidência do repo vira opinião — o método exige a tabela de evidências antes de qualquer decisão.
-- Instalar superfície incompatível (hooks de outro SO, rules de linguagem ausente) polui toda sessão futura do projeto.
-- Aplicar o plano sem a verificação final deixa rules de linguagem obsoleta ativas.
+- **ID:** agent-sort · **Versão:** 1.0.1 · **Status:** TESTED (2026-12-08 — ver Evidências).
+- **Entradas:** repositório alvo acessível, inventário ECC (skills/commands/rules/hooks) a classificar.
+- **Saídas:** o formato já definido na seção Output Format (STACK / DAILY / LIBRARY / INSTALL PLAN / VERIFICATION).
+- **Quando NÃO usar:** fora do ecossistema ECC; para decidir instalações sem acesso ao repositório real (a evidência vem do repo, não de preferência genérica); para apagar itens — LIBRARY não é exclusão.
+- **Ferramentas/permissões:** leitura e grep no repositório alvo; escrita apenas do plano/roteador propostos. Instalar ou remover componentes exige aprovação do usuário.
+- **Limites:** as "parallel review passes" do corpo pressupõem subagentes do ambiente de origem; no Olympus vale o teto anti-swarm do Felipe (1 coordenador + poucos especialistas, com teto de custo) — adaptar as passadas a esse limite.
+- **Critérios de aceite:** toda decisão DAILY com evidência concreta do repo citada; plano de instalação coerente com a stack detectada; seção VERIFICATION preenchida com checagens feitas e lacunas restantes.
 
-## Critérios de aceite
-- Tabela de evidências com componente, tipo, bucket, evidência do repo e justificativa para cada superfície classificada.
-- Todo item DAILY existe onde esperado após aplicar o plano; rules obsoletas não ficaram ativas; hooks incompatíveis não foram instalados.
-- Relatório final com contagens DAILY/LIBRARY, superfícies obsoletas removidas e perguntas abertas.
+### Evidências
+- TESTED em 2026-12-08 — aplicada ao repo real zeus-proxy: stack lida por evidência (206 .mjs, 0 .py/.go/.rs/.ts/.tsx, 19 .sql, npm/Node 22, Netlify, Playwright, .mcp.json context7), tabela de evidências de 16 superfícies, DAILY=7 todos com evidência concreta citada, LIBRARY=9 (incompatíveis fora do plano), install plan coerente sem segundo sistema, VERIFICATION com lacuna declarada, repo alvo intocado (git status 0) — ~/workspace/skill-testing/agent-sort-test/REPORT.md + PLAN.md
 
-## Evidências e testes
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
-- Os casos e critérios acima são propostos pelo manual de origem, não executados.
+### Changelog
+- 2026-12-08 — Teste real (programa horário de skills): promovida a TESTED.
+- 2026-12-03 — Auto-auditoria lote 1: adicionados Entradas, Quando NÃO usar, Ferramentas/permissões, Limites (incl. teto anti-swarm do Olympus) e Critérios de aceite; versão inicial registrada. Versão: 1.0.1.

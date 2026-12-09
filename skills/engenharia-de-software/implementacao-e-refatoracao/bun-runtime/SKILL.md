@@ -5,12 +5,6 @@ metadata:
   origin: ECC
 ---
 
-> **Identification (SKILL-HERMES standard)**
-> - **Name / ID:** bun-runtime
-> - **Origin:** Imported from GitHub: affaan-m/ECC — per `skill.yaml` in this folder
-> - **Version:** 1.0
-> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
-
 # Bun Runtime
 
 Bun is a fast all-in-one JavaScript runtime and toolkit: runtime, package manager, bundler, and test runner.
@@ -99,35 +93,20 @@ Bun.serve({
 - Prefer `bun run` for scripts. For TypeScript, Bun runs `.ts` natively.
 - Keep dependencies up to date; Bun and the ecosystem evolve quickly.
 
-## Quando NÃO usar
+---
 
-- When maximum ecosystem compatibility is required, the tooling assumes Node, or a dependency has known Bun issues — prefer Node in those cases (see "When to Use" above).
-- As a drop-in production replacement without verifying the specific project first: Bun is not 100% Node-compatible, and some native addons, less-common `node:` internal APIs, and packages that depend on Node-specific internals can still fail.
+## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
 
-## Entradas
+- **ID:** bun-runtime · **Versão:** 1.0.1 · **Status:** TESTED (2026-12-08 — ver evidências abaixo).
+- **Entradas:** projeto JS/TS alvo, runtime atual (Node/Bun e versão via `bun --version`), `package.json`/lockfile existentes e objetivo (adotar, migrar, debugar ou configurar deploy).
+- **Saídas:** recomendação Bun vs. Node para o caso, comandos de instalação/execução/teste/build aplicáveis e notas de migração ou de deploy (ex.: Vercel) com os riscos de compatibilidade assinalados.
+- **Quando NÃO usar:** quando o projeto depende de addon nativo ou API interna de Node sem equivalente verificado no Bun, ou quando a tarefa é sobre outro runtime/toolchain sem relação com Bun.
+- **Ferramentas/permissões:** comandos `bun` locais no projeto do usuário; `bun install`/`add`/`update`/`audit fix`/`dedupe`/`prune` modificam `package.json`, `bun.lock` e `node_modules` e só rodam com autorização do usuário. `bun audit` envia nomes/versões de pacotes ao registry — revisar o destino antes de rodar em projeto privado.
+- **Limites:** compatibilidade com Node não é total (addons nativos e APIs internas podem falhar); nomes de flags mudam entre releases — conferir a versão instalada antes de confiar em qualquer flag citada.
+- **Critérios de aceite:** versão do Bun conferida; comandos executados (ou apenas recomendados, se sem autorização) com resultado registrado; incompatibilidade conhecida declarada em vez de presumida ausente.
 
-- An existing JS/TS project or script (with its `package.json` and lockfile, where present), or a new project to start on Bun.
-- The installed Bun version, checked with `bun --version` before relying on flag names.
-- For Vercel deployments, the project's `vercel.json`.
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 3: adicionadas Entradas/Saídas, Quando NÃO usar, Ferramentas/permissões, Limites, Critérios de aceite e Status/Versão explícitos; método e atribuição ECC preservados. Versão registrada 1.0.1.
 
-## Saídas
-
-- The project or script running, installed, bundled or tested with Bun (`bun install`, `bun run`, `bun build`, `bun test`), with `bun.lock` committed for reproducible installs.
-- For a Node migration, the Node commands replaced by their Bun equivalents listed in "How It Works" above.
-
-## Limites e riscos
-
-- Guidance above targets Bun 1.4.x; CLI flags can change between releases — check the actual version with `bun --version` before relying on flag names, and treat version-specific claims as time-sensitive.
-- `bun audit` queries registry advisories using package names and versions from `bun.lock` and sends that metadata to the registry — review approved destinations before sending private package metadata. Packages whose scoped registry lacks an advisory endpoint are skipped and do not affect the exit code.
-- `bun audit fix` is a modifying install operation: it upgrades and installs dependencies, changing the lockfile, installed packages and sometimes direct version pins, including applicable lifecycle scripts — review it as such, not as a read-only check.
-- `bun test --isolate` creates a fresh JavaScript global per file in the same process; it is not a process or security sandbox. `bun pm ls` lists dependencies from the lockfile; it is not an integrity check of installed file contents.
-
-## Critérios de aceite
-
-- `bun --version` was checked and the guidance/flags used match that installed version.
-- Dependencies install reproducibly with the committed `bun.lock` (on Vercel, `bun install --frozen-lockfile` where configured).
-- The project's scripts and test suite run under Bun (`bun run`, `bun test`), or any Node-compatibility failure found is reported with the specific package/API that failed instead of being assumed away.
-
-## Evidências e testes
-
-No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
+### Evidências de homologação
+- TESTED em 2026-12-08 pelo programa horário — sandbox local com Bun 1.4.4 (baseline 1.4.x conferida): projeto monorepo executável (app + workspace @sandbox/util) rodando .ts nativo com bun:sqlite + Bun.file, Bun.serve real (/health 200, 404), bun test 3/3 + --isolate/--shard/--timings, bun build (alvo browser recusa bun:sqlite explicitamente; --target bun empacota e roda idêntico), bun install com bun.lock textual + --frozen-lockfile, pm ls/outdated, vercel.json bunVersion 1.4.x; incompatibilidade declarada com evidência (entry falha no Node por APIs só-Bun; subconjunto TS puro idêntico nos dois); QC 21/21. Limite: bun audit bloqueado por 403 do proxy de egresso ao registry npm — auditoria de vulnerabilidades não verificada neste ambiente. Relatório: ~/workspace/skill-testing/bun-runtime-test/REPORT.md + RECOMMENDATION.md + project/

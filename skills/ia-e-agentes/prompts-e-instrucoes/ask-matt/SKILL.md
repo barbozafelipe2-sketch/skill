@@ -10,11 +10,6 @@ You don't remember every skill, so ask.
 
 Before stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.
 
-## Identificação (auditoria 2026-11-29)
-- **Origem:** skill de terceiro (frontmatter; router do ecossistema de skills de Matt Pocock), incorporada ao catálogo Olympus
-- **Versão:** 1.0.1 (padronização da auditoria; corpo original preservado)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
 A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
 
 ## The main flow: idea → ship
@@ -101,25 +96,20 @@ Off the main flow entirely.
 
 **`/setup-matt-pocock-skills`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.
 
-## Quando NÃO usar
-- Quando você já sabe qual skill ou fluxo se aplica — o router existe pra quem não lembra o mapa.
-- Como substituto de ler o SKILL.md da skill recomendada — os resumos deste arquivo são orientação, não a skill (o próprio corpo manda ler antes de afirmar o que uma skill faz).
+---
 
-## Entradas
-- A situação ou pergunta de quem não sabe por onde começar.
-- O conjunto de skills instalado neste repo (o mapa roteia só sobre skills que existem aqui).
+## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
 
-## Saídas
-- O fluxo ou skill recomendado pro estágio da situação (main flow, on-ramp, standalone ou camada de vocabulário) e o próximo passo.
+- **ID:** ask-matt · **Versão:** 1.0.1 · **Status:** TESTED (2026-12-08 — teste real com entregável; ver Evidências e testes).
+- **Entradas:** a situação ou dúvida do usuário sobre qual fluxo/skill usar e o contexto disponível (há diretório de trabalho/repo ou não; ideia, bug, esforço grande ou manutenção).
+- **Saídas:** recomendação de fluxo (main flow, on-ramp, standalone ou camada de vocabulário) com o próximo passo nomeado; nenhuma execução é feita por esta skill.
+- **Quando NÃO usar:** quando o usuário já nomeou a skill/fluxo que quer — nesse caso executar direto, sem passar pelo roteador; nem para recomendar atalho sem antes ler o SKILL.md da skill recomendada (regra do próprio texto).
+- **Ferramentas/permissões:** somente leitura dos SKILL.md das skills citadas; nenhuma ferramenta externa, nenhuma escrita.
+- **Limites:** vários fluxos citados **não estão instalados neste catálogo local** (verificado em 2026-12-03): `grill-with-docs`, `grill-me`, `handoff`, `prototype`, `implement`, `tdd`, `code-review`, `pr`, `diagnosing-bugs`, `improve-codebase-architecture`, `codebase-design`, `domain-modeling`, `wait-what`, `teach`, `writing-for-agents`, `research` e `setup-matt-pocock-skills` são ponteiros do ecossistema de origem — não apresentá-los como disponíveis aqui; instaladas e conferíveis: `grilling`, `to-spec`, `to-tickets`, `implement-spec`, `retro`, `triage`, `wayfinder`, `to-questionnaire`, `wizard`.
+- **Critérios de aceite:** recomendação cita o fluxo e o porquê em relação à situação descrita; skill recomendada foi lida antes de descrever o que ela faz; indisponibilidade local de fluxo citado é declarada.
 
-## Limites e riscos
-- O mapa reflete o ecossistema de origem: cada fluxo referencia skills irmãs pelo nome — referência a skill ausente deste repo quebra o fluxo naquela etapa.
-- O arquivo irmão `PHASE-BOUNDARIES.md` (linkado no corpo) faz parte da skill; mover ou renomear um sem o outro quebra a referência.
+### Evidências e testes
+- 2026-12-08 — TESTED pelo programa horário de testes: bateria de roteamento com 12 casos reais contra os critérios da skill (main flow, 3 on-ramps, standalone, vocabulary, codebase health e o caso negativo 'Quando NÃO usar'); as 10 skills recomendadas foram lidas (SKILL.md) antes de serem descritas; disponibilidade local reverificada no filesystem em vez de copiada da auditoria de 2026-12-03 — QC por script 33/33 PASS. Achado: a lista de disponibilidade desta auditoria está desatualizada em 1 item — `diagnosing-bugs` consta como não instalada, mas está instalada e TESTED; correção do corpo fica pra rodada própria. Entregável: ~/workspace/skill-testing/ask-matt-test/ROUTING.md; relatório: ~/workspace/skill-testing/ask-matt-test/REPORT.md.
 
-## Critérios de aceite
-- A recomendação casa com o estágio real da situação (ideia → ship, on-ramp de triage/diagnóstico/wayfinder, standalone ou vocabulário).
-- Antes de descrever o que uma skill faz ou de recomendar pular uma etapa, o SKILL.md dela foi lido.
-
-## Evidências e testes
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
-- Os casos e critérios acima são propostos pelo documento de origem, não executados.
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 2: adicionadas Entradas/Saídas, Quando NÃO usar, Ferramentas/permissões, Limites, Critérios de aceite, Versão e Status; conferida a disponibilidade local de cada fluxo citado e sinalizados os não instalados. Versão registrada 1.0.1.

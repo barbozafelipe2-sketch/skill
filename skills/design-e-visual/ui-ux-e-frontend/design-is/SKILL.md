@@ -5,33 +5,6 @@ description: Audit a design against Dieter Rams' ten "Good design is..." princip
 
 # Design Is
 
-- **ID:** SKILL-HERMES-design-is
-- **Fonte:** GitHub thedotmack/claude-mem (ecossistema claude-mem) — importada pro catálogo via Skill Factory
-- **Versão:** 1.0.1
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
-## Propósito
-Auditar um design contra os dez princípios "Good design is..." de Dieter Rams, pontuando cada princípio com evidência citada, decidindo um veredito único (NEW / REFINE / REDESIGN) e entregando um prompt de handoff pronto pro planejamento da correção.
-
-## Quando usar
-- Quando o usuário pede auditoria/crítica de design: "audit this design", "design review", "check this UI against Rams", "is this UI good", "critique this design", "design audit" — ou uma crítica que deve virar plano.
-- Pra julgar telas dos projetos do Felipe (consoles do Olympus, Hercules Hub, Mundo do Lorenzo) com scorecard reproduzível antes de redesenhar.
-
-## Quando NÃO usar
-- Pra code review de UI de rotina → revisão de código comum (no ecossistema de origem, `/review`).
-- Pra edição pura de copy → passada de copy separada.
-- Pra ideação pré-design sem artefato — começar direto pelo plano.
-
-## Entradas
-O artefato a auditar: URL, caminhos de componentes, telas ou screenshots — com o escopo travado na Phase 0.
-
-## Saídas
-Pasta `DESIGN-IS-<YYYY-MM-DD>/` com 00-scope.md, 01-evidence.md, 02-scorecard.md (0–3 por princípio, com justificativa), 03-verdict.md e 04-handoff-prompt.md.
-
-## Procedimento
-Seguir as fases originais abaixo: Phase 0 (scope lock) → Phase 1 (coleta de evidência com subagentes sob contrato de relatório) → Phase 2 (scorecard do orquestrador) → Phase 3 (veredito mecânico a partir do scorecard) → Phase 4 (handoff). A skill é orquestradora: não escreve código de implementação.
-
-
 ## Do not use for
 
 - Routine UI code reviews → use `/review`
@@ -338,15 +311,27 @@ Anti-patterns to guard against (specific to REDESIGN):
 - **Score inflation to match a desired verdict** — score the evidence, then read the verdict off the rule
 - **Letting Phase 0 user preference override Phase 3 evidence** — the user can disagree with the verdict, but the audit reports what the evidence says
 
-## Limites e riscos
-- Skill de terceiro do ecossistema claude-mem (thedotmack): os comandos `/make-plan`, `/review` e `/do` citados no texto são desse ecossistema e NÃO existem como comandos neste ambiente — o handoff se adapta pra um prompt de plano comum, preservado o conteúdo (veredito + top moves citados).
-- Pontuar sem evidência é o modo de falha central que a própria skill manda prevenir: score sem citação (file:line, região de screenshot, valor medido) se rejeita e se refaz.
-- O veredito segue mecanicamente o scorecard depois de escrito — nunca re-pontuar pra chegar ao veredito preferido; preferência do usuário na Phase 0 não sobrescreve a evidência da Phase 3.
+## Entradas e Saídas (formalização da auditoria Olympus, 2026-12-03)
 
-## Critérios de aceite
-- Os dez princípios pontuados 0–3, cada um com ≥1 evidência citada.
-- Um único veredito (NEW, REFINE ou REDESIGN), derivado da regra da Phase 3.
-- Artefatos 00–04 gravados, com o prompt de handoff citando o veredito e os top moves.
+- **Entradas:** o artefato de design a auditar (URL viva, caminho do repo, frame ou componente), o usuário primário e a tarefa primária, e as restrições (marca, stack, prazo) — travados na Fase 0 em `00-scope.md`.
+- **Saídas:** os cinco artefatos `DESIGN-IS-<data>/` (`00-scope.md` a `04-handoff-prompt.md`): evidências, scorecard 0–3 por princípio com total /30, veredito único (NEW/REFINE/REDESIGN) e o prompt de handoff para `/make-plan`. A skill não escreve código de implementação.
 
-## Evidências e testes
-Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED. A evidência exigida pela própria skill é o pacote de artefatos DESIGN-IS com scorecard citado.
+## Ferramentas e permissões
+
+Leitura do código/fonte do design e, quando o alvo é uma URL ou servidor de desenvolvimento, screenshots e inspeção de estilos via a skill `agent-browser` (instalada localmente). Criar a pasta `DESIGN-IS-<data>/` e os cinco arquivos é a única escrita prevista. Nenhuma alteração no design auditado faz parte desta skill.
+
+## Limites
+
+- Os comandos `/make-plan`, `/review` e `/do` citados no corpo são do ambiente de origem da skill e **não estão instalados localmente** como skills nesta coleção (verificado em 2026-12-03): o handoff é entregue como texto pronto para colar onde esses comandos existirem, ou para ser executado manualmente.
+- O modelo de delegação do corpo prevê fan-out de subagentes em paralelo; no Olympus vale o teto anti-swarm do Felipe: teto de custo pré-calculado, 1 coordenador + poucos especialistas — a coleta de evidências é reduzida a esse teto, sem mudar o contrato de relatório nem a regra de que só o orquestrador pontua.
+- Sem acesso ao artefato (URL fora do ar, repo ausente), a auditoria não começa: escore sem evidência é proibido pelo próprio método.
+
+## Status e Versão
+
+- **Status:** TESTED (2026-12-08).
+- **Versão:** 1.0.1 (auditoria Olympus, 2026-12-03).
+- **Changelog:** 2026-12-03 — auditoria estrutural (lote 4): adicionadas Entradas/Saídas formais, Ferramentas/permissões, Limites e Status/Versão; sinalizados os comandos `/make-plan`/`/review`/`/do`, não instalados localmente, e o teto anti-swarm do Olympus sobre o fan-out do corpo. Método preservado.
+
+## Evidências de homologação
+
+- TESTED em 2026-12-08 pelo programa horário — auditoria Rams completa da landing page real do fixture 'Atlas Notes' (brag-test/project, HTML/CSS estáticos, modo INFERRED da skill): evidência medida por script nas 5 categorias — 1 elemento interativo, CTA href="#start" morto (0 ids no documento), 5 cores/2 fontes, 0 declarações de espaçamento/font-size, estados 0/6, contrastes ≥5,71:1, JS 0 bytes —, scorecard do orquestrador 15/30 com âncoras verbatim (#2 useful 0 e #8 thorough 0), veredito único REDESIGN derivado mecanicamente da regra da Fase 3, handoff /make-plan REDESIGN com veredito e os 5 top moves citados verbatim, Preserve/Discard preenchidos, 0 placeholders; QC por script 27/27. Artefatos em ~/workspace/skill-testing/design-is-test/DESIGN-IS-2026-12-08/ (00–04), relatório em ~/workspace/skill-testing/design-is-test/REPORT.md.

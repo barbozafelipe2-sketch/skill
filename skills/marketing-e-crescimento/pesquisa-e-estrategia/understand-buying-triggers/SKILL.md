@@ -1,7 +1,7 @@
 # SKILL-HERMES-MKT-006 — Understand Buying Triggers
 
 - **ID:** SKILL-HERMES-MKT-006
-- **Versão:** 1.0.0 (2026-11-29)
+- **Versão:** 1.0.1 (2026-11-29; auditoria 2026-12-03)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
 - **Fonte:** prompt nº 6 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
@@ -223,6 +223,15 @@ atendimento de urgência — fala com o momento, não com a dor genérica.
 - Ética: explorar momento de vulnerabilidade (luto, emergência) com
   pressão ou preço abusivo está fora do método.
 
+## Ferramentas/permissões
+
+Nenhuma ferramenta externa obrigatória: a skill trabalha sobre as evidências
+que o usuário fornecer ou autorizar coletar (entrevistas, registros de
+vendas, reviews públicas). Ler reviews/fontes públicas é só leitura;
+entrevistar clientes ou publicar qualquer ativo derivado (conteúdo, anúncio,
+página) exige pedido/aprovação do Felipe — esta skill entrega o mapa, não
+executa a campanha.
+
 ## Critérios de aceite
 
 - [ ] 10 gatilhos, cada um com EVENTO datável ou recorrente — nenhum é
@@ -242,3 +251,6 @@ atendimento de urgência — fala com o momento, não com a dor genérica.
 Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED a partir de
 pesquisa nas fontes citadas (abertas e lidas em 2026-11-29). Só vira TESTED
 após mapear gatilhos reais de uma oferta do Felipe com evidência registrada.
+
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 11 (1.0.0 → 1.0.1): ficha já era das mais completas da coleção (ID, fontes, Quando usar/NÃO usar, Entradas, Saídas, Limites, Critérios, Evidências); adicionada a única seção do SKILL MODE que faltava (Ferramentas/permissões). Referências cruzadas conferidas: MKT-004 (build-customer-avatar) e MKT-005 (find-buying-objections) instaladas localmente. Nenhuma promoção a TESTED.

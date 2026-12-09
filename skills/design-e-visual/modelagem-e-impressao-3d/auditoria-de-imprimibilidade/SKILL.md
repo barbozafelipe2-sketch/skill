@@ -2,8 +2,8 @@
 
 - **ID:** SKILL-HERMES-3D-004
 - **Fonte:** Proposta Athena nº 24 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.1 (2026-12-08 — revisão Athena; histórico anterior preservado nos commits)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+- **Versão:** 1.1
+- **Status:** TESTED (2026-12-08 — auditoria FDM real com trimesh de malha defeituosa plantada e controle bom; QC 11/11; evidência em ~/workspace/skill-testing/auditoria-de-imprimibilidade-test/REPORT.md)
 
 ## Objetivo
 Decidir, antes de gastar filamento/resina e horas de máquina, se um modelo é imprimível no processo alvo — com veredito claro (imprimível / imprimível com ajustes / não imprimível) e achados itemizados com severidade, localização e correção sugerida.
@@ -12,6 +12,11 @@ Decidir, antes de gastar filamento/resina e horas de máquina, se um modelo é i
 - Qualquer modelo novo vai para a fila de impressão, FDM ou resina.
 - Um modelo falhou e é preciso saber se a causa é geometria (esta skill) ou processo (SKILL-HERMES-3D-010).
 - Antes de prometer prazo/custo de uma peça a alguém.
+
+## Quando NÃO usar
+- Para diagnosticar por que uma impressão já falhou no processo (causa de processo é SKILL-HERMES-3D-010; esta skill decide geometria ANTES de imprimir).
+- Como simulação de fatiamento ou promessa de adesão/temperatura/comportamento do material — fora do escopo (ver Limites).
+- Para corrigir a malha: achado de integridade encaminha para reparo (SKILL-HERMES-3D-003), não é corrigido aqui.
 
 ## Entradas
 - Modelo (malha ou referência ao arquivo) e processo alvo: FDM (bico e volume da máquina) ou resina (área e altura da tela).
@@ -46,11 +51,11 @@ Auditoria geométrica completa exige ferramenta de análise de malha conectada (
 - Toda região abaixo da espessura mínima listada com valor medido ou marcada como não medida.
 - Escala/unidade e encaixe no volume da máquina conferidos explicitamente.
 - Cada achado tem correção acionável ou encaminhamento para a skill dona da correção.
-## Revisão Athena — 2026-12-08
-Status da revisão: DOCUMENTED. Procedimento ampliado; nenhum teste de runtime ou homologação independente executado nesta revisão. Preservar o conteúdo anterior e aplicar este adendo como refinamento de critérios, sem ampliar permissões.
 
-### Validação geométrica orientada ao processo v1.1
-- Fixar arquivo/hash, unidade, material, impressora, perfil do fatiador, largura real de linha, camada, tolerância e uso da peça. Os números do procedimento original são heurísticas de triagem, não limites universais; substituir por parâmetros do fabricante/perfil e teste de cupom quando disponíveis.
-- Verificar auto-interseções, faces degeneradas/duplicadas, componentes desconectados, cavidades, paredes finas, tolerâncias de encaixe, anisotropia e orientação de carga; para resina, drenagem e ventilação de cavidades, ilhas e riscos de resina presa. Distinguir análise de malha, preview de fatiamento e impressão física.
-- Achado: ID, coordenada/região ou imagem marcada, valor, unidade, método/resolução da medição, limiar e fonte, impacto, ação e reteste. Registrar área não mensurada e margem de erro. Peças críticas de segurança ou contato alimentar exigem validação especializada de projeto/material/processo; não certificar por geometria.
-- Fixtures NOT_RUN: STL sem unidade, malha não-manifold, parede fina localizada, peça maior que volume útil, encaixe sem folga, cavidade fechada em resina e geometria sem arquivo. Não declarar imprimível se bloqueador aberto ou parâmetro obrigatório desconhecido.
+---
+
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 2: adicionada a seção Quando NÃO usar (única lacuna SKILL MODE); demais seções conferidas e íntegras; **defeito pré-existente corrigido** — o skill.yaml tinha a description sem aspas com ": " no meio e era YAML inválido; aspas adicionadas com o texto preservado e YAML revalidado. Versão 1.0 → 1.1. Status segue DOCUMENTED.
+
+## Evidências de teste
+- 2026-12-08 (programa horário): auditoria FDM completa de 2 malhas STL medidas com trimesh 5.2.2 — defeituosa (não watertight, 4 arestas de borda, 230 mm > volume 220, placa 0,6 mm < 0,8, nervura 0,3 mm < bico 0,4, ponte de 30 mm) → NÃO IMPRIMÍVEL com 5 achados itemizados e encaminhamentos 003/009; controle (50×40×20 watertight, volume 40.000 mm³) → IMPRIMÍVEL, encaminhamento 005. QC por script 11/11 contra os critérios de pronto da skill. Falha real do harness corrigida: split() do trimesh preenche buracos e mascarava o corpo aberto — integridade medida por contagem de arestas de borda. Entregável: ~/workspace/skill-testing/auditoria-de-imprimibilidade-test/AUDIT.md

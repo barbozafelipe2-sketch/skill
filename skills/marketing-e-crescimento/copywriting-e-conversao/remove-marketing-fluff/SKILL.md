@@ -36,6 +36,10 @@ Reescrever copy de marketing removendo buzzwords, jargão e afirmações vagas, 
 - Tabela de trocas: trecho original → problema (buzzword / vago / passiva / verbo escondido) → substituição e o fato que a sustenta.
 - Lista de afirmações sem lastro encontradas (para o dono buscar a prova ou autorizar o corte).
 
+## Ferramentas/permissões
+
+Nenhuma ferramenta externa é necessária: a skill trabalha sobre o texto e os fatos fornecidos na conversa. Publicar, enviar ou substituir a copy em qualquer canal exige aprovação do dono da peça — esta skill entrega a reescrita, a tabela de trocas e a lista de lacunas, não publica nada.
+
 ## Procedimento
 
 1. **Leia em voz alta o original inteiro.** Marque onde você tropeça, onde soa "anúncio de qualquer empresa" e onde uma pergunta simples ("quanto?", "como?", "quem disse?") fica sem resposta no texto.
@@ -144,3 +148,6 @@ Na tabela de trocas: "solução completa" → lista dos 4 serviços nomeados; "s
 ## Evidências e testes
 
 Nenhuma execução real ainda. Status DOCUMENTED: método pesquisado e documentado, não testado numa tarefa real com evidência registrada. Vira TESTED só após uso real (ex.: copy reescrita publicada com antes/depois e, se houver, métrica anexados a esta seção).
+
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 9: adicionada a seção Ferramentas/permissões (nenhuma ferramenta externa; publicar/enviar exige aprovação do dono da peça), única seção do SKILL MODE que faltava. Versão **Versão:** 1.0.0 (2026-11-29) → **Versão:** 1.0.1 (2026-11-29). Nenhuma promoção a TESTED (auditar o texto não é usar a skill).

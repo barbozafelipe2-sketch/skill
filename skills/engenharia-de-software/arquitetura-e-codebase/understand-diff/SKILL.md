@@ -3,12 +3,6 @@ name: understand-diff
 description: Use when you need to analyze git diffs or pull requests to understand what changed, affected components, and risks
 ---
 
-> **Identification (SKILL-HERMES standard)**
-> - **Name / ID:** understand-diff
-> - **Origin:** Imported from GitHub: Egonex-AI/Understand-Anything — per `skill.yaml` in this folder
-> - **Version:** 1.0
-> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
-
 # /understand-diff
 
 Analyze the current code changes against the knowledge graph in the project's data directory (`.ua/knowledge-graph.json`, or the legacy `.understand-anything/knowledge-graph.json` when that directory is present).
@@ -90,41 +84,17 @@ The knowledge graph JSON has this structure:
    ```
    After writing, tell the user they can run `/understand-anything:understand-dashboard` to see the diff overlay visually.
 
-## Propósito
+---
 
-Analyze current git changes or a pull request against the project's knowledge graph to identify changed components, affected components, affected layers and risks, following the instructions above.
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 11)
 
-## Quando usar
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de Egonex-AI/Understand-Anything; corpo preservado sem alteração de método). Estrutura do grafo, checagem de frescor, análise 1-hop e overlay já estavam completos no corpo.
+- **Quando NÃO usar:** projeto sem `knowledge-graph.json` gerado, ou diff que o usuário quer avaliado por mérito de código (review) e não por impacto no grafo — aí a ferramenta é a leitura direta do diff, declarada como tal.
+- **Entradas:** o conjunto de mudanças (working tree, branch contra a base ou PR indicado) + o grafo em `$UA_DIR/knowledge-graph.json` e o repo git para a checagem de frescor do passo 3.
+- **Saídas:** a análise estruturada do passo 7 (componentes alterados, afetados, camadas, risco) + o arquivo `$UA_DIR/diff-overlay.json` gravado para o dashboard.
+- **Ferramentas/permissões:** leitura (git diff, Grep/Read no grafo) e **uma escrita**: o `diff-overlay.json` dentro do diretório de dados do projeto — artefato gerado, regenerável, sem tocar código-fonte. Nenhuma rede, nenhum commit.
+- **Sinalizado:** a geração/renovação do grafo via `/understand` **não está instalada** nesta instalação local (conferido em 2026-12-03) — grafo velho gera análise velha: se o passo 3 apontar desatualização, o aviso ao usuário é parte obrigatória da entrega, não opcional. A visualização citada no passo 8 é a irmã `understand-dashboard`, que está instalada.
+- **Critérios de aceite:** arquivos alterados vêm do git (não de memória), cada componente afetado rastreia para uma aresta 1-hop real do grafo, e o overlay gravado lista exatamente os mesmos changed/affected da análise entregue.
 
-- The user wants to know what changed, what might be affected, and what the risks are, for uncommitted changes, a feature branch, or a specified PR.
-
-## Quando NÃO usar
-
-- No knowledge graph exists for the project — the instructions above direct the user to run `/understand` first.
-- Changes outside a git repository, where no diff can be produced.
-
-## Entradas
-
-- The changed-files list from git (`git diff --name-only`, branch diff, or the specified PR).
-- The project's knowledge graph file in the resolved data directory (`$UA_DIR/knowledge-graph.json`), plus git metadata for the freshness check.
-
-## Saídas
-
-- The structured analysis defined in step 7: Changed Components, Affected Components, Affected Layers and Risk Assessment.
-- The diff overlay file `$UA_DIR/diff-overlay.json` (format in step 8) for visualization in the dashboard.
-
-## Limites e riscos
-
-- This skill consumes the knowledge graph produced by `/understand`; that generator skill and the Understand-Anything plugin code it relies on (plugin root, `packages/`, `agents/` definitions) are NOT contained in this repository — only this SKILL.md is. Without that plugin installed in the host environment, the procedure above cannot run as written.
-- Graph-derived answers are only as current as the graph: the freshness check in the instructions above must run first, and any staleness warning must be passed to the user.
-- Affected components are the 1-hop neighborhood of the changed nodes only; impacts beyond one hop are not established by this procedure.
-
-## Critérios de aceite
-
-- The freshness check ran and any graph staleness was warned about before the impact analysis.
-- Every changed file was matched to graph nodes (or reported as unmatched), and the analysis separates directly changed components from merely affected ones.
-- `diff-overlay.json` was written with the base branch, timestamp, changed files, changed node IDs and affected node IDs.
-
-## Evidências e testes
-
-No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 11: adicionado este Adendo Olympus com a ficha SKILL MODE que faltava (Quando NÃO usar, Entradas, Saídas, Ferramentas/permissões — incluindo a escrita do overlay —, Critérios) e a sinalização de que `/understand` não está instalada localmente. Corpo importado preservado. Nenhuma promoção a TESTED.

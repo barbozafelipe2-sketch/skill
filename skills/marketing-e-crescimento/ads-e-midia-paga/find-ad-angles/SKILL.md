@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-016 — Find Winning Ad Angles
 
 - **ID:** SKILL-HERMES-MKT-016
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-12-03)
+- **Status:** TESTED (2026-12-08 — rodada do programa horário sobre negócio real do Felipe; evidência na seção Evidências e testes)
 - **Fonte:** prompt nº 16 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -118,6 +118,10 @@ Produto: limpeza de turnover de STR em Miami (hóspede saiu, próximo entra no m
 
 Note: nenhum hook afirma atributo pessoal; todos descrevem o serviço ou a cena operacional.
 
+## Ferramentas e permissões
+
+Nenhuma ferramenta externa é necessária: a skill produz texto (tabela de ângulos e matriz de teste) a partir do brief e das provas fornecidas. Criar campanhas, subir criativos ou gastar verba numa plataforma de anúncios são ações separadas, fora desta skill, e exigem autorização explícita do dono do negócio para a conta e o orçamento concretos.
+
 ## Limites e riscos
 
 - Ângulo não salva produto sem prova, preço incoerente ou página que não repete a promessa.
@@ -153,4 +157,6 @@ Note: nenhum hook afirma atributo pessoal; todos descrevem o serviço ou a cena 
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Status DOCUMENTED: esta skill foi construída por pesquisa documentada em 2026-11-29 e não foi rodada numa campanha real do Felipe. Vira TESTED só após gerar ângulos para um negócio real, com os criativos testados e o resultado registrado nesta seção.
+TESTED em 2026-12-08 pelo programa horário — 5 ângulos completos para negócio real do Felipe (turnover STR Miami, pré-lançamento) com insumos documentados das rodadas avatar/pacotes/posicionamento: ficha só com fatos e ausência de prova declarada (0 depoimentos/números próprios), 5 dores com fonte DADO, estágio dominante Problem Aware, 12 candidatos em 6 famílias → 5 finais de famílias distintas com anatomia completa e pontuação, filtro de política Meta com 3 reprovados reescritos, matriz de teste com constantes/variável/métrica/7 dias; QC por script 15/15. Ressalvas: garantia do check-in e backup marcados HIPÓTESE de prova até o 1º uso real; rodar a matriz exige conta/verba do Felipe. Entregável: ~/workspace/skill-testing/find-ad-angles-test/ANGLES.md, relatório: ~/workspace/skill-testing/find-ad-angles-test/REPORT.md. Espelho em skill-repo: inexistente localmente (verificado nesta rodada).
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 5): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

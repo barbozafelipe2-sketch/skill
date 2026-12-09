@@ -2,8 +2,8 @@
 
 - **ID:** SKILL-HERMES-3D-010
 - **Fonte:** Proposta Athena nº 30 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+- **Versão:** 1.0.1
+- **Status:** TESTED (2026-12-08 — bateria de 7 casos fictícios rotulados cobrindo toda a árvore FDM/resina + hardware/segurança + geometria, cada um com delta, hipóteses com confiança e teste de uma variável; QC 73/73; evidência em ~/workspace/skill-testing/diagnostico-de-falhas-test/REPORT.md)
 
 ## Objetivo
 Identificar a causa de uma impressão falhada ou defeituosa — FDM ou resina — a partir do sintoma visível (foto/descrição), separando causa de **geometria** (volte à SKILL-HERMES-3D-004), de **preparação** (005/006) e de **máquina/material**, e prescrever um teste de uma variável por vez que confirma a causa antes da próxima peça longa.
@@ -12,6 +12,12 @@ Identificar a causa de uma impressão falhada ou defeituosa — FDM ou resina �
 - A impressão parou, descolou, deformou ou saiu com defeito visível.
 - O mesmo defeito se repete e as tentativas aleatórias não resolveram.
 - Antes de reimprimir a peça longa: diagnosticar primeiro, testar pequeno depois.
+
+## Quando NÃO usar
+- Impressão em andamento e saudável, sem sintoma: não há o que diagnosticar.
+- O problema é a peça em si, antes de qualquer impressão (geometria/imprimibilidade): ir direto à SKILL-HERMES-3D-004.
+- Calibração ou manutenção preventiva de rotina, sem defeito observado.
+- Emergência com risco (cheiro de queimado, faísca, superaquecimento): parar a máquina primeiro — ver Limites; diagnóstico vem depois, sem imprimir.
 
 ## Entradas
 - Foto ou descrição detalhada do defeito (onde na peça, em que altura começou, padrão).
@@ -49,3 +55,8 @@ Nenhuma ferramenta externa; trabalha sobre fotos/descrições e folhas de config
 - Hipóteses ordenadas com confiança declarada; nenhuma causa afirmada como certa sem teste.
 - Teste prescrito muda uma variável só e é menor que a peça que falhou.
 - Causa de hardware roteada para manutenção, não mascarada com parâmetro.
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 5): adicionada a seção Quando NÃO usar (única lacuna contra o SKILL MODE); corrigido defeito pré-existente no skill.yaml (description sem aspas com ': ' no meio era YAML inválido — aspas adicionadas, texto preservado). Versão 1.0 → 1.0.1.
+
+## Evidências de teste
+- 2026-12-08 (programa horário): bateria de 7 diagnósticos completos pelo procedimento da skill sobre casos fictícios rotulados — C1 warp/descolamento ABS (delta: mudança pra perto de janela/corrente de ar), C2 stringing+estalos (delta: carretel 3 semanas fora da caixa seca → umidade 60%), C3 layer shift em X a 42 mm roteado à manutenção (correia frouxa, sem mascarar com velocidade), C4 resina ponta ausente → ilha sem suporte, roteado à 006, C5 resina oca delaminada → sucção sem dreno, roteado à 006, C6 oscilação de temperatura + cheiro de queimado → NENHUM teste de impressão, inspeção desligada e manutenção, C7 quebra repetida em parede de 0,6 mm em 2 máquinas → geometria, roteado à 004. Cada caso: sintoma classificado na árvore, delta registrado (incl. delta negativo no C7), hipóteses ordenadas com confiança <100%, teste mínimo menor que a peça mudando uma variável só, correção prevista e registro do caso. QC por script 73/73 contra os 4 critérios de pronto da skill. Ressalva: casos fictícios — o procedimento de diagnóstico foi exercitado e conferido; nenhuma impressora real foi operada nesta VM. Entregável: ~/workspace/skill-testing/diagnostico-de-falhas-test/DIAGNOSES.md

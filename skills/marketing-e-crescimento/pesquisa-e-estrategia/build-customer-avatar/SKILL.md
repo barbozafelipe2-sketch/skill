@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-004 — Build a Customer Avatar
 
 - **ID:** SKILL-HERMES-MKT-004
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-11-29; auditoria 2026-12-03)
+- **Status:** TESTED (2026-12-08 — execução real com evidência registrada; ver seção Evidências e testes)
 - **Fonte:** prompt nº 4 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -217,6 +217,10 @@ do Felipe. **Segmento:** anfitrião com 2–5 imóveis que mora fora da cidade.
   canal prioritário = comunidades de anfitriões; oferta = relatório com
   fotos a cada turnover.
 
+## Ferramentas/permissões
+
+Nenhuma ferramenta externa obrigatória: consome as fontes de evidência fornecidas (entrevistas, reviews, tickets, CRM anonimizado) em modo de leitura e síntese. Não contata clientes, não coleta dados novos e não publica o avatar; dados pessoais identificáveis de clientes reais nunca entram no artefato (anonimização é pré-condição, ver Quando NÃO usar). A skill vizinha citada, `customer-research` (SKILL-CC-019), **não está instalada neste catálogo local** (verificado em 2026-12-03) — tratar a referência como ponteiro externo: sem ela, a pesquisa prévia é feita com as fontes disponíveis e a escassez é declarada.
+
 ## Limites e riscos
 
 - Avatar baseado em poucas fontes vira caricatura com aparência de dado —
@@ -243,7 +247,19 @@ do Felipe. **Segmento:** anfitrião com 2–5 imóveis que mora fora da cidade.
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED a partir de
-pesquisa nas fontes citadas (abertas e lidas em 2026-11-29). Só vira TESTED
-após construir um avatar real para um negócio do Felipe com evidência
-registrada da execução e do resultado.
+TESTED em 2026-12-08 pelo programa horário — avatar real construído para o
+negócio do Felipe (turnover STR Miami × anfitrião remoto 2–5 imóveis):
+canvas de 1 página com 5 blocos + Before/After, 7 fontes independentes
+mineradas (StaySTRA, Airbnb Community Center, Elemental Nest, GetWiff,
+Hospitable 2026 n=554, ResortCleaning, reviews Trustindex de concorrente
+local), cada campo marcado DADO/INFERÊNCIA/HIPÓTESE, JTBD com circunstância
+e 3 dimensões, avatar negativo com sinais observáveis, 3 implicações
+práticas; ausência de cliente-modelo declarada com demografia rebaixada a
+HIPÓTESE conforme o passo 2. QC por script 16/16. Entregável:
+~/workspace/skill-testing/build-customer-avatar-test/AVATAR.md; relatório:
+REPORT.md na mesma pasta.
+
+---
+
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 2: adicionada a seção Ferramentas/permissões (única lacuna SKILL MODE); referência à skill `customer-research` (SKILL-CC-019) sinalizada como não instalada neste catálogo local; demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1. Status segue DOCUMENTED.

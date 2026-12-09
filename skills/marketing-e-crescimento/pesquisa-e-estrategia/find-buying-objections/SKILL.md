@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-005 — Find Buying Objections
 
 - **ID:** SKILL-HERMES-MKT-005
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-12-03)
+- **Status:** TESTED (2026-12-08 — execução real com evidência registrada; ver seção Evidências e testes)
 - **Fonte:** prompt nº 5 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -211,6 +211,10 @@ e suporte):
 *Lacuna de prova registrada:* depoimentos de pais reais — coletar dos
 primeiros compradores antes de usar qualquer frase como prova social.
 
+## Ferramentas e permissões
+
+Nenhuma ferramenta externa é obrigatória: a skill trabalha sobre as fontes de voz do cliente fornecidas (calls, reviews, tickets e pesquisas coladas ou em arquivo). Acessar CRM, caixa de e-mail, plataforma de reviews ou gravações em conta do cliente é ação separada e só com autorização do dono dos dados, observada a privacidade de terceiros citados nas fontes (LGPD). Esta skill não publica copy nem altera a oferta — entrega o mapa, o plano de reversão de risco (que só entra no ar com aprovação do dono da oferta) e as lacunas de prova.
+
 ## Limites e riscos
 
 - Objeção minerada de review de concorrente pode não se aplicar à sua
@@ -239,6 +243,6 @@ primeiros compradores antes de usar qualquer frase como prova social.
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED a partir de
-pesquisa nas fontes citadas (abertas e lidas em 2026-11-29). Só vira TESTED
-após mapear objeções reais de uma oferta do Felipe com evidência registrada.
+TESTED em 2026-12-08 pelo programa horário — mapa completo de 10 objeções da oferta real do Felipe (turnover STR Miami, pré-lançamento) minerado de 3 tipos de fontes documentadas (comunidades de hosts com caso literal, dados setoriais Hospitable/ResortCleaning, reviews de concorrentes): taxonomia de 7 tipos, sondas declarada×real registradas para 'vou pensar'/'falar com X'/'tá caro' (esta reclassificada para risco/confiança, sem desconto), respostas Reconhecer→Reenquadrar→Provar em 10/10, Top 5 posicionadas no corpo e restantes no FAQ, reversão de risco com custo (reserva US$8/turnover) e ponto de aprovação, 6 lacunas de prova sem invenção, checklist universal 7/7 com 'tempo até resultado' como sem-evidência-monitorar; QC script 14/14 — ~/workspace/skill-testing/find-buying-objections-test/REPORT.md + OBJECTIONS.md
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 5): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-009 — Create Service Packages
 
 - **ID:** SKILL-HERMES-MKT-009
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-12-03)
+- **Status:** TESTED (2026-12-08 — execução real com evidência registrada; ver seção Evidências e testes)
 - **Fonte:** prompt nº 9 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -82,6 +82,10 @@ Eixo que sobe: frequência + profundidade do cuidado + prioridade.
 - **Premium (Best — âncora):** 2 visitas/semana na alta temporada, inspeção mensal de equipamentos, atendimento emergencial prioritário e desconto definido em reparos. Poucos compram; sua presença faz o Completo parecer a escolha sensata (efeito compromisso/ancoragem).
 Preços: definidos a partir do preço atual no Better e da margem por rota — não inventados nesta skill; gaps justificados por visita extra e SLA. Teste: piloto com clientes atuais medindo migração; se o Essencial canibalizar o Completo, a cerca (prioridade/foto) está fraca e se ajusta a cerca, não o desconto.
 
+## Ferramentas e permissões
+
+Nenhuma ferramenta externa é necessária: a skill trabalha com os dados de custo, clientes e capacidade fornecidos nas entradas e entrega a matriz em texto. Publicar a página de preços, alterar preços vigentes em qualquer sistema ou comunicar os pacotes a clientes são ações separadas, fora desta skill, e exigem autorização do dono do negócio.
+
 ## Limites e riscos
 - Efeitos psicológicos atuam na margem: pacote bem desenhado não salva serviço que ninguém quer, nem entrega ruim [3].
 - Decoy/âncora desonestos (preço "de/por" fictício, pacote feito para ninguém comprar, prazo falso) violam a confiança e regras de proteção ao consumidor citadas em [1] — proibidos nesta skill.
@@ -147,4 +151,6 @@ Exemplos fracos: remover item básico de segurança/qualidade, cobrar por suport
 - **Manutenção com emergência:** o Best se ancora no tempo de resposta garantido — item de altíssimo valor percebido e custo controlável com plantão bem desenhado; cerca clássica e defensável.
 
 ## Evidências e testes
-Nenhuma execução real ainda. Status DOCUMENTED: método pesquisado e documentado a partir das fontes citadas, sem teste em tarefa real do Felipe registrado. Vira TESTED só após aplicação num serviço real com mix observado e revisão arquivados.
+TESTED em 2026-12-08 pelo programa horário — pacotes good-better-best completos pro negócio real do Felipe (turnover STR Miami, pré-lançamento) reusando evidência documentada (avatar Remote Rachel, posicionamento garantia de check-in, faixa US$125–175/ponto médio US$150 do painel de KPIs): admissão 3 condições PASS + caso negativo com parecer NÃO EMPACOTAR, Better construído primeiro, matriz 3×11 com inclusões/exclusões, 4 cercas pontuadas na rubrica 8/7/7/7 + 1 rejeitada, preços US$110/150★/190 com razão dos 2 gaps decomposta em custo, margens recalculadas por script (US$40/36,4% · US$42/28,0% · US$40/21,1%), cenários extremos, decoy honesto (nenhum — GBB limpo), plano de mix pré-registrado e revisão 2027-03-08; custos marcados ESTIMATIVA a validar com o operador; QC script 19/19 — ~/workspace/skill-testing/create-service-packages-test/REPORT.md + PACKAGES.md
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 4): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

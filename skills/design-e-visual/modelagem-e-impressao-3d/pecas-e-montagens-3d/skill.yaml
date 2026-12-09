@@ -1,5 +1,5 @@
 name: pecas-e-montagens-3d
 title: SKILL-HERMES-3D-009 — Peças e Montagens 3D
-description: Splits oversized or multi-orientation objects into printable parts and designs the joints: cuts along functional boundaries, mechanical alignment on every joint (never eyeball-and-glue), fixing by requirement (inserts, captive nuts, magnets with marked polarity, adhesive only where honest), tolerance stack-up absorbed in one deliberate slack joint, a physically possible assembly sequence, and a full parts and hardware BOM.
+description: "Splits oversized or multi-orientation objects into printable parts and designs the joints: cuts along functional boundaries, mechanical alignment on every joint (never eyeball-and-glue), fixing by requirement (inserts, captive nuts, magnets with marked polarity, adhesive only where honest), tolerance stack-up absorbed in one deliberate slack joint, a physically possible assembly sequence, and a full parts and hardware BOM."
 category: Design & Visual
 include_in_prompt: false

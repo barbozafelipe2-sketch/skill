@@ -4,32 +4,6 @@ description: Move issues and external PRs through a state machine of triage role
 disable-model-invocation: true
 ---
 
-# triage
-
-- **Nome:** triage
-- **Versão:** 1.0.1
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
-## Propósito
-Mover issues e PRs externos pelo issue tracker através de uma máquina de estados de papéis de triagem: categorizar, verificar, aprofundar (grill) quando necessário e escrever briefs prontos para agentes.
-
-## Quando usar
-- Quando o mantenedor invocar `/triage` para ver o que precisa de atenção, triar uma issue/PR específica ou mover um item para outro estado (ver "Invocation").
-
-## Quando NÃO usar
-- Sem o mapeamento de labels do tracker: os nomes de papéis aqui são canônicos e as strings reais podem diferir — sem o mapeamento, pedir ao usuário que rode `/setup-matt-pocock-skills`.
-- Para implementar a mudança em si: a triagem classifica, verifica e prepara o brief; `ready-for-human` e `ready-for-agent` entregam o trabalho a quem executa.
-- Com papéis de estado conflitantes no mesmo item: sinalizar e perguntar ao mantenedor antes de qualquer ação.
-
-## Entradas
-- Issue ou PR (corpo, comentários, labels, autor, datas; para PR, também o diff) e notas de triagens anteriores.
-- Configuração do issue tracker (inclui se PRs externos são superfície de triagem e o mapeamento de labels).
-- Codebase, glossário de domínio do projeto e ADRs da área; base `.out-of-scope/` para rejeições anteriores.
-
-## Saídas
-- Item com exatamente um papel de categoria (`bug`/`enhancement`) e um de estado (`needs-triage`/`needs-info`/`ready-for-agent`/`ready-for-human`/`wontfix`).
-- Conforme o estado: brief de agente, notas de triagem (template `needs-info`), ou fechamento justificado — todo comentário postado começa com o disclaimer de IA indicado no corpo desta skill.
-
 # Triage
 
 Move issues on the project issue tracker through a small state machine of triage roles.
@@ -137,21 +111,17 @@ Capture everything resolved during grilling under "established so far" so the wo
 
 If prior triage notes exist on the issue or PR, read them, check whether the reporter has answered any outstanding questions, and present an updated picture before continuing. Don't re-ask resolved questions.
 
-## Procedimento
-O corpo desta skill (seções "Triage", "Invocation", "Show what needs attention", "Triage a specific issue or PR", "Quick state override" e "Resuming a previous session") é o procedimento vigente: reunir contexto, recomendar categoria e estado ao mantenedor, verificar a alegação, aprofundar (grill) se necessário e aplicar o desfecho correspondente ao estado.
+---
 
-## Limites e riscos
-- O mantenedor pode sobrescrever qualquer transição a qualquer momento; transições incomuns devem ser sinalizadas e confirmadas antes de prosseguir.
-- Na descoberta ("Show what needs attention"), só PRs externos entram; um PR nomeado explicitamente é sempre triado, independentemente do autor.
-- Rejeição por "já implementado" não vai para `.out-of-scope/` — essa base é só para pedidos rejeitados, não para funcionalidades existentes.
-- Referências internas sem alvo neste repo: `domain-modeling` e `/setup-matt-pocock-skills` são citados no corpo, mas não há skill correspondente neste repositório (`grilling` existe); referências preservadas como estão, com a ausência registrada aqui.
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 11)
 
-## Critérios de aceite
-- Cada item triado termina com exatamente um papel de categoria e um de estado, sem conflito.
-- Alegações verificadas antes do grill: bug reproduzido a partir dos passos do relator ou PR conferido contra o diff e os testes pertinentes — resultado declarado (confirmado, falhou ou detalhe insuficiente).
-- Briefs e notas capturam tudo o que foi estabelecido, sem repetir perguntas já resolvidas em sessões anteriores.
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de mattpocock/skills; corpo preservado sem alteração de método). Máquina de estados, papéis, verificação da alegação e templates já estavam completos no corpo; os documentos de referência `AGENT-BRIEF.md` e `OUT-OF-SCOPE.md` estão presentes localmente com conteúdo (conferido em 2026-12-03).
+- **Quando NÃO usar:** repo sem issue tracker configurado para triagem, ou pedido de implementar a correção — triagem classifica, verifica e prepara briefs; implementar é tarefa separada.
+- **Entradas:** o pedido do mantenedor em linguagem natural (fila, issue/PR específico ou override de estado) + acesso ao tracker e ao código, com glossário de domínio e ADRs da área.
+- **Saídas:** buckets de atenção (sem label, `needs-triage`, `needs-info` com atividade) ou, por item, recomendação de categoria+estado com raciocínio, verificação executada e o artefato do desfecho (brief, notas de triagem ou registro em `.out-of-scope/`).
+- **Ferramentas/permissões:** leitura do tracker e do repo; comentários, labels e fechamentos no tracker são **escrita externa** — só dentro do que o mantenedor pediu nesta invocação, sempre com o disclaimer de IA do corpo no topo de cada postagem, e confirmando antes no override rápido, como o corpo manda.
+- **Sinalizado (duas referências ausentes localmente, conferido em 2026-12-03):** (1) o mapeamento de labels via `/setup-matt-pocock-skills` — skill **não instalada**; sem ela, pedir o mapeamento ao usuário ou usar os nomes canônicos do corpo declarando a suposição. (2) O passo 4 chama as skills `grilling` (instalada) e `domain-modeling` (**não instalada** nesta instalação local) — sem `domain-modeling`, fazer a rodada de perguntas com `grilling` e registrar termos/ADRs diretamente, declarando a ausência; não inventar o guia da skill ausente.
+- **Critérios de aceite:** cada item triado carrega exatamente uma categoria e um estado; alegação de bug/PR verificada (confirmada, falhou ou detalhe insuficiente) antes do brief; questões já resolvidas em notas anteriores nunca são reperguntadas.
 
-## Evidências e testes
-- Nenhum teste foi executado nesta auditoria; os critérios acima são os casos propostos a partir do próprio procedimento da skill.
-- Status mantido: DOCUMENTED.
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 11: adicionado este Adendo Olympus com a ficha SKILL MODE que faltava e as sinalizações de que `/setup-matt-pocock-skills` e `domain-modeling` não estão instaladas localmente (`grilling` está). Corpo importado preservado. Nenhuma promoção a TESTED.

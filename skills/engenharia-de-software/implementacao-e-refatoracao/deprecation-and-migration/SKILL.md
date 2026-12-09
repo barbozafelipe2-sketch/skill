@@ -3,12 +3,6 @@ name: deprecation-and-migration
 description: Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when migrating a database schema in production, such as renaming or dropping a column without downtime (expand/contract). Use when deciding whether to maintain or sunset existing code.
 ---
 
-> **Identification (SKILL-HERMES standard)**
-> - **Name / ID:** deprecation-and-migration
-> - **Origin:** Imported from GitHub: addyosmani/agent-skills — per `skill.yaml` in this folder
-> - **Version:** 1.0
-> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
-
 # Deprecation and Migration
 
 ## Overview
@@ -259,32 +253,26 @@ After a database schema migration:
 
 ## Quando NÃO usar
 
-- When the system still provides unique value and no replacement exists — maintain it instead; the Deprecation Decision above requires a working alternative before deprecation starts.
-- To announce a removal without migration tooling, documentation and support — compulsory deprecation without those is one of the red flags listed above.
+- Código morto sem nenhum consumidor e sem risco: remoção direta com teste, sem processo de deprecação.
+- Ainda não existe substituto funcional: construir o substituto primeiro é pré-condição desta skill, não uma etapa opcional.
+- A decisão é de produto/preço (descontinuar uma oferta comercial), não de engenharia: esta skill cobre a migração técnica de quem depende do sistema.
 
-## Entradas
+## Entradas e Saídas
 
-- The system, API, feature or schema to be deprecated or migrated, with its quantified consumers/usage.
-- The replacement (or the plan to build it first), its documentation and migration guide.
-- For database schema changes, the current schema and the proposed expand/contract phases, each with a tested down path.
+- **Entradas:** o sistema/API/feature alvo, contagem e identidade dos consumidores (métricas, logs, análise de dependências), o substituto existente ou o plano de construí-lo, e o custo de manutenção atual.
+- **Saídas:** decisão registrada (manter × deprecar; advisory × compulsory), aviso de deprecação com guia de migração, migração incremental por consumidor e, ao fim, a remoção completa do sistema antigo (código, testes, docs e avisos).
 
-## Saídas
+## Ferramentas e permissões
 
-- A deprecation decision (maintain, advisory deprecation or compulsory deprecation) with the answers to the five questions in "The Deprecation Decision".
-- A migration carried out incrementally per consumer, and — after verification of zero active usage — the old system, its tests, documentation and configuration removed.
-- For schema migrations, the change shipped in additive phases (expand → backfill → contract), with destructive steps in their own later deploy.
+Leitura do código e das métricas de uso do projeto. Executar migrações, dual-writes, backfills e a remoção final altera código e dados de produção: cada fase destrutiva (contract/drop) exige autorização explícita do responsável e um caminho de volta testado, conforme as regras da seção de migrações de schema. Esta skill não autoriza, por si só, nenhum deploy.
 
-## Limites e riscos
+## Limites
 
-- Default to advisory deprecation; compulsory deprecation (hard deadline) is only justified when maintenance cost or risk requires it, and it obliges the owner to provide migration tooling, documentation and support (the Churn Rule).
-- Never change a column in place and never ship a schema change and the code that depends on it in the same deploy — during rollout old and new code run together; use expand/contract as specified above.
-- A migration without a tested down path is a deploy that cannot be rolled back; backfills must run in throttled batches off the hot path, not as a single locking update.
-- This text references the `incremental-implementation` skill for thin vertical slices; that skill was not found in this repository at audit time, so the reference has no internal target here.
+- A skill não decide sozinha o prazo compulsory: prazo duro sem ferramenta de migração e suporte viola a Churn Rule descrita no corpo.
+- A referência à skill `incremental-implementation` no corpo **não está instalada localmente** nesta coleção (verificado na auditoria de 2026-12-03); tratar como referência externa do pacote de origem.
 
-## Critérios de aceite
+## Status e Versão
 
-- The checklists in "Verification" above are fully satisfied: for a deprecation, the replacement is production-proven, all active consumers are migrated (verified by metrics/logs) and no references to the deprecated system remain; for a schema migration, every phase is independently deployable/reversible and destructive steps ship alone after no code references the old shape.
-
-## Evidências e testes
-
-No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above (the original "Verification" checklists) are the acceptance test to run before any promotion of this skill's status.
+- **Status:** TESTED (2026-12-08, programa horário de testes — sandbox SQLite: migração completa `name → full_name` em expand/contract com dual-write, backfill em lotes de 2, switch de leituras, Adapter legado e contract em deploy separado; down paths testados de cada fase; QC 19/19; falha real — fallback `COALESCE(full_name,name)` quebra pós-drop — corrigida e registrada no guia. Evidência: ~/workspace/skill-testing/deprecation-and-migration-test/REPORT.md).
+- **Versão:** 1.0.1 (auditoria Olympus, 2026-12-03).
+- **Changelog:** 2026-12-03 — auditoria estrutural (lote 4): adicionadas Quando NÃO usar, Entradas/Saídas, Ferramentas/permissões, Limites e Status/Versão; sinalizada a referência `incremental-implementation`, não instalada localmente. Método preservado.

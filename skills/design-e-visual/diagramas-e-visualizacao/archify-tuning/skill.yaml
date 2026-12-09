@@ -4,3 +4,5 @@ title: "archify-tuning"
 description: "Improve Archify diagram accuracy, visual quality and complete authoring speed with fewer repairs. Use for generation experiments or evaluating changes to layout, routing, diagnostics, authoring instructions and acceptance rules against actual diagrams and agent traces."
 category: GitHub import
 include_in_prompt: false
+version: "1.0.1"
+status: "DOCUMENTED"

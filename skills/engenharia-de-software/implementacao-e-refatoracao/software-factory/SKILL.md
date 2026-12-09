@@ -4,12 +4,6 @@ description: "Shared language for designing a software factory: the tasks it run
 disable-model-invocation: true
 ---
 
-> **Identification (SKILL-HERMES standard)**
-> - **Name / ID:** software-factory
-> - **Origin:** Imported from GitHub: mattpocock/skills — per `skill.yaml` in this folder
-> - **Version:** 1.0
-> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
-
 A **software factory** is a system of agents that turns tickets, PRs and schedules into merged code, deployed on remote infrastructure the user chooses. This skill is the language for designing one. Use these terms, and only these, when discussing or whiteboarding a factory; when the user reaches for a word under _Avoid_, name the canonical term.
 
 ## Tasks and runs
@@ -103,38 +97,17 @@ For each ticket source, answer: what stops it filing the same ticket twice?
 
 A design is finished when every slot names a product (or, for the observability platform, a deliberate none) and every task and ticket source has an answer to every question.
 
-## Quando usar
+---
 
-- When discussing or whiteboarding a software factory — a system of agents that turns tickets, PRs and schedules into merged code — and a shared, canonical vocabulary is needed (use these terms, and only these).
-- When designing a factory from a concrete problem (untriaged tickets, PRs waiting for automated review, a stricter automated check to migrate to, bugs nobody reads): fill every service slot and answer the five questions for each task, per "Designing a factory" above.
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 10)
 
-## Quando NÃO usar
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de mattpocock/skills; corpo preservado sem alteração de método). Os quatro surveys citados (`EXAMPLE-TASKS.md`, `TICKET-TRACKERS.md`, `GIT-HOSTS.md`, `RUNNERS.md`, `OBSERVABILITY-PLATFORMS.md`) **estão presentes** nesta pasta (conferido em 2026-12-03).
+- **Quando NÃO usar:** para implementar ou operar uma fábrica (esta skill é linguagem de design/whiteboard, não manual de construção); para renomear termos de um sistema existente contra a convenção já adotada pelo time; ou como vocabulário obrigatório fora de discussões de design de fábrica.
+- **Entradas:** o problema do usuário (tickets sem triagem, PRs esperando review, checks a migrar etc.) + os serviços/produtos já em uso ou em avaliação para cada slot.
+- **Saídas:** um design de fábrica no vocabulário canônico do corpo: cada slot de serviço preenchido com um produto (ou `none` deliberado, só na observabilidade) e, para cada task e ticket source, as respostas às perguntas de "Question every task".
+- **Ferramentas/permissões:** nenhuma ferramenta externa; os surveys locais orientam, mas a escolha de produto exige pesquisar as opções atuais (já previsto no corpo) — a skill não compra, instala nem configura serviço algum.
+- **Limites:** vocabulário e estrutura de design apenas; custos, limites e disponibilidade dos produtos citados nos surveys são DOCUMENTED da fonte e mudam — verificar na hora da decisão.
+- **Critérios de aceite:** design só está pronto no critério do próprio corpo — todo slot nomeado e toda pergunta de task/ticket source respondida, com os freios (checks, review automatizado, review humano) previstos antes de abrir qualquer acelerador.
 
-- As an implementation procedure: this skill is design language and design guidance only — it does not build, configure or operate a factory, a runner or an orchestrator.
-- For a single coding task or a one-off automation that is not a recurring system of tasks, triggers and runs.
-
-## Entradas
-
-- The user's problem to solve (not the factory itself), or the factory design under discussion.
-- The candidate products for each service slot; when choosing one, the slot's survey in this folder ([TICKET-TRACKERS.md](TICKET-TRACKERS.md), [GIT-HOSTS.md](GIT-HOSTS.md), [RUNNERS.md](RUNNERS.md), [OBSERVABILITY-PLATFORMS.md](OBSERVABILITY-PLATFORMS.md)) and [EXAMPLE-TASKS.md](EXAMPLE-TASKS.md) for tasks that solve common problems.
-
-## Saídas
-
-- A factory design in the canonical terms above: every service slot filled with a product (or, for the observability platform, a deliberate none) and, for every task and ticket source, an answer to every question in "Question every task".
-
-## Limites e riscos
-
-- Accelerators without brakes make a slop cannon: add one automated trigger at a time, throttled at first, with human review on every PR, and cap every loop of runs at a few tries before a human (see "Start slow").
-- A run never waits for a human: it ends, and the human's later change to the ticket tracker or git host triggers a new run — designs that assume a run can pause for approval break this model.
-- The slot surveys orient the choice; the current options still need to be researched before committing to a product.
-
-## Critérios de aceite
-
-- Every slot names a product (or a deliberate none for the observability platform).
-- Every task answers: what triggers it; what it does and which services it reads and writes; what it triggers next; where a human re-enters; what stops two runs doing the same work.
-- Every ticket source answers what stops it filing the same ticket twice.
-- Only the canonical terms are used; a word listed under _Avoid_ is replaced by its canonical term.
-
-## Evidências e testes
-
-No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 10: adicionado este Adendo Olympus com ficha SKILL MODE e a confirmação de que os surveys acompanhantes existem localmente. Corpo importado preservado. Nenhuma promoção a TESTED.

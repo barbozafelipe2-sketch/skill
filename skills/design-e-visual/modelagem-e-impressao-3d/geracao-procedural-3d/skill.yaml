@@ -1,5 +1,5 @@
 name: geracao-procedural-3d
 title: SKILL-HERMES-3D-002 — Geração Procedural 3D (Blender/OpenSCAD)
-description: Generates 3D geometry from code: OpenSCAD for exact mechanical parts and Blender Python for organic forms, arrays and variant batches. Parameters and random seeds live at the top of the file so the same inputs always rebuild the same model. Covers $fn control, boolean order, Blender unit/scale traps and export checks. Executing the code and validating binaries needs connected OpenSCAD or Blender; otherwise it delivers reviewed source code, not a rendered model.
+description: "Generates 3D geometry from code: OpenSCAD for exact mechanical parts and Blender Python for organic forms, arrays and variant batches. Parameters and random seeds live at the top of the file so the same inputs always rebuild the same model. Covers $fn control, boolean order, Blender unit/scale traps and export checks. Executing the code and validating binaries needs connected OpenSCAD or Blender; otherwise it delivers reviewed source code, not a rendered model."
 category: Design & Visual
 include_in_prompt: false

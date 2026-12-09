@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-001 — Find Customer Pain Points
 
 - **ID:** SKILL-HERMES-MKT-001
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-11-29)
+- **Status:** TESTED (2026-12-08 — executada em tarefa real com evidência registrada; ver Evidências e testes)
 - **Fonte:** prompt nº 1 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -144,6 +144,10 @@ Perguntas proibidas nesta skill: "Você compraria…?", "Quanto você pagaria…
 
 Nota: o exemplo mostra o formato e a profundidade exigidos; as citações reais devem vir da coleta do caso concreto.
 
+## Ferramentas e permissões
+
+Nenhuma ferramenta externa obrigatória: a mineração usa fontes públicas legíveis pelo navegador (reviews, Reddit, fóruns, comentários) e material que o Felipe fornecer. Acesso a CRM, e-mail, tickets de suporte ou entrevistas com clientes só com autorização explícita do dono dos dados, e citações de terceiros entram na entrega anonimizadas quando identificarem uma pessoa (privacidade/LGPD). A skill não contata clientes nem publica nada por conta própria.
+
 ## Limites e riscos
 
 - Reviews e fóruns são amostras enviesadas (extremos, quem tem tempo de escrever, quem já comprou). Não trate frequência online como frequência no mercado.
@@ -165,4 +169,6 @@ Nota: o exemplo mostra o formato e a profundidade exigidos; as citações reais 
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED a partir de pesquisa nas fontes listadas, em 2026-11-29. Ela só muda para TESTED após ser executada numa tarefa real (ex.: dores de um público do Hercules Hub ou de anfitriões de STR em Miami), com a entrega arquivada e o resultado conferido pelo Felipe ou por evidência registrada.
+TESTED em 2026-12-08 pelo programa horário — caso real do Felipe (anfitriões remotos de STR, turnover de limpeza, Miami): coleta em 4 tipos de fonte primária (survey Hospitable 2026 n=554, fóruns Airbnb Community/BiggerPockets, casos StaySTRA, relato de hóspede/operadores), exatamente 10 dores com citações literais, escada ≥ degrau 3 em todas, pontuação F×I×C, filtro Mom Test documentado, 8 perguntas de validação em passado específico; QC por script 15/15 e critérios de aceite 7/7. Entregável: ~/workspace/skill-testing/find-customer-pain-points-test/PAINS.md; relatório: ~/workspace/skill-testing/find-customer-pain-points-test/REPORT.md
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 6): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

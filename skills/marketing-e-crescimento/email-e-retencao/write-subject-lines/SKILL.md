@@ -1,7 +1,7 @@
 # SKILL-HERMES-MKT-023 — Write Better Subject Lines
 
 - **ID:** SKILL-HERMES-MKT-023
-- **Versão:** 1.0.0 (2026-11-29)
+- **Versão:** 1.0.1 (2026-11-29; auditoria 2026-12-03)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
 - **Fonte:** prompt nº 23 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
@@ -207,6 +207,16 @@ Teste: especificidade vs. direto, métrica = clique (não só abertura).
 - Em listas pequenas, a maioria dos testes será inconclusiva: acumule dados em
   fluxos contínuos em vez de declarar vencedores por ruído.
 
+## Ferramentas e permissões
+
+Nenhuma ferramenta externa obrigatória: a skill trabalha sobre o e-mail, o
+remetente e o histórico que o usuário fornecer. Consultar as fontes públicas
+citadas (FTC, Google, Litmus) é só leitura. Enviar a campanha, disparar o
+teste A/B numa plataforma de e-mail ou alterar qualquer configuração de
+envio é ato externo fora desta skill — exige o pedido/aprovação do Felipe
+na ferramenta própria; esta skill entrega os assuntos, os finalistas e o
+plano de teste, não envia nada.
+
 ## Critérios de aceite
 
 - [ ] 20 assuntos, 4 por família, sem duplicatas disfarçadas.
@@ -222,3 +232,6 @@ Teste: especificidade vs. direto, métrica = clique (não só abertura).
 Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED a partir da pesquisa
 citada em Fontes (páginas efetivamente abertas em 2026-11-29); só vira TESTED
 após gerar assuntos para um envio real, com o resultado do teste registrado aqui.
+
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 12 (1.0.0 → 1.0.1): ficha já era completa (ID, fontes FTC/Google/Litmus/TextKit, Quando usar/NÃO usar, Entradas, Saídas, Procedimento com critérios por passo, Limites, Critérios, Evidências); adicionada a única seção do SKILL MODE que faltava (Ferramentas e permissões). Nenhuma promoção a TESTED.

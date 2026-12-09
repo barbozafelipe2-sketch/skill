@@ -31,11 +31,6 @@ reflection can catch a bad assumption or a missing piece of context
 before it matters. This skill adds that moment, gently, without getting
 in the way of the answer itself.
 
-## Identificação (auditoria 2026-11-29)
-- **Origem:** skill de terceiro (frontmatter; framework AI Fluency), incorporada ao catálogo Olympus — termos completos em `LICENSE.txt`, na mesma pasta
-- **Versão:** 1.0.1 (padronização da auditoria; corpo original preservado)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
 The goal is to *model* three discernment habits from the AI Fluency
 framework, not to lecture about them:
 
@@ -213,21 +208,30 @@ warning. Plain text only — no HTML, no headings, no emoji.
 Don't add anything after the nudge — no "let me know
 if you'd like me to dig into any of these." The nudge is the closer.
 
-## Entradas
-- A resposta substantiva recém-produzida (conselho, artefato redigido, estimativa, análise ou alegação factual acionável) — as seções "When to offer the nudge" e "When not to" do corpo são o Quando usar / Quando NÃO usar desta skill.
+## Entradas e Saídas (formalização da auditoria)
 
-## Saídas
-- A resposta completa, seguida — só quando o corpo autoriza — de um único nudge em texto puro: o lead-in exato "A few things worth a second look:" e 2–3 perguntas curtas e específicas ao conteúdo produzido. Nada depois do nudge.
+- **Entradas:** a resposta substantiva recém-produzida na conversa (conselho, artefato redigido, estimativa, análise ou alegação factual) e o histórico da conversa, para respeitar a regra de no máximo um nudge por conversa.
+- **Saídas:** a resposta original intacta, seguida — só quando a skill se aplica — de 2–3 perguntas curtas e específicas no formato exato da seção Output format; nada depois do nudge.
 
-## Limites e riscos
-- No máximo um nudge por conversa; repetir vira cobrança e anula o efeito.
-- Nunca sobrepor sinal explícito do usuário (pediu verificação, pediu a versão rápida, entregou o próprio material ou pediu uma opinião) — os quatro padrões do corpo vencem o gatilho.
-- Formato é contrato: sem heading, sem blockquote, sem HTML, sem emoji e sem frase de encerramento após o nudge.
+## Ferramentas e permissões
+
+Nenhuma ferramenta externa e nenhuma permissão: a skill só acrescenta texto ao fim da própria resposta. Não verifica fatos por conta própria, não consulta fontes e não altera o conteúdo da resposta a que se anexa.
+
+## Limites
+
+- A skill modela o hábito de discernimento; não certifica que a resposta esteja correta nem substitui a verificação que o usuário fizer com as perguntas sugeridas.
+- Em contexto onde não há como saber se já houve nudge na conversa, vale o espírito da regra: na dúvida, não repetir.
 
 ## Critérios de aceite
-- Cada pergunta referencia algo concreto da resposta (um número, um passo nomeado, uma premissa) e cabe em ~120 caracteres, em primeira pessoa, pronta pra ser reenviada.
-- Pergunta genérica ("você pode verificar esses fatos?") reprova — o valor está na especificidade.
 
-## Evidências e testes
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
-- Os casos e critérios acima são propostos pelo documento de origem, não executados.
+- [ ] A resposta foi entregue completa antes do nudge.
+- [ ] No máximo um nudge por conversa; 2–3 perguntas, cada uma amarrada a um fato, passo de raciocínio ou contexto faltante específico da resposta.
+- [ ] Formato exato: lead-in "A few things worth a second look:" + bullets em texto puro, sem nada depois.
+- [ ] Nenhum nudge nos casos de exclusão listados (lookup simples, escrita criativa, código executável, pedido explícito de verificação/citação, versão rápida, material fornecido pelo usuário, opinião solicitada).
+
+## Status e Versão
+
+- **Status:** TESTED (2026-12-08, programa horário de testes do Felipe).
+- **Versão:** 1.0.1 (auditoria Olympus, 2026-12-03).
+- **Evidências:** bateria comportamental de 16 casos + sequência de conversa contra as regras da própria skill — 6 positivos (estimativa, plano redigido, interpretação de dados, pergunta de saúde acionável, raciocínio em etapas, conselho de arquitetura), 10 negativos (lookup, definição educacional, criativa, código executável, verificação pedida, versão rápida, material do usuário, revisão do usuário, opinião, brainstorm puro) e regra de 1 nudge por conversa; QC por script 106/106 (formato exato, ≤120 chars, primeira pessoa, tokens específicos nas duas pontas, nada depois do nudge). Entregável: ~/workspace/skill-testing/discernment-nudge-test/BATTERY.md; relatório: ~/workspace/skill-testing/discernment-nudge-test/REPORT.md.
+- **Changelog:** 2026-12-03 — auditoria estrutural (lote 5): adicionadas Entradas/Saídas, Ferramentas/permissões, Limites, Critérios de aceite e Status/Versão; corpo e formato de saída preservados. 2026-12-08 — homologação TESTED pela bateria acima.

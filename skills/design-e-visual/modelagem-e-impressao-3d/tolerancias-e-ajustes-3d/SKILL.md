@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-3D-008
 - **Fonte:** Proposta Athena nº 28 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Objetivo
@@ -12,6 +12,10 @@ Fazer peças impressas **encaixarem de verdade** — nem soldadas de tanta inter
 - Duas peças impressas precisam encaixar (tampa/caixa, eixo/furo, pino/soquete).
 - Peça impressa recebe hardware: parafuso, porca, rolamento, ímã, inserto de rosca.
 - Um encaixe anterior ficou apertado/frouxo e é preciso corrigir com número, não com lixa e sorte.
+
+## Quando NÃO usar
+- Tolerância exigida abaixo de ±0,1 mm ou peça estrutural sob carga crítica sem validação física: esta skill dá pontos de partida por processo, não projeto de engenharia — indicar usinagem/projeto mecânico.
+- Interface ainda sem par de superfícies definido no modelo (isso é decisão da SKILL-HERMES-3D-001, cad-parametrico, instalada localmente — conferido em 2026-12-03).
 
 ## Entradas
 - Par de superfícies da interface e função do encaixe (fixo, removível, giratório, deslizante).
@@ -46,3 +50,6 @@ Nenhuma ferramenta externa para especificar. **Validar ajuste exige imprimir e m
 - Efeitos (pé-de-elefante, encolhimento, costura) considerados ou declarados irrelevantes com motivo.
 - Interface nova/crítica tem cupom especificado (ou impresso, com vencedor registrado).
 - Valores validados retornam ao modelo com contexto (data, material, máquina, orientação).
+
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 11 (1.0 → 1.0.1): adicionada a seção Quando NÃO usar que faltava na ficha; corrigido o `skill.yaml`, que era YAML inválido (a descrição sem aspas continha ": " e quebrava o parser) — descrição agora entre aspas, conteúdo idêntico. Referência à SKILL-HERMES-3D-001 conferida (cad-parametrico, instalada). Nenhuma promoção a TESTED.

@@ -1,7 +1,7 @@
 # SKILL-HERMES-MKT-013 — Write Better Hooks
 
 - **ID:** SKILL-HERMES-MKT-013
-- **Versão:** 1.0.0 (2026-11-29)
+- **Versão:** 1.0.1 (2026-11-29; auditoria 2026-12-03)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
 - **Fonte:** prompt nº 13 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
@@ -141,6 +141,15 @@ Descartado anti-clickbait: "O segredo que as faxineiras de Miami escondem de voc
 - Contrarian e erro podem soar acusatórios; em marca que depende de confiança local, prefira erro em primeira pessoa ("eu errei") a erro apontado no leitor.
 - Números inventados são fraude, não copy. Sem dado, sem número.
 
+## Ferramentas e permissões
+
+Nenhuma ferramenta externa obrigatória: a skill trabalha sobre o tema, a
+entrega do conteúdo e as provas que o usuário fornecer. Consultar fontes
+públicas para conferir um fato citado num hook é só leitura. Publicar,
+agendar ou veicular qualquer peça com os hooks gerados é ato externo fora
+desta skill — exige o pedido/aprovação do Felipe no canal próprio; esta
+skill entrega a tabela de hooks, não publica nada.
+
 ## Critérios de aceite
 
 - [ ] 20 hooks entregues, em ≥6 famílias distintas, cada um rotulado por família.
@@ -153,3 +162,6 @@ Descartado anti-clickbait: "O segredo que as faxineiras de Miami escondem de voc
 ## Evidências e testes
 
 Nenhuma execução real ainda. Status DOCUMENTED: método pesquisado e documentado, não testado numa tarefa real com evidência registrada. Vira TESTED só após uso real (ex.: lote de hooks publicado/medidas de retenção ou clique anexadas a esta seção).
+
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 12 (1.0.0 → 1.0.1): ficha já era completa (ID, fontes primárias Loewenstein/Schwartz, Quando usar/NÃO usar, Entradas, Saídas, Procedimento com critérios por passo, Limites, Critérios, Evidências); adicionada a única seção do SKILL MODE que faltava (Ferramentas e permissões). Nenhuma promoção a TESTED.

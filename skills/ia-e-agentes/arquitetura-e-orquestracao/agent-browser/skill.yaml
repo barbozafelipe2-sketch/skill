@@ -1,0 +1,8 @@
+# Imported from GitHub: vercel-labs/agent-browser — DOCUMENTED / untested (not verified in Felipe's environment).
+name: "agent-browser"
+title: "agent-browser"
+description: "Browser automation CLI for AI agents: navigating pages, filling forms, clicking buttons, screenshots, data extraction, testing web apps and automating browser tasks."
+category: GitHub import
+version: "1.1"
+status: "DOCUMENTED (execucao BLOCKED: CLI nao instalado)"
+include_in_prompt: false

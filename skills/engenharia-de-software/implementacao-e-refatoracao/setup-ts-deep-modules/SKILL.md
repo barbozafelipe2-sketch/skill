@@ -4,12 +4,6 @@ description: Wire dependency-cruiser into a TypeScript repo so each package is a
 disable-model-invocation: true
 ---
 
-> **Identification (SKILL-HERMES standard)**
-> - **Name / ID:** setup-ts-deep-modules
-> - **Origin:** Imported from GitHub: mattpocock/skills — per `skill.yaml` in this folder
-> - **Version:** 1.0
-> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
-
 # Setup TS Deep Modules
 
 Make every package in this repo a **deep module**: a lot of behaviour behind a small interface. A package's public surface is its **entry points** (the files at the package root), and everything in its subfolders is hidden. This skill installs [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) and the rules that make the entry points the only way in, then proves the rules bite.
@@ -107,44 +101,18 @@ Then add a **context pointer** to it from the repo's agent-instructions file (`C
 - Packages are **flat**: one tier of immediate children under the root. A package's internals may nest as deep as you like; a package may not contain another package.
 - Use `.cjs` (not `.js`) so the config's `module.exports` works even in `"type": "module"` repos.
 
-## Propósito
+---
 
-Wire dependency-cruiser into a TypeScript repo so each package is a deep module: implementation hidden in subfolders and reachable only through the package's entry-point files (its root files), enforced by the four `error` rules in the steps above, and proven to bite before the setup counts as done.
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 10)
 
-## Quando usar
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de mattpocock/skills; corpo preservado sem alteração de método). O arquivo `dependency-cruiser.config.cjs` citado no passo 3 **está presente** nesta pasta (conferido em 2026-12-03).
+- **Quando NÃO usar:** repo que não é TypeScript/JS; repo de pacote único sem estrutura de pacotes (a fronteira não tem o que guardar); ou repo cuja convenção vigente já resolve o mesmo problema por outro mecanismo aceito pelo dono (depcruise paralelo vira ruído).
+- **Entradas:** o repo-alvo + gerenciador de pacotes, raiz de pacotes e status de config existente (detectados no passo 1 do corpo).
+- **Saídas:** `.dependency-cruiser.cjs` na raiz, script `lint:boundaries` ligado ao comando-guarda-chuva de checks, pacote `example/` de referência, `README.md` da pasta de pacotes e o ponteiro de contexto em `CLAUDE.md`/`AGENTS.md`.
+- **Ferramentas/permissões:** instalar `dependency-cruiser` como devDependency e editar configs/scripts do repo — só no repo e no escopo pedidos; config existente é mesclada, nunca sobrescrita (passo 1).
+- **Limites:** layering entre pacotes fica como stub comentado (decisão do repo, fora desta skill); a skill não reorganiza pacotes existentes para o formato — ela instala a fronteira e o exemplo.
+- **Sinalizado:** o corpo manda chamar a skill `codebase-design` pelo vocabulário (deep module, interface, seam, depth); essa skill **não está instalada** nesta instalação local (conferido em 2026-12-03) — sem ela, usar as definições do próprio corpo e declarar a ausência.
+- **Critérios de aceite:** o ciclo do passo 6 observado por completo — `lint:boundaries` passa no exemplo limpo, **falha** com o deep import temporário (`tests-through-entrypoints`) e volta a passar após a reversão; sem essa prova, a instalação não está concluída.
 
-- User-invoked only (`disable-model-invocation: true`): when the user asks to set up deep-module boundaries in a TypeScript repo with a packages root (`src/packages` or `packages`).
-
-## Quando NÃO usar
-
-- Non-TypeScript repos, or repos with no package structure under a packages root — the rules are path-depth based on that layout.
-- To enforce layering (which packages may depend on which): the body above explicitly leaves that as a commented stub in the config for the repo to fill in; it is a different concern.
-
-## Entradas
-
-- The target TypeScript repo, with its package manager (detected from the lockfile), packages root, and existing-config status, per step 1.
-- The bundled [`dependency-cruiser.config.cjs`](./dependency-cruiser.config.cjs) in this skill's folder, copied to the repo root as `.dependency-cruiser.cjs` in step 3.
-- The vocabulary of the "codebase-design" skill (deep module, interface, seam, depth), called via the Skill tool as the body directs.
-
-## Saídas
-
-- `dependency-cruiser` in the repo's `devDependencies` and `.dependency-cruiser.cjs` at the repo root with the correct `PACKAGES_ROOT` and the four forbidden rules.
-- A `lint:boundaries` script folded into the repo's umbrella check command (the one that runs typecheck).
-- A committed `example/` package as a copy-me template, a `README.md` in the packages folder documenting the convention and discouraging barrel files, and a one-line context pointer to it from the repo's `CLAUDE.md`/`AGENTS.md`.
-- The observed pass → fail → pass sequence of step 6.
-
-## Limites e riscos
-
-- Imported from GitHub (mattpocock/skills) and DOCUMENTED / untested in Felipe's environment, per `skill.yaml` in this folder.
-- The vocabulary dependency is external: the "codebase-design" skill this body calls is NOT contained in this repository — only this SKILL.md, the config and `agents/openai.yaml` are. Without that skill in the host environment, use the terms as defined in "The shape this enforces" above.
-- Never overwrite an existing `.dependency-cruiser.*` config: merge the four rules and options in and tell the user what was added (step 1). Do not touch `tsconfig` or add path aliases (step 4).
-- Packages are flat — one tier of immediate children under the root; a package may not contain another package.
-
-## Critérios de aceite
-
-- All seven steps report their "Done when" conditions met, in particular step 6: `lint:boundaries` passes on the clean example, fails with `tests-through-entrypoints` when a deep import is temporarily added to the example test, and passes again after the revert. A config that does not fail on a violation is worthless.
-- The packages-folder `README.md` exists, discourages barrel files, and the repo's `CLAUDE.md`/`AGENTS.md` links to it.
-
-## Evidências e testes
-
-No test was executed in this audit; the status remains DOCUMENTED. Step 6 is the skill's built-in acceptance test, and the criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 10: adicionado este Adendo Olympus com ficha SKILL MODE, a confirmação de que o config acompanhante existe localmente e a sinalização de que `codebase-design` não está instalada localmente. Corpo importado preservado. Nenhuma promoção a TESTED.

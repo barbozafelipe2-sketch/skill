@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-007 — Improve Offer Value
 
 - **ID:** SKILL-HERMES-MKT-007
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-12-03)
+- **Status:** TESTED (2026-12-08 — reconstrução completa da oferta de turnover STR Miami do Felipe pelos 16 passos, QC 24/24; ver Evidências e testes)
 - **Fonte:** prompt nº 7 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -74,6 +74,10 @@ Mercado > oferta > persuasão: dor massiva, poder de compra, facilidade de alcan
 **Antes (turnover de STR em Miami, genérico):** "Limpeza de apartamento entre hóspedes. Preço por limpeza, consulte."
 **Diagnóstico:** Dream Outcome vago (1), Likelihood sem prova (2), Delay desconhecido (2), Effort alto — anfitrião precisa coordenar, conferir e correr atrás (1). Foco: denominador + likelihood.
 **Reconstrução:** Dream outcome na linguagem do anfitrião: "check-in no horário, sem reclamação de limpeza, sem você sair de casa". Problemas → soluções: medo de atraso → janela garantida com foto de conclusão antes do check-in; medo de esquecer item → checklist fotografado por cômodo; esforço de coordenar → agendamento automático a partir do calendário de reservas + pagamento consolidado; dúvida de qualidade → fotos antes/depois de cada turnover. Trim: fora "limpeza profunda mensal" cara e pouco valorizada no pacote-base (vira add-on). Garantia condicional com dentes: "se o hóspede reclamar de limpeza nas primeiras 2h do check-in por falha nossa, voltamos sem custo e a limpeza seguinte é por nossa conta" — só prometer se a operação comporta. Escassez honesta: "X unidades por rota/semana" conforme equipe real. Nome MAGIC (parcial): "Check-in Garantido — Plano de Turnover para Anfitriões em Miami". Resultado: incomparável com "faxineira por hora" e vendável pela garantia do check-in, não por desconto.
+
+## Ferramentas e permissões
+- Nenhuma ferramenta externa obrigatória: trabalha sobre a oferta, os custos e as provas que o usuário fornece ou autoriza consultar. Não publica página, não altera preço em sistema/loja e não dispara campanha — a entrega é o diagnóstico + o stack; publicar é ação separada e autorizada.
+- Depoimentos, números e provas de terceiros só entram com autorização de uso; sem ela, ficam registrados como lacuna.
 
 ## Limites e riscos
 - **Ética inegociável:** proibido inventar prova, depoimento, número de vagas, prazo de expiração, valor de componente ou resultado típico. Escassez/urgência falsas e garantias impossíveis destroem confiança e podem violar regras de proteção ao consumidor.
@@ -153,4 +157,9 @@ Em todos os casos, a ordem não muda: diagnóstico → problemas → soluções 
 - **DFY/DWY/DIY:** feito para você / feito com você / faça você mesmo — do maior ao menor valor percebido, em geral.
 
 ## Evidências e testes
-Nenhuma execução real ainda. Status DOCUMENTED: método pesquisado e documentado a partir das fontes citadas, sem teste em tarefa real do Felipe registrado. Vira TESTED só após aplicação numa oferta real com antes/depois e resultado arquivados.
+TESTED em 2026-12-08 pelo programa horário de testes — reconstrução completa (16 passos) da oferta genérica de turnover de STR em Miami do Felipe (pré-lançamento), com insumos documentados das rodadas build-customer-avatar/create-service-packages/find-differentiator: Starving Crowd 6/8, diagnóstico DO 1/Likelihood 1/Delay 2/Effort 1 com foco no denominador, 12 problemas → soluções nomeadas com Delivery Cube, trim com destinos, stack 110+20+12+8=US$150 com valores remontando à conta de custos documentada, vitória rápida em 24h + esforço do cliente em 3 ações, garantia condicional com fórmula X/Y/Z e conta de viabilidade (honrar ≈US$142 < reserva US$160/20 turnovers), bônus anti-objeção em vez de desconto, escassez/urgência recusadas por falta de fato operacional, nome MAGIC escolhido entre 3 (2 reprovados no teste de leitura), 6 promessas removidas por falta de prova, rubrica 11/12. QC por script 24/24; critérios de aceite 8/8. Ressalva: custos/preços são estimativas documentadas a validar com o operador antes de publicar. Entregável: ~/workspace/skill-testing/improve-offer-value-test/OFFER.md; relatório: ~/workspace/skill-testing/improve-offer-value-test/REPORT.md. Sem espelho em skill-repo (verificado).
+
+
+---
+
+**Changelog — auditoria 2026-12-03 (v1.0.1):** adicionada a seção Ferramentas/permissões; corrigido o skill.yaml (description com ': ' sem aspas era YAML inválido — aspas adicionadas, texto preservado).

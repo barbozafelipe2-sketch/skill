@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-002 — Find Market Gaps
 
 - **ID:** SKILL-HERMES-MKT-002
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-11-29)
+- **Status:** TESTED (2026-12-08 — execução real no caso turnover STR Miami do Felipe, QC 34/34; ver Evidências e testes)
 - **Fonte:** prompt nº 2 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -150,6 +150,10 @@ Escala: 1 = oferta mínima, 5 = oferta máxima do setor. Adapte os fatores ao se
 
 Nota: exemplo de formato; evidências e limiares reais devem ser coletados/definidos no caso concreto.
 
+## Ferramentas e permissões
+
+Nenhuma ferramenta externa obrigatória: o canvas e a grade ERRC partem de pesquisa em fontes públicas (sites, preços e reviews de concorrentes, via navegador) e de dados que o Felipe fornecer. Dados pagos de mercado (relatórios, painéis, bases de keywords) só com a conta/exportação autorizada por ele. Testes de demanda que envolvam gasto, anúncio ou contato com não-clientes são ações separadas e exigem autorização explícita; esta skill desenha o teste, não o executa.
+
 ## Limites e riscos
 
 - Canvas feito de cabeça, sem conferir concorrentes e não-clientes, produz divergência imaginária. A etapa 1 exige verificação externa.
@@ -171,4 +175,6 @@ Nota: exemplo de formato; evidências e limiares reais devem ser coletados/defin
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED a partir de pesquisa nas fontes listadas, em 2026-11-29. Ela só muda para TESTED após ser executada numa tarefa real (ex.: lacunas de serviços locais em Miami ou do Hercules Hub), com canvas, ERRC e plano de validação arquivados e conferidos.
+**TESTED em 2026-12-08** pelo programa horário de testes — aplicação completa ao negócio real do Felipe (turnover STR Miami, pré-lançamento): canvas de 8 fatores pontuados do corpus primário de concorrentes + verificação ao vivo (Airhosts Forum, Fluffy), 3 níveis de não-clientes com evidência, exatamente 10 lacunas com escore declarado, ERRC completo das 3 maiores com custo×valor declarado estimado onde não medido, nova curva com foco/divergência/frase, planos de validação com limiar definidos sem promover nenhuma lacuna a "oportunidade" (testes desenhados, não executados — contato exige autorização dele). QC por script 34/34 contra os critérios de aceite. Entregável: ~/workspace/skill-testing/find-market-gaps-test/GAPS.md; relatório: ~/workspace/skill-testing/find-market-gaps-test/REPORT.md. Sem espelho em skill-repo (verificado).
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 6): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

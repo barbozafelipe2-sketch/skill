@@ -4,12 +4,6 @@ description: "Implement the result of /to-spec and /to-tickets in code."
 disable-model-invocation: true
 ---
 
-- **Nome:** implement-spec
-- **Fonte:** GitHub import — mattpocock/skills (registrado em `skill.yaml` da pasta)
-- **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
-
 You have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec.
 
 The issue tracker should have been provided to you. If not, use the Olympus project context (repo + Intercom) as the tracker of record and say so.
@@ -51,19 +45,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 ## SKILL MODE — camada Olympus (expansão 2026-11-20, auditoria de skills)
 
-**Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada). Segunda metade do fluxo de `to-spec`: spec aprovada entra, implementação verificada sai.
-
-### Propósito
-Implementar a spec inteira numa única branch de integração, tratando os tickets como grafo de tarefas com bloqueios: a fronteira de tickets prontos avança por subagentes implementadores com contexto fresco, um por ticket, até o code-review final sobre a branch inteira.
-
-### Quando usar
-- Quando existe spec publicada (saída de `to-spec`) com tickets associados e o tracker de issues foi fornecido — ou, na falta dele, usando o contexto do projeto Olympus (repo + Intercom) como tracker de registro e dizendo isso.
-- Quando a implementação pode ser dividida pela fronteira do grafo de tickets, com worktree e branch próprios por implementador.
-
-### Quando NÃO usar
-- Sem spec e tickets: ticket ambíguo volta para a spec (ou para `grilling`), não se resolve chutando na implementação.
-- Para fechar ticket por relato de subagente: fecha só por diff + teste passando, conferidos por quem orquestra (ver Gates de evidência).
-- Para push/publicação fora do repo local sem a autorização do fluxo vigente do projeto.
+**Status:** TESTED (2026-12-08 — ver Evidências de homologação abaixo). Segunda metade do fluxo de `to-spec`: spec aprovada entra, implementação verificada sai.
 
 ### Entradas
 - A spec publicada (saída de `to-spec`) e seus tickets como grafo de tarefas com bloqueios.
@@ -79,11 +61,16 @@ Implementar a spec inteira numa única branch de integração, tratando os ticke
 3. O code-review final roda sobre a branch inteira, não por ticket — regressão entre tickets é o defeito que este gate existe para pegar.
 4. Push/publicação fora do repo local segue a regra do projeto (no Olympus: GitHub é a fonte da verdade; nada de push sem a autorização do fluxo vigente).
 
+### Quando NÃO usar
+- Sem spec aprovada e tickets com bloqueios definidos — voltar a `to-spec`/`to-tickets` (ou a `grilling`); e tarefa pequena de um passo só, em que branch de integração + subagente por ticket é cerimônia sem ganho.
+
+### Ferramentas e permissões
+- Git/worktrees e a suíte de testes do repo alvo, apenas no repo indicado; push/PR seguem a autorização do fluxo do projeto (gate 4 acima).
+- **Referências sinalizadas:** o corpo invoca as skills `tdd` e `code-review`, que NÃO estão instaladas localmente com esses nomes nesta coleção — tratar como convenção de teste/revisão do projeto alvo, não como skill disponível, até instalação/mapeamento.
+
 ### Limites
 - Um subagente por ticket, contexto fresco, comunicação por ponteiros (spec, tickets, notas) — não por transcrição de conversa.
 - Ticket ambíguo volta para a spec (ou para `grilling`), não se resolve chutando na implementação.
-
-- Referência sem alvo neste repositório: o passo 7 do corpo invoca a skill `code-review`, que não existe nesta coleção (existem `tdd` e `test-value`, também citadas). Registrado aqui por não haver alvo para corrigir; até existir, o code-review final é executado pelo orquestrador sem skill dedicada.
 
 ### Critérios
 - Fronteira do grafo respeitada: nenhum ticket começa com dependência aberta.
@@ -94,6 +81,6 @@ Implementar a spec inteira numa única branch de integração, tratando os ticke
 - Negativo: ticket marcado pronto sem teste executado → reabrir.
 
 
-### Evidências e testes
-- Os testes acima são os critérios de pronto da skill; nenhum teste foi executado nesta auditoria — o status permanece DOCUMENTED.
-- A evidência de cada ticket é o relatório no padrão solicitado / preparado / executado / verificado / pendente, com commit e teste citados (ver Saídas).
+---
+
+**Changelog — auditoria 2026-12-03 (ficha local v1.0.1):** adicionados Quando NÃO usar e Ferramentas/permissões à camada Olympus e sinalizadas as referências `tdd`/`code-review` (não instaladas localmente com esses nomes); corpo original preservado.

@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-012 — Find Differentiator
 
 - **ID:** SKILL-HERMES-MKT-012
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-11-29)
+- **Status:** TESTED (2026-12-08 — executada no negócio real de turnover STR Miami; ver Evidências e testes)
 - **Fonte:** prompt nº 12 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 - **Prompt-tema original:** "Find My Differentiator — Identify meaningful differentiators that competitors may struggle to copy: [business]."
@@ -221,6 +221,10 @@ Candidatos e vereditos (ilustrativo, com o que é público do projeto):
 - **Palavra candidata:** "lights" / a luz que se acende — progresso visível
   e colecionável, não "fun".
 
+## Ferramentas e permissões
+
+Nenhuma ferramenta externa é necessária: a análise parte do brief do negócio e das provas fornecidas. Alegações sobre concorrentes só entram com verificação em fonte pública (site, materiais e reviews do concorrente, via navegador) ou rotuladas como não verificadas. A skill não publica posicionamento, não altera site/copy no ar e não contata concorrentes — é análise e recomendação.
+
 ## Limites e riscos
 
 - Onlyness depende do mercado definido: estreitar demais o WHERE/WHO torna
@@ -246,6 +250,6 @@ Candidatos e vereditos (ilustrativo, com o que é público do projeto):
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED a partir de
-pesquisa nas fontes da seção Fontes (páginas abertas e lidas em 2026-11-29).
-Só vira TESTED após ser executada num negócio real, com os testes aplicados, a classificação registrada e o resultado acompanhado.
+TESTED em 2026-12-08 pelo programa horário — aplicação completa (9 passos) ao negócio real do Felipe (turnover STR Miami, pré-lançamento): 10 candidatos com os 3 testes escritos, troca matou foto-verificação e "by hosts for hosts" com evidência do corpus de concorrentes coletado no mesmo dia, lista negra aplicada (2 FALSO), vencedor garantia do check-in classificado honestamente TEMPORÁRIO (zero ativos hoje → nenhum FORTE forçado), onlyness curta+estendida, palavra "garantia" checada livre, plano de defesa 3 ações — QC script 12/12, aceite 7/7 — ~/workspace/skill-testing/find-differentiator-test/REPORT.md + DIFFERENTIATOR.md
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 6): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-028 — Analyze Marketing Data
 
 - **ID:** SKILL-HERMES-MKT-028
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-12-03)
+- **Status:** TESTED (2026-12-08 — ver Evidências e testes)
 - **Fonte:** prompt nº 28 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -114,6 +114,12 @@ Um modelo de atribuição é uma **regra de distribuição de crédito**, não u
 ### Qualidade do dado como pré-condição
 A Etapa 2 operacionaliza um princípio simples: interpretação sobre dado quebrado produz decisão quebrada com aparência de precisão. Tracking rompido, janela trocada e amostra pequena são as três causas mais frequentes de "insights" falsos em relatórios de marketing de pequenos negócios — por isso a auditoria precede a análise, e o veredito de qualidade limita o teto de confiança de tudo o que vem depois.
 
+## Ferramentas/permissões
+
+- Leitura dos dados que o usuário entregar (tabelas, prints, exports) e, quando conectado, das fontes citadas por ele (GA4, Meta Ads, CRM, planilhas) — somente leitura.
+- Nenhuma alteração em campanhas, orçamentos ou tracking: esta skill analisa e recomenda verificações; agir sobre o relatório é a SKILL-HERMES-MKT-030.
+- Sem dado acessível, a saída é a lista do dado que falta — nunca análise simulada.
+
 ## Fontes
 
 Nota de pesquisa (2026-11-29): as fontes abaixo foram localizadas via busca e **abertas** nesta sessão; o texto da skill apoia-se no conteúdo efetivamente lido delas. Fontes complementares sobre Balanced Scorecard e atribuição foram localizadas na busca, mas a abertura de páginas adicionais foi interrompida por limite de taxa (HTTP 429) do serviço de leitura — por isso não são citadas com URL aqui, e os trechos sobre Simpson/atribuição estão formulados como método geral, sem citação numérica atribuída.
@@ -151,4 +157,9 @@ Dados de 30 dias: leads +40% vs. mês anterior; custo por lead −15%; fechament
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED em 2026-11-29, construída por pesquisa nas fontes citadas. Só vira TESTED após ser executada numa análise real de dados de marketing (ex.: primeiro relatório mensal de um negócio do Felipe), com a saída arquivada como evidência e os critérios de aceite conferidos item a item.
+TESTED em 2026-12-08 — dataset fictício de turnover STR Miami (2 períodos de 14 dias, 2 canais) com as 4 armadilhas embutidas: Simpson confirmado por recálculo com mix constante (agregado 3,6%→7,4% com Search 10,0%→9,0% e Social 2,0%→1,0%; P2 a mix de P1 = 2,6%), atribuição last-click × first-touch divergentes, amostra pequena rotulada inconclusiva (Coral Gables n=12), vaidade reprovada no 3º "so what?"; hipóteses pré-registradas antes do cálculo (H2 confirmada, H3 refutada, H1 não-testável); qualidade "utilizável com ressalvas" com teto de confiança aplicado; saída nas 7 seções com verificações que destravam decisões; QC por script 13/13 conferindo números contra o CSV — falha real de consistência na atribuição (68/6 vs CSV 72/2) pega e corrigida com regressão. Evidência: ~/workspace/skill-testing/analyze-marketing-data-test/REPORT.md + ANALYSIS.md + data.csv + HYPOTHESES.md
+
+---
+
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 1: adicionada a seção Ferramentas/permissões (única lacuna SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1. Status segue DOCUMENTED.

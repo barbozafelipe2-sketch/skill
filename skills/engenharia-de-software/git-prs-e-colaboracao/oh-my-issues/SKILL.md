@@ -5,12 +5,6 @@ description: Cluster a GitHub issue backlog by root cause into a small set of pl
 
 # oh-my-issues
 
-- **ID:** SKILL-HERMES-oh-my-issues
-- **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
-## Propósito
-
 Turn an issue backlog into a roadmap. Issues are symptom data, not units of work — the unit of work is the architectural defect that produces them. The end state is `open issues == open plans`, 1:1.
 
 ## Core principle
@@ -31,14 +25,6 @@ This compounds three ways: architectural fixes retire whole symptom families, th
 - Fewer than ~15 open issues: just close them.
 - Issues are genuinely independent (no shared root causes): one fix per issue is correct.
 - The repo has no plan-master discipline (one tracked master issue per root cause) and the user does not want to introduce one — propose first, do not impose.
-
-## Entradas
-- Backlog completo de issues abertas do repositório (corpo e thread de comentários de cada issue, excluídas as marcadas `plan` na cluster pass), ou a nova issue/PR a rotear.
-- Acesso `gh` ao repositório (owner/name resolvidos via `gh repo view`).
-
-## Saídas
-- Um plan-master issue por cluster (corpo = design canônico), children fechados com o standardized redirect comment como `not planned`, e verificação de que `gh issue list --state open` retorna exatamente os masters.
-- No Mode 3, um PR por cluster com `Closes #N` para cada child coberto e a test matrix do plano adicionada ao CI.
 
 ## Three modes
 
@@ -273,11 +259,26 @@ For a bundle: stop when the PR is merged and every listed child is auto-closed b
 - **Using the redirect comment for issues that aren't symptoms** (e.g. genuine feature requests with no shared root cause). Those stay open or get their own track.
 - **Closing a master before every listed child is shipped.** The master is the contract; closing it early breaks the audit trail.
 
-## Limites e riscos
-Ver "Failure modes worth refusing" e "Health checks" acima: não clusterizar antes de ler todas as issues na íntegra, não ler planos/masters anteriores antes da cluster pass, não fechar children antes de o master existir, não usar o redirect comment em issues que não são sintomas e não fechar um master antes de todos os children listados serem entregues. Comentários em série com pausa (~3 s) para não disparar o abuse limiter do GitHub.
+---
 
-## Critérios de aceite
-Ver "Stop conditions" acima: cluster pass termina quando as issues abertas são exatamente os masters; triage termina com o child fechado e a entrada Round-N no master; bundle termina com o PR mergeado e todos os children listados auto-fechados via `Closes #N`.
+## SKILL MODE — Adendo Olympus (auditoria 2026-12-03, ficha local v1.0.1)
 
-## Evidências e testes
-Evidência exigida pelo próprio procedimento: a listagem final de issues abertas contendo somente os masters e, no bundle, o PR mergeado com os children auto-fechados. Nenhum teste executado registrado nesta skill — status DOCUMENTED.
+- **ID:** oh-my-issues (importada de thedotmack/claude-mem)
+- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; corpo original preservado)
+
+### Entradas
+- Repositório indicado pelo usuário e seu backlog aberto de issues (e, na variante, de PRs), lidos na íntegra via `gh`.
+
+### Saídas
+- Plan-master issues (1 por causa-raiz), comentários de redirecionamento padronizados nos filhos fechados e, no Mode 3, PR de cluster com `Closes #N` — conforme o corpo acima.
+
+### Ferramentas/permissões
+- GitHub CLI (`gh`) na conta/repositório indicados. Criar, comentar e fechar issues e abrir PR são escritas externas: só dentro do escopo que o usuário pediu para aquele repositório; nada de aplicar a outro repo por analogia.
+
+### Limites
+- Não escreve código de implementação além do PR de cluster do Mode 3; não fecha issue que não seja sintoma de um cluster com master já aberto (ver Failure modes no corpo).
+
+### Critérios de aceite
+- Os Stop conditions do corpo: cluster pass termina com apenas os masters abertos; triage termina com o filho fechado e a entrada Round N no master; bundle termina com o PR mergeado e todos os filhos fechados via `Closes #N`.
+
+**Changelog — auditoria 2026-12-03 (v1.0.1):** adicionado este Adendo Olympus com Entradas, Saídas, Ferramentas/permissões, Limites e Critérios; corpo original preservado sem alteração.

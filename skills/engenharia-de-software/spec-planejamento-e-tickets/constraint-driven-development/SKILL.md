@@ -5,11 +5,6 @@ description: Establishes a project's quality bar as a written contract and stops
 
 # Constraint-Driven Development
 
-- **Nome:** constraint-driven-development
-- **Fonte:** GitHub import — addyosmani/agent-skills (registrado em `skill.yaml` da pasta)
-- **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
 ## Overview
 
 Other skills in this pack describe what good looks like. `code-review-and-quality` gives you five axes. `test-driven-development` gives you a cycle. `security-and-hardening` gives you a threat list. All of that lives in prose the agent reads and may or may not follow, and none of it survives the end of the session.
@@ -314,6 +309,31 @@ The skill was applied correctly when:
 - [ ] A trial run on the current branch produces no failures the user disagrees with
 - [ ] Each enforced command fails on a deliberate violation and scanner error, passes a clean control, and preserves the agreed severity threshold
 
+## Entradas e Saídas
+
+- **Entradas:** acesso de leitura ao repositório do projeto (stack, testes, lint, CI, cobertura atual), respostas do usuário às 4 perguntas da entrevista (ou os defaults) e, se existir, o `CONSTRAINTS.md` vigente.
+- **Saídas:** `CONSTRAINTS.md` na raiz do repo, uma linha de referência em `AGENTS.md`/`CLAUDE.md`, scripts `check:*` no projeto e a lista do que foi instalado por dimensão.
+
+## Ferramentas e permissões
+
+Leitura do repo e execução local dos checks nomeados em `CONSTRAINTS.md`. Instalar ferramentas (pacotes, scanners) altera o projeto e o ambiente: só com autorização do usuário, registrada por dimensão. A entrevista (Passo 2) exige usuário presente — em contexto não-interativo vale a regra de "Loading Constraints" (aplicar só o Floor e sinalizar).
+
+## Limites
+
+- A skill define e instala o contrato de qualidade; não faz a revisão de código em si nem constrói a pipeline de CI.
+- Lighthouse/axe exigem uma URL executável; sem URL, a dimensão é descartada, não simulada.
+- Nas referências abaixo, `code-review-and-quality`, `ci-cd-and-automation`, `test-driven-development` e `security-and-hardening` **não estão instaladas localmente** nesta coleção (verificado na auditoria de 2026-12-03); `interview-me` e `performance-optimization` estão.
+
+## Status e Versão
+
+- **Status:** TESTED (2026-12-08, programa horário de testes — ver Evidências abaixo).
+- **Versão:** 1.0.1 (auditoria Olympus, 2026-12-03).
+- **Changelog:** 2026-12-03 — auditoria estrutural (lote 4): adicionadas Entradas/Saídas, Ferramentas/permissões, Limites e Status/Versão; sinalizadas as referências cruzadas não instaladas localmente. Método preservado.
+
+## Evidências de teste
+
+- 2026-12-08 — TESTED pelo programa horário: projeto sandbox Node ESM em git com aplicação floor-only pela regra de contexto não-interativo (entrevista sinalizada como pendente do Felipe, não simulada), CONSTRAINTS.md com ratchets medidos por cobertura real (line 100,0% / branch 87,5%, "must not fall"), floor-guard de referência extraído verbatim de references/floor-guard.md e quality-gate.mjs da skill; QC por script 20/20 — controle limpo exit 0, os 5 movimentos do Step 6 bloqueados (supressão, .skip, stub/catch vazio, exceção nova, threshold-loosened, rule-removed, test-deleted, assertion-removed), tightening silencioso, arquivo untracked varrido, sem merge base = exit 2, quality-gate com limiares semgrep WARNING passa/ERROR bloqueia e axe moderate passa/serious bloqueia + erro de scanner = exit 2, check:task limpo em 0,82 s. Ressalva: restrição externa exercitada só na mecânica do quality-gate com fixtures — scanner real (semgrep/axe) não instalado, pendente de autorização do Felipe por dimensão. Relatório: ~/workspace/skill-testing/constraint-driven-development-test/REPORT.md
+
 ## See Also
 
 - `interview-me` — the one-question-at-a-time discipline this skill's intake borrows
@@ -322,35 +342,3 @@ The skill was applied correctly when:
 - `test-driven-development` — the suite that coverage and mutation constraints measure
 - `security-and-hardening` — what the security dimension should contain
 - `performance-optimization` — where the performance numbers come from
-
----
-
-## SKILL MODE — camada Olympus (auditoria 2026-11-29)
-
-**Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada). As seções abaixo apenas nomeiam, no molde da coleção, o que o corpo da skill já define; nenhum procedimento foi alterado.
-
-### Propósito
-Transformar a barra de qualidade do projeto num contrato escrito (`CONSTRAINTS.md`) com números e comandos verificáveis, que sobrevive à sessão e impede o agente de rebaixar a barra silenciosamente para chegar ao verde.
-
-### Entradas
-- O projeto alvo: stack, test runner, linters, cobertura atual, CI e harness de agente (Step 1 — detectar antes de perguntar).
-- As respostas do usuário às quatro perguntas do Step 2 (dimensões, block vs warn, números-alvo vs medição, orçamento de tempo) — cada uma com default utilizável.
-- Usuário ao vivo: a entrevista não roda em contexto não-interativo (ver "Loading Constraints").
-
-### Saídas
-- `CONSTRAINTS.md` na raiz do repo, com Floor, tabela de dimensões com números/comandos, métricas medidas (ratchets) e exceções com dono e expiração.
-- Uma linha em `AGENTS.md`/`CLAUDE.md` apontando para `CONSTRAINTS.md`.
-- Scripts `check:fast` / `check:task` / `check:security` / `check:a11y` / `check:full` no projeto, espelhando os comandos do `CONSTRAINTS.md`.
-
-### Limites e riscos
-- Referências sem alvo neste repositório: a seção "See Also" e o Overview citam `code-review-and-quality`, `test-driven-development`, `security-and-hardening` e `ci-cd-and-automation`, que não existem nesta coleção (existem `interview-me` e `performance-optimization`, citados na mesma seção). Registrado aqui por não haver alvo para corrigir o link.
-- Os links internos `[scripts/quality-gate.mjs](scripts/quality-gate.mjs)` e `[references/floor-guard.md](references/floor-guard.md)` têm alvo existente na pasta da skill — verificados nesta auditoria.
-- `gitleaks` sem `--redact` expõe o segredo no transcript do agente (risco tratado no Step 4, item 1) — nunca rodar a varredura sem redação.
-- Barra composta só de testes do próprio projeto é circular (Step 6): exigir ao menos uma restrição externa.
-
-### Critérios de aceite
-Os da seção "Verification" do corpo: `CONSTRAINTS.md` existe com razão para cada número; o Floor passa sem mudanças; cada dimensão escolhida tem ferramenta instalada e comando que roda hoje; ao menos uma restrição é externa; exceções têm dono e expiração; cada comando imposto falha numa violação deliberada e num erro de scanner, e passa num controle limpo.
-
-### Evidências e testes
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
-- A evidência prevista pela própria skill é a execução de cada comando imposto contra uma violação conhecida e um controle limpo (Step 4), registrada no projeto alvo — não neste repositório.

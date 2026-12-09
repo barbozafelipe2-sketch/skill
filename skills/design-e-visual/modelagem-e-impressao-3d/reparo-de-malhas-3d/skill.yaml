@@ -1,5 +1,5 @@
 name: reparo-de-malhas-3d
 title: SKILL-HERMES-3D-003 — Reparo de Malhas 3D
-description: Diagnoses and repairs mesh defects that break printing: holes, non-manifold edges, flipped normals, self-intersections, degenerate faces and internal geometry. Works on a copy, repairs cheapest-first, uses voxel remesh only as a declared last resort, and re-validates to zero non-manifold edges with a before/after count report. Running the repair on a binary needs a connected mesh tool (Blender, MeshLab or equivalent); otherwise it delivers the diagnosis and repair script.
+description: "Diagnoses and repairs mesh defects that break printing: holes, non-manifold edges, flipped normals, self-intersections, degenerate faces and internal geometry. Works on a copy, repairs cheapest-first, uses voxel remesh only as a declared last resort, and re-validates to zero non-manifold edges with a before/after count report. Running the repair on a binary needs a connected mesh tool (Blender, MeshLab or equivalent); otherwise it delivers the diagnosis and repair script."
 category: Design & Visual
 include_in_prompt: false

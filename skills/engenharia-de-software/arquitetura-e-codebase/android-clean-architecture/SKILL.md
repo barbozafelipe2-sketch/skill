@@ -5,12 +5,6 @@ metadata:
   origin: ECC
 ---
 
-> **Identification (SKILL-HERMES standard)**
-> - **Name / ID:** android-clean-architecture
-> - **Origin:** Imported from GitHub: affaan-m/ECC — per `skill.yaml` in this folder
-> - **Version:** 1.0
-> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
-
 # Android Clean Architecture
 
 Clean Architecture patterns for Android and KMP projects. Covers module boundaries, dependency inversion, UseCase/Repository patterns, and data layer design with Room, SQLDelight, and Ktor.
@@ -345,33 +339,20 @@ plugins { id("kmp-library") }
 See skill: `compose-multiplatform-patterns` for UI patterns.
 See skill: `kotlin-coroutines-flows` for async patterns.
 
-## Quando NÃO usar
+---
 
-- Projects that are not Android or Kotlin Multiplatform — the module layout, dependency rules and examples above are specific to that stack.
-- UI-layer pattern questions or coroutine/Flow questions on their own: the body above only points to companion skills for those (see "Limites e riscos").
+## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
 
-## Entradas
+- **ID:** android-clean-architecture · **Versão:** 1.0.1 · **Status:** TESTED (importada de affaan-m/ECC; homologada no ambiente do Felipe em 2026-12-08 — ver evidência abaixo).
+- **Entradas:** projeto Android/KMP (ou a decisão de estruturá-lo), stack (Room/SQLDelight, Ktor, Koin/Hilt) e módulos existentes.
+- **Saídas:** desenho de módulos e camadas conforme as seções próprias, com regras de dependência, UseCases/Repositories e tratamento de erro no padrão Result.
+- **Quando NÃO usar:** para UI/Compose ou coroutines/flows como tema principal — as referências cruzadas no fim do arquivo (`compose-multiplatform-patterns`, `kotlin-coroutines-flows`) são do ecossistema ECC e **não estão instaladas** neste catálogo local; nem para projetos não-Android/KMP.
+- **Ferramentas/permissões:** leitura/edição de código e Gradle no projeto do usuário; nenhuma permissão além do acesso normal ao repositório alvo.
+- **Limites:** exemplos em Kotlin pressupõem as bibliotecas citadas; versões de biblioteca/Gradle envelhecem — conferir a documentação oficial vigente antes de aplicar em projeto real.
+- **Critérios de aceite:** dependências apontando só para dentro (domain puro, sem framework Android); UI sem acesso direto a entidades/DTOs; erros via Result; sem dependência circular entre módulos.
 
-- An Android or KMP project (or project plan) whose modules, layers or data flow are being structured.
-- The layering decision at hand: module boundaries, UseCase/Repository/DataSource design, data flow, or dependency injection (Koin or Hilt).
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 1: adicionados Entradas/Saídas, Quando NÃO usar, Ferramentas/permissões, Limites e Critérios de aceite; referências a skills não instaladas localmente sinalizadas. Versão inicial registrada: 1.0.1.
 
-## Saídas
-
-- A module layout and dependency-rule set following the "Module Structure" section.
-- Domain, data and presentation code shaped by the patterns above (UseCases, repository interfaces and implementations, mappers, Room/SQLDelight/Ktor data layer, DI modules, `Result`/`Try` error handling).
-
-## Limites e riscos
-
-- The `domain` module must never depend on `data`, `presentation`, or any framework — it is pure Kotlin only (see "Dependency Rules" and "Anti-Patterns to Avoid").
-- Database entities and DTOs must not be exposed to the UI layer; always map to domain models.
-- The companion skills named in "References" (`compose-multiplatform-patterns`, `kotlin-coroutines-flows`) are NOT present in this repository, so those references cannot be followed from here; they were left as-is because there is no in-repo target to point them to.
-
-## Critérios de aceite
-
-- The dependency rules hold: no arrow points from `domain` to `data`/`presentation`/framework code, and there are no circular module dependencies.
-- Business logic lives in UseCases, not in ViewModels; no database entity or DTO reaches the UI layer.
-- Coroutines are structured (`viewModelScope` or equivalent) — no `GlobalScope`.
-
-## Evidências e testes
-
-No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
+### Evidência de homologação
+- TESTED em 2026-12-08 — sandbox Kotlin real compilado (kotlinc 2.0.21/JRE 17 trazidos à VM): projeto multi-módulo core/domain/data/presentation/app pelas regras da skill, compilado em ordem de dependência só com o classpath permitido por módulo; QC 35/35 (estático 23/23 — grafo acíclico e dentro do permitido, domain puro sem framework/Entity/DTO; runtime 9/9 — remote→cache→domínio, mappers, Result.failure, save+observe, ViewModel só com modelos de domínio; negativas 3/3 — import android no domain e aresta presentation→data reprovados pelo harness, referência domain→data reprovada pelo compilador). Falha real: o padrão remote-first literal do exemplo da skill descarta o cache offline — corrigido com fallback pro cache local e regressão PASS; achado registrado no relatório. Limites: sem Gradle/Android SDK — build files validados por harness, compilação via kotlinc; Room/Ktor/Koin não executados (stand-ins com os mesmos contratos). Relatório: ~/workspace/skill-testing/android-clean-architecture-test/REPORT.md

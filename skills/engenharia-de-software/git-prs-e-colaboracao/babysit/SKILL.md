@@ -5,28 +5,7 @@ description: Watch a pull request or review cycle until it is ready to merge. Us
 
 # Babysit PR
 
-- **ID:** SKILL-HERMES-babysit
-- **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
-## Propósito
-Watch a pull request or review cycle until it is ready to merge. Stay with the PR until it is actually clean. Do not stop after one check pass if comments or review threads are still unresolved.
-
-## Quando usar
-When asked to babysit, monitor, or keep checking PR comments, reviews, and CI until all actionable issues are resolved.
-
-## Quando NÃO usar
-- Quando o PR é apenas para leitura pontual, sem acompanhamento até ficar pronto para merge.
-- Quando não há um PR identificado (número, branch e base branch) para acompanhar.
-
-## Entradas
-PR number, branch, and base branch; status do PR (draft, mergeability, checks, review decision, comments e review threads).
-
-## Saídas
-Report concrete evidence: latest commit SHA, check names and results, unresolved thread count, tests run, and any dirty local files left untouched.
-
-## Procedimento
-Seguir o Workflow abaixo, usando as GitHub CLI Checks e as Operating Rules.
+Stay with the PR until it is actually clean. Do not stop after one check pass if comments or review threads are still unresolved.
 
 ## Workflow
 
@@ -107,13 +86,17 @@ gh api graphql \
 - Before final reporting, do one fresh sweep of PR status, unresolved threads, recent comments, and local `git status`.
 - Report concrete evidence: latest commit SHA, check names and results, unresolved thread count, tests run, and any dirty local files left untouched.
 
-## Limites e riscos
-- Não resolver review threads sem verificar que o código ou o artefato gerado endereça o comentário.
-- Não parar após uma única passagem de checagem se comments ou review threads acionáveis seguirem abertos.
-- Summaries de bots são úteis, mas findings acionáveis devem ser verificados contra o código.
+---
 
-## Critérios de aceite
-Stop only when checks are passing or intentionally skipped, review decision is acceptable, no actionable comments remain, and no unresolved review threads remain; antes do relatório final, fazer uma varredura fresca de PR status, unresolved threads, recent comments e `git status` local.
+## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
 
-## Evidências e testes
-Evidência exigida pelo próprio procedimento: latest commit SHA, check names and results, unresolved thread count, tests run, and any dirty local files left untouched. Nenhum teste executado registrado nesta skill — status DOCUMENTED.
+- **ID:** babysit · **Versão:** 1.0.1 · **Status:** DOCUMENTED (importada de thedotmack/claude-mem; não testada no ambiente do Felipe — auditar o texto não promove a TESTED).
+- **Entradas:** número/URL do PR a acompanhar, branch e branch base, e autorização do usuário para corrigir e dar push quando surgirem achados acionáveis.
+- **Saídas:** PR acompanhado até o critério de parada, com relatório final de evidência: SHA do último commit, nomes e resultados dos checks, contagem de threads não resolvidas, testes rodados e arquivos locais sujos deixados intactos.
+- **Quando NÃO usar:** para uma revisão única e pontual de PR (sem ciclo de acompanhamento), para PR em draft, nem para monitorar qualquer coisa que não seja PR/ciclo de review no GitHub.
+- **Ferramentas/permissões:** GitHub CLI (`gh pr view`, `gh repo view`, `gh api graphql`) e git local; corrigir, commitar e dar push **somente** no PR que o usuário mandou acompanhar — resolver thread só após verificar que o código/artefato atual endereça o comentário.
+- **Limites:** comentários de bots são insumo, não verdade — verificar cada achado acionável contra o código; thread desatualizada precisa de confirmação contra o head atual antes de resolver; o polling (30–60s) não garante merge — decisão de merge e review de humanos ficam fora desta skill.
+- **Critérios de aceite:** parada somente com checks passando ou intencionalmente pulados, decisão de review aceitável, zero comentários acionáveis e zero threads não resolvidas; varredura final fresca de status, threads, comentários recentes e `git status` feita antes de reportar.
+
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 2: adicionadas Entradas/Saídas, Quando NÃO usar, Ferramentas/permissões, Limites, Critérios de aceite, Versão e Status; critério de parada e regras operacionais originais preservados. Versão registrada 1.0.1.

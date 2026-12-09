@@ -1,5 +1,5 @@
 name: diagnostico-de-falhas-de-impressao
 title: SKILL-HERMES-3D-010 — Diagnóstico de Falhas de Impressão 3D
-description: Diagnoses failed FDM and resin prints from the visible symptom: classifies the defect in a per-process tree (adhesion, shape, extrusion/surface), asks what changed since the last good print, ranks hypotheses with declared confidence, and prescribes a one-variable-at-a-time test smaller than the failed part. Routes geometry causes to the printability audit, preparation causes to the FDM/resin prep skills, and hardware faults to maintenance instead of masking them with settings.
+description: "Diagnoses failed FDM and resin prints from the visible symptom: classifies the defect in a per-process tree (adhesion, shape, extrusion/surface), asks what changed since the last good print, ranks hypotheses with declared confidence, and prescribes a one-variable-at-a-time test smaller than the failed part. Routes geometry causes to the printability audit, preparation causes to the FDM/resin prep skills, and hardware faults to maintenance instead of masking them with settings."
 category: Design & Visual
 include_in_prompt: false

@@ -4,12 +4,6 @@ description: Launch the interactive web dashboard to visualize a codebase's know
 argument-hint: "[project-path]"
 ---
 
-> **Identification (SKILL-HERMES standard)**
-> - **Name / ID:** understand-dashboard
-> - **Origin:** Imported from GitHub: Egonex-AI/Understand-Anything — per `skill.yaml` in this folder
-> - **Version:** 1.0
-> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
-
 # /understand-dashboard
 
 Start the Understand Anything dashboard to visualize the knowledge graph for the current project.
@@ -167,39 +161,17 @@ Start the Understand Anything dashboard to visualize the knowledge graph for the
 - If port 5173 is already in use, the next available port is picked (both paths)
 - In the fallback, the `GRAPH_DIR` environment variable tells the dev server where to find the knowledge graph
 
-## Propósito
+---
 
-Launch the interactive Understand-Anything web dashboard that visualizes a project's knowledge graph, following the resolution, fast-path and fallback steps in the instructions above.
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 11)
 
-## Quando usar
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de Egonex-AI/Understand-Anything; corpo preservado sem alteração de método). Resolução de diretórios, fast path do viewer, fallback Vite e captura do token já estavam completos no corpo.
+- **Quando NÃO usar:** projeto sem `knowledge-graph.json` (rodar antes a geração do grafo); ou quando o usuário só quer uma resposta textual sobre o código — isso é `understand-chat`, sem subir servidor.
+- **Entradas:** caminho opcional do projeto (`$ARGUMENTS`) + `$UA_DIR/knowledge-graph.json` existente + o código do dashboard do plugin Understand-Anything (que NÃO mora nesta pasta de skill — só o SKILL.md está aqui; o passo 3 resolve a raiz do plugin).
+- **Saídas:** o servidor do dashboard rodando em background e a URL completa **com `?token=`** reportada ao usuário, com o caminho do grafo visualizado.
+- **Ferramentas/permissões:** shell local com efeitos reais, declarar antes de rodar: o fast path (passo 4) **baixa e executa via `npx` um tarball da release oficial** de Egonex-AI/Understand-Anything no GitHub, pinado na versão do plugin; o fallback (passos 5–6) roda `pnpm install` e sobe um servidor Vite em `127.0.0.1`. Nada disso roda sem o pedido do usuário de abrir o dashboard, que é a invocação desta skill. A URL com token é credencial de acesso ao grafo: entregar só ao usuário, nunca publicar/postar.
+- **Sinalizado:** como nas irmãs, a geração do grafo via `/understand` **não está instalada** nesta instalação local (conferido em 2026-12-03) — sem grafo pré-existente gerado por outra instalação, esta skill para no passo 2.
+- **Critérios de aceite:** URL reportada contém o token, o servidor responde na porta indicada e o grafo exibido é o do projeto pedido (não o de outro diretório).
 
-- The user wants to visualize or explore a project's knowledge graph in the dashboard, and a graph already exists for the project.
-
-## Quando NÃO usar
-
-- No knowledge graph exists for the project — the instructions above direct the user to run `/understand` first.
-- Environments with no network access and no prebuilt dashboard available: the fast path downloads the viewer (see "Limites e riscos") and the fallback requires installing dependencies.
-
-## Entradas
-
-- An optional project path (the skill's argument); otherwise the current working directory.
-- The project's knowledge graph (`$UA_DIR/knowledge-graph.json`) and the dashboard code from the Understand-Anything plugin installation.
-
-## Saídas
-
-- A running local dashboard (viewer or Vite dev server, on `127.0.0.1`) and the full tokenized dashboard URL reported to the user, as required by step 8 of the instructions.
-
-## Limites e riscos
-
-- The dashboard code and plugin root are NOT contained in this repository — only this SKILL.md is. The skill depends on an external Understand-Anything plugin installation found through the paths listed in step 3.
-- The fast path (step 4) downloads a version-pinned viewer tarball from the Understand-Anything GitHub releases and runs it with `npx --yes` — an outbound network call executing externally published code; the fallback installs dependencies with `pnpm install`. Neither step is offline.
-- The access token in the dashboard URL is a credential for the graph data: the full `?token=` URL must be reported to the user (step 8), and it must not be published or shared beyond the user.
-
-## Critérios de aceite
-
-- The reported URL includes the `?token=` parameter and opens the dashboard showing the project's `$UA_DIR/knowledge-graph.json`.
-- The dashboard process is running in the background and the user was told how to stop it.
-
-## Evidências e testes
-
-No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 11: adicionado este Adendo Olympus com a ficha SKILL MODE que faltava e as declarações de permissão que o corpo não fazia (download/execução via npx no fast path, `pnpm install` no fallback, token da URL como credencial) + a sinalização de que `/understand` não está instalada localmente. Corpo importado preservado. Nenhuma promoção a TESTED.

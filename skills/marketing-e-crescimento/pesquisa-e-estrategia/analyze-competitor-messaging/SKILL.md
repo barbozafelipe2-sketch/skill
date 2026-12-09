@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-003 — Analyze Competitor Messaging
 
 - **ID:** SKILL-HERMES-MKT-003
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-12-03)
+- **Status:** TESTED (2026-12-08 — executada em tarefa real com evidência registrada; ver Evidências e testes)
 - **Fonte:** prompt nº 3 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -131,6 +131,12 @@ Regra da matriz: se um campo não existe na página (ex.: nenhuma prova), escrev
 - **Gap sem prova possível:** reclassifique como "território a construir" e proponha a construção da prova antes da promessa.
 - **Recomendação disfarçada de fato:** rotule fato, inferência e recomendação até o fim da entrega.
 
+## Ferramentas/permissões
+
+- Navegador/leitura de páginas públicas dos concorrentes e Meta Ad Library (facebook.com/ads/library) — apenas conteúdo público, sem login em contas de terceiros.
+- Plataformas de reviews públicas (G2, Capterra, Amazon, App Store, Google, Trustpilot) nos termos de uso de cada uma; sem reproduzir dados pessoais de avaliadores.
+- Nenhuma ferramenta paga nem escrita em sistemas externos; a entrega é um documento de análise.
+
 ## Fontes
 
 1. April Dunford — A Quickstart Guide to Positioning (ideias de Obviously Awesome) — https://www.aprildunford.com/post/a-quickstart-guide-to-positioning?ref=productmarketingalliance.com
@@ -171,4 +177,9 @@ Nota: exemplo de formato e de raciocínio; promessas, reviews e anúncios reais 
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED a partir de pesquisa nas fontes listadas, em 2026-11-29. Ela só muda para TESTED após ser executada numa tarefa real (ex.: mensagem de concorrentes do Hercules Hub ou de empresas de turnover em Miami), com corpus e matriz arquivados e conferidos.
+TESTED em 2026-12-08 — caso real do Felipe (turnover STR Miami): corpus primário de 3 concorrentes (Clearline Works, Vacation Home Help, Clean & Collected) com headlines literais, matriz completa, Dunford com alternativas não-comerciais, Meta Ad Library ao vivo (VHH 4 ativos desde 2026-11-01; demais 0), reviews VHH via Trustindex com citações e limitação declarada p/ os demais, convergência e 3 gaps com rubrica — Gap 1 'garantia do check-in' como território a construir; QC 6/7 PASS + 1 parcial declarado conforme o critério da skill — ~/workspace/skill-testing/analyze-competitor-messaging-test/REPORT.md + ANALYSIS.md
+
+---
+
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 1: adicionada a seção Ferramentas/permissões (única lacuna SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1. Status segue DOCUMENTED.

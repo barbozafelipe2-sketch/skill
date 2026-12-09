@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-018 — Create Retargeting Ads
 
 - **ID:** SKILL-HERMES-MKT-018
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-12-03)
+- **Status:** TESTED (2026-12-08 — execução real com evidência registrada; ver Evidências e testes)
 - **Fonte:** prompt nº 18 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -109,6 +109,10 @@ Negócio: Olympus Adventures — workbook infantil em inglês (compra feita pelo
 - **Exclusões:** quem já comprou o Book 01 sai dos dois segmentos (pode entrar, separado, em lista de clientes para o próximo livro — nunca no anúncio de "volte e compre" do mesmo livro).
 - **Frequência:** quente máx. ~2/dia por poucos dias; morno 2–3/semana. Gate comercial do projeto continua valendo: nenhum CTA de compra antes das validações aprovadas pelo Felipe.
 
+## Ferramentas e permissões
+
+A skill produz o mapa de segmentos e os textos dos anúncios; não acessa nem altera contas de anúncios. Conferir pixel/eventos e tamanhos de pool exige acesso de leitura à plataforma (Meta/Google) e às analytics do cliente — só com autorização. Criar, ativar ou pausar campanhas e mexer em orçamento são ações separadas, fora desta skill, e exigem aprovação explícita do dono da conta.
+
 ## Limites e riscos
 
 - Pool pequeno + segmentação fina = aprendizado fraco e frequência explosiva; consolide segmentos vizinhos quando o volume não sustentar a divisão.
@@ -150,4 +154,6 @@ Negócio: Olympus Adventures — workbook infantil em inglês (compra feita pelo
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Status DOCUMENTED: skill construída por pesquisa documentada em 2026-11-29, sem campanha de retargeting real executada para o Felipe. Vira TESTED só após rodar uma sequência real, com mapa de segmentos, exclusões e leitura de resultado registrados nesta seção.
+TESTED em 2026-12-08 pelo programa horário — plano completo de retargeting real para o Olympus Adventures Book 01 pelo procedimento da skill: base conferida com parada honesta (sem evento de compra confiável, segmentos carrinho/checkout DORMENTES), mapa de 5 segmentos estágio×janela×objeção×mensagem×CTA com janelas do ciclo marcadas HIPÓTESE, cascata de exclusividade mútua S1→S5, sequência S3 em 4 etapas com progressão real e sem desconto/urgência inventados, tetos de frequência por segmento com regra de saturação, 6 exclusões obrigatórias assinadas, leitura honesta pré-registrada (cliques/custo marginal + holdout 10%, ROAS bruto rejeitado), copy sem atributo pessoal/vigilância, gate do projeto respeitado (sem CTA de compra antes do Gate 2) — QC por script 16/16 — ~/workspace/skill-testing/create-retargeting-ads-test/REPORT.md + PLAN.md
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 4): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

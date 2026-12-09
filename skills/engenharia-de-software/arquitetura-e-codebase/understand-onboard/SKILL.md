@@ -3,12 +3,6 @@ name: understand-onboard
 description: Use when you need to generate an onboarding guide for new team members joining a project
 ---
 
-> **Identification (SKILL-HERMES standard)**
-> - **Name / ID:** understand-onboard
-> - **Origin:** Imported from GitHub: Egonex-AI/Understand-Anything — per `skill.yaml` in this folder
-> - **Version:** 1.0
-> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
-
 # /understand-onboard
 
 Generate a comprehensive onboarding guide from the project's knowledge graph.
@@ -74,42 +68,17 @@ The knowledge graph JSON has this structure:
 9. Format as clean markdown
 10. Offer to save the guide to `docs/UA_ONBOARDING.md` in the project
 11. Suggest the user commit it to the repo for the team
+---
 
-## Propósito
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 12)
 
-Generate a comprehensive onboarding guide for new team members from the project's knowledge graph, structured by the layers, tour and file-level nodes in the graph, following the instructions above.
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de Egonex-AI/Understand-Anything; corpo preservado sem alteração de método). Referência de estrutura do grafo, leitura eficiente e as seções do guia já estavam completas no corpo.
+- **Quando NÃO usar:** projeto sem `knowledge-graph.json` gerado, ou onboarding que precise de processo/time/pessoas (acessos, rituais, responsáveis) — o grafo só sustenta a parte de arquitetura e arquivos; o resto exige fonte humana declarada.
+- **Entradas:** o grafo em `$UA_DIR/knowledge-graph.json` (metadados do projeto, layers, tour e nós de nível de arquivo).
+- **Saídas:** o guia de onboarding em markdown com as 6 seções do passo 8 (visão geral, camadas, conceitos, tour guiado, mapa de arquivos, hotspots de complexidade); gravação em `docs/UA_ONBOARDING.md` **só se o usuário aceitar a oferta** do passo 10.
+- **Ferramentas/permissões:** leitura (Grep/Read no grafo; comandos git somente de leitura na checagem de frescor) e, condicionada ao aceite do usuário, **uma escrita**: o arquivo do guia no projeto. Nenhuma rede, nenhum commit (o passo 11 é sugestão ao usuário, não ato da skill).
+- **Sinalizado:** a geradora `/understand`, que o passo 1 manda rodar quando o grafo não existe, **não está instalada** nesta instalação local (conferido em 2026-12-03; removida da coleção em 2026-11-24) — esta skill só gera guias sobre grafos gerados por outra instalação, e grafo desatualizado (passo 2) limita o guia ao estado registrado, com o aviso ao usuário como parte obrigatória da entrega.
+- **Critérios de aceite:** todas as seções do guia rastreiam para o grafo (layers nomeiam as seções de arquitetura, tour vira o caminho guiado, hotspots vêm dos maiores valores de `complexity` dos nós de arquivo) e nenhum fato fora do grafo entra sem ser marcado como externo.
 
-## Quando usar
-
-- A new team member (or agent) needs an onboarding guide for a project that already has a knowledge graph.
-
-## Quando NÃO usar
-
-- No knowledge graph exists for the project — the instructions above direct the user to run `/understand` first.
-- A deep dive into a single component is wanted instead of a project-wide guide (the explain sibling skill covers that).
-
-## Entradas
-
-- The project's knowledge graph file in the resolved data directory (`$UA_DIR/knowledge-graph.json`): project metadata, layers, tour, and file-level nodes with complexity values.
-- Git metadata for the freshness check.
-
-## Saídas
-
-- A markdown onboarding guide with the sections defined in step 8: Project Overview, Architecture Layers, Key Concepts, Guided Tour, File Map and Complexity Hotspots.
-- Optionally, the guide saved to `docs/UA_ONBOARDING.md` in the project (step 10, offered to the user, not automatic).
-
-## Limites e riscos
-
-- This skill consumes the knowledge graph produced by `/understand`; that generator skill and the Understand-Anything plugin code it relies on (plugin root, `packages/`, `agents/` definitions) are NOT contained in this repository — only this SKILL.md is. Without that plugin installed in the host environment, the procedure above cannot run as written.
-- Graph-derived answers are only as current as the graph: the freshness check in the instructions above must run first, and any staleness warning must be passed to the user.
-- The guide is deliberately high-level: function-level and class-level nodes are skipped (step 6), so it does not substitute for component-level documentation.
-
-## Critérios de aceite
-
-- The freshness check ran before graph-derived content was used, and any staleness was warned about.
-- The guide contains all six sections from step 8, built from the graph's metadata, layers, tour and file-level nodes, with complexity hotspots identified from node complexity values.
-- Saving to `docs/UA_ONBOARDING.md` was offered, not done silently.
-
-## Evidências e testes
-
-No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 12: adicionado este Adendo Olympus com a ficha SKILL MODE que faltava (Quando NÃO usar, Entradas, Saídas, Ferramentas/permissões — incluindo a escrita condicionada ao aceite —, Critérios) e a sinalização do `/understand` ausente. Corpo importado preservado. Nenhuma promoção a TESTED.

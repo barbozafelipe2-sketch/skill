@@ -5,32 +5,6 @@ description: Set up Husky pre-commit hooks with lint-staged (Prettier), type che
 
 # Setup Pre-Commit Hooks
 
-- **Nome:** setup-pre-commit
-- **Fonte:** Importada do GitHub — mattpocock/skills (conforme `skill.yaml` da pasta); sem ID SKILL-CC/HERMES no original
-- **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
-## Propósito
-Configurar hooks de pre-commit com Husky e lint-staged (Prettier), incluindo checagem de tipos e testes, no repositório atual.
-
-## Quando usar
-- Quando o usuário quer adicionar hooks de pre-commit, configurar Husky ou lint-staged, ou incluir formatação/typecheck/testes no momento do commit.
-
-## Quando NÃO usar
-- Em projetos fora do ecossistema Node: Husky, lint-staged e Prettier pressupõem `package.json` e um gerenciador de pacotes (npm, pnpm, yarn ou bun).
-- Para apenas formatar arquivos pontualmente, sem instalar hooks: esta skill instala dependências, cria arquivos de configuração e termina com um commit.
-
-## Entradas
-- Repositório alvo com `package.json`.
-- Gerenciador de pacotes, detectado pelo lockfile (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock` ou `bun.lockb`); padrão npm se incerto.
-- Scripts `typecheck` e `test` existentes no `package.json` (linhas correspondentes são omitidas do hook se ausentes).
-
-## Saídas
-- `.husky/pre-commit` executável, `.lintstagedrc` e `.prettierrc` (este só se não houver configuração do Prettier).
-- Script `prepare: "husky"` no `package.json` e dependências `husky`, `lint-staged` e `prettier` como devDependencies.
-- Commit inicial `Add pre-commit hooks (husky + lint-staged + prettier)`, que funciona como smoke test dos hooks.
-
-
 ## What This Sets Up
 
 - **Husky** pre-commit hook
@@ -116,16 +90,17 @@ This will run through the new pre-commit hooks: a good smoke test that everythin
 - `prettier --ignore-unknown` skips files Prettier can't parse (images, etc.)
 - The pre-commit runs lint-staged first (fast, staged-only), then full typecheck and tests
 
-## Limites e riscos
-- A etapa 8 cria um commit real no repositório: executar somente no repositório indicado pelo usuário e dentro da autorização dada.
-- A instalação altera `package.json` e o lockfile e baixa dependências (husky, lint-staged, prettier) da rede.
-- O hook roda typecheck e a suíte de testes completa a cada commit (depois do lint-staged, que é rápido e só nos arquivos staged) — em repos grandes, isso torna cada commit mais lento.
-- Status DOCUMENTED: procedimento documentado, não testado nem certificado neste ambiente.
+---
 
-## Critérios de aceite
-- Checklist da etapa 7 toda marcada: `.husky/pre-commit` existe e é executável, `.lintstagedrc` existe, `prepare` é `"husky"`, configuração do Prettier existe e `npx lint-staged` roda sem erro.
-- O commit da etapa 8 passa pelos hooks recém-criados (smoke test).
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 10)
 
-## Evidências e testes
-- Evidência prevista pela própria skill: a checklist da etapa 7 e o commit da etapa 8 atravessando os hooks.
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de mattpocock/skills; corpo preservado sem alteração de método).
+- **Quando NÃO usar:** repo sem `package.json` ou fora do ecossistema JS/TS (Husky/lint-staged/Prettier não se aplicam); repo que já tem hooks próprios equivalentes (mesclar, não sobrescrever); ou quando o usuário pediu só diagnóstico/conselho, sem instalação.
+- **Entradas:** o repo-alvo + o gerenciador de pacotes detectável pelos lockfiles (passo 1 do corpo).
+- **Saídas:** `.husky/pre-commit`, `.lintstagedrc`, config do Prettier (se faltava), script `prepare` no `package.json` e as linhas de typecheck/teste quando os scripts existem.
+- **Ferramentas/permissões:** instalar devDependencies (husky, lint-staged, prettier) e editar arquivos de config do repo — só no repo e no escopo pedidos. **Ressalva ao passo 8 do corpo:** o commit final é um smoke test útil, mas commit é ato do dono do repo — só executar com pedido/aprovação explícita de commitar; sem ela, parar no passo 7 (Verify) e reportar.
+- **Limites:** sem scripts `typecheck`/`test` no `package.json`, as linhas correspondentes são omitidas e o usuário é avisado (já previsto no corpo); a skill não cria suíte de testes nem muda regras de lint além do Prettier padrão quando falta config.
+- **Critérios de aceite:** checklist do passo 7 conferido item a item, `npx lint-staged` executado com sucesso e, se o commit for autorizado, ele atravessar os hooks recém-criados.
+
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 10: adicionado este Adendo Olympus com ficha SKILL MODE e a ressalva de aprovação para o commit do passo 8. Corpo importado preservado. Nenhuma promoção a TESTED.

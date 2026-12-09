@@ -2,10 +2,10 @@
 
 - **ID:** SKILL-HERMES-COACH-003
 - **Fonte:** Proposta Athena nº 3 (2026-11-20), verificada como lacuna real contra a coleção (SL-005/SL-070 tratam de cânone de personagens, não de anatomia de exercício) e formada por Hermes
-- **Versão:** 1.0.1
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+- **Versão:** 1.1
+- **Status:** TESTED (2026-12-08 — 3 briefs completos a partir das identificações reais da COACH-001 cobrindo as 3 regras de câmera, ilustração do Brief 2 gerada e auditada item a item, erro plantado de pegada trocada apanhado e reprovado antes da aprovação, e imagem principal não aprovada por desvio real de fase com correção concreta; QC 6/6 — evidência em ~/workspace/skill-testing/anatomia-para-ilustracao-test/REPORT.md + BRIEFS.md)
 
-## Propósito
+## Objetivo
 Converter "exercício + músculos-alvo" (saída da COACH-001) num **brief visual estruturado** para gerar ilustrações educativas de exercício anatomicamente fiéis: posição do corpo, ângulos articulares, músculo em destaque, ângulo de câmera que expõe o alvo e a lista de erros de geração a banir.
 
 ## Quando usar (gatilho)
@@ -14,20 +14,14 @@ Converter "exercício + músculos-alvo" (saída da COACH-001) num **brief visual
 - Preparar a imagem que acompanha uma explicação da COACH-001/COACH-002.
 
 ## Quando NÃO usar
-
-- Como instrução médica ou prova de técnica segura — a ilustração é material educacional; uma imagem bonita não certifica execução segura.
-- Ilustrando posições fora do banco aprovado ou acima do teto do aluno em peça personalizada.
-- Com semelhança a pessoas reais sem autorização, ou corpos idealizados apresentados como meta.
-- Aprovando imagem anatomicamente errada porque o gerador falhou repetidamente no mesmo ponto — declarar a limitação e propor alternativa (outra fase, outro ângulo, diagrama esquemático).
+- Sem a identificação anatômica da COACH-001 — brief não se faz de memória; peça ou produza a identificação primeiro.
+- Para gerar a imagem diretamente: esta skill entrega o brief e o parecer de auditoria; a geração é do pipeline de imagem (imagegen/SL-070).
+- Para ilustrar exercício fora do banco aprovado ou acima do teto do aluno em peça personalizada (ver Limites).
 
 ## Entradas
 - Exercício e variante (do banco aprovado).
 - Identificação anatômica da COACH-001: músculos primários (destaque) e secundários (contexto).
 - Fase a ilustrar (início, meio ou fim do movimento) — uma ilustração mostra **uma** fase.
-
-## Saídas
-- Brief visual completo: exercício, fase, posição, ângulos, destaque muscular, câmera, especificação negativa, instrução de rotulagem como camada posterior.
-- Parecer de auditoria da imagem gerada contra o brief (aprovada / correções concretas).
 
 ## Procedimento
 1. Fixe a fase e descreva a posição corporal em linguagem espacial simples: apoios no chão, alinhamento do tronco, direção do olhar, posição da carga.
@@ -37,20 +31,25 @@ Converter "exercício + músculos-alvo" (saída da COACH-001) num **brief visual
 5. Escreva a especificação negativa a partir dos erros típicos de gerador neste domínio: membros extras ou fundidos, pegada trocada (pronada/supinada invertida), carga flutuando ou atravessando o corpo, plano de movimento errado (ex.: remada virando encolhimento), espelhamento esquerdo/direito inconsistente, articulação dobrando para o lado impossível.
 6. Entregue o brief ao pipeline de imagem vigente (imagegen, SKILL-CC-015; direção de ilustração, SKILL-SL-070) e audite o resultado contra este brief antes de aprovar: posição, ângulo, destaque e negativa, item a item.
 
+## Saídas
+- Brief visual completo: exercício, fase, posição, ângulos, destaque muscular, câmera, especificação negativa, instrução de rotulagem como camada posterior.
+- Parecer de auditoria da imagem gerada contra o brief (aprovada / correções concretas).
+
 ## Ferramentas/permissões
 Consome COACH-001. Entrega para imagegen (SKILL-CC-015) e SL-070; auditoria no espírito do QC em duas passagens da SL-005. Não gera imagem por si só — produz o brief e o parecer.
 
-## Limites e riscos
+## Limites
 - A ilustração é material **educacional**, não instrução médica nem prova de técnica: uma imagem bonita não certifica execução segura (ver módulo de biomecânica do SL-094 v1.1).
 - Não ilustrar posições fora do banco aprovado ou acima do teto do aluno quando a peça for personalizada.
 - Figura humana ilustrada segue as regras gerais de conteúdo do projeto (sem semelhança com pessoas reais sem autorização; sem corpos idealizados apresentados como meta).
 - Se o gerador falhar repetidamente no mesmo ponto anatômico, declare a limitação e proponha alternativa (outra fase, outro ângulo, diagrama esquemático) em vez de aprovar imagem errada.
 
-## Critérios de aceite
+## Critério de pronto/teste
 - Todo brief especifica fase única, câmera que expõe o alvo e negativa com os erros típicos do exercício.
 - Nenhum brief pede texto/rótulo dentro da arte gerada.
 - Auditoria de uma imagem de teste aponta corretamente um erro plantado (ex.: pegada trocada) antes da aprovação.
 
-## Evidências e testes
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
-- Os casos e critérios acima são propostos pelo manual de origem, não executados.
+---
+
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 1: adicionada a seção Quando NÃO usar; corrigido o skill.yaml, cuja description sem aspas com ": " tornava o YAML inválido (aspas adicionadas, texto preservado); demais seções conferidas e íntegras. Versão 1.0 → 1.1. Status segue DOCUMENTED.

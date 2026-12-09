@@ -1,0 +1,7 @@
+name: book-editing-continuity
+title: "SKILL-SL-033 — Book Editing & Continuity"
+description: "Edita e audita uma série longa (saga Blue Blood; volumes Olympus Adventures) com um sistema operacional que roda durante a produção: passes de edição separados e ordenados (desenvolvimento → continuidade → linha → prova, nunca reordenados), ledger de continuidade, lista de divergências fechada somente pela decisão do autor (Felipe) — o editor registra variantes e impacto, não escolhe —, texto aprovado congelado e inserção cirúrgica de material aprovado. Usar ao editar/auditar capítulo ou parte, inserir material aprovado no manuscrito, ou ao encontrar contradição entre capítulos, planos, blueprints ou versões legadas. Instalada do catálogo próprio em 2026-12-03, a pedido do Felipe."
+category: Writing
+version: "1.0.1"
+status: DOCUMENTED
+include_in_prompt: false

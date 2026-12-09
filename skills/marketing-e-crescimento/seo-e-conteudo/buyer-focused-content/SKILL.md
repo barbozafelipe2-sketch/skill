@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-021 — Buyer-Focused Content
 
 - **ID:** SKILL-HERMES-MKT-021
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-11-29; auditoria 2026-12-03)
+- **Status:** TESTED (2026-12-08 — execução real com evidência registrada; ver Evidências e testes)
 - **Fonte:** prompt nº 21 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -197,7 +197,14 @@ não há cliente real documentado — esse item iria para "bloqueados".
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Status DOCUMENTED: método pesquisado e
-documentado a partir das fontes acima, sem teste em tarefa real do Felipe
-registrado até 2026-11-29. Vira TESTED só após gerar a lista para um
-negócio real, com ao menos uma ideia produzida e sua evidência arquivada.
+TESTED em 2026-12-08 pelo programa horário — lista BOFU completa (recorte padrão de 15 ideias) gerada para negócio real do Felipe (turnover STR Miami, pré-lançamento), a partir de insumos documentados das rodadas avatar/concorrentes de 2026-12-08: decisão real reconstruída com origem por afirmação, JTBD nos 3 registros, 8 objeções com origem (6 documentadas + 2 marcadas HIPÓTESE), geração em excesso 27→15 com 6 rejeitadas pelo critério anti-topo-de-funil, busca declarada ou "sem busca" por ideia, cobertura das 5 famílias de decisão, 4 itens bloqueados por falta de prova real (caso/reviews próprias/taxa medida/depoimento) em vez de prova inventada, honestidade explícita nos comparativos; QC por script 108/108 contra os Critérios de aceite. Entregável: ~/workspace/skill-testing/buyer-focused-content-test/CONTENT.md; relatório: ~/workspace/skill-testing/buyer-focused-content-test/REPORT.md
+
+---
+
+## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
+
+- **ID:** SKILL-HERMES-MKT-021 · **Versão:** 1.0.1 · **Status:** DOCUMENTED (não promovida a TESTED nesta auditoria).
+- **Ferramentas/permissões:** nenhuma ferramenta própria; usa somente o material que o usuário fornecer (oferta, provas, reviews, dados de busca) em leitura. Não publica conteúdo, não altera páginas e não aprova claims de setores regulados — gera ideias e marca as bloqueadas por falta de prova.
+
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 3: adicionada a única lacuna SKILL MODE (Ferramentas/permissões); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

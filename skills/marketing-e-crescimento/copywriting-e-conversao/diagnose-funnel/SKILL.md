@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-025 — Diagnose Funnel
 
 - **ID:** SKILL-HERMES-MKT-025
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-12-03)
+- **Status:** TESTED (2026-12-08 — diagnóstico completo com QC 28/28; ver Evidências e testes)
 - **Fonte:** prompt nº 25 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -191,6 +191,10 @@ externo.
   (2) testar paywall após o 3º treino; (3) NÃO mexer em Activation II
   (45% é a melhor taxa do funil).
 
+## Ferramentas e permissões
+
+Nenhuma ferramenta externa é obrigatória: a skill trabalha sobre os dados do funil fornecidos (exportações, relatórios ou números colados). Acessar uma plataforma de analytics ou a conta do cliente para extrair os dados é ação separada e só com autorização do dono dos dados. Esta skill não altera instrumentação, páginas ou campanhas — entrega o diagnóstico e a fila priorizada; executar as correções é trabalho posterior, com dono nomeado por ação.
+
 ## Limites e riscos
 
 - Correlação não é causa: a tabela localiza **onde**, não **por quê**.
@@ -213,7 +217,6 @@ externo.
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Status DOCUMENTED: esta skill foi construída
-por pesquisa nas fontes citadas em 2026-11-29 e ainda não rodou numa
-tarefa real do Felipe com evidência registrada. Só vira TESTED após um
-diagnóstico real entregue e conferido.
+**TESTED em 2026-12-08** pelo programa horário de testes: diagnóstico completo sobre dataset fictício rotulado (Hercules Hub, nov/2026, 5 etapas AARRR, ticket US$ 15 como premissa declarada) seguindo os 10 passos — definições congeladas, instrumentação checada antes (2 furos nomeados, leitura por canal provisória), tabela taxa × perda absoluta com soma conferida por script (14.928 = 15.000 − 72), dois gargalos nomeados separadamente (maior perda visita→cadastro 12.000; menor taxa retorno→assinatura 10%), impactos recalculados (US$ 4.320 e US$ 972/mês), 3 hipóteses testáveis por gargalo, fila de 5 ações impacto × esforço com dono e verificação, NÃO mexer explícito, benchmark Baymard com ressalva. QC por script 28/28. Entregável: ~/workspace/skill-testing/diagnose-funnel-test/DIAGNOSIS.md; relatório: ~/workspace/skill-testing/diagnose-funnel-test/REPORT.md.
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 5): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

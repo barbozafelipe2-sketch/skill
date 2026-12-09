@@ -1,4 +1,4 @@
-# Imported from GitHub: ayghri/i-have-adhd — DOCUMENTED / untested (not verified in Felipe's environment).
+# Imported from GitHub: ayghri/i-have-adhd — TESTED em 2026-12-08 pelo programa horário (bateria de 8 casos, QC 39/39; ver Adendo Olympus no SKILL.md).
 name: "i-have-adhd"
 title: "i-have-adhd"
 description: "Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays on until \"stop adhd mode\"."

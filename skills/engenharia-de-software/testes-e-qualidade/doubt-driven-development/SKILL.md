@@ -5,15 +5,6 @@ description: Subjects every non-trivial decision to a fresh-context adversarial 
 
 # Doubt-Driven Development
 
-- **Nome:** doubt-driven-development
-- **Fonte:** Importada do GitHub — addyosmani/agent-skills (conforme `skill.yaml` da pasta); sem ID SKILL-CC/HERMES no original
-- **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
-## Propósito
-Submeter toda decisão não trivial a uma revisão adversarial em contexto fresco (focada em refutar, não em aprovar) antes que ela se consolide, enquanto a correção de rumo ainda é barata.
-
-
 ## Overview
 
 A confident answer is not a correct one. Long sessions accumulate context that quietly turns assumptions into "facts" without anyone noticing. Doubt-driven development is the discipline of materializing a fresh-context reviewer — biased to **disprove**, not approve — before any non-trivial output stands.
@@ -54,17 +45,6 @@ This skill is designed for the **main-session orchestrator**, where Step 3 (DOUB
 
 - **Do NOT add this skill to a persona's `skills:` frontmatter.** A persona that follows Step 3 would spawn another persona — the orchestration anti-pattern explicitly forbidden by `../../references/orchestration-patterns.md` ("personas do not invoke other personas").
 - **If you find yourself applying this skill from inside a subagent context** (where Claude Code prevents nested subagent spawn): the preferred path is to surface to the user that doubt-driven cannot run nested and let the main session handle it. As a last resort only, a degraded self-questioning fallback exists — rewrite ARTIFACT + CONTRACT as a fresh self-prompt with a hard mental separator from your prior reasoning, and walk Steps 1–5. This is **not fresh-context review** (you carry your own context with you), so flag the result as degraded and prefer escalation whenever the user is reachable.
-
-## Entradas
-- A decisão/artefato não trivial a examinar: diff ou função, proposta em 3–5 frases, ou afirmação com a evidência que a sustenta.
-- O contrato que o artefato deve satisfazer (restrições e propriedades exigidas).
-- Evidências que contradigam a afirmação (caller, guarda ou teste), quando existirem — remover o raciocínio, não a evidência.
-- Contexto de execução: sessão interativa ou não interativa (define a oferta de cross-model).
-
-## Saídas
-- Achados do revisor classificados, nesta precedência: contract misread / valid + actionable / valid trade-off / noise.
-- Artefato corrigido, trade-offs documentados explicitamente, ou escalada ao usuário após 3 ciclos.
-- Registro da oferta de cross-model (aceita, recusada ou pulada com anúncio, em contexto não interativo).
 
 ## The Process
 
@@ -212,13 +192,6 @@ If after 3 cycles the reviewer still surfaces substantive issues, the artifact m
 
 If 3 cycles is "obviously insufficient" because the artifact is large: the artifact is too big — return to Step 2 and decompose. Do not lift the bound.
 
-## Limites e riscos
-- Não aplicar a operações mecânicas nem a toda tecla: a skill vale só para decisões não triviais, conforme a definição em "When to Use".
-- Em contexto de subagente, a revisão em contexto fresco não roda aninhada; o caminho preferido é escalar à sessão principal, e o fallback de autoquestionamento é degradado e deve ser sinalizado como tal.
-- CLI externo (cross-model) só com autorização explícita do usuário a cada invocação, com verificação de PATH/binário e confirmação da sintaxe; nunca interpolar o artefato em argumento de shell entre aspas (usar arquivo + stdin) e preferir sandbox somente-leitura.
-- Referências sem alvo neste repositório (registradas, não corrigidas por não haver destino existente): `../../references/orchestration-patterns.md`, citado em "Loading Constraints" e "Interaction with Other Skills", e a pasta `agents/` citada em Step 3 — nenhum dos dois existe na pasta desta skill nem no espelho do repo verificado nesta auditoria.
-- Status DOCUMENTED: método documentado, não testado nem certificado neste ambiente.
-
 ## Common Rationalizations
 
 | Rationalization | Reality |
@@ -271,11 +244,25 @@ After applying doubt-driven development:
 - [ ] In non-interactive mode, cross-model was skipped and the skip was announced
 - [ ] Any external CLI invocation was preceded by a PATH check, a working-binary test, syntax confirmation with the user, and explicit authorization to run
 
-## Critérios de aceite
-- Toda decisão não trivial foi nomeada como CLAIM antes de se consolidar, e ao menos uma revisão em contexto fresco (ou o RED do TDD, para afirmações comportamentais) foi aplicada por artefato.
-- O revisor recebeu apenas ARTIFACT + CONTRACT — nunca o CLAIM nem o raciocínio do autor — com prompt adversarial.
-- Todos os achados foram classificados contra o texto do artefato e uma condição de parada foi atingida (achados triviais, 3 ciclos ou override do usuário), conforme a checklist "Verification".
+## Entradas e Saídas (formalização da auditoria)
 
-## Evidências e testes
-- A checklist "Verification" ao final do processo é o registro de evidência de cada ciclo de dúvida.
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- **Entradas:** a decisão não-trivial prestes a valer, destilada em CLAIM + o artefato mínimo revisável e o CONTRACT (sem o raciocínio do autor, conforme o Passo 2).
+- **Saídas:** os achados do revisor classificados (contract misread / valid + actionable / valid trade-off / noise), o artefato corrigido quando cabível, e o registro da condição de parada — incluindo o anúncio explícito quando a revisão cross-model for pulada em contexto não-interativo.
+
+## Ferramentas e permissões
+
+Revisão por subagente de contexto fresco na sessão principal e, somente com autorização explícita do usuário por invocação, CLIs externos (Gemini/Codex) em sandbox somente-leitura, com o prompt via stdin — regras do próprio corpo (Passo 3), reafirmadas aqui. No Olympus vale ainda o teto anti-swarm do Felipe: 1 coordenador + poucos especialistas, com teto de custo pré-calculado; a skill não autoriza enxame nem invocação externa silenciosa.
+
+## Limites
+
+- As referências do corpo a `../../references/orchestration-patterns.md` e ao roster em `agents/` apontam para arquivos **não importados** nesta coleção (referências quebradas localmente); das skills citadas em Interaction with Other Skills, `code-review-and-quality`, `test-driven-development` e `debugging-and-error-recovery` **não estão instaladas localmente** e `source-driven-development` está (verificado na auditoria de 2026-12-03).
+- Sem sessão principal capaz de abrir contexto fresco, a skill degrada para auto-questionamento sinalizado como degradado (Loading Constraints) — não é revisão independente.
+
+## Status e Versão
+
+- **Status:** TESTED (2026-12-08 — ciclo completo CLAIM→DOUBT fresco adversarial→RECONCILE→STOP sobre handler de pagamento: 12 achados, 8 actionable corrigidos em v2, testes 7/7; relatório em ~/workspace/skill-testing/doubt-driven-development-test/REPORT.md).
+- **Versão:** 1.0.1 (auditoria Olympus, 2026-12-03).
+- **Changelog:** 2026-12-03 — auditoria estrutural (lote 5): adicionadas Entradas/Saídas formais, Ferramentas/permissões (com o teto anti-swarm do Olympus), Limites e Status/Versão; sinalizadas as referências locais quebradas e as skills citadas não instaladas. Método preservado.
+
+## Evidências de homologação
+- 2026-12-08: TESTED — ver relatório citado no Status.

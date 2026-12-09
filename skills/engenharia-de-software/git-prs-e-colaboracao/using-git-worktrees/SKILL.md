@@ -5,31 +5,6 @@ description: Use when starting feature work that needs isolation from current wo
 
 # Using Git Worktrees
 
-- **ID:** SKILL-HERMES-using-git-worktrees
-- **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
-## Propósito
-Ensure work happens in an isolated workspace, preferring the platform's native worktree tools and falling back to manual git worktrees only when no native tool is available.
-
-## Quando usar
-Use when starting feature work that needs isolation from current workspace or before executing implementation plans — ensures an isolated workspace exists via native tools or git worktree fallback.
-
-## Quando NÃO usar
-- Quando já se está num linked worktree (Step 0 detecta) — não criar outro worktree.
-- Quando o usuário recusa o consentimento para criar o worktree — trabalhar no lugar e ir ao Step 2.
-- Quando há uma ferramenta nativa de worktree disponível — não usar `git worktree add` manualmente (Step 1a antes do 1b).
-
-## Entradas
-- Estado git do workspace atual (`git rev-parse --git-dir`, `--git-common-dir`, branch atual e guarda de submodule).
-- Preferência de worktree já declarada pelo usuário/instruções, ou o consentimento dele; diretório de worktrees do projeto (`.worktrees/` ou `worktrees/`), quando existir.
-
-## Saídas
-- Workspace isolado pronto (ou trabalho no lugar, com consentimento/sandbox fallback declarados), setup do projeto executado e baseline de testes verificado, relatados no formato do Report do Step 3.
-
-## Procedimento
-Ver Step 0 a Step 3 abaixo.
-
 ## Overview
 
 Ensure work happens in an isolated workspace. Prefer your platform's native worktree tools. Fall back to manual git worktrees only when no native tool is available.
@@ -190,14 +165,16 @@ Ready to implement <feature-name>
 | "The worktree directory is surely ignored already" | Run `git check-ignore`. An unignored worktree directory commits the whole tree into the repo. |
 | "Any directory name works" | Explicit instructions beat an existing project-local directory, which beats the `.worktrees/` default. |
 | "The workspace is fresh — baseline tests can wait" | A dirty baseline makes every later failure ambiguous. Run the tests now; proceeding past failures is your human partner's call. |
+---
 
-## Limites e riscos
-- Nunca lutar contra o harness: ferramentas nativas têm prioridade; worktree manual com ferramenta nativa disponível cria phantom state que o harness não vê nem gerencia.
-- Diretório project-local de worktrees precisa ser verificado com `git check-ignore` antes de criar o worktree; se não for ignorado, adicionar ao .gitignore e commitar antes de prosseguir.
-- Se `git worktree add` falhar por permissão (sandbox), declarar o bloqueio, trabalhar no diretório atual e rodar setup e baseline no lugar.
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 12)
 
-## Critérios de aceite
-Baseline limpo verificado no Step 3 (testes passando, ou falhas relatadas com a decisão do usuário de prosseguir ou investigar) e Report final com path completo, resultado dos testes e feature pronta para implementar.
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de obra/superpowers; corpo preservado sem alteração de método). Detecção de isolamento com guarda de submódulo, preferência por ferramentas nativas, fallback git, verificação de baseline e tabelas de referência já estavam completos no corpo.
+- **Quando NÃO usar:** quando o usuário recusou o worktree no Passo 0 (trabalhar no lugar, como o corpo manda), quando já se está num worktree vinculado (Passo 0 pula a criação), ou para tarefas de leitura que não vão editar arquivos.
+- **Entradas:** o repositório atual, a branch/feature a isolar e a preferência de diretório declarada nas instruções do usuário, quando houver.
+- **Saídas:** o workspace isolado pronto (ou o trabalho no lugar, nos casos acima) + o relatório do corpo: caminho, resultado da baseline (`<N>` testes, falhas) e prontidão para implementar.
+- **Ferramentas/permissões:** comandos `git` locais (detecção, `worktree add`, `check-ignore`); **escritas**: o diretório do worktree, a instalação de dependências do Passo 2 (`npm install`, `cargo build`, `pip`/`poetry install`, `go mod download` — escrita local e possível rede aos registros de pacotes) e, só quando o diretório escolhido não é ignorado, **editar o `.gitignore` e commitar essa mudança** (o corpo exige o commit antes de prosseguir — é ato sobre o repo do usuário, dentro do pedido de isolamento, e deve ser relatado na entrega). Nenhum push.
+- **Critérios de aceite:** o Passo 0 foi executado (não presumido), o mecanismo usado é o primeiro aplicável da ordem (nativo antes de git manual), o diretório está ignorado antes da criação e a baseline foi rodada com o resultado relatado — falha de baseline é decisão do usuário, não da skill.
 
-## Evidências e testes
-Evidência exigida pelo próprio procedimento: a detecção do Step 0, a verificação `git check-ignore` e o resultado da baseline de testes do Step 3. Nenhum teste executado registrado nesta skill — status DOCUMENTED.
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 12: adicionado este Adendo Olympus com a ficha SKILL MODE que faltava (Quando NÃO usar, Entradas, Saídas, Ferramentas/permissões — incluindo a edição+commit do `.gitignore` e as instalações do setup —, Critérios). Corpo importado preservado. Nenhuma promoção a TESTED.

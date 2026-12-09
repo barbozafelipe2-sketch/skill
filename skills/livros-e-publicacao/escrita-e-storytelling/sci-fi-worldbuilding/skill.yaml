@@ -1,0 +1,7 @@
+name: sci-fi-worldbuilding
+title: "SKILL-SL-031 — Sci-Fi Worldbuilding"
+description: "Constrói e mantém um mundo ficcional coerente em escala de saga (ex.: Blue Blood, 5 livros × 28 capítulos): cânone ranqueado, regras duras definidas antes das maravilhas, uma lista deliberadamente retida (mistério é ativo gerenciado — mostram-se observação, medida e teste falho; causa, origem e propósito final ficam retidos), consequências e logística que tornam o mundo real, e um ledger de fatos contra o qual toda cena nova é conferida. Usar ao criar região, assentamento, instituição, tecnologia ou anomalia; ao assentar fato, nome ou sistema do qual livros/capítulos futuros dependam; ao revisar cânone ou auditar prosa/material de canal por deriva e contradição. Instalada do catálogo próprio em 2026-12-03, a pedido do Felipe."
+category: Writing
+version: "1.0.1"
+status: DOCUMENTED
+include_in_prompt: false

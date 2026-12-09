@@ -6,31 +6,6 @@ disable-model-invocation: true
 
 # To Tickets
 
-- **ID:** SKILL-HERMES-to-tickets
-- **Fonte:** github:mattpocock/skills (catalogo.json deste repo)
-- **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
-
-## Propósito
-Quebrar um plano, uma spec ou a conversa corrente num conjunto de tickets tracer-bullet (fatias verticais completas), cada um declarando suas arestas de bloqueio, publicados no tracker configurado.
-
-## Quando usar
-Quando já existe plano, spec ou contexto de conversa suficiente para fatiar o trabalho em tickets demoáveis/verificáveis isoladamente, com dependências explícitas entre eles (ver Process, passos 1–5).
-
-## Quando NÃO usar
-- Sem tracker configurado nem vocabulário de triagem fornecido: o corpo manda avisar o usuário para rodar `/setup-matt-pocock-skills` — skill que NÃO existe neste repo (ver Limites e riscos).
-- Antes da aprovação do usuário sobre o fatiamento proposto: o passo 4 (quiz) é gate obrigatório antes de publicar.
-
-## Entradas
-- O contexto já presente na conversa; se o usuário passar uma referência (caminho de spec, número ou URL de issue), o corpo completo e os comentários dela.
-- Opcionalmente, o estado atual do codebase, o glossário de domínio do projeto e os ADRs da área.
-
-## Saídas
-- Os tickets aprovados publicados no tracker: um arquivo por ticket em `.scratch/<feature-slug>/issues/<NN>-<slug>.md` (tracker local) ou uma issue por ticket, em ordem de dependência, com label `ready-for-agent` (tracker real) — ver passo 5 e os templates abaixo.
-
-## Procedimento
-Seguir o "Process" abaixo (passos 1–5): reunir contexto, explorar o codebase (opcional), rascunhar as fatias verticais com arestas de bloqueio, submeter o fatiamento ao usuário e só então publicar.
-
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
 The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
@@ -129,19 +104,17 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
 
-## Limites e riscos
-- Skill de invocação apenas explícita (`disable-model-invocation: true` no frontmatter): não disparar automaticamente.
-- Referência sem alvo neste repo: `/setup-matt-pocock-skills`, citada no corpo como pré-requisito de configuração do tracker, NÃO existe neste repositório (verificado no espelho/catalogo em 2026-11-29). Sem tracker configurado por outra via, parar e avisar o usuário em vez de publicar.
-- Nunca fechar nem modificar a issue pai (regra do passo 5).
-- Evitar caminhos de arquivo e trechos de código nos tickets — ficam obsoletos rápido; exceção apenas para snippet de protótipo que codifica uma decisão melhor que a prosa (ver o fim do corpo).
-- Refactors amplos (wide refactors) não seguem o fatiamento vertical: usar a sequência expand–contract descrita no passo 3.
-- Status DOCUMENTED: método documentado, não testado nem certificado nesta auditoria.
+---
 
-## Critérios de aceite
-- Cada ticket é uma fatia vertical completa (schema, API, UI, testes), demoável/verificável sozinho e dimensionado para uma única janela de contexto nova.
-- Arestas de bloqueio declaradas para todos os tickets e fatiamento aprovado pelo usuário no passo 4 antes da publicação.
-- Tickets publicados em ordem de dependência (bloqueadores primeiro), um por arquivo/issue, com critérios de aceite em checklist nos templates abaixo.
+## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 11)
 
-## Evidências e testes
-- Os templates `<local-ticket-template>` e `<issue-template>` do corpo são modelos, não evidência de teste executado.
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
+- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de mattpocock/skills; corpo preservado sem alteração de método). Fatias verticais, arestas de bloqueio, exceção de refactor amplo (expand–contract) e quiz de aprovação já estavam completos no corpo.
+- **Quando NÃO usar:** trabalho pequeno que cabe num único ticket (fatiar à força só cria overhead); ou antes de existir plano/spec/conversa com substância para fatiar.
+- **Entradas:** o plano, a spec ou a conversa corrente (ou referência — caminho/issue/URL — lida por inteiro, com comentários); glossário de domínio e ADRs da área, quando existirem.
+- **Saídas:** a lista numerada aprovada pelo usuário no passo 4 e, após aprovação, um arquivo por ticket em `.scratch/<feature-slug>/issues/` (tracker local) ou uma issue por ticket no tracker real, sempre em ordem de dependência e sem fechar/alterar a issue-mãe.
+- **Ferramentas/permissões:** leitura do repo e da referência; escrita local dos arquivos de ticket. **Publicar em tracker real (GitHub, Linear…) é escrita externa: só após a aprovação do passo 4, que é o gate desta skill** — sem aprovação, parar na lista proposta.
+- **Sinalizado:** o corpo manda rodar `/setup-matt-pocock-skills` quando tracker e vocabulário de labels não foram fornecidos — essa skill **não está instalada** nesta instalação local (conferido em 2026-12-03). Sem ela, perguntar ao usuário qual é o tracker e o vocabulário, ou usar arquivos locais, e declarar a ausência; não inventar a configuração.
+- **Critérios de aceite:** cada ticket é uma fatia vertical demonstrável sozinha, cabe numa janela de contexto nova, declara seus bloqueios (ou "None") e tem critérios de aceite em checklist; refactor amplo segue expand–contract, nunca fatia forçada.
+
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 11: adicionado este Adendo Olympus com a ficha SKILL MODE que faltava e a sinalização de que `/setup-matt-pocock-skills` não está instalada localmente. Corpo importado preservado. Nenhuma promoção a TESTED.

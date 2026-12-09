@@ -1,0 +1,7 @@
+name: story-structure
+title: "SKILL-SL-029 — Story Structure"
+description: "Estrutura histórias em escalas aninhadas — cena, capítulo, livro e saga — em torno de mudança significativa, causalidade e um inventário gerenciado de perguntas abertas, pra que rascunhos não se espalhem, capítulos não se repitam e adaptações (roteiro, Short, resumo) mantenham o ponto. Entrega: espinha da história (protagonista + desejo concreto + prazo/consequência + força oposta + contradição privada + escolha do clímax), cartões de beat (causa/ação/resposta da oposição/valor no início e no fim/informação nova/setup plantado ou payoff colhido/pergunta carregada), mapa de escalas e ledger de dívidas de perguntas. Serve Blue Blood (5 livros × 28 capítulos), Olympus Adventures (uma quest completa e exatamente uma luz da Grande Lanterna por volume) e micro-roteiros do Hercules Hub. Instalada do catálogo próprio em 2026-12-03, a pedido do Felipe."
+category: Writing
+version: "1.0.1"
+status: DOCUMENTED
+include_in_prompt: false

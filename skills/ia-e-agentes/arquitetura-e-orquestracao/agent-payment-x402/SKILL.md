@@ -590,3 +590,18 @@ main().catch((err) => {
 - **`@x402` packages**: [npmjs.com/org/x402](https://www.npmjs.com/org/x402) — `@x402/fetch`, `@x402/axios`, `@x402/express`, `@x402/hono`, `@x402/next`, `@x402/fastify`, `@x402/evm`, `@x402/svm`
 - **Facilitators**: [self-facilitation example](https://github.com/x402-foundation/x402/tree/main/examples/typescript/servers/self-facilitation) (no third party), [x402.org facilitator](https://x402.org/facilitator) (testnet default), and the maintained [production list](https://docs.x402.org/dev-tools/facilitators)
 - **Discovery**: CDP and PayAI bazaars at `/discovery/resources`; Roundhouse directory at `/v0/endpoints` and `services.json`; [pay.sh](https://pay.sh) for Solana-payable services
+
+---
+
+## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
+
+- **ID:** agent-payment-x402 · **Versão:** 1.0.1 · **Status:** DOCUMENTED, **EM QUARENTENA** (decisão do Felipe, 2026-11-20): conhecimento apenas — nenhuma chave privada configurada, nenhum pagamento executado, nenhum teste autorizado nesta auditoria.
+- **Entradas (quando um dia for usada, fora da quarentena):** rede alvo, orçamento por tarefa aprovado pelo Felipe, política de gastos, endereço/serviço a pagar.
+- **Saídas:** desenho da integração (caminho A/B/C da árvore de decisão) e, numa execução futura autorizada, registro de cada pagamento contra o orçamento.
+- **Quando NÃO usar:** para qualquer pagamento real sem autorização explícita e específica do Felipe; para guardar custódia de fundos do usuário; enquanto durar a quarentena, para executar/testar qualquer fluxo desta skill.
+- **Ferramentas/permissões:** nenhuma permissão concedida nesta instalação. As ferramentas MCP descritas no corpo são do ecossistema de origem e **não estão ativas** aqui.
+- **Limites:** valores, pacotes e facilitadores citados são do repositório de origem (affaan-m/ECC) e envelhecem rápido; conferir a documentação oficial do x402 antes de qualquer uso futuro.
+- **Critérios de aceite:** esta auditoria é só estrutural — aceite = texto conferido, quarentena reafirmada e nenhuma execução. Promoção de status exige decisão nova do Felipe.
+
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 1 (estrutural, em quarentena): adicionados Status/QUARENTENA, Entradas/Saídas, Quando NÃO usar, Ferramentas/permissões e Critérios; nenhum teste ou pagamento executado. Versão inicial registrada: 1.0.1.

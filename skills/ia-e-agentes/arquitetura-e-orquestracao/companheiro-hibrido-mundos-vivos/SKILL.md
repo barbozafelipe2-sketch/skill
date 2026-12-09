@@ -1,12 +1,12 @@
 # SKILL-HERMES-HYBRID-001 — Companheiros Híbridos & Mundos Vivos em Python
 
 - **ID:** SKILL-HERMES-HYBRID-001
-- **Versão:** 1.0.1 (2026-11-28)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED após construir um projeto real com ela e registrar evidência)
+- **Versão:** 1.1 (2026-11-28; auditoria 2026-12-03)
+- **Status:** TESTED (2026-12-08 — Fases 0–2 homologadas com projeto real; Fases 3–5 seguem DOCUMENTED, ver evidência abaixo)
 - **Fonte:** pedido do Felipe (2026-11-28) a partir do acervo dele: Rocky (prompt v4, 21 seções), Ilha Viva do Olympus, cidade de agentes do @not_nang (vetada em 2026-11-26), Jarvis do @dhaibuilds, agency-agents (msitarzewski) + pesquisa primária: Park et al. 2023 (Generative Agents/Smallville, arXiv:2304.03442), Altera 2024 (Project Sid/PIANO, arXiv:2411.00114), a16z-infra/ai-town (MIT).
 - **Documento de referência:** `~/workspace/your_files/mundos-vivos-companheiros-hibridos.pdf` (e a fonte .md ao lado) — o dossiê completo desta skill.
 
-## Propósito
+## Objetivo
 Dar ao construtor (humano ou IA) um procedimento repetível para projetar e implementar, em **Python**, um **projeto híbrido** em qualquer ponto do espectro:
 
 **PET** (um companheiro, ex.: Rocky) → **ILHA/CASA** (um mundo pequeno com zonas) → **CIDADE** (dezenas de agentes sociais, ex.: Smallville, Ilha Viva, cidade do Nang) → **PLANETA-PLATAFORMA** (o Olympus: reinos como regiões, deuses como agentes-orquestradores, serviços reais plugados).
@@ -17,13 +17,6 @@ Dar ao construtor (humano ou IA) um procedimento repetível para projetar e impl
 - Ao projetar ou construir um pet virtual, companheiro com memória, NPC persistente, simulação social de agentes ou "mundo vivo" de um universo do Felipe (Olympus incluído).
 - Ao avaliar a arquitetura de um projeto desse tipo enviado pelo Felipe (claim vs. demonstração).
 - Ao decidir stack, fases e orçamento de tokens de um projeto assim.
-
-## Quando NÃO usar
-
-- Para apresentar SNN pequena (dezenas/centenas de neurônios) como "cérebro" ou aprendizado no sentido de ML moderno — é autoridade comportamental experimental; dizer exatamente o que ela faz.
-- Para transformar emergência social em simulação em claim de marketing — é relato com métrica, registrado com o controle ao lado.
-- Tratando persona em Markdown como agente — persona é descrição de cargo; quem executa é o runtime, e persona sem núcleo/memória é só prompt.
-- Tomando claim de criador (views, receita, "funcionário que executa") como fato — separar mostrado de alegado, como no Capítulo 0 do Radar.
 
 ## Entradas
 - Brief do personagem/mundo: quem é, onde vive (zonas), o que pode fazer, o que NUNCA pode fazer.
@@ -55,11 +48,7 @@ Dar ao construtor (humano ou IA) um procedimento repetível para projetar e impl
 | Apresentação | Canvas 2.5D no navegador (estado via WebSocket) | Pygame (desktop/protótipo, como o Smallville original) |
 | Agendamento | cron do sistema / APScheduler (sono, ticks lentos) | Celery |
 
-## Saídas
-- Projeto em repositório próprio, com: brief, tabela de recompensas versionada, logs de experimento, painel de estado e este dossiê como referência.
-- Registro do estado de evidência: DOCUMENTED ao nascer; TESTED só com os critérios de aceite cumpridos e evidência anexada.
-
-## Procedimento
+## Procedimento — construção em fases
 ### Fase 0 — Brief e cercas (antes de código)
 1. Escrever o brief de 1 página: personagem, zonas, ações possíveis, proibições, tabela de recompensas inicial.
 2. Definir o **experimento**: o que será medido (retenção de preferência, acurácia de memória, custo/dia) e o **gêmeo de controle congelado** (versão que não aprende) para comparação.
@@ -118,19 +107,36 @@ class Mundo(Model):
 - Tier gratuito é volátil: nunca arquitetar sobre gratuidade.
 - Alarme automático ao cruzar 70% do teto diário; degradação graciosa (agente fica "quietinho", não falido).
 
-## Limites e riscos
+## Limites e honestidade (não negociáveis)
 - SNN pequena (dezenas/centenas de neurônios) é **autoridade comportamental experimental**, não "cérebro" nem aprendizado no sentido de ML moderno; dizer exatamente o que ela faz.
 - Emergência social em simulação é **relato com métrica**, não claim de marketing: registrar o que foi medido, com o controle ao lado.
 - Persona em Markdown (agency-agents) é descrição de cargo: quem executa é o runtime; persona sem núcleo/memória é só prompt.
 - Claim de criador (views, receita, "funcionário que executa") nunca entra como fato: separar mostrado de alegado, como no Capítulo 0 do Radar.
 
-## Critérios de aceite
+## Critérios de aceite (por fase)
 - Fase 1: 24h simuladas, 0 chamadas LLM, log íntegro, custo R$ 0.
 - Fase 2: teste de memória — 10 fatos plantados, ≥8 recuperados corretamente após 7 dias simulados.
 - Fase 3: custo/dia dentro do teto por 7 dias reais; 100% das chamadas de LLM logadas com finalidade.
 - Fase 4: preferência medida pela SNN (não declarada) reproduzível no gêmeo experimental e ausente no controle congelado.
 - Fase 5: ≥3 papéis especializados emergentes (não roteirizados) registrados com evidência no feed.
 
-## Evidências e testes
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
-- Os casos e critérios acima são propostos pelo manual de origem, não executados.
+## Saídas
+- Projeto em repositório próprio, com: brief, tabela de recompensas versionada, logs de experimento, painel de estado e este dossiê como referência.
+- Registro do estado de evidência: DOCUMENTED ao nascer; TESTED só com os critérios de aceite cumpridos e evidência anexada.
+
+---
+
+## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
+
+- **ID:** SKILL-HERMES-HYBRID-001 · **Versão:** 1.1 · **Status:** DOCUMENTED (não promovida a TESTED nesta auditoria).
+- **Quando NÃO usar:** para um chatbot/assistente comum sem mundo persistente nem núcleo próprio (aí o LLM-como-cérebro é a arquitetura certa e esta skill é excesso), para automação sem agente/personagem, nem para prometer aprendizado/emergência que o desenho não mede — claim sem métrica e sem gêmeo de controle está fora desta skill.
+- **Ferramentas/permissões:** projeto em repositório próprio do usuário; chamadas de LLM só nos eventos nomeados da Fase 3, dentro do teto de tokens/custo fixado na Fase 0, com log de finalidade; navegador de pesquisa somente leitura, com domínios listados e histórico auditável; nenhuma publicação, gasto ou ativação de autonomia sem aprovação do Felipe.
+
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 3: adicionadas as seções Quando NÃO usar e Ferramentas/permissões (únicas lacunas); demais seções conferidas e íntegras. Versão 1.0 → 1.1.
+
+## Evidência de homologação — TESTED (2026-12-08)
+- Programa horário de testes: projeto real "Pingo" (PET, Python) construído pelas Fases 0–2 desta skill — brief com tetos (0 tokens/dia) e gêmeo de controle congelado definidos antes do código; Fase 1: 144 ticks/24h simuladas, 0 chamadas LLM, log JSONL íntegro, zona proibida jamais visitada, custo R$ 0; Fase 2: 9/10 fatos recuperados após 7 dias simulados (critério ≥8), 17 reflexões de consolidação; controle congelado 0/10. QC por script 12/12.
+- Falha real corrigida com regressão: soma crua da recuperação enterrava fatos antigos sob ruído recente (1/10) + colisões do embedding em 128 dims → calibração registrada (relevância peso 2×, 512 dims; pesos ajustáveis por projeto, como esta skill declara) → 9/10.
+- Limite: Fases 3 (LLM instrumento), 4 (SNN) e 5 (cidade/PIANO) NÃO exercitadas — seguem DOCUMENTED.
+- Relatório: ~/workspace/skill-testing/companheiro-hibrido-test/REPORT.md (entregáveis em deliver/).

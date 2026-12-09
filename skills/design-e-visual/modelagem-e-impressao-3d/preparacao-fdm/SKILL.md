@@ -13,6 +13,12 @@ Transformar um modelo aprovado na auditoria (SKILL-HERMES-3D-004) numa especific
 - Uma peça funcional precisa de resistência em direção conhecida (paredes/preenchimento orientados).
 - Troca de material (PLA → PETG/ABS/TPU) exige re-preparar, não só trocar a temperatura.
 
+## Quando NÃO usar
+- Impressão em resina (MSLA/DLP) → SKILL-HERMES-3D-006.
+- Malha com defeitos (furos, não-manifold, normais) ainda não reparada → SKILL-HERMES-3D-003 antes desta.
+- Decidir se a peça é imprimível (parede fina, overhang, escala) → SKILL-HERMES-3D-004; esta skill prepara o que a auditoria aprovou.
+- Ajuste/tolerância de encaixe como problema isolado → SKILL-HERMES-3D-008.
+
 ## Entradas
 - Modelo + veredito da auditoria 004 (orientação candidata e achados).
 - Impressora: volume útil, diâmetro do bico, mesa e gabinete (aberta/fechada).
@@ -46,3 +52,6 @@ Transformar um modelo aprovado na auditoria (SKILL-HERMES-3D-004) numa especific
 - Toda face funcional está livre de suporte ou com a exceção justificada.
 - Material × temperatura × gabinete coerentes entre si.
 - Estimativa de tempo/material presente e marcada como estimativa.
+
+## Changelog da auditoria (2026-12-03)
+- 2026-12-03 — Auto-auditoria lote 9: adicionada a seção Quando NÃO usar (resina → 3D-006; malha defeituosa → 3D-003; imprimibilidade → 3D-004; tolerância isolada → 3D-008). Versão **Versão:** 1.0 → **Versão:** 1.0.1. Nenhuma promoção a TESTED (auditar o texto não é usar a skill).

@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-015 — Create Better CTAs
 
 - **ID:** SKILL-HERMES-MKT-015
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-12-03)
+- **Status:** TESTED (2026-12-08 — ver Evidências e testes)
 - **Fonte:** prompt nº 15 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -124,6 +124,10 @@ Descartados: "Enviar" (sem valor nem passo), "Clique aqui e mude sua vida" (prom
 
 Em todos os moldes, os colchetes só entram preenchidos com fatos da oferta real (passo 1). Molde com colchete vazio na entrega é falha de aceite.
 
+## Ferramentas e permissões
+
+Nenhuma ferramenta externa é necessária: a skill produz texto (tabela de CTAs, microcopy e plano de teste) a partir das entradas. Publicar os CTAs numa página/plataforma ou rodar o teste A/B são ações separadas, fora desta skill, e exigem a autorização do dono do negócio para o canal concreto.
+
 ## Limites e riscos
 
 - Foot-in-the-door não é carta branca para manipulação: degraus precisam ser escolhas livres e entregas reais; a literatura registra enfraquecimento do efeito sob pressão/incentivo óbvio [1].
@@ -142,4 +146,6 @@ Em todos os moldes, os colchetes só entram preenchidos com fatos da oferta real
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Status DOCUMENTED: método pesquisado e documentado, não testado numa tarefa real com evidência registrada. Vira TESTED só após uso real (ex.: teste A/B de CTA executado com resultado anexado a esta seção).
+TESTED em 2026-12-08 pelo programa horário — lote completo de 20 CTAs pro negócio real do Felipe (turnover STR Miami, pré-lançamento, avatar Remote Rachel): equação da oferta em 1 frase sem colchete vazio, escada real 8 baixo/7 médio/5 alto com o ativo do degrau baixo produzido de verdade (checklist de turnover de 10 itens em deliver/), fórmula verbo+valor+passo nos 20, par 1ª×2ª pessoa do degrau principal marcado pra teste (nº 16×17) com a 1ª pessoa tratada como hipótese (resultado oposto −24,95% citado, nenhuma lei de +90%), microcopy só com fato confirmado ou sinalizado A CONFIRMAR (≥6 sinalizações: garantia, preço, WhatsApp, cancelamento, ativos 4/6/7), checagem de destino, adaptação por canal (vídeo nomeia a ação), recomendação por estágio frio/morno/quente e plano A/B com métrica de clique + métrica de guarda — QC por script 17/17. Ressalva: rodar o A/B é ação separada com autorização do dono; CTAs 4/6/7 não publicar antes de os ativos existirem. Relatório: ~/workspace/skill-testing/create-ctas-test/REPORT.md + CTAS.md
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 4): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

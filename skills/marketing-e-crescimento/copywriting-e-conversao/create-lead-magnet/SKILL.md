@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-026 — Create a Lead Magnet
 
 - **ID:** SKILL-HERMES-MKT-026
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-12-03)
+- **Status:** TESTED (testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
 - **Fonte:** prompt nº 26 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -205,6 +205,10 @@ Ideias que passam na ponte (amostra das 10):
 Top 1: a calculadora — ponte mais curta, custo de produção único,
 consumo mais rápido e qualifica o lead pelo tamanho da dor calculada.
 
+## Ferramentas e permissões
+
+A skill produz ideias, notas e rascunhos em texto; não exige ferramenta externa. Produzir o ativo escolhido (PDF, calculadora, quiz, vídeo), montar a página de captura e configurar o follow-up são etapas separadas, com as ferramentas próprias de cada formato, e publicar qualquer peça exige autorização do dono do negócio.
+
 ## Limites e riscos
 
 - Lead magnet bom com oferta fraca gera lista que não compra: a skill
@@ -230,7 +234,6 @@ consumo mais rápido e qualifica o lead pelo tamanho da dor calculada.
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Status DOCUMENTED: construída por pesquisa
-nas fontes citadas em 2026-11-29, sem execução numa tarefa real do Felipe
-com evidência registrada. Só vira TESTED após gerar ideias para um negócio
-real e registrar o resultado.
+TESTED em 2026-12-08 pelo programa horário — aplicação completa ao negócio real do Felipe (turnover STR Miami, pré-lançamento): jornada de 8 etapas, exatamente 10 ideias com ponte (os 3 tipos de Hormozi), notas 6–8/8 no checklist, Top 3 justificado, entrega imediata + follow-up rascunhados, 5 descartadas com motivo; QC por script 15/15. Entregável: ~/workspace/skill-testing/create-lead-magnet-test/LEAD-MAGNETS.md; relatório: ~/workspace/skill-testing/create-lead-magnet-test/REPORT.md
+
+**Changelog:** 2026-12-03 — auditoria estrutural (lote 4): adicionada a seção Ferramentas e permissões (única lacuna contra o SKILL MODE); demais seções conferidas e íntegras. Versão 1.0.0 → 1.0.1.

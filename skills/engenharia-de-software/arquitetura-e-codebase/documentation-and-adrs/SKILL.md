@@ -3,12 +3,6 @@ name: documentation-and-adrs
 description: Records decisions and documentation, and detects when documentation has drifted from the code it describes. Use when you need to document an architecture decision (ADR) or the reasoning behind a design choice, when changing public APIs, shipping features, when docs may be stale or out of sync with the code they describe, when working out which module docs are still accurate, or when setting up a check so docs cannot silently go out of date again.
 ---
 
-> **Identification (SKILL-HERMES standard)**
-> - **Name / ID:** documentation-and-adrs
-> - **Origin:** Imported from GitHub: addyosmani/agent-skills — per `skill.yaml` in this folder
-> - **Version:** 1.0
-> - **Status:** DOCUMENTED (not tested — documented knowledge, not a certified capability)
-
 # Documentation and ADRs
 
 ## Overview
@@ -325,35 +319,23 @@ After documenting:
 - [ ] Change logs were appended to rather than rewritten
 - [ ] A doc whose staleness could not be determined is reported as "can't tell", not as current
 
-## Entradas
+## Entradas e Saídas (formalização da auditoria)
 
-- The decision, API, feature or document to be recorded, plus the repository context needed to check it (existing ADRs, project instructions, ADR tooling/configuration such as an `.adr-dir` file).
-- For drift checks: version-control history for both the code and the document being checked.
+- **Entradas:** a decisão ou mudança a documentar, o contexto do repositório (ADRs existentes, convenções do projeto, arquivos de regras) e, para checagem de drift, o histórico git do código e do documento comparados.
+- **Saídas:** ADR novo ou atualizado no local e formato da convenção do projeto, documentação inline/README/changelog conforme o caso, e — na checagem de drift — o veredito fundamentado no git ("current", "stale" ou "can't tell").
 
-## Saídas
+## Ferramentas e permissões
 
-- An ADR, inline/API documentation, README or changelog entry in the project's own convention (see "Match the existing convention first"), or a drift verdict for an existing document: current, stale, or "can't tell".
+Leitura do repositório e comandos git somente-leitura (o script de drift usa `git log` e `git merge-base`). Escrever ou alterar documentação no repo é mudança de projeto: segue a autorização da tarefa que invocou a skill; esta skill, por si, não publica, não faz push e não reescreve changelogs (só acrescenta entradas, conforme o corpo).
 
-## Procedimento
+## Limites
 
-1. Inspect the repository for an established documentation/ADR convention and match it; surface conflicts instead of introducing a second scheme.
-2. Choose the documentation type that fits the change (ADR, inline comment, API documentation, README, changelog) using "When to Use" / "When to Write an ADR".
-3. Write it from the templates and rules in the corresponding section above, documenting the *why*, not the *what*.
-4. Run the prose review (see "Prose Review") without changing the decision or its limits.
-5. If staleness is in question, decide it from version control with the drift check in "Documentation Drift" — never from how confident the document sounds.
-6. Verify the result against the "Verification" checklist.
+- A skill documenta decisões e detecta drift; não toma a decisão arquitetural nem garante que o código documentado esteja correto.
+- Drift indeterminado (histórias divergentes, clone raso) deve ser reportado como "can't tell", nunca como "atual" — regra do próprio corpo, reafirmada aqui.
 
-## Limites e riscos
+## Status e Versão
 
-- Don't document obvious code, don't restate what the code already says, and don't write docs for throwaway prototypes (see "When to Use").
-- Never rewrite or collapse earlier changelog entries; append a dated entry that says why the document changed.
-- A document whose staleness cannot be determined from commit order is reported as "can't tell", never as current.
-- Prose edits must preserve names, numbers, commands, paths, trade-offs and qualifiers; an unsupported claim is flagged, never polished into a stronger guarantee.
-
-## Critérios de aceite
-
-- The "Verification" checklist at the end of this document passes in full: ADRs exist for significant decisions, README and API documentation cover their required parts, gotchas are documented inline, no commented-out code remains, and rules files are current.
-
-## Evidências e testes
-
-No test was executed in this audit; the status remains DOCUMENTED. The criteria in "Critérios de aceite" above are the acceptance test to run before any promotion of this skill's status.
+- **Status:** TESTED (2026-12-08, programa horário de testes do Felipe).
+- **Versão:** 1.0.1 (auditoria Olympus, 2026-12-03).
+- **Changelog:** 2026-12-03 — auditoria estrutural (lote 5): adicionadas Entradas/Saídas formais, Ferramentas/permissões, Limites e Status/Versão. Método preservado.
+- **Evidência de homologação (2026-12-08):** projeto git fictício "Atlas Tasks" com convenção pré-existente (.adr-dir → docs/adr/, ADR-0001): ADR-0002 casando localização/numeração/headings da convenção (nada no default docs/decisions/), 3 alternativas rejeitadas com motivo, ADR-0001 byte-idêntico; JSDoc completo + gotcha + why-comment com o exemplo executado em node; README completo; changelog append-only (1.0.0 byte-idêntico, 1.1.0 com o porquê da correção); prose review com tokens preservados e frases de estoque removidas; drift pelos 4 ramos — changed together / stale (corrigido e reverificado current) / doc-after-code / "can't tell" em histórias órfãs, nunca reportado como current; QC por script 33/33. Relatório: ~/workspace/skill-testing/documentation-and-adrs-test/REPORT.md

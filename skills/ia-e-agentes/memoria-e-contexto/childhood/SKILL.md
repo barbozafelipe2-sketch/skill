@@ -45,3 +45,19 @@ Finish when the relevant CI is settled, delivered artifacts and affected user pa
 If a required check cannot be completed, report the release as partially verified with that coverage gap and next action. Separate an externally blocked operational follow-up from verified product health; do not silently mark either as resolved.
 
 Return concise purpose-specific text: release/tag/deployment identity, checks and observation times, verified findings and repairs, and anything still pending. Keep raw API envelopes, internal metadata, and complete logs out of model-facing output. Link to a compact receipt when useful.
+
+---
+
+## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
+
+- **ID:** childhood · **Versão:** 1.0.1 · **Status:** DOCUMENTED (importada de thedotmack/claude-mem; não testada no ambiente do Felipe — auditar o texto não promove a TESTED).
+- **Entradas:** identidade da release (repositório, versão, commit da tag, commit de merge, deploy de produção) e superfícies de entrega afetadas; janela de observação pedida, se houver.
+- **Saídas:** relatório conciso com identidade da release, checks executados e horários de observação, achados verificados e reparos feitos, e o que segue pendente (release parcialmente verificada quando houver lacuna de cobertura).
+- **Quando NÃO usar:** antes da release, para prontidão de PR — isso é a skill `babysit` (instalada neste catálogo); nem para fazer uma release nova, rollback ou migração de produção sem autorização própria.
+- **Ferramentas/permissões:** leitura de CI, registries, deploys e relatórios no escopo já autorizado da release; monitoramento por si só não autoriza nova release, rollback, migração ou anúncio externo. Correções seguem o processo normal de PR/release do repositório. Nunca imprimir credenciais nem corpos privados de resultados.
+- **Limites:** API indisponível é lacuna de cobertura, não prova de saúde; lag de publicação (404 de versão exata/tag defasada) mantém o item pendente até o registry concordar; comportamento não exercido deve ser rotulado não verificado.
+- **Critérios de aceite:** CI da release assentado, artefatos entregues e caminho do usuário afetado passando, nenhum regressão acionável aberta e janela de observação cumprida — ou relatório explícito de verificação parcial com a lacuna e o próximo passo.
+- **Referências sinalizadas:** `../version-bump/SKILL.md`, citada no corpo para pull-back/release de correção do claude-mem, **não está instalada** neste catálogo local; tratar como ponteiro externo. A referência a `babysit` é válida (instalada).
+
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 3: adicionadas Entradas/Saídas, Quando NÃO usar, Ferramentas/permissões, Limites, Critérios de aceite e Status/Versão; referência quebrada a `version-bump` sinalizada. Versão registrada 1.0.1.

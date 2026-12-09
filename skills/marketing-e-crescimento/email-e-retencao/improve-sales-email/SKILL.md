@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-024 — Improve Sales Email
 
 - **ID:** SKILL-HERMES-MKT-024
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-12-03)
+- **Status:** TESTED (2026-12-08 — execução real com evidência registrada; ver Evidências e testes)
 - **Fonte:** prompt nº 24 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -200,6 +200,10 @@ anfitriões ativos):
 - CTA único: "Responder este e-mail com o endereço do seu imóvel para receber
   o checklist completo." Preço e condições só os reais do serviço.
 
+## Ferramentas e permissões
+- Nenhuma ferramenta externa obrigatória: escreve a partir da oferta, da prova e das objeções fornecidas ou autorizadas. Esta skill NÃO envia e-mail nem acessa ESP/lista — a entrega é o texto + o mapa de blocos; qualquer envio é ação separada, com aprovação e na conta indicada.
+- Dados de destinatários (tier de personalização) só os fornecidos/autorizados; nada de enriquecer com dado raspado.
+
 ## Limites e riscos
 
 - Agitação é a etapa mais fácil de abusar: inventar problema ou inflar
@@ -227,7 +231,8 @@ anfitriões ativos):
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED a partir da pesquisa
-citada em Fontes (páginas efetivamente abertas em 2026-11-29); só vira TESTED
-após melhorar um e-mail de vendas real, com antes/depois e resultado registrados
-nesta seção.
+TESTED em 2026-12-08 pelo programa horário — reescrita real com antes/depois do e-mail de venda do turnover STR Miami (lista quente, Tier 2): regime declarado antes de escrever, problema com citação literal de VoC documentado (dor nº 3, confiança ALTA), agitação limitada a 2 consequências com fonte, insight presente, prova como LACUNA registrada (pré-lançamento — demonstração pelo checklist, nenhum depoimento inventado), objeção única com mecanismo, CTA único (o original tinha 3 + urgência fabricada, removidos com diagnóstico), corpo de 238 palavras medidas na faixa quente, checklist legal com 2 pendências reais marcadas (endereço físico; SPF/DKIM/DMARC) e nenhum envio executado; QC por script 21/21, critérios de aceite 8/8. Entregável: ~/workspace/skill-testing/improve-sales-email-test/EMAIL.md; relatório: ~/workspace/skill-testing/improve-sales-email-test/REPORT.md
+
+---
+
+**Changelog — auditoria 2026-12-03 (v1.0.1):** adicionada a seção Ferramentas/permissões (a skill entrega o texto, não envia); método preservado sem alteração.

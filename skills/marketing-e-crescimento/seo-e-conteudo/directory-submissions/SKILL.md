@@ -2,13 +2,8 @@
 name: directory-submissions
 description: "When the user wants to list a product in startup, SaaS, AI, MCP, and review directories, or asks which directories are worth it or whether listings are working: Product Hunt, G2, Capterra, AlternativeTo, MCP registries, awesome lists, and a submission tracker. For the broader launch, see launch. For other link building, see link-building."
 metadata:
-  version: 2.2.1
+  version: 2.2.2
 ---
-
-- **Nome:** directory-submissions
-- **Fonte:** GitHub import — coreyhaines31/marketingskills (registrado em `skill.yaml` da pasta)
-- **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 # Directory Submissions
 
@@ -443,44 +438,26 @@ Keep the plan actionable. Every item should be something the user can do today.
 - **community-marketing** — Reddit, Indie Hackers, Slack community mechanics
 - **schema** — FAQ + Product + Organization JSON-LD for GEO
 
----
+## Entradas e Saídas (formalização da auditoria)
 
-## Camada Olympus — auditoria 2026-11-29
+- **Entradas:** contexto de marketing do produto (`.agents/product-marketing.md` ou equivalente, quando existir), respostas às 9 perguntas de prontidão do Workflow, kit de listagem preenchido (`references/listing-kit.md`) e a lista de diretórios-alvo por tier.
+- **Saídas:** o plano no formato da seção Output Format (prontidão, tiers, ordem de submissão, páginas de destino, variantes de posicionamento, linha do tempo do Product Hunt, plano de reviews 10-in-30, metas semanais e tracker).
 
-### Propósito
-Listar um produto em diretórios de startups, SaaS, IA, MCP e reviews (Product Hunt, G2, Capterra, AlternativeTo e registros de agentes) na ordem e com o posicionamento certos, construindo fundação de backlinks e descoberta — nunca a estratégia inteira.
+## Ferramentas e permissões
 
-### Quando usar
-- Quando o usuário quer listar um produto em diretórios, ou pergunta quais diretórios valem a pena ou se os listings estão funcionando (gatilho do próprio frontmatter).
-- Para planejar o lançamento-âncora no Product Hunt e a cadência de submissões em lotes.
+Leitura dos arquivos de referência locais e das páginas dos diretórios; submissão externa é ação outward-facing: vale o portão de segurança do corpo da skill — aprovação humana explícita antes de criar conta, inserir dados pessoais ou pressionar Submit em cada diretório (ou numa lista nomeada aprovada para o lote), somente tiers gratuitos salvo aprovação específica de um listing pago, e parada com marcação `needs_human` diante de CAPTCHA, login ou aceite de termos. Nenhuma credencial é criada ou digitada pela skill.
 
-### Quando NÃO usar
-- Antes da fundação pronta: sem landing page ao vivo e indexada, página de preços, páginas legais, assets de logo, screenshots reais e vídeo demo, não se submete (Rule 1 do corpo).
-- Sem páginas de destino (alternativas, casos de uso, galeria) para receber o link equity (Rule 2 do corpo).
-- Criando contas ou digitando senhas pelo usuário: o corpo reserva login/criação de conta ao próprio usuário.
-- Para a estratégia ampla de lançamento: o corpo remete a `launch`, que NÃO existe neste repo (ausência registrada em Limites e riscos).
+## Limites
 
-### Entradas
-- Produto e páginas de destino ao vivo (alternativas, casos de uso, templates quando aplicável).
-- Listing kit preenchido uma vez (fatos e copies por limite de caracteres, em `references/listing-kit.md`).
-- Tier(s) alvo e data de lançamento, se houver.
+- A skill planeja e executa submissões assistidas; não garante backlink, indexação, ranking ou citação por motores de IA — as estatísticas citadas no corpo são afirmações da fonte original (coreyhaines31/marketingskills), não verificadas no ambiente do Felipe.
+- As skills relacionadas citadas no corpo (`launch`, `programmatic-seo`, `competitors`, `ai-seo`, `link-building`, `content-strategy`, `free-tools`, `community-marketing`, `schema`) **não estão instaladas localmente** nesta coleção (verificado na auditoria de 2026-12-03) — são referências cruzadas quebradas localmente, não dependências disponíveis.
 
-### Saídas
-- Plano no formato do corpo: readiness assessment, seleção de tiers, ordem de submissão por semana, páginas de destino faltantes, variantes de posicionamento por tier, timeline de 3 semanas do Product Hunt, plano de reviews 10-em-30, metas semanais e tracker (CSV de `references/submission-tracker-template.csv`).
-- Verificação do backlink real (HTML/DOM e tokens `rel`) de cada listing publicado.
+## Status e Versão
 
-### Procedimento
-seguir o corpo desta skill (acima): Before Starting, as Three Hard Rules, o Workflow em 4 passos (readiness, tiers, asset variations, batch submit), o deep dive de Product Hunt e o Reviews Playbook.
+- **Status:** TESTED (2026-12-08, programa horário de testes — evidência abaixo).
+- **Versão:** 2.2.2 (auditoria Olympus, 2026-12-03).
+- **Changelog:** 2026-12-03 — auditoria estrutural (lote 5): adicionadas Entradas/Saídas formais, Ferramentas/permissões, Limites e Status/Versão; sinalizadas as referências cruzadas não instaladas localmente. Método preservado.
 
-### Limites e riscos
-Nas referências relacionadas do corpo: `programmatic-seo` existe com esse nome; `launch`, `competitors`, `ai-seo`, `link-building`, `content-strategy`, `free-tools`, `community-marketing` e `schema` NÃO existem neste repo (ausências registradas, sem edição do corpo). Os arquivos `.agents/product-marketing.md` / `.claude/product-marketing.md` / `product-marketing-context.md` são contexto opcional do projeto do usuário. As estatísticas de marketing citadas no corpo (ex.: taxas de citação por IA e conversão) são afirmações do manual de origem, não verificadas nesta auditoria. Submissões reais em diretórios são ação externa: seguem a aprovação do usuário, e login/senhas ficam com ele.
+## Evidências de homologação
 
-### Critérios de aceite
-- Readiness (Phase 0) completo antes de qualquer submissão, com bloqueios nomeados.
-- Copy variada por tipo de diretório, nunca copy-paste idêntico entre superfícies.
-- Backlink de cada listing verificado no HTML/DOM real, com tokens `rel` registrados.
-- Tracker atualizado com submissões, reviews e movimento de DR.
-
-### Evidências e testes
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
-- A pasta traz `evals/evals.json` e references (`directory-list.md`, `positioning-variations.md`, `listing-kit.md`, `agent-registry-files.md`, `submission-tracker-template.csv`), conferidos na auditoria; nenhum eval foi executado e nenhuma submissão foi feita nesta auditoria.
+- TESTED em 2026-12-08 pelo programa horário — plano completo (formato Output Format) pro Hercules Hub real: readiness 9 perguntas com 7 HARD BLOCKS documentados e veredito NÃO PRONTO (Regras 1–2), kit com contagens medidas (38/40, 58/60, 96/100, 158/160), 3 variantes por tier distintas, triagem com Tier 4/5/7/9/13 pulados por fit, tracker de 11 diretórios todos Blocked-readiness, dig de 8 alvos, PH timeline + 10-in-30 condicionais declarados; QC script 17/17; nenhuma submissão feita (portão da skill) — ~/workspace/skill-testing/directory-submissions-test/REPORT.md + PLAN.md + listing-kit.json + tracker.csv

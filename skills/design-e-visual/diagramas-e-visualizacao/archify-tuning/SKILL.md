@@ -69,3 +69,21 @@ Run from the repository root; these tools supply evidence for the selected exper
 | Initial light-theme image comparison | `node .agents/skills/archify-tuning/scripts/shots.mjs <replay-dir> --height 900` |
 
 The collector does not establish semantic correctness or complete elapsed time; supplement it with source review and timing records. Preserve failure logs and unknown outcomes. Diagnostics should name the affected element and a verified repair, or explain why no repair was found. Keep authoring guidance concise and reachable in required reads; avoid accumulating advice that has no observed benefit.
+
+---
+
+## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
+
+- **ID:** archify-tuning · **Versão:** 1.0.1 · **Status:** TESTED (homologada em 2026-12-08 — ver evidência abaixo).
+- **Entradas:** problema visível ao usuário em diagramas Archify, hipótese, evidência que a apoiaria/refutaria, orçamento de tempo/tentativas e tipos de diagrama escolhidos.
+- **Saídas:** registro no journal do tuning home (fora do repositório), artefatos de replay/round preservados e uma disposição final por experimento (problema confirmado, correção local verificada, candidato experimental, abordagem rejeitada ou candidato pronto para revisão independente).
+- **Quando NÃO usar:** para gerar um diagrama comum (isso é a skill `archify`), nem para otimizar por métrica isolada (bends/crossings) piorando o diagrama inteiro.
+- **Ferramentas/permissões:** Node 22.13+, Chrome/Chromium para `shots.mjs`, scripts próprios em `scripts/`; o texto original já declara que esta skill **não concede** autoridade de push, PR, merge, release ou instalação ao vivo — preservado.
+- **Limites:** tuning home contém rascunhos de projetos-fonte possivelmente privados — nunca commitar; coletor não estabelece correção semântica nem tempo total decorrido; a referência `../../../CONTRIBUTING.md` **não existe neste ambiente local** (ponteiro externo do repo de origem).
+- **Critérios de aceite:** experimento delimitado no journal antes de rodar; artefato verificado anterior preservado separado de experimento malsucedido; cada mudança de pass/fail investigada e explicada com evidência; limites das alegações de qualidade/velocidade/generalização declarados.
+
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 2: adicionadas Entradas/Saídas, Quando NÃO usar, Ferramentas/permissões, Limites, Critérios de aceite, Versão e Status; referência `../../../CONTRIBUTING.md` sinalizada como inexistente localmente. Versão registrada 1.0.1.
+
+### Evidência de homologação (2026-12-08)
+- **Status: TESTED** — experimento delimitado registrado no journal do tuning home antes de rodar (problema/hipótese/orçamento); artefato verificado da rodada archify preservado e re-finalizado PASS (4 gates, 0 diagnósticos, contagens 10/11 preservadas); mutante de contraste reproduziu `workflow/node-overlap`, provando que o diagnóstico captura dano real; atribuição = placement do autor, disposição = problema confirmado sem mudança de regra/runtime; limites declarados (1 diagrama, sem revisão visual, sem alegação de velocidade/generalização). Relatório: `~/workspace/skill-testing/archify-tuning-test/REPORT.md`.

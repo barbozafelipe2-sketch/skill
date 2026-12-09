@@ -1,8 +1,8 @@
 # SKILL-HERMES-MKT-029 — Build a KPI Dashboard
 
 - **ID:** SKILL-HERMES-MKT-029
-- **Versão:** 1.0.0 (2026-11-29)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Versão:** 1.0.1 (2026-11-29; auditoria 2026-12-03)
+- **Status:** TESTED (2026-12-08 — execução real com evidência registrada; ver seção Evidências e testes)
 - **Fonte:** prompt nº 29 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -149,4 +149,14 @@ Meta: 1.000 assinantes ativos pagantes em 12 meses.
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED em 2026-11-29, construída por pesquisa nas fontes citadas. Só vira TESTED após um painel real ser construído com ela (ex.: painel da operação de serviços em Miami ou do Hercules Hub), revisado por pelo menos um ciclo completo, com a árvore e a tabela arquivadas como evidência.
+TESTED em 2026-12-08 pelo programa horário — painel de KPIs completo construído para a operação real do Felipe de turnover STR em Miami (pré-lançamento, avatar Remote Rachel): meta mensurável (20 clientes recorrentes ativos até 2027-06-30, receita derivada ≈US$18.000/mês), North Star aprovada nos 3 testes da Amplitude entre 5 candidatas (4 reprovadas com motivo + teste de vaidade + contramétrica), árvore meta → 4 lagging → North Star → 5 leading com 6 hipóteses causais testáveis (H1–H6), classificação leading/lagging pelo teste prático, filtro de Kaushik com frase de ação nas 10 métricas e 3 candidatas eliminadas, ficha completa de exatamente 10 métricas no nível principal (definição operacional, fonte, dono nomeado, meta, faixas, cadências, ação padrão), página de 1 tela com comparação meta+período anterior e rodapé de insight/decisões, reunião semanal agendada na entrega e governança com poda e série-nova. Fontes inexistentes marcadas A INSTRUMENTAR (3), nenhum histórico inventado. QC por script 24/24. Ressalva: o ciclo de revisão semanal ainda não ocorreu (operação pré-lançamento); a reunião está agendada na entrega. Entregável: ~/workspace/skill-testing/build-kpi-dashboard-test/DASHBOARD.md; relatório: REPORT.md na mesma pasta.
+
+---
+
+## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
+
+- **ID:** SKILL-HERMES-MKT-029 · **Versão:** 1.0.1 · **Status:** DOCUMENTED (não promovida a TESTED nesta auditoria).
+- **Ferramentas/permissões:** nenhuma ferramenta própria; lê apenas as fontes de dados que o usuário indicar (CRM, analytics, plataforma de anúncios, financeiro) em modo de leitura para definir métricas. Não altera painéis, não cria instrumentação e não agenda reuniões sem autorização do usuário; métrica sem fonte confiável entra como "a instrumentar", nunca como número inventado.
+
+### Changelog
+- 2026-12-03 — Auto-auditoria lote 3: adicionada a única lacuna SKILL MODE (Ferramentas/permissões); demais seções (Propósito, Quando usar/NÃO usar, Entradas, Saídas, Limites, Critérios, Fontes) conferidas e íntegras. Versão 1.0.0 → 1.0.1.
