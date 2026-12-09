@@ -159,7 +159,7 @@ def validate_all(skills):
     root = data_root() / "skills"
     actual = {p.parent.relative_to(data_root()).as_posix() for p in root.rglob("SKILL.md") if "/templates/" not in p.as_posix()}
     if actual != paths:
-        raise SkillError(f"Catalog mismatch: missing={len(actual-paths)}, dangling={len(paths-actual)}")
+        raise SkillError(f"Catalog mismatch: unlisted={sorted(actual - paths)}, missing={sorted(paths - actual)}")
     return len(ids)
 
 

@@ -63,7 +63,10 @@ class BuildCanonicalSkills(BaseBuildPy):
                   for p in (ROOT / "skills").rglob("SKILL.md")
                   if "/templates/" not in p.as_posix()}
         if actual != seen_paths:
-            raise RuntimeError("Canonical catalog does not match skill files")
+            raise RuntimeError(
+                f"Canonical catalog does not match skill files: "
+                f"unlisted={sorted(actual - seen_paths)}, missing={sorted(seen_paths - actual)}"
+            )
         dst = Path(self.build_lib) / "skill_library"
         dst.mkdir(parents=True, exist_ok=True)
         skills_dest = dst / "skills"

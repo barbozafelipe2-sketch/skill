@@ -5113,5 +5113,16 @@
   "original_name": "scroll-fisheye-dolly-zoom",
   "path": "skills/design-e-visual/ui-ux-e-frontend/scroll-fisheye-dolly-zoom",
   "library_status": "aprovado"
- }
+ },
+  {
+    "name": "continuidade-de-video",
+    "title": "Continuidade de Vídeo — SKILL-HERMES-VID-004",
+    "category": "video-audio-e-midia",
+    "subcategory": "video-e-edicao",
+    "source": "local:custom-skills",
+    "group": "HERMES",
+    "original_name": "SKILL-HERMES-VID-004-continuidade-de-video",
+    "path": "skills/video-audio-e-midia/video-e-edicao/continuidade-de-video",
+    "library_status": "aprovado"
+  }
 ]

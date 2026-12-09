@@ -8,3 +8,6 @@ build/
 *.db
 *.sqlite*
 .env
+
+# Runtime lock markers from managed skills are not distributable assets.
+/skills/**/.write-lock
