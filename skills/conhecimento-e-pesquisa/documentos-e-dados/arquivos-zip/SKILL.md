@@ -1,7 +1,13 @@
+---
+name: arquivos-zip
+description: >
+  Create, list, verify, and extract .zip files reliably. Always verify integrity (unzip -t) and listing (unzip -l) before delivery. Extract unknown zips only after zip-slip and symlink checks into a new folder. Use when user needs a package of files for download, send, or archive, or to open an existing zip. Triggers: "make a zip", "zip this folder", "extract the zip", "package for download".
+---
+
 # SKILL-HERMES-ARQ-001 — Arquivos ZIP (criar · listar · verificar · extrair)
 
 - **ID:** SKILL-HERMES-ARQ-001
-- **Versão:** 1.0
+- **Versão:** 1.0.1
 - **Status:** TESTED (evidência na seção própria)
 
 ## Ideia central
@@ -11,6 +17,11 @@ Compactar e descompactar arquivos .zip de forma confiável e verificada: todo zi
 - Felipe pede um .zip de uma pasta/projeto, ou baixar vários arquivos de uma vez.
 - Receber/abrir um .zip (de Felipe ou de terceiros) e listar ou extrair o conteúdo.
 - Empacotar um entregável (site, pacote de arquivos, backup de pasta) pra envio ou arquivo.
+
+## Quando NÃO usar
+- Backup de sistema completo (prefer tar.gz para preservar permissões).
+- Arquivos já comprimidos onde o ganho é zero (informar que o benefício é o pacote único).
+- Quando o usuário precisa de criptografia forte (recomendar 7z com AES-256).
 
 ## Entradas
 - Pasta ou lista de arquivos de origem (caminhos reais, conferidos com `ls` antes).
@@ -45,3 +56,11 @@ Compactar e descompactar arquivos .zip de forma confiável e verificada: todo zi
 
 ## Evidências
 - 2026-12-08: criado o pacote `olympus-residence-site-2026-12-08.zip` a partir de `~/workspace/olympus-residence-site/` (o site commitado no repo `teste`): integridade `unzip -t` sem erros e listagem conferida arquivo a arquivo contra a origem. Homologada no ato da criação, a pedido do Felipe.
+
+## Verification checklist
+- [ ] Origem conferida com `ls`.
+- [ ] Zip criado e `unzip -t` passou sem erro.
+- [ ] `unzip -l` conferido contra origem.
+- [ ] Exclusões declaradas no relatório.
+- [ ] Extração em pasta nova com checagem de zip-slip.
+- [ ] Nenhum secret incluído.
