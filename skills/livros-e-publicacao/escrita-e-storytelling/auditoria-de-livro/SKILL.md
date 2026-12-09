@@ -1,7 +1,7 @@
 # SKILL-HERMES-BOOK-001 — Auditoria de Livro (originalidade · potencial de marketing · cirurgias críticas)
 
 - **ID:** SKILL-HERMES-BOOK-001
-- **Versão:** 1.1 (2026-12-03 — v1.0 criada pelo laboratório; v1.1 = auditoria da própria skill a pedido do Felipe, com os apertos corrigidos e listados no fim deste arquivo)
+- **Versão:** 1.2 (2026-12-08 — revisão Athena; histórico anterior preservado nos commits)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED após a primeira auditoria real executada com este procedimento e evidência registrada)
 - **Fonte:** pedido do Felipe de 2026-12-03 ("o laboratório de skill tem que preparar uma skill de auditoria de livro quanto a originalidade, potencial de marketing, uma auditoria crítica que aponta exatamente as cirurgias a ser feitas, onde ser feitas") + base obrigatória definida por ele: 5 livros, 5 websites e 5 métodos de escritores renomados, todos verificados em fonte primária/confiável em 2026-12-03 (ver seção Fontes).
 
@@ -184,3 +184,13 @@ Apertos encontrados e corrigidos nesta revisão:
 5. **Sem regra de escala:** livros muito longos não tinham orientação; adicionada a amostragem declarada só pra prosa, mantendo o mapa integral pra estrutura/ritmo.
 6. **Sem caminho de homologação:** adicionada a seção de teste (primeiro uso real, critérios de passa/falha) — sem ela, a skill ficaria DOCUMENTED pra sempre sem critério de saída.
 7. **Relatório sem destino definido:** nomeação e local do arquivo do relatório fixados (arquivo próprio na pasta do projeto do livro, nunca dentro do manuscrito).
+## Revisão Athena — 2026-12-08
+Status da revisão: DOCUMENTED. Procedimento ampliado; nenhum teste de runtime ou homologação independente executado nesta revisão. Preservar o conteúdo anterior e aplicar este adendo como refinamento de critérios, sem ampliar permissões.
+
+### Auditoria editorial granular e controle de qualidade v1.2
+- Fixar versão/hash do manuscrito, edição, idioma, capítulos e cânone. Inventariar cenas com ID estável e cobertura de leitura (capítulos/cenas lidos versus total). Uma amostra não autoriza nota global definitiva; trecho ilegível ou ausente permanece não auditado.
+- Executar passadas distintas: estrutura/causalidade; cronologia, deslocamentos, posse de objetos, idades e conhecimento dos personagens; POV/voz/diálogo e atribuições; ritmo, redundâncias, vícios sintáticos, exposição burocrática, repetição de gestos; microedição de gramática e pontuação; coerência de tecnologia e worldbuilding; impacto emocional e promessa ao leitor; comps e posicionamento. Não confundir preferência estilística com erro nem eliminar marcas autorais deliberadas.
+- Manter ledger de continuidade por capítulo/cena: data, local, personagem, estado físico, objeto, informação conhecida, promessa/payoff, fonte e contradição. Distinguir contradição objetiva, ambiguidade deliberada e hipótese de leitura. Consultar capítulos vizinhos antes de prescrever.
+- Para cada cirurgia preservar o formato original e acrescentar ID, prioridade P0–P3 (separada da categoria estrutural/prosa/ritmo), confiança, trecho âncora curto, dependências, impacto no cânone e teste de releitura. Agrupar ocorrências repetitivas sem perder todas as localizações. Não atribuir porcentagem de autoria por IA a partir do estilo.
+- Se solicitado nota, publicar rubrica ancorada de 0–10 por dimensão, pesos declarados antes da avaliação, evidências, cobertura e incerteza; não inflar por expectativa do autor. Não usar nota para compensar contradição estrutural grave. Comparáveis verificados por data, gênero, público e mercado; ausência de dados não prova falta de potencial.
+- Reteste após revisão autorizada: comparar versões, conferir cenas alteradas e adjacentes, verificar preservação de eventos/cânone e marcar resolvido/parcial/regressão/não verificado. Testes de homologação adicionais NOT_RUN: objeto muda de lugar sem transição; diálogo sem atribuição ambígua; repetição proposital; contradição distante; manuscrito incompleto; comp sem fonte. Skill continua diagnóstico, não edição automática.
