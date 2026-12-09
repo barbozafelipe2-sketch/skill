@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-CC-178
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_178 — Zeus Proxy — System Doctor e release gates (Athena)`
-- **Versão:** 1.0.1
+- **Versão:** 1.1.0 (2026-12-08 — revisão Athena; histórico anterior preservado nos commits)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -58,3 +58,12 @@ Diagnosticar a saúde do Zeus Proxy com o System Doctor (diagnóstico observacio
 
 ## Evidências e testes
 - Status DOCUMENTED: os testes D01–D35 estão especificados no manual e não foram executados; nenhum teste foi reexecutado nesta auditoria (2026-11-29).
+## Revisão Athena — 2026-12-08
+Status da revisão: DOCUMENTED. Procedimento ampliado; nenhum teste de runtime ou homologação independente executado nesta revisão. Preservar o conteúdo anterior e aplicar este adendo como refinamento de critérios, sem ampliar permissões.
+
+### Auditoria de ponta a ponta e regressão de release v1.1
+- Antes de usar contratos antigos, fixar SHA atual do Zeus Proxy e confirmar caminhos/rotas no código; discrepância vira achado e não suposição. Criar matriz requisito → implementação → teste → recibo → ambiente → estado.
+- Cobrir jornada autenticada de chat texto, Live Talk, Code Agent, ferramentas e agentes, projetos/memória, inbox, rotinas/Pegasus, artefatos e persistência com app fechado. Validar mobile iOS/Safari e desktop, erro/retry/cancelamento, carregamento, permissões e feedback real. Só afirmar integração se o fluxo chega ao adaptador real e retorna recibo válido; mock é teste de contrato, não produção.
+- Para cada gate R0–R9, registrar PASS/FAIL/NOT_RUN/N/A (justificar N/A), SHA, deploy ID, data, ambiente, evidência redigida, risco e ação. Qualquer gate obrigatório FAIL ou NOT_RUN impede certificação; build verde isolado não equivale a smoke real.
+- Exercitar perda de worker, lease expirado, retry após persistência, duplicação de webhook, quota/429, timeout, sessão expirada e restauração de backup em sandbox/staging autorizados. Medir custo, latência p50/p95, idade da fila e recuperação com amostra e janela explícitas. Não simular falha destrutiva em produção.
+- Protocolo de correção separado: reproduzir → hipótese → patch mínimo → regressão → verificação independente → release autorizado/rollback. Sem progresso após duas tentativas equivalentes, mudar hipótese ou registrar bloqueio; não reiniciar em loop. Os cenários adicionais são NOT_RUN nesta revisão documental.
