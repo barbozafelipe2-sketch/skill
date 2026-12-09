@@ -5564,5 +5564,16 @@
   "original_name": "SKILL-HERMES-VID-004-continuidade-de-video",
   "path": "skills/video-audio-e-midia/video-e-edicao/continuidade-de-video",
   "library_status": "aprovado"
+ },
+ {
+  "name": "diagnostico-4l-e-ficha-de-precos",
+  "title": "SKILL-HERMES-LOCAL-001 — Diagnóstico 4L + Ficha de Preços para Negócios de Serviços Locais",
+  "category": "negocios-e-operacoes",
+  "subcategory": "servicos-locais-e-imoveis",
+  "source": "custom",
+  "group": "CUSTOM",
+  "original_name": "diagnostico-4l-e-ficha-de-precos",
+  "path": "skills/negocios-e-operacoes/servicos-locais-e-imoveis/diagnostico-4l-e-ficha-de-precos",
+  "library_status": "aprovado"
  }
 ]
