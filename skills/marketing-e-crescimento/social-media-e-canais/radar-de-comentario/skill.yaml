@@ -1,0 +1,6 @@
+name: radar-de-comentario
+title: "SKILL-HERMES-MKT-039 — Radar de Comentário"
+description: "Classificação de comentários REAIS de posts nas 4 classes com critérios de fronteira escritos — dúvida real, hater, lead quente, crise começando (fato alegado ou cluster de 3+ queixas iguais) — com resposta sugerida exata por classe na voz do canal e crises destacadas no topo com recomendação. Somente leitura via conectores; nunca inventa comentário, nunca responde por conta própria. Fronteira: atendimento comercial multicanal (DM/venda) é do atendimento-ao-cliente; crise detectada aqui vai ao freio-de-crise. Criada em 2026-12-09 por ordem do Felipe, da lista de Social Media Manager do Hades. Nasce DOCUMENTED; vira TESTED após teste real com entregável e QC registrado."
+category: Marketing
+status: TESTED
+include_in_prompt: false

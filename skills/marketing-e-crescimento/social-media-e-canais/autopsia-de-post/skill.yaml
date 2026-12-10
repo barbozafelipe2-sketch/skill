@@ -1,0 +1,6 @@
+name: autopsia-de-post
+title: "SKILL-HERMES-MKT-040 — Autópsia de Post"
+description: "Explicação pós-publicação sem achismo: reúne métricas reais do post (fonte/conector, com janela), a hipótese prévia (hook do caçador, slot do calendário) e os sinais do radar-de-comentario, e atribui o resultado fator a fator (hook, horário, formato, tema, entrega) com selo SUSTENTADO/CONTRAINDICADO/INDETERMINADO — fator sem dado é indeterminado, e lição só nasce de fator sustentado. Fronteira: análise agregada de funil/ads é do analyze-marketing-data; aqui é um post, cinco fatores, evidência por selo. Criada em 2026-12-09 por ordem do Felipe, da lista de Social Media Manager do Hades. Nasce DOCUMENTED; vira TESTED após teste real com entregável e QC registrado."
+category: Marketing
+status: TESTED
+include_in_prompt: false

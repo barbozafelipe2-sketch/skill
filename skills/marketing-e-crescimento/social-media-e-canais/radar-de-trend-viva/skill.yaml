@@ -1,0 +1,6 @@
+name: radar-de-trend-viva
+title: "SKILL-HERMES-MKT-042 — Radar de Trend Viva"
+description: "Funil de decisão sobre tendências: avalia uma trend concreta em 4 eixos pontuados com evidência (sinal com links/datas, fit com o canal, duração estimada, risco) com vetos antes da soma (quebra de restrição do canal ou risco de crise = IGNORAR) e veredito ENTRAR (com ângulo, formato e prazo) / OBSERVAR (com data de revisão) / IGNORAR (motivo de 1 linha registrado). Fronteira: monitorar CRIADORES é do Radar de Criadores; esta skill julga a tendência, venha de onde vier. Criada em 2026-12-09 por ordem do Felipe, da lista de Social Media Manager do Hades. Nasce DOCUMENTED; vira TESTED após teste real com entregável e QC registrado."
+category: Marketing
+status: TESTED
+include_in_prompt: false
