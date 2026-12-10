@@ -1,24 +1,30 @@
-# SKILL-SL-073 — Spreadsheets & Dashboards
+---
+name: spreadsheets-dashboards
+description: "Build honest, auditable spreadsheets and dashboards with dated/sourced inputs, traceable formulas, labeled estimates, and a single decision-focused view. Use when creating trackers, what-if analyses, or any number that must survive cross-checking for decisions."
+type: workflow
+lifecycle: active
+---
+
+# Spreadsheets & Dashboards
 
 - **ID:** SKILL-SL-073
 - **Fonte:** Skills Library (Hermes) — manual local `Spreadsheets & Dashboards`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+
+## When to use
+- Creating or maintaining trackers and comparisons Felipe decides from (credit clean-up, workbook production, publishing margins, loan payments).
+- Answering a "what if?" on price, rate, or cost.
+- Presenting any number that must survive cross-checking by Felipe or other Olympus AIs.
+
+## When NOT to use
+- Reporting a number without date and source — estimates must be labeled as estimates wherever they appear, including from memory.
+- Duplicating the spreadsheet to answer "what if?" — scenarios are named input cells, not workbook copies.
+- Mixing currencies in the same column — conversions use a dated named exchange-rate input.
+- When the problem has become a database (multi-user editing with history, relational joins, thousands of rows with integrity rules) — use Supabase & Databases instead.
 
 ## Propósito
 Build spreadsheets and dashboards that stay honest and auditable — inputs dated and sourced, derived numbers produced by traceable formulas, estimates labeled, and a dashboard that answers one decision question — so any skeptic can re-derive every figure.
-
-## Quando usar (gatilho)
-- Creating or maintaining trackers and comparisons Felipe decides from (credit clean-up, workbook production, publishing margins, loan payments)
-- Answering a "what if?" on price, rate, or cost
-- Presenting any number that must survive cross-checking by Felipe or other Olympus AIs
-
-## Quando NÃO usar
-
-- Reportando número sem data e sem fonte — estimativa entra rotulada como estimativa onde quer que apareça, inclusive quando vem de memória.
-- Duplicando a planilha pra responder 'e se?' — cenário é célula de entrada nomeada, não cópia do workbook.
-- Misturando moedas na mesma coluna — conversão usa taxa de câmbio nomeada e datada, rotulada com taxa e data.
-- Forçando planilha onde o problema virou banco de dados (edição multiusuário com histórico, joins relacionais, milhares de linhas com regra de integridade) — aí é Supabase & Databases, não uma aba maior.
 
 ## Entradas
 - The decision/question the sheet must answer, written down
@@ -68,3 +74,11 @@ Build spreadsheets and dashboards that stay honest and auditable — inputs date
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+## Verification checklist
+- [ ] Decision question written before building
+- [ ] All inputs dated, sourced, and labeled if estimates
+- [ ] Data / calculation / dashboard layers separated; tabs named by content
+- [ ] Formulas cross-checked; test-value probe passed
+- [ ] Dashboard limited to decision numbers with dates/sources
+- [ ] Update rhythm and decision snapshot defined
