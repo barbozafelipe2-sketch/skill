@@ -3,7 +3,7 @@
 - **ID:** SKILL-HERMES-DEV-007
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
 - **Versão:** 1.1
-- **Status:** DOCUMENTED (criada em 2026-12-09; homologação pendente)
+- **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
 Ler código antigo, sem documentação ou com documentação mentirosa, e explicar em português claro: o que ele faz, por que provavelmente existe, o que depende dele e — o mais importante — o que NÃO pode ser tocado sem risco. É a skill de entrar em projeto morto sem destruir o que ninguém lembra por que funciona.
@@ -52,7 +52,7 @@ Leitura do código e do histórico (git log/blame quando houver). Execução do 
 - Pelo menos um intocável identificado com risco concreto demonstrado no código.
 
 ## Evidências
-- (pendente — teste da Fase 4 em ~/workspace/hades-10-skills-coder/testes/tradutor-de-legado/)
+- **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** Carta do Legado completa de redact-pass.py: fluxo, entradas/saídas e 4 intocáveis com risco concreto (regra do acerto exato, conferência pós-substituição, atomicidade por arquivo, textos literais), fato × inferência separados e afirmações conferidas linha a linha no QC. Relatório: `~/workspace/hades-10-skills-coder/testes/tradutor-de-legado/REPORT.md`.
 
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 

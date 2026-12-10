@@ -3,7 +3,7 @@
 - **ID:** SKILL-HERMES-DEV-009
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
 - **Versão:** 1.1
-- **Status:** DOCUMENTED (criada em 2026-12-09; homologação pendente)
+- **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
 Manter a documentação dizendo o que o código faz HOJE: detectar drift entre doc e realidade (contagens, rotas, comandos, comportamentos), corrigir a doc contra a evidência do código e APAGAR o que ficou mentiroso — porque doc errada é pior que doc ausente: ela é consultada com confiança.
@@ -53,7 +53,7 @@ Leitura de código/docs e execução de comandos de verificação. Editar a doc 
 - Relatório arquivado com pelo menos um DRIFT ou MENTIRA confirmado por fonte executável.
 
 ## Evidências
-- (pendente — teste da Fase 4 em ~/workspace/hades-10-skills-coder/testes/documentador-vivo/)
+- **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** Drift real detectado e corrigido em seção entregável: README afirmava 517 skills × 567 no catalogo.json local e 537 no GitHub (HEAD 735e1c35); tabela de categorias recalculada (6 categorias em drift). Causa estrutural apontada: números manuais sobre artefato gerado. Relatório: `~/workspace/hades-10-skills-coder/testes/documentador-vivo/REPORT.md`.
 
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 

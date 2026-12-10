@@ -3,7 +3,7 @@
 - **ID:** SKILL-HERMES-SEG-004
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
 - **Versão:** 1.1
-- **Status:** DOCUMENTED (criada em 2026-12-09; homologação pendente)
+- **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
 Ser o PORTÃO pré-push do agente: antes de qualquer commit/push/upload, varrer código, logs, diffs e arquivos staged atrás de chave, token, senha, credencial e dado pessoal — e travar a subida se encontrar. Segurança antes do push, não depois do vazamento.
@@ -52,7 +52,7 @@ Leitura do pacote; grep/ferramentas de scan locais. Nenhuma ferramenta externa r
 - Demonstrar a trava com um achado real ou plantado, resolvido e re-varrido.
 
 ## Evidências
-- (pendente — teste da Fase 4 em ~/workspace/hades-10-skills-coder/testes/guardiao-de-segredo/)
+- **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** Portão executado sobre o pacote real skill-repo: 0 segredos confirmados em 7 padrões de credencial; suspeitos (9 api_key em docs de exemplo, 1 password = propriedade de URL vazia) classificados por contexto sem exposição de nenhum valor no relatório. Portão: LIBERADO após classificação. Relatório: `~/workspace/hades-10-skills-coder/testes/guardiao-de-segredo/REPORT.md`.
 
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 

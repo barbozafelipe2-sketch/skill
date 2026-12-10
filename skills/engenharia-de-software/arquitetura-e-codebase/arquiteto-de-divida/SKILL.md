@@ -3,7 +3,7 @@
 - **ID:** SKILL-HERMES-DEV-006
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
 - **Versão:** 1.1
-- **Status:** DOCUMENTED (criada em 2026-12-09; homologação pendente)
+- **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
 Transformar dívida técnica de acidente em decisão: mapear onde a gambiarra de hoje vira o incêndio de amanhã e calcular o preço de deixar assim por 30, 90 e 180 dias — em horas de retrabalho, risco de incidente e funcionalidade bloqueada. Dívida conhecida e precificada pode ser uma escolha legítima; dívida invisível é só acidente marcado.
@@ -54,7 +54,7 @@ Leitura de código, issues, auditorias e histórico. Não paga dívida nenhuma: 
 - Pelo menos um item cuja ordenação por juro difira da ordenação por "feiura" intuitiva, com a razão registrada.
 
 ## Evidências
-- (pendente — teste da Fase 4 em ~/workspace/hades-10-skills-coder/testes/arquiteto-de-divida/)
+- **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** Mapa de dívida real do Zeus Proxy a partir da auditoria de 2026-12-08 (46 afirmações): 6 itens com localização, juro e custo 30/90/180 em premissas declaradas; ordenação por juro inverte a por feiura (contratos CONTRADITO D1/D2 lideram; CSS morto D6 é o último de propósito). Relatório: `~/workspace/hades-10-skills-coder/testes/arquiteto-de-divida/REPORT.md`.
 
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 

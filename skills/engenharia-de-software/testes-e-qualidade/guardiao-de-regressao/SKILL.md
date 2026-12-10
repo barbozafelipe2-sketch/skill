@@ -3,7 +3,7 @@
 - **ID:** SKILL-HERMES-DEV-003
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
 - **Versão:** 1.1
-- **Status:** DOCUMENTED (criada em 2026-12-09; homologação pendente)
+- **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
 Antes de aprovar qualquer mudança, mostrar o que ela pode quebrar EM OUTRO LUGAR: mapa de impacto da mudança sobre o resto do sistema e a lista de testes que precisam EXISTIR (não só os que já existem) para a mudança ser segura. É o portão que impede o PR que "funciona" e volta 3 vezes quebrando outra coisa.
@@ -57,7 +57,7 @@ Leitura do repo e do diff; execução da suíte de testes do projeto quando disp
 - Pelo menos um consumidor indireto (não óbvio no diff) identificado com evidência.
 
 ## Evidências
-- (pendente — teste da Fase 4 em ~/workspace/hades-10-skills-coder/testes/guardiao-de-regressao/)
+- **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** Mapa de impacto do commit real 805313f4 do zeus-proxy (fix do ZIP) reconstruído de diff real via GitHub API: superfície, 12 consumidores, achado central de regressão de observabilidade (ZIP_MANIFEST_INVALID some nos casos recuperados) e 6 testes que precisam existir. Veredito da mudança: SEGURO COM TESTES NOVOS. Relatório: `~/workspace/hades-10-skills-coder/testes/guardiao-de-regressao/REPORT.md`.
 
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 

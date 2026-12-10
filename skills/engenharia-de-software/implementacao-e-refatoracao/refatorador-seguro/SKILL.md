@@ -3,7 +3,7 @@
 - **ID:** SKILL-HERMES-DEV-004
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
 - **Versão:** 1.1
-- **Status:** DOCUMENTED (criada em 2026-12-09; homologação pendente)
+- **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
 Refatorar sem mudar comportamento: melhorar a estrutura interna de um código provando, com teste executado antes e depois, que todas as saídas observáveis são idênticas. Se qualquer saída mudar, a refatoração TRAVA — ou a mudança de comportamento é separada, declarada e aprovada como feature/correção própria.
@@ -54,7 +54,7 @@ Ferramentas de teste do projeto; edição restrita ao escopo declarado. Nada de 
 - O relatório arquiva os comandos e as saídas reais, não um resumo.
 
 ## Evidências
-- (pendente — teste da Fase 4 em ~/workspace/hades-10-skills-coder/testes/refatorador-seguro/)
+- **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** redact-pass.py refatorado (extração de group_by_file/process_file) SOMENTE na pasta do teste, com caracterização executada antes/depois: stdout, arquivos resultantes e exit codes IDÊNTICOS byte a byte no caso positivo (9 arquivos, 0 misses) e no negativo (MISS/SKIPPED, exit 1). Script original intocado. Relatório: `~/workspace/hades-10-skills-coder/testes/refatorador-seguro/REPORT.md`.
 
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 

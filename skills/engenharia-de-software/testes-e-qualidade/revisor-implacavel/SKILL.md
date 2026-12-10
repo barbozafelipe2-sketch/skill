@@ -3,7 +3,7 @@
 - **ID:** SKILL-HERMES-DEV-005
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
 - **Versão:** 1.1
-- **Status:** DOCUMENTED (criada em 2026-12-09; homologação pendente)
+- **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
 Revisar um diff como um sênior cansado e sem paciência para elogio vazio: apontar lógica furada, nome ruim, condição esquecida, caso de borda ignorado e custo escondido. Sem "parece bom", sem tapinha nas costas — só o que realmente importa, com severidade e evidência arquivo:linha.
@@ -57,7 +57,7 @@ Leitura do repo/diff; execução de testes/lint quando disponíveis para confirm
 - Relatório arquivado com veredito derivado.
 
 ## Evidências
-- (pendente — teste da Fase 4 em ~/workspace/hades-10-skills-coder/testes/revisor-implacavel/)
+- **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** Revisão real do PR #52 do zeus-proxy (diff lido integralmente no arquivo central): 3 achados MAIOR (amarra de projeto no modo setup, orçamento de timeout compartilhado entre duas chamadas, corpo de erro não-JSON mascara status) e 3 MENOR, com categorias limpas declaradas. Veredito da revisão: APROVAR COM CORREÇÕES, sem bloqueantes. Relatório: `~/workspace/hades-10-skills-coder/testes/revisor-implacavel/REPORT.md`.
 
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 

@@ -2,5 +2,5 @@ name: cacador-de-bug-fantasma
 title: "SKILL-HERMES-DEV-002 — Caçador de Bug Fantasma"
 description: "Caça o bug que só aparece em produção (outro usuário, fuso, dado): matriz de dimensões de ambiente, reprodução do cenário raro antes de qualquer "não reproduzi", causa só com prova."
 category: Engineering
-status: DOCUMENTED
+status: TESTED
 include_in_prompt: false

@@ -3,7 +3,7 @@
 - **ID:** SKILL-HERMES-DEV-010
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
 - **Versão:** 1.1
-- **Status:** DOCUMENTED (criada em 2026-12-09; homologação pendente)
+- **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
 Assumir um PR abandonado no meio — autor sumiu, contexto se perdeu — e reconstruir em 1 página: o que já foi feito, o que falta, o que está bloqueado e qual é o próximo commit seguro. Ninguém recomeça do zero porque o autor original saiu.
@@ -54,7 +54,7 @@ GitHub CLI/leitura do repo; leitura de CI e reviews. O Herdeiro não commita no 
 - Pelo menos um fato recuperado que NÃO está na descrição do PR (de commit, CI ou comentário), com evidência.
 
 ## Evidências
-- (pendente — teste da Fase 4 em ~/workspace/hades-10-skills-coder/testes/herdeiro-de-pr/)
+- **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** Página de herança real do PR #52 do zeus-proxy: intenção, feito (1 commit, +610/−15, teste próprio de 176 linhas), falta (CI, review zero, verificações ao vivo), bloqueios com evidência (anotações só com login do Felipe; base fae18916 defasada vs main dd41e7d4) e recomendação fundamentada de não retomar como está. Relatório: `~/workspace/hades-10-skills-coder/testes/herdeiro-de-pr/REPORT.md`.
 
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 

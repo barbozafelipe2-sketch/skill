@@ -2,5 +2,5 @@ name: guardiao-de-regressao
 title: "SKILL-HERMES-DEV-003 — Guardião de Regressão"
 description: "Antes de aprovar uma mudança, mapeia o que ela pode quebrar em outros lugares e lista os testes que precisam existir, não só os que já existem."
 category: Engineering
-status: DOCUMENTED
+status: TESTED
 include_in_prompt: false

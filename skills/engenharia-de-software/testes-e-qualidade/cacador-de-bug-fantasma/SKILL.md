@@ -3,7 +3,7 @@
 - **ID:** SKILL-HERMES-DEV-002
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
 - **Versão:** 1.1
-- **Status:** DOCUMENTED (criada em 2026-12-09; homologação pendente — ver Critérios de homologação)
+- **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
 Caçar o bug que NÃO aparece no ambiente do desenvolvedor: o que só surge em produção, com outro usuário, outro fuso horário, outro locale, outro volume ou outra forma de dado. A skill proíbe declarar "não consegui reproduzir" antes de reproduzir (ou tentar reproduzir com evidência) o cenário raro — e proíbe declarar causa sem prova.
@@ -56,7 +56,7 @@ Ferramentas de dev/teste do projeto; acesso de leitura a logs e CI. Nunca altera
 - O relatório separa VERIFIED / HYPOTHESIS / BLOCKED por dimensão.
 
 ## Evidências
-- (pendente — teste da Fase 4 do pipeline em ~/workspace/hades-10-skills-coder/testes/cacador-de-bug-fantasma/)
+- **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** Matriz de dimensões aplicada às 3 falhas reais de ~11s do job verify do repo skill (29/11, 04/12, 08/12): dimensões classificadas VERIFIED/HYPOTHESIS/BLOCKED, hipótese testável ordenada (conteúdo do lote de sync quebra passo inicial) e limite declarado — a causa exata mora nas anotações do run, que só abrem logadas como Felipe. Nenhuma causa afirmada sem prova. Relatório: `~/workspace/hades-10-skills-coder/testes/cacador-de-bug-fantasma/REPORT.md`.
 
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 

@@ -3,7 +3,7 @@
 - **ID:** SKILL-HERMES-DEV-008
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
 - **Versão:** 1.1
-- **Status:** DOCUMENTED (criada em 2026-12-09; homologação pendente)
+- **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
 Apontar a query que vai ficar lenta com 10× mais dados — antes de a tabela travar. Para cada query relevante: como ela escala, onde quebra (full scan, N+1, ordenação sem índice, junção sem filtro) e qual índice/limite/paginação resolve, fundamentado no plano de execução quando houver banco disponível.
@@ -53,7 +53,7 @@ Leitura de código e schema; EXPLAIN em banco de leitura/teste quando disponíve
 - Pelo menos uma prescrição validada por EXPLAIN antes/depois, ou limite de ambiente declarado e análise estrutural completa.
 
 ## Evidências
-- (pendente — teste da Fase 4 em ~/workspace/hades-10-skills-coder/testes/otimizador-de-query/)
+- **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** 3 queries reais do Zeus Proxy analisadas contra os índices reais das migrations: Q3 tasks sem LIMIT (maior risco), Q2 dedupe por expressão sem índice possível (prescrito índice de expressão), Q1 memories com sort sem índice composto (prescrito). Limite declarado: sem Postgres local, projeção estrutural, não EXPLAIN. Relatório: `~/workspace/hades-10-skills-coder/testes/otimizador-de-query/REPORT.md`.
 
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 
