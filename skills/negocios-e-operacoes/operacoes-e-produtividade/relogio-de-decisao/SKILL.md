@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-DEC-002
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: fila real de 6 decisões abertas do Felipe com relógio — prazos ancorados/rotulados, custo/dia com premissas, 1 item vencido reclassificado e 1 sem-relógio declarado; entregável e QC em ~/workspace/hades-10-skills/testes/relogio-de-decisao/REPORT.md))
+- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: fila real de 6 decisões abertas do Felipe com relógio — prazos ancorados/rotulados, custo/dia com premissas, 1 item vencido reclassificado e 1 sem-relógio declarado; entregável e QC em ~/workspace/hades-10-skills/testes/relogio-de-decisao/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "acaba com pendência eterna".
 
 ## Propósito

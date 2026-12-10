@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-COM-001
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: pedido vago real (vinheta verde) convertido em contrato fechado por contexto + contra-teste: "Cataloga"/"E testa" classificados EXECUTA DIRETO sem trava; entregável e QC em ~/workspace/hades-10-skills/testes/contrato-anti-vagueza/REPORT.md))
+- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: pedido vago real (vinheta verde) convertido em contrato fechado por contexto + contra-teste: "Cataloga"/"E testa" classificados EXECUTA DIRETO sem trava; entregável e QC em ~/workspace/hades-10-skills/testes/contrato-anti-vagueza/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "transforma pedido vago em contrato fechado" — com a adaptação obrigatória ao estilo do Felipe: comando curto dele **não é vagueza**, é ordem de quem já deu o contexto antes.
 
 ## Propósito

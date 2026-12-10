@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-APR-001
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: autópsia real da remada-baixa v1 (Fábrica de Vídeos) — cadeia completa, causa classificada (verificação insuficiente) e regra do frame de 0,2s confirmada na ocorrência seguinte (puxada v2); entregável e QC em ~/workspace/hades-10-skills/testes/autopsia-de-erro/REPORT.md))
+- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: autópsia real da remada-baixa v1 (Fábrica de Vídeos) — cadeia completa, causa classificada (verificação insuficiente) e regra do frame de 0,2s confirmada na ocorrência seguinte (puxada v2); entregável e QC em ~/workspace/hades-10-skills/testes/autopsia-de-erro/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "sem isso o agente erra o mesmo erro em outro projeto com outro nome".
 
 ## Propósito

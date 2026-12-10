@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-CONT-001
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: página de legado real dos Shorts da Blue Blood (LEGADO.md no workspace do projeto) — checklist completo e armadilha real neutralizada (regra_visual superada no estado.json); entregável e QC em ~/workspace/hades-10-skills/testes/herdeiro-silencioso/REPORT.md))
+- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: página de legado real dos Shorts da Blue Blood (LEGADO.md no workspace do projeto) — checklist completo e armadilha real neutralizada (regra_visual superada no estado.json); entregável e QC em ~/workspace/hades-10-skills/testes/herdeiro-silencioso/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "a skill que faz um agente novo entrar sem destruir o que já foi feito".
 
 ## Propósito

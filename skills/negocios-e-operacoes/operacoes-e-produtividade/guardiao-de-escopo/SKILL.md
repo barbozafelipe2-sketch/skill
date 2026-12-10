@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-GES-001
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: aplicação retrospectiva real ao Zeus Proxy Fase C — tabela baseline × 6 extras com custo e destino, incl. o flip corretamente enfileirado e 1 CONTRADITO congelado; entregável e QC em ~/workspace/hades-10-skills/testes/guardiao-de-escopo/REPORT.md))
+- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: aplicação retrospectiva real ao Zeus Proxy Fase C — tabela baseline × 6 extras com custo e destino, incl. o flip corretamente enfileirado e 1 CONTRADITO congelado; entregável e QC em ~/workspace/hades-10-skills/testes/guardiao-de-escopo/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "é o que separa projeto que termina de projeto que nunca termina".
 
 ## Propósito

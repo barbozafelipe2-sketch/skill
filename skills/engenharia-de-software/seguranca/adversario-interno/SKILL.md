@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-SEG-003
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: passe adversarial real sobre o Dossiê Turnover v2 — 6 achados novos (1 ALTA, 3 MÉDIA, 2 BAIXA) com severidade e destino; veredito LIBERADA COM DECLARAÇÕES; entregável e QC em ~/workspace/hades-10-skills/testes/adversario-interno/REPORT.md))
+- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: passe adversarial real sobre o Dossiê Turnover v2 — 6 achados novos (1 ALTA, 3 MÉDIA, 2 BAIXA) com severidade e destino; veredito LIBERADA COM DECLARAÇÕES; entregável e QC em ~/workspace/hades-10-skills/testes/adversario-interno/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "encontra brecha, vazamento e promessa impossível antes do usuário encontrar".
 
 ## Propósito

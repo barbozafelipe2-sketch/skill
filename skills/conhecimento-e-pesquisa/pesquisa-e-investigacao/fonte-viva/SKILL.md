@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-PESQ-004
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: re-verificação de 5 citações reais (sync-2026-12-09 + REPORT da triage) — 2 VIVA confirmadas na fonte, 3 MUDOU com providência declarada; entregável e QC em ~/workspace/hades-10-skills/testes/fonte-viva/REPORT.md))
+- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: re-verificação de 5 citações reais (sync-2026-12-09 + REPORT da triage) — 2 VIVA confirmadas na fonte, 3 MUDOU com providência declarada; entregável e QC em ~/workspace/hades-10-skills/testes/fonte-viva/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "mata citação morta, link quebrado e dado de 2023 usado como se fosse de agora".
 
 ## Propósito

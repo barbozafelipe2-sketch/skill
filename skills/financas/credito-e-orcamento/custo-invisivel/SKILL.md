@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-FIN-002
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: pré-estimativa da Fase 4 registrada ANTES da execução (20:43 EST) e pós-confronto estimado × real ao fim da fase, no REPORT do teste; entregável e QC em ~/workspace/hades-10-skills/testes/custo-invisivel/REPORT.md))
+- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: pré-estimativa da Fase 4 registrada ANTES da execução (20:43 EST) e pós-confronto estimado × real ao fim da fase, no REPORT do teste; entregável e QC em ~/workspace/hades-10-skills/testes/custo-invisivel/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "mostra o preço real da decisão, não só o preço da chamada" — somada à regra anti-swarm do Felipe (2026-12-03: nenhum processo multi-agente sem teto de custo pré-calculado).
 
 ## Propósito
