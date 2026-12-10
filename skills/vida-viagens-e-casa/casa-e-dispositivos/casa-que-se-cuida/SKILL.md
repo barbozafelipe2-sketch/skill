@@ -2,8 +2,7 @@
 
 - **ID:** SKILL-HERMES-CASA-001
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09 — "Mesmo pipeline" sobre a proposta do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
-- **Fonte:** proposta do Hades (2026-12-09), lista de skills de agente pessoal, item 9 — "Casa que se Cuida". Diferença declarada na proposta: casa não vira lista de incêndios.
+- **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
 Antecipar a manutenção **antes de virar emergência**. Casa (e a vida material ao redor dela) degrada em silêncio: filtro que vence, revisão que passa, vencimento que expira, conserto pequeno que vira grande. Esta skill mantém um **calendário vivo de manutenção** — itens físicos da casa e, na fronteira declarada abaixo, os vencimentos "da casa digital" dele — cada item com próxima data, fonte da data e alerta antes do vencimento. Manutenção lembrada a tempo é barata e chata; manutenção esquecida é cara e urgente. A skill existe pra tudo ficar no primeiro grupo.
@@ -86,3 +85,4 @@ Antecipar a manutenção **antes de virar emergência**. Casa (e a vida material
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — completude do skill mode confirmada; regra de fronteira com FIN-001 conferida nas Travas e nos Critérios. Scan SkillSpector SAFE.
+- **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: calendario.md criado com itens reais datados e fronteira aplicada item a item (domínio vencido = caso-escola; ElevenLabs/GitHub trials → Radar; físico declarado vazio). Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/casa-que-se-cuida/REPORT.md`.

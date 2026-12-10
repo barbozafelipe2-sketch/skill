@@ -2,8 +2,7 @@
 
 - **ID:** SKILL-HERMES-FIN-003
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09 — "Mesmo pipeline" sobre a proposta do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
-- **Fonte:** proposta do Hades (2026-12-09), lista de skills de agente pessoal, item 4 — "Espelho de Gasto". Diferença declarada na proposta: decisão com número, não com culpa.
+- **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
 Mostrar o **custo real do hábito em 30 dias** — não o valor de uma compra. "Café de R$18" é uma decisão pequena; "R$540/mês em café" é a decisão verdadeira, e é ela que esta skill coloca na frente do Felipe: o gasto recorrente agregado, com fonte e conta mostrada, **sem julgamento, sem sermão, sem moral**. Espelho não acusa: espelho mostra. A decisão (manter, reduzir, trocar) é dele, com o número na mão.
@@ -86,3 +85,4 @@ Mostrar o **custo real do hábito em 30 dias** — não o valor de uma compra. "
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — completude do skill mode confirmada; critério de inclusão e tratamento de ambíguas conferidos contra os critérios de aceite. Scan SkillSpector SAFE.
+- **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: espelho Plaid de 30 dias: 10 transferências a JELYN OSORTO = US$ 1.687,55 (média 168,76), conta aberta e reconstruível, finalidade declarada desconhecida, limite das contas não ligadas declarado, zero julgamento. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/espelho-de-gasto/REPORT.md`.

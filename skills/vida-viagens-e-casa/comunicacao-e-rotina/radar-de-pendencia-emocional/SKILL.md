@@ -2,8 +2,7 @@
 
 - **ID:** SKILL-HERMES-REL-002
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09 — "Mesmo pipeline" sobre a proposta do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
-- **Fonte:** proposta do Hades (2026-12-09), lista de skills de agente pessoal, item 5 — "Radar de Pendência Emocional". Diferença declarada na proposta: agente que cuida de relação, não só de tarefa.
+- **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
 Detectar, **antes de virar mágoa silenciosa**, o que está aberto entre o Felipe e as pessoas próximas dele: **conversa não resolvida, promessa feita e ainda não cumprida, pedido adiado, gesto esperado**. Pendência emocional não aparece em lista de tarefas — aparece no acúmulo. Esta skill varre a memória dele atrás desses itens abertos, cada um **com evidência** (onde está registrado), e sugere o próximo gesto concreto. Ela não resolve a relação por ele: ela impede que o aberto apodreça invisível.
@@ -86,3 +85,4 @@ Detectar, **antes de virar mágoa silenciosa**, o que está aberto entre o Felip
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — completude do skill mode confirmada; trava de evidência conferida contra os critérios de aceite. Scan SkillSpector SAFE.
+- **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: varredura real da memória: 3 pendências com evidência relível (fotos com Lorenzo vazias desde 2026-10-06; xadrez fora do repo; visita ao Rio/green card) + declaração do que não foi achado; zero sentimento inferido. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/radar-de-pendencia-emocional/REPORT.md`.

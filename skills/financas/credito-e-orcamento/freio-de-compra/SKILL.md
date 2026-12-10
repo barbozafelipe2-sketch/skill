@@ -2,8 +2,7 @@
 
 - **ID:** SKILL-HERMES-FIN-004
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09 — "Mesmo pipeline" sobre a proposta do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
-- **Fonte:** proposta do Hades (2026-12-09), lista de skills de agente pessoal, item 8 — "Freio de Compra". Diferença declarada na proposta: corta compra por impulso sem proibir prazer.
+- **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
 Antes de comprar, **simular a vida 72h depois com o objeto em casa**. O impulso compra o momento do clique; esta skill compra os três dias seguintes: onde o objeto vai ficar, quanto vai ser usado de verdade, o que ele desloca (que outra compra some, que espaço ocupa, que hábito muda). Com a simulação na mesa, a decisão — comprar, esperar ou largar — é do Felipe, mas é uma decisão sobre a vida com o objeto, não sobre o anúncio dele. Freio não é proibição: é o test-drive mental que o impulso pula.
@@ -86,3 +85,4 @@ Antes de comprar, **simular a vida 72h depois com o objeto em casa**. O impulso 
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — correção tipográfica ("encosto/arrependimento"); completude do skill mode confirmada. Scan SkillSpector SAFE.
+- **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: simulação 72h real do Avantera Elevate: veredito ESPERAR fundamentado (crédito de US$ 24,97 não verificado + recorrência nova na semana de arrumar os cartões), condições de revisita objetivas. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/freio-de-compra/REPORT.md`.

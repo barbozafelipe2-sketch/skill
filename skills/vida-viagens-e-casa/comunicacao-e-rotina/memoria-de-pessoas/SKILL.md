@@ -2,8 +2,7 @@
 
 - **ID:** SKILL-HERMES-REL-001
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09 — "Mesmo pipeline" sobre a proposta do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
-- **Fonte:** proposta do Hades (2026-12-09), lista de skills de agente pessoal, item 2 — "Memória de Pessoas". Diferença declarada na proposta: continuidade afetiva.
+- **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
 Ninguém próximo vira estranho a cada conversa. Esta skill **opera sobre o sistema de memória de pessoas que o Felipe já tem** (`~/memory/people/`, uma página por pessoa + `INDEX.md`, e `~/memory/groups/`) e garante que, antes de qualquer interação ou menção relevante, o agente saiba: **quem é a pessoa, qual a relação dela com o Felipe, o que ela está vivendo, qual foi a última conversa/interação registrada e o que NÃO deve ser perguntado ou repetido de novo**. A skill não cria um segundo cadastro: ela lê, usa e — quando o Felipe compartilha fato novo — alimenta o arquivo que já existe, no formato que já existe.
@@ -86,3 +85,4 @@ Ninguém próximo vira estranho a cada conversa. Esta skill **opera sobre o sist
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — completude do skill mode confirmada; fronteira com REL-002 reforçada no Quando NÃO usar. Scan SkillSpector SAFE.
+- **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: briefing de Lorenzo, Alice e Greg Isenberg com 13/13 afirmações conferidas contra as páginas-fonte; lacuna da Alice declarada; inconsistência interna da página do Lorenzo registrada (Facts × History 2026-12-07). Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/memoria-de-pessoas/REPORT.md`.

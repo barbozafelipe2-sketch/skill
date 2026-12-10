@@ -2,8 +2,7 @@
 
 - **ID:** SKILL-HERMES-ENE-001
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09 — "Mesmo pipeline" sobre a proposta do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
-- **Fonte:** proposta do Hades (2026-12-09), lista de skills de agente pessoal, item 3 — "Termômetro de Energia". Diferença declarada na proposta: para de cobrar produtividade de um corpo cansado.
+- **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
 Decidir **pela energia, não só pela hora**. A agenda diz o que cabe no relógio; esta skill diz o que cabe na pessoa. Com um sinal de energia (sono, atividade, relato do próprio Felipe), ela classifica o momento em **baixa / média / alta** e recomenda de acordo: energia baixa → tarefa leve, proteção do resto do dia e nada de cobrança; energia alta → é a hora de empurrar o trabalho difícil. E quando **não há dado de energia, ela declara a ausência e opera com sinal substituto declarado** — nunca inventa um nível de energia que não mediu.
@@ -88,3 +87,4 @@ Decidir **pela energia, não só pela hora**. A agenda diz o que cabe no relógi
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — completude do skill mode confirmada; ordem de força dos sinais explicitada nas Entradas. Scan SkillSpector SAFE.
+- **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: leitura da semana real com coleta real de sinais (HealthKit consultado: 0 registros) — ausência declarada, substituto rotulado, zero energia inventada, proteção no dia de baixa. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/termometro-de-energia/REPORT.md`.

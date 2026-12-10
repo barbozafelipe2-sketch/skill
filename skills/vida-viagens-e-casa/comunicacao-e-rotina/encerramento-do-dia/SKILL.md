@@ -2,8 +2,7 @@
 
 - **ID:** SKILL-HERMES-DIA-001
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09 — "Mesmo pipeline" sobre a proposta do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
-- **Fonte:** proposta do Hades (2026-12-09), lista de skills de agente pessoal, item 10 — "Encerramento do Dia". Diferença declarada na proposta: agente pessoal que ajuda a dormir em paz, não a trabalhar mais.
+- **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
 Fechar o dia em **exatamente 3 linhas**: **o que foi feito, o que ficou, e o que não leva pra amanhã**. Sem relatório longo, sem inventário de culpas, sem lista de amanhã disfarçada. O dia que não fecha continua rodando na cabeça durante a noite; estas 3 linhas são o gesto de fechar a tampa: o feito é reconhecido, o que ficou tem nome (e fica pra amanhã, não pra madrugada), e uma coisa é **deliberadamente deixada** — a linha 3 é a permissão escrita pra soltar.
@@ -81,3 +80,4 @@ Fechar o dia em **exatamente 3 linhas**: **o que foi feito, o que ficou, e o que
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — completude do skill mode confirmada; fronteira com o relatório das 23h conferida no Quando NÃO usar e nas Fontes. Scan SkillSpector SAFE.
+- **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: encerramento real de 2026-12-09 em exatamente 3 linhas (contagem verificada), fatos conferidos contra o registro do dia, linha 3 como peso soltado. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/encerramento-do-dia/REPORT.md`.

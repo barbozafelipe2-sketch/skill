@@ -2,8 +2,7 @@
 
 - **ID:** SKILL-HERMES-ROT-001
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09 — "Mesmo pipeline" sobre a proposta do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
-- **Fonte:** proposta do Hades (2026-12-09), lista de skills de agente pessoal, item 1 — "Rotina Real". Diferença declarada na proposta: agente pessoal que não mente sobre o dia.
+- **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
 Montar a rotina **possível** do dia real — não a rotina ideal. Esta skill olha o que o dia de fato contém (compromissos fixos, trabalho, energia disponível, imprevistos prováveis), encaixa o que cabe, e **corta explicitamente o que não cabe, sem culpa e sem fingir que cabe**. Uma rotina que mente sobre o dia quebra no primeiro imprevisto e gera culpa; uma rotina real sobrevive ao dia real e termina com a sensação verdadeira do que foi feito.
@@ -89,3 +88,4 @@ Montar a rotina **possível** do dia real — não a rotina ideal. Esta skill ol
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline (criar, melhorar, catalogar, testar). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — renumeração dos passos da Etapa 3 (saltava do 1 pro 3); completude do skill mode confirmada (ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, evidências).
+- **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: rotina real de qui 2026-12-10 montada dos fixos de fonte (turno Acqualina + estudos 19h com as Aulas 2 nomeadas), cortes explícitos com destino e margem declarada; lacuna do horário do turno declarada em vez de inventada. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/rotina-real/REPORT.md`.

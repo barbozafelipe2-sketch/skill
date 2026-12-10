@@ -2,8 +2,7 @@
 
 - **ID:** SKILL-HERMES-FOC-001
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09 — "Mesmo pipeline" sobre a proposta do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
-- **Fonte:** proposta do Hades (2026-12-09), lista de skills de agente pessoal, item 6 — "Filtro de Atenção". Diferença declarada na proposta: pessoal não vira escravo de notificação.
+- **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
 Decidir **o que merece interromper o Felipe agora e o que pode esperar** — e o que nem precisa chegar. O agente recebe um fluxo contínuo de itens (alertas de sistemas, resultados de rotinas, e-mails, pendências, novidades) e a tentação é despejar tudo no chat; esta skill é o filtro entre o fluxo e a atenção dele: cada item é classificado em **INTERROMPE** (agora), **ESPERA** (vai pra entrega agrupada/consolidada) ou **SILÊNCIO** (registrado, não apresentado), com o critério aplicado item a item. Atenção é o recurso mais escasso do Felipe; esta skill o protege.
@@ -90,3 +89,4 @@ Decidir **o que merece interromper o Felipe agora e o que pode esperar** — e o
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — removido caractere invisível (soft hyphen U+00AD) que quebrava a palavra "prazo" nos Critérios de aceite; completude do skill mode confirmada. Scan SkillSpector SAFE.
+- **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: classificação dos 10 itens reais de 2026-12-09 em INTERROMPE/ESPERA/SILÊNCIO com critério por item, coerente com as entregas e supressões reais do dia. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/filtro-de-atencao/REPORT.md`.

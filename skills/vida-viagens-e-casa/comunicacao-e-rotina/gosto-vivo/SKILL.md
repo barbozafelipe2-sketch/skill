@@ -2,8 +2,7 @@
 
 - **ID:** SKILL-HERMES-PREF-001
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09 — "Mesmo pipeline" sobre a proposta do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
-- **Fonte:** proposta do Hades (2026-12-09), lista de skills de agente pessoal, item 7 — "Gosto Vivo". Diferença declarada na proposta: recomendação que continua certa depois que a pessoa muda.
+- **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
 Aprender o gosto do Felipe **pelo que ele realmente escolhe**, não pelo que ele disse uma vez há dois anos. Preferência declarada envelhece; escolha repetida é o gosto de agora. Esta skill mantém o perfil de gosto **vivo**: observa as escolhas reais dele (o que ele aprovou, rejeitou, repetiu, abandonou), atualiza o perfil quando o comportamento muda, e **reconcilia** quando a preferência declarada (USER.md/MEMORY.md) e a observada divergem — sem estereotipar: uma escolha é um dado, um padrão é três ou mais, e gosto nenhum vira gaiola ("ele sempre quer X" é proibido).
@@ -88,3 +87,4 @@ Aprender o gosto do Felipe **pelo que ele realmente escolhe**, não pelo que ele
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — completude do skill mode confirmada; hierarquia de reconciliação (escolha > declaração velha; declaração nova > tudo) conferida nas Travas e no Procedimento. Scan SkillSpector SAFE.
+- **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: perfil por domínio das escolhas reais com DUAS mudanças provadas (suplementos: café de cogumelo → cápsulas+Elevate; visual OlyHub: azul → verde) e registro de observações criado. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/gosto-vivo/REPORT.md`.
