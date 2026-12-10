@@ -5685,5 +5685,115 @@
   "original_name": "SKILL-HERMES-CONT-001-herdeiro-silencioso",
   "path": "skills/ia-e-agentes/memoria-e-contexto/herdeiro-silencioso",
   "library_status": "aprovado"
+ },
+ {
+  "name": "rotina-real",
+  "title": "SKILL-HERMES-ROT-001 — Rotina Real",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "comunicacao-e-rotina",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-ROT-001-rotina-real",
+  "path": "skills/vida-viagens-e-casa/comunicacao-e-rotina/rotina-real",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "memoria-de-pessoas",
+  "title": "SKILL-HERMES-REL-001 — Memória de Pessoas",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "comunicacao-e-rotina",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-REL-001-memoria-de-pessoas",
+  "path": "skills/vida-viagens-e-casa/comunicacao-e-rotina/memoria-de-pessoas",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "termometro-de-energia",
+  "title": "SKILL-HERMES-ENE-001 — Termômetro de Energia",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "saude-e-fitness",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-ENE-001-termometro-de-energia",
+  "path": "skills/vida-viagens-e-casa/saude-e-fitness/termometro-de-energia",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "espelho-de-gasto",
+  "title": "SKILL-HERMES-FIN-003 — Espelho de Gasto",
+  "category": "financas",
+  "subcategory": "credito-e-orcamento",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-FIN-003-espelho-de-gasto",
+  "path": "skills/financas/credito-e-orcamento/espelho-de-gasto",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "radar-de-pendencia-emocional",
+  "title": "SKILL-HERMES-REL-002 — Radar de Pendência Emocional",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "comunicacao-e-rotina",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-REL-002-radar-de-pendencia-emocional",
+  "path": "skills/vida-viagens-e-casa/comunicacao-e-rotina/radar-de-pendencia-emocional",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "filtro-de-atencao",
+  "title": "SKILL-HERMES-FOC-001 — Filtro de Atenção",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "comunicacao-e-rotina",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-FOC-001-filtro-de-atencao",
+  "path": "skills/vida-viagens-e-casa/comunicacao-e-rotina/filtro-de-atencao",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "gosto-vivo",
+  "title": "SKILL-HERMES-PREF-001 — Gosto Vivo",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "comunicacao-e-rotina",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-PREF-001-gosto-vivo",
+  "path": "skills/vida-viagens-e-casa/comunicacao-e-rotina/gosto-vivo",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "freio-de-compra",
+  "title": "SKILL-HERMES-FIN-004 — Freio de Compra",
+  "category": "financas",
+  "subcategory": "credito-e-orcamento",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-FIN-004-freio-de-compra",
+  "path": "skills/financas/credito-e-orcamento/freio-de-compra",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "casa-que-se-cuida",
+  "title": "SKILL-HERMES-CASA-001 — Casa que se Cuida",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "casa-e-dispositivos",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-CASA-001-casa-que-se-cuida",
+  "path": "skills/vida-viagens-e-casa/casa-e-dispositivos/casa-que-se-cuida",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "encerramento-do-dia",
+  "title": "SKILL-HERMES-DIA-001 — Encerramento do Dia",
+  "category": "vida-viagens-e-casa",
+  "subcategory": "comunicacao-e-rotina",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-DIA-001-encerramento-do-dia",
+  "path": "skills/vida-viagens-e-casa/comunicacao-e-rotina/encerramento-do-dia",
+  "library_status": "aprovado"
  }
 ]

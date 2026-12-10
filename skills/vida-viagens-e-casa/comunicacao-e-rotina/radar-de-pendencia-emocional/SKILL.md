@@ -1,0 +1,88 @@
+# SKILL-HERMES-REL-002 — Radar de Pendência Emocional
+
+- **ID:** SKILL-HERMES-REL-002
+- **Versão:** 1.1 (2026-12-09)
+- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09 — "Mesmo pipeline" sobre a proposta do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
+- **Fonte:** proposta do Hades (2026-12-09), lista de skills de agente pessoal, item 5 — "Radar de Pendência Emocional". Diferença declarada na proposta: agente que cuida de relação, não só de tarefa.
+
+## Propósito
+Detectar, **antes de virar mágoa silenciosa**, o que está aberto entre o Felipe e as pessoas próximas dele: **conversa não resolvida, promessa feita e ainda não cumprida, pedido adiado, gesto esperado**. Pendência emocional não aparece em lista de tarefas — aparece no acúmulo. Esta skill varre a memória dele atrás desses itens abertos, cada um **com evidência** (onde está registrado), e sugere o próximo gesto concreto. Ela não resolve a relação por ele: ela impede que o aberto apodreça invisível.
+
+## Quando usar (gatilho)
+- Varredura periódica leve (junto a revisões de memória ou quando ele pedir "o que eu tô devendo pras pessoas?").
+- Antes de contato com uma pessoa próxima depois de tempo sem falar.
+- Felipe demonstra incômodo difuso com uma relação ("faz tempo que eu não…", "eu tinha prometido…").
+- Promessa feita em conversa: toda promessa registrada é candidata a entrar no radar na hora.
+
+## Quando NÃO usar
+- Pra cobrar o Felipe: o radar mostra o aberto; transformar em cobrança repetida viola a trava de tom (ver Travas).
+- Pra analisar pessoas que não são próximas: o escopo é relação real dele (família, amigos, pessoas das páginas de memória) — não colegas distantes nem contatos comerciais (pendência comercial é tarefa, não pendência emocional).
+- Pra enviar mensagem ou fazer o gesto por ele: o gesto é dele; a skill sugere, prepara, lembra — não executa contato sem ordem.
+- Pra diagnosticar a relação ("ela está chateada com você"): o radar registra **fatos abertos**, não interpreta sentimento alheio.
+
+## Ferramentas e permissões
+- **Ferramentas:** páginas de pessoas e grupos (`~/memory/people/`, `~/memory/groups/`), memória geral e notas diárias (`~/memory/*.md`, `~/MEMORY.md`), busca em memória.
+- **Permissões:** leitura da memória do próprio Felipe. Nenhuma leitura de caixa de mensagens de terceiros, nenhum contato externo. Sugestão de gesto é texto pra ele.
+
+## Entradas
+- **A memória dele** (páginas de pessoas, MEMORY.md, notas diárias) — a única fonte.
+- **O recorte:** todas as pessoas próximas, ou uma pessoa específica.
+
+## Saídas
+- **Lista de pendências abertas:** cada item com (1) a pessoa, (2) o que está aberto (promessa / conversa não resolvida / pedido adiado / gesto esperado), (3) **a evidência** (arquivo e trecho/registro de onde saiu), (4) desde quando está aberto, quando a fonte diz, e (5) **o próximo gesto sugerido** — concreto, pequeno, executável.
+- **Declaração de varredura limpa:** se nada aberto for encontrado nas fontes varridas, dizer isso com o escopo varrido — nunca inventar item pra lista não sair vazia.
+
+## Procedimento
+### Etapa 1 — Varrer as fontes
+1. Passar pelas páginas das pessoas próximas e pelas notas recentes atrás de marcadores de aberto: "prometi", "vou mandar", "preciso falar", "ficou de", "ainda não", "aguardando", promessas com data, pedidos registrados sem desfecho.
+2. Item candidato sem desfecho registrado em nenhum lugar = pendência aberta candidata. Item com desfecho registrado = fechado, fora da lista.
+
+### Etapa 2 — Conferir cada item
+1. Pra cada candidato: a evidência existe e é relível? O aberto continua aberto (nenhum registro posterior o fechou)? A pessoa é próxima (escopo)?
+2. Candidato que não passa na conferência sai da lista — o radar prefere lista curta e verdadeira a lista longa e especulativa.
+
+### Etapa 3 — Sugerir o gesto
+1. Pra cada pendência confirmada, um próximo gesto: pequeno, concreto, com canal (ex.: "mandar a foto X pro Lorenzo pelo canal de sempre", "responder a mensagem Y"). Gesto grandioso ou vago ("reconectar") não conta como sugestão.
+2. Ordenar por tempo aberto × proximidade da pessoa — o mais antigo com a pessoa mais próxima primeiro.
+
+### Etapa 4 — Entregar com o tom certo
+1. Entregar a lista como cuidado, não como dívida: "coisas abertas que podem pesar", nunca "suas dívidas emocionais".
+2. Item que o Felipe disser que está resolvido (ou que não é pendência) sai do radar e, se ele quiser, o desfecho se registra na memória — a palavra dele fecha item, a memória só sugere.
+
+## Travas (invioláveis)
+- **Evidência ou silêncio:** item sem registro relível não entra na lista. Intuição do agente sobre a relação alheia não é evidência.
+- **Nada de interpretar sentimento de terceiros:** o radar diz "a promessa X está aberta desde D"; nunca "a pessoa está magoada" — mágoa é hipótese, promessa aberta é fato.
+- **Sem culpa e sem repetição:** a mesma pendência não é re-apresentada em toda conversa; ela aparece na varredura e quando o contexto a chama. Cobrança em loop destrói exatamente a relação que a skill protege.
+- **O gesto é dele:** nada de mensagem enviada, ligação feita ou contato qualquer em nome dele a partir desta skill.
+- **Privacidade total:** a lista é sobre a vida dele, pra ele — nunca sai deste contexto.
+
+## Checklist da varredura
+- [ ] Fontes varridas declaradas (páginas, notas, período)
+- [ ] Cada item com evidência relível citada
+- [ ] Cada item conferido contra registros posteriores (continua aberto?)
+- [ ] Cada item com próximo gesto concreto e pequeno
+- [ ] Zero interpretação de sentimento de terceiros
+- [ ] Tom de cuidado, zero cobrança
+
+## Critérios de aceite
+- 100% dos itens da lista têm evidência citada e conferível nas fontes declaradas.
+- Zero itens fechados por registro posterior apresentados como abertos.
+- Zero gestos executados por esta skill; zero mensagens enviadas.
+
+## Limites
+- **A memória é parcial:** conversa que aconteceu fora do registro (ligação, presencial) pode ter fechado uma pendência sem deixar rastro — por isso a palavra dele fecha item na hora, sem discussão.
+- **Aberto ≠ importante pra sempre:** tem promessa que caducou de verdade (o contexto morreu); a skill apresenta, ele aposenta — aposentar é desfecho legítimo, registrado como tal.
+- **Distância distorce o radar:** com o Lorenzo no Rio e o Felipe em Miami, parte das pendências é estrutural (a distância), não negligência — o gesto sugerido precisa caber no canal pai-filho que eles têm, não num ideal de presença.
+
+## Teste de homologação (como esta skill vira TESTED)
+- **Passa quando:** a primeira varredura real rodar sobre a memória dele produzindo a lista (ou a declaração de varredura limpa) com evidência por item e gesto por item, conferida contra os registros.
+- Enquanto isso, o status permanece **DOCUMENTED**.
+
+## Fontes
+1. **Proposta do Hades (2026-12-09):** "Detecta conversa não resolvida, promessa feita e pedido adiado com pessoa próxima. Não deixa virar mágoa silenciosa."
+2. **Memória do Felipe:** `~/memory/people/` (Lorenzo, Alice e demais próximos), `~/MEMORY.md` e notas diárias — onde promessas e abertos reais estão registrados.
+3. **Skills primas (fronteiras):** `memoria-de-pessoas` SKILL-HERMES-REL-001 (lembra os fatos e as pessoas; esta vigia o que está ABERTO entre ele e elas).
+
+## Changelog
+- **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
+- **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — completude do skill mode confirmada; trava de evidência conferida contra os critérios de aceite. Scan SkillSpector SAFE.
