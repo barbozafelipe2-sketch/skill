@@ -5575,5 +5575,115 @@
   "original_name": "diagnostico-4l-e-ficha-de-precos",
   "path": "skills/negocios-e-operacoes/servicos-locais-e-imoveis/diagnostico-4l-e-ficha-de-precos",
   "library_status": "aprovado"
+ },
+ {
+  "name": "prova-de-execucao",
+  "title": "SKILL-HERMES-VER-001 — Prova de Execução",
+  "category": "olympus-e-projetos",
+  "subcategory": "infraestrutura-de-skills",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-VER-001-prova-de-execucao",
+  "path": "skills/olympus-e-projetos/infraestrutura-de-skills/prova-de-execucao",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "contrato-anti-vagueza",
+  "title": "SKILL-HERMES-COM-001 — Contrato Anti-Vagueza",
+  "category": "ia-e-agentes",
+  "subcategory": "prompts-e-instrucoes",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-COM-001-contrato-anti-vagueza",
+  "path": "skills/ia-e-agentes/prompts-e-instrucoes/contrato-anti-vagueza",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "custo-invisivel",
+  "title": "SKILL-HERMES-FIN-002 — Custo Invisível",
+  "category": "financas",
+  "subcategory": "credito-e-orcamento",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-FIN-002-custo-invisivel",
+  "path": "skills/financas/credito-e-orcamento/custo-invisivel",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "autopsia-de-erro",
+  "title": "SKILL-HERMES-APR-001 — Autópsia de Erro",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "aprendizado-e-ensino",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-APR-001-autopsia-de-erro",
+  "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/autopsia-de-erro",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "adversario-interno",
+  "title": "SKILL-HERMES-SEG-003 — Adversário Interno",
+  "category": "engenharia-de-software",
+  "subcategory": "seguranca",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-SEG-003-adversario-interno",
+  "path": "skills/engenharia-de-software/seguranca/adversario-interno",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "fonte-viva",
+  "title": "SKILL-HERMES-PESQ-004 — Fonte Viva",
+  "category": "conhecimento-e-pesquisa",
+  "subcategory": "pesquisa-e-investigacao",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-PESQ-004-fonte-viva",
+  "path": "skills/conhecimento-e-pesquisa/pesquisa-e-investigacao/fonte-viva",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "guardiao-de-escopo",
+  "title": "SKILL-HERMES-GES-001 — Guardião de Escopo",
+  "category": "negocios-e-operacoes",
+  "subcategory": "operacoes-e-produtividade",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-GES-001-guardiao-de-escopo",
+  "path": "skills/negocios-e-operacoes/operacoes-e-produtividade/guardiao-de-escopo",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "traducao-inter-ia",
+  "title": "SKILL-HERMES-INT-001 — Tradução Inter-IA",
+  "category": "olympus-e-projetos",
+  "subcategory": "sistema-olympus",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-INT-001-traducao-inter-ia",
+  "path": "skills/olympus-e-projetos/sistema-olympus/traducao-inter-ia",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "relogio-de-decisao",
+  "title": "SKILL-HERMES-DEC-002 — Relógio de Decisão",
+  "category": "negocios-e-operacoes",
+  "subcategory": "operacoes-e-produtividade",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-DEC-002-relogio-de-decisao",
+  "path": "skills/negocios-e-operacoes/operacoes-e-produtividade/relogio-de-decisao",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "herdeiro-silencioso",
+  "title": "SKILL-HERMES-CONT-001 — Herdeiro Silencioso",
+  "category": "ia-e-agentes",
+  "subcategory": "memoria-e-contexto",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-CONT-001-herdeiro-silencioso",
+  "path": "skills/ia-e-agentes/memoria-e-contexto/herdeiro-silencioso",
+  "library_status": "aprovado"
  }
 ]

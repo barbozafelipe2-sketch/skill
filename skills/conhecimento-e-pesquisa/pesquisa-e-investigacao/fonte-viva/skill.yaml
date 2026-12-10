@@ -1,0 +1,6 @@
+name: fonte-viva
+title: "SKILL-HERMES-PESQ-004 — Fonte Viva"
+description: "Re-verifica citações e links JÁ usados em relatórios, dossiês e decisões do Olympus antes da reutilização: abre a fonte hoje, compara o trecho com o fato citado e checa a validade temporal, classificando cada citação como VIVA (existe, diz aquilo, válida hoje), MUDOU (diz outra coisa — corrige ou aposenta), MORTA (inacessível/removida — busca substituta ou rebaixa o fato a NÃO VERIFICADO declarado) ou VENCIDA (diz aquilo, mas preço/prazo/versão/regra já passou). Travas: reutilizar citação sustentadora sem reabrir é proibido; toda correção é declarada com registro do antes/depois; veredito sem data da checagem não vale; snippet de busca não é fonte. Fonte atrás de login inacessível ao agente vira NÃO VERIFICÁVEL NESTA SESSÃO, nunca MORTA. Relação com as primas: pesquisa-rapida/profunda produzem fato novo; source-verification verifica no ato da pesquisa; esta é a re-verificação temporal antes do reuso. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 6 do Hades. Nasce DOCUMENTED; vira TESTED após re-verificação real de citações reais com veredito do Felipe."
+category: Research
+status: DOCUMENTED
+include_in_prompt: false

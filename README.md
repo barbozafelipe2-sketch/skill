@@ -1,6 +1,6 @@
 # skill — Biblioteca Única de Skills do Olympus
 
-Repositório único e instalável com **todas as skills de Felipe Barboza Cavalcante (Olympus)**: **507 skills únicas**, deduplicadas e organizadas por categoria/subcategoria em `skills/<categoria>/<subcategoria>/<skill>/SKILL.md`.
+Repositório único e instalável com **todas as skills de Felipe Barboza Cavalcante (Olympus)**: **517 skills únicas**, deduplicadas e organizadas por categoria/subcategoria em `skills/<categoria>/<subcategoria>/<skill>/SKILL.md`.
 
 Fontes consolidadas: Skills Library (SL), Conhecimento Compartilhado (CC — séries Manual Olympus, Zeus Proxy, REF, KAIROS, pacotes ETAPA), Radar de Criadores (RAD), skills de sistema do Muse, skills customizadas Hermes e as skills públicas mais populares do GitHub (via auditoria Top-200 de 2026-11-20).
 
@@ -28,17 +28,17 @@ Skills são arquivos Markdown (`SKILL.md`). Para usar em outra IA: (1) abra o `S
 
 | Categoria | Skills | Subcategorias |
 |---|---:|---|
-| Engenharia de Software (`engenharia-de-software`) | 68 | arquitetura-e-codebase (17), deployment-e-verificacao (1), git-prs-e-colaboracao (5), implementacao-e-refatoracao (16), performance-e-otimizacao (1), seguranca (8), spec-planejamento-e-tickets (11), testes-e-qualidade (9) |
-| Olympus & Projetos (`olympus-e-projetos`) | 65 | infraestrutura-de-skills (34), interfaces-e-agentes-pessoais (2), muse-e-produto (4), sistema-olympus (3), zeus-proxy (22) |
+| Engenharia de Software (`engenharia-de-software`) | 69 | arquitetura-e-codebase (17), deployment-e-verificacao (1), git-prs-e-colaboracao (5), implementacao-e-refatoracao (16), performance-e-otimizacao (1), seguranca (9), spec-planejamento-e-tickets (11), testes-e-qualidade (9) |
+| Olympus & Projetos (`olympus-e-projetos`) | 67 | infraestrutura-de-skills (35), interfaces-e-agentes-pessoais (2), muse-e-produto (4), sistema-olympus (4), zeus-proxy (22) |
 | Marketing & Crescimento (`marketing-e-crescimento`) | 87 | ads-e-midia-paga (11), copywriting-e-conversao (15), email-e-retencao (6), pesquisa-e-estrategia (21), seo-e-conteudo (8), social-media-e-canais (26) |
-| Finanças (`financas`) | 46 | aviacao-e-carreira (4), credito-e-orcamento (10), investimentos-e-mercado (32) |
-| IA & Agentes (`ia-e-agentes`) | 52 | arquitetura-e-orquestracao (11), automacao-e-workflows (19), memoria-e-contexto (8), modelos-e-avaliacao (6), prompts-e-instrucoes (8) |
-| Negócios & Operações (`negocios-e-operacoes`) | 37 | ecommerce-e-marketplaces (7), modelos-e-validacao (8), operacoes-e-produtividade (9), servicos-locais-e-imoveis (4), vendas-e-receita (9) |
+| Finanças (`financas`) | 47 | aviacao-e-carreira (4), credito-e-orcamento (11), investimentos-e-mercado (32) |
+| IA & Agentes (`ia-e-agentes`) | 54 | arquitetura-e-orquestracao (11), automacao-e-workflows (19), memoria-e-contexto (9), modelos-e-avaliacao (6), prompts-e-instrucoes (9) |
+| Negócios & Operações (`negocios-e-operacoes`) | 39 | ecommerce-e-marketplaces (7), modelos-e-validacao (8), operacoes-e-produtividade (11), servicos-locais-e-imoveis (4), vendas-e-receita (9) |
 | Vida, Viagens & Casa (`vida-viagens-e-casa`) | 38 | casa-e-dispositivos (3), compras-e-alimentacao (6), comunicacao-e-rotina (6), saude-e-fitness (15), viagens-e-hospedagem (8) |
 | Design & Visual (`design-e-visual`) | 42 | design-grafico-e-marca (11), diagramas-e-visualizacao (5), imagem-e-direcao-visual (4), modelagem-e-impressao-3d (10), ui-ux-e-frontend (12) |
 | Livros & Publicação (`livros-e-publicacao`) | 24 | escrita-e-storytelling (8), livros-infantis-e-educacao (9), publicacao-e-formatos (7) |
 | Vídeo, Áudio & Mídia (`video-audio-e-midia`) | 31 | animacao (2), video-e-edicao (22), voz-e-audio (7) |
-| Conhecimento & Pesquisa (`conhecimento-e-pesquisa`) | 17 | aprendizado-e-ensino (2), documentos-e-dados (9), pesquisa-e-investigacao (6) |
+| Conhecimento & Pesquisa (`conhecimento-e-pesquisa`) | 19 | aprendizado-e-ensino (3), documentos-e-dados (9), pesquisa-e-investigacao (7) |
 
 ## Notas de curadoria
 

@@ -1,0 +1,6 @@
+name: guardiao-de-escopo
+title: "SKILL-HERMES-GES-001 — Guardião de Escopo"
+description: "Vigia a execução contra a linha de base (contrato da COM-001, spec, mockup aprovado ou plano de fases): detecta acréscimo material no meio do caminho, CONGELA só o trecho extra (a baseline continua) e apresenta a tabela escopo original × extra × custo do extra (método da custo-invisivel) × recomendação rotulada, pra decisão expressa — absorver (baseline ganha versão nova datada), enfileirar (próximo lote no CONTINUAR.md) ou descartar (registrado, pra não ser re-pedido como novo). Travas: extra material executado em silêncio é a falha central; baseline nunca muda sem versão; defeito da própria baseline é retrabalho, não extra — não congela. Sem baseline relível o Guardião não opera: primeiro fecha-se o contrato. Relação com as primas: ancora mantém o estado vivo da frente (sensor); esta trava e força a decisão. Extra grande vira item da fila do dossie-de-decisao com a tabela como insumo. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 7 do Hades. Nasce DOCUMENTED; vira TESTED após aplicação real com tabela e veredito do Felipe."
+category: Operations
+status: DOCUMENTED
+include_in_prompt: false
