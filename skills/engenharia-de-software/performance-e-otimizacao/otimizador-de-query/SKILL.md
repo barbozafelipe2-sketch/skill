@@ -1,0 +1,62 @@
+# SKILL-HERMES-DEV-008 — Otimizador de Query
+
+- **ID:** SKILL-HERMES-DEV-008
+- **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
+- **Versão:** 1.1
+- **Status:** DOCUMENTED (criada em 2026-12-09; homologação pendente)
+
+## Propósito
+Apontar a query que vai ficar lenta com 10× mais dados — antes de a tabela travar. Para cada query relevante: como ela escala, onde quebra (full scan, N+1, ordenação sem índice, junção sem filtro) e qual índice/limite/paginação resolve, fundamentado no plano de execução quando houver banco disponível.
+
+## Quando usar
+- Revisão de queries novas ou de trechos com acesso a banco em crescimento (listagens, buscas, relatórios, feeds).
+- Sintoma de lentidão crescente proporcional ao volume.
+- Antes de lançar feature sobre tabela que vai crescer (usuários, mensagens, pedidos, eventos).
+
+## Quando NÃO usar
+- Para escolher tecnologia ou modelar o sistema do zero: isso é decisão de arquitetura (`source-driven-development` para fundamentar em fontes primárias). O Otimizador trabalha sobre queries que já existem ou estão sendo escritas.
+- Otimização prematura de query em tabela comprovadamente pequena e estável: registrar "sem risco em 10×" com a premissa, e sair.
+
+## Fronteira com as primas
+- `source-driven-development` fundamenta decisões em documentação primária da tecnologia; o Otimizador pode consultá-la para a sintaxe/recomendação oficial do banco em questão, mas o objeto aqui é a query concreta e sua projeção.
+- `arquiteto-de-divida`: query que escala mal e fica, vira item de dívida com juro — o Otimizador entrega a análise que precifica esse item.
+
+## Entradas
+- As queries (SQL ou ORM) e o schema das tabelas envolvidas (colunas, índices atuais, volume atual e taxa de crescimento, quando conhecidos).
+- Banco disponível para EXPLAIN/EXPLAIN ANALYZE, quando houver; quando não houver, a análise é estrutural e declarada como tal.
+
+## Procedimento
+1. **Inventariar as queries** do escopo com a tabela e o volume atual de cada uma.
+2. **Projetar 10×**: para cada query, estimar linhas examinadas × linhas retornadas no volume projetado; marcar onde a razão explode (scan completo em tabela crescente, sort sem índice, offset profundo, N+1 por item de lista).
+3. **Fundamentar**: com banco local, rodar EXPLAIN (ANALYZE só em ambiente seguro/de teste) e registrar o plano real. Sem banco, fundamentar na estrutura (índices existentes × colunas de filtro/ordenação) e declarar o limite.
+4. **Prescrever por query**: índice (colunas e ordem), limite/paginação por cursor, reescrita (evitar N+1 com join/eager), ou "sem ação" com premissa. Cada prescrição com o efeito esperado no plano.
+5. **Ordenar por risco de escala**: primeiro o que trava em 10×, depois o que só degrada.
+
+## Saídas
+- Tabela: query × volume atual/projetado × diagnóstico de escala × evidência (plano ou estrutura) × prescrição × efeito esperado.
+- Lista de índices sugeridos consolidada (sem duplicar índice existente).
+
+## Ferramentas/permissões
+Leitura de código e schema; EXPLAIN em banco de leitura/teste quando disponível. Nunca rodar EXPLAIN ANALYZE nem criar índice em produção sem autorização explícita.
+
+## Limites e riscos
+- Sem banco, a projeção é estrutural: honesta, mas não é medição — declarar em cada linha.
+- Volume/taxa de crescimento desconhecidos viram premissas declaradas, não números inventados.
+- Índice não é gratuito: cada sugestão deve notar o custo (escrita/espaço) quando relevante.
+
+## Critérios de aceite
+- Positivo: toda query do escopo tem diagnóstico de escala com evidência ou limite declarado; prescrições são executáveis (DDL ou reescrita concreta).
+- Negativo: conselho genérico ("adicione índices") sem query, plano ou estrutura = análise reprovada.
+
+## Critérios de homologação (→ TESTED)
+- Analisar queries reais de um projeto com projeção 10× e prescrições fundamentadas.
+- Pelo menos uma prescrição validada por EXPLAIN antes/depois, ou limite de ambiente declarado e análise estrutural completa.
+
+## Evidências
+- (pendente — teste da Fase 4 em ~/workspace/hades-10-skills-coder/testes/otimizador-de-query/)
+
+## Auditoria e melhoria — v1.1 (2026-12-09)
+
+- **Scan (Skill Factory Etapa 7):** SkillSpector = SAFE, score 0 (relatório: `tools/skillspector-reports/hades-coder/otimizador-de-query.json`).
+- **Auditoria de conteúdo (Protocolo Universal):** estrutura de skill mode conferida completa — ID/versão, propósito, quando usar / quando NÃO usar, fronteira com as primas, entradas, procedimento, saídas, ferramentas/permissões, limites, critérios de aceite e de homologação, evidências.
+- **Refinamento aplicado nesta versão:** Toda prescrição de índice passa a exigir a verificação de índice existente equivalente (mesmo prefixo de colunas) — índice duplicado é custo sem benefício.

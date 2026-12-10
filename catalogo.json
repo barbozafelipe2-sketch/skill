@@ -5795,5 +5795,115 @@
   "original_name": "SKILL-HERMES-DIA-001-encerramento-do-dia",
   "path": "skills/vida-viagens-e-casa/comunicacao-e-rotina/encerramento-do-dia",
   "library_status": "aprovado"
+ },
+ {
+  "name": "cacador-de-bug-fantasma",
+  "title": "SKILL-HERMES-DEV-002 — Caçador de Bug Fantasma",
+  "category": "engenharia-de-software",
+  "subcategory": "testes-e-qualidade",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-DEV-002-cacador-de-bug-fantasma",
+  "path": "skills/engenharia-de-software/testes-e-qualidade/cacador-de-bug-fantasma",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "guardiao-de-regressao",
+  "title": "SKILL-HERMES-DEV-003 — Guardião de Regressão",
+  "category": "engenharia-de-software",
+  "subcategory": "testes-e-qualidade",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-DEV-003-guardiao-de-regressao",
+  "path": "skills/engenharia-de-software/testes-e-qualidade/guardiao-de-regressao",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "refatorador-seguro",
+  "title": "SKILL-HERMES-DEV-004 — Refatorador Seguro",
+  "category": "engenharia-de-software",
+  "subcategory": "implementacao-e-refatoracao",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-DEV-004-refatorador-seguro",
+  "path": "skills/engenharia-de-software/implementacao-e-refatoracao/refatorador-seguro",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "revisor-implacavel",
+  "title": "SKILL-HERMES-DEV-005 — Revisor Implacável",
+  "category": "engenharia-de-software",
+  "subcategory": "testes-e-qualidade",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-DEV-005-revisor-implacavel",
+  "path": "skills/engenharia-de-software/testes-e-qualidade/revisor-implacavel",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "arquiteto-de-divida",
+  "title": "SKILL-HERMES-DEV-006 — Arquiteto de Dívida",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-DEV-006-arquiteto-de-divida",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/arquiteto-de-divida",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "tradutor-de-legado",
+  "title": "SKILL-HERMES-DEV-007 — Tradutor de Legado",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-DEV-007-tradutor-de-legado",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/tradutor-de-legado",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "guardiao-de-segredo",
+  "title": "SKILL-HERMES-SEG-004 — Guardião de Segredo",
+  "category": "engenharia-de-software",
+  "subcategory": "seguranca",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-SEG-004-guardiao-de-segredo",
+  "path": "skills/engenharia-de-software/seguranca/guardiao-de-segredo",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "otimizador-de-query",
+  "title": "SKILL-HERMES-DEV-008 — Otimizador de Query",
+  "category": "engenharia-de-software",
+  "subcategory": "performance-e-otimizacao",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-DEV-008-otimizador-de-query",
+  "path": "skills/engenharia-de-software/performance-e-otimizacao/otimizador-de-query",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "documentador-vivo",
+  "title": "SKILL-HERMES-DEV-009 — Documentador Vivo",
+  "category": "engenharia-de-software",
+  "subcategory": "arquitetura-e-codebase",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-DEV-009-documentador-vivo",
+  "path": "skills/engenharia-de-software/arquitetura-e-codebase/documentador-vivo",
+  "library_status": "aprovado"
+ },
+ {
+  "name": "herdeiro-de-pr",
+  "title": "SKILL-HERMES-DEV-010 — Herdeiro de PR",
+  "category": "engenharia-de-software",
+  "subcategory": "git-prs-e-colaboracao",
+  "source": "local:custom-skills",
+  "group": "HERMES",
+  "original_name": "SKILL-HERMES-DEV-010-herdeiro-de-pr",
+  "path": "skills/engenharia-de-software/git-prs-e-colaboracao/herdeiro-de-pr",
+  "library_status": "aprovado"
  }
 ]

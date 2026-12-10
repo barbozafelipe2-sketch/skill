@@ -1,0 +1,6 @@
+name: otimizador-de-query
+title: "SKILL-HERMES-DEV-008 — Otimizador de Query"
+description: "Mostra a query que vai ficar lenta com 10× mais dados e prescreve índice, limite e reescrita fundamentados em EXPLAIN ou na estrutura."
+category: Engineering
+status: DOCUMENTED
+include_in_prompt: false

@@ -1,0 +1,6 @@
+name: documentador-vivo
+title: "SKILL-HERMES-DEV-009 — Documentador Vivo"
+description: "Mantém a documentação dizendo o que o código faz hoje: detecta drift doc × realidade, corrige com evidência e apaga o que ficou mentiroso."
+category: Engineering
+status: DOCUMENTED
+include_in_prompt: false

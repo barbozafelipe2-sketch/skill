@@ -1,0 +1,6 @@
+name: herdeiro-de-pr
+title: "SKILL-HERMES-DEV-010 — Herdeiro de PR"
+description: "Assume PR abandonado e reconstrói em 1 página: feito, falta, bloqueado e o próximo commit seguro — ninguém recomeça do zero."
+category: Engineering
+status: DOCUMENTED
+include_in_prompt: false
