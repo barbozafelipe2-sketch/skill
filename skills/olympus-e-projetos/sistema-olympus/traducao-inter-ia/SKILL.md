@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-INT-001
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 8 do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
+- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: dois handoffs reais produzidos (Hermes→Hades: decisão das 10; Hermes→Athena: GUARDIAN-001) com checklist de preservação 8/8 e aprovação pendente marcada NÃO CONSTA; entregável e QC em ~/workspace/hades-10-skills/testes/traducao-inter-ia/REPORT.md))
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "converte o que uma IA quis dizer para o que a outra precisa saber para continuar, sem inventar consulta que nunca aconteceu".
 
 ## Propósito
@@ -91,4 +91,4 @@ No Olympus, trabalho muda de mãos entre IAs (Hermes, Athena, Artemis, Apollo, P
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/traducao-inter-ia.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
 ## Evidências de homologação
-- Nenhuma ainda — skill DOCUMENTED, aguardando o primeiro uso real registrado (protocolo homologacao-real).
+- 2026-12-09: TESTED — dois handoffs reais produzidos (Hermes→Hades: decisão das 10; Hermes→Athena: GUARDIAN-001) com checklist de preservação 8/8 e aprovação pendente marcada NÃO CONSTA. Entregável e QC: ~/workspace/hades-10-skills/testes/traducao-inter-ia/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.

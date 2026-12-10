@@ -2,5 +2,5 @@ name: relogio-de-decisao
 title: "SKILL-HERMES-DEC-002 — Relógio de Decisão"
 description: "Põe um relógio em cada decisão aberta relevante do Felipe: data de abertura, prazo ancorado (externo verificado na fonte primária ou proposto e rotulado como proposto) e custo/dia de espera estimado com componentes e premissas declaradas (método da custo-invisivel) — nunca número inventado pra fabricar urgência; custo zero e sem prazo = item declarado sem relógio. Quando o relógio vence, a decisão volta à mesa uma vez, em formato curto (decisão, custo acumulado da espera, 3 saídas), e o desfecho é registrado com a palavra e a data do Felipe: aprovar, reprovar ou adiar — adiar sem data nova NÃO existe, o item fica 'vencido — aguardando desfecho', visível. Reapresentação só com fato novo, sem spam. Relação com a prima: dossie-de-decisao (DEC-001) prepara a decisão (fila + dossiê de fatos); o Relógio vigia o tempo das abertas — os dois moram na mesma fila, o relógio é campo do item. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 9 do Hades. Nasce DOCUMENTED; vira TESTED após a fila real montada com relógios e veredito do Felipe."
 category: Operations
-status: DOCUMENTED
+status: TESTED
 include_in_prompt: false

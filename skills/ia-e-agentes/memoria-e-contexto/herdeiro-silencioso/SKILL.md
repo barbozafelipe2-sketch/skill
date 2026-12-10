@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-CONT-001
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 10 do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
+- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: página de legado real dos Shorts da Blue Blood (LEGADO.md no workspace do projeto) — checklist completo e armadilha real neutralizada (regra_visual superada no estado.json); entregável e QC em ~/workspace/hades-10-skills/testes/herdeiro-silencioso/REPORT.md))
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "a skill que faz um agente novo entrar sem destruir o que já foi feito".
 
 ## Propósito
@@ -91,4 +91,4 @@ Projeto que morre, pausa por ordem do dono ou troca de agente não pode depender
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/herdeiro-silencioso.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
 ## Evidências de homologação
-- Nenhuma ainda — skill DOCUMENTED, aguardando o primeiro uso real registrado (protocolo homologacao-real).
+- 2026-12-09: TESTED — página de legado real dos Shorts da Blue Blood (LEGADO.md no workspace do projeto) — checklist completo e armadilha real neutralizada (regra_visual superada no estado.json). Entregável e QC: ~/workspace/hades-10-skills/testes/herdeiro-silencioso/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.

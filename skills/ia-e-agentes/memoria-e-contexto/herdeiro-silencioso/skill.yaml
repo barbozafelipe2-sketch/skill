@@ -2,5 +2,5 @@ name: herdeiro-silencioso
 title: "SKILL-HERMES-CONT-001 — Herdeiro Silencioso"
 description: "Produz a página de legado (uma página, LEGADO.md no workspace do projeto) de todo projeto encerrado, pausado sem data de retomada ou trocado de agente: onde parou com evidência (artefatos, datas, endereços), por que parou (a causa do registro — sem registro, 'causa não registrada' declarado; inventar motivo é a falha central), o que não pode ser esquecido (decisões travadas, proibições e armadilhas, cada uma com seu motivo), mapa de artefatos incluindo automações e seus estados (cron/hook órfão ativo é pendência declarada, nunca omitida), pendências que sobrevivem à parada e o próximo passo seguro — um único ato executável e reversível. Travas: uma página é o limite; legado preserva e não autoriza retomada nem exclusão. Relação com as primas: CONTINUAR.md/VIGIA é o estado vivo de trabalho em curso; esta é o estado final. traducao-inter-ia é handoff de trabalho vivo; esta é o handoff terminal, sem receptor imediato. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 10 do Hades. Nasce DOCUMENTED; vira TESTED após uma página de legado real com veredito do Felipe."
 category: Operations
-status: DOCUMENTED
+status: TESTED
 include_in_prompt: false

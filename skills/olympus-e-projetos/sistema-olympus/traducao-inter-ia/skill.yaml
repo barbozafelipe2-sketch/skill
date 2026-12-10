@@ -2,5 +2,5 @@ name: traducao-inter-ia
 title: "SKILL-HERMES-INT-001 — Tradução Inter-IA"
 description: "Produz o bloco de handoff entre IAs do Olympus (Hermes, Athena, Artemis, Apollo, Poseidon, Hades) no formato que o receptor executa sem pedir o contexto de novo: frente e objetivo, estado executado × verificado com provas (padrão VER-001), decisões com autor e data, pendências com dono e prazo, proibições e cuidados, próximo passo executável em uma frase, fontes com endereços relíveis e lacunas declaradas como NÃO CONSTA. Trava central: handoff nunca inventa consulta, aprovação, leitura ou acordo que não aconteceu — o que não tem registro entra como NÃO CONSTA; autoridade e aprovação do Felipe não viajam por handoff, são citadas com data ou declaradas ausentes. Checklist de preservação (contexto/decisão/pendência/prova/proibição/próximo passo) conferido item a item antes de enviar. Relação com as primas: claude-handoff é o recorte pra sessões de código; esta é o handoff geral entre IAs e frentes. herdeiro-silencioso é o legado final de projeto morto; esta é de trabalho vivo. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 8 do Hades. Nasce DOCUMENTED; vira TESTED após um handoff real completo com veredito do Felipe."
 category: Operations
-status: DOCUMENTED
+status: TESTED
 include_in_prompt: false

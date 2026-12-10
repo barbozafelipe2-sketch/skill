@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-PESQ-004
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 6 do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
+- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: re-verificação de 5 citações reais (sync-2026-12-09 + REPORT da triage) — 2 VIVA confirmadas na fonte, 3 MUDOU com providência declarada; entregável e QC em ~/workspace/hades-10-skills/testes/fonte-viva/REPORT.md))
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "mata citação morta, link quebrado e dado de 2023 usado como se fosse de agora".
 
 ## Propósito
@@ -90,4 +90,4 @@ Citação não é decoração: é uma promessa de que a fonte **existe, diz aqui
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/fonte-viva.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
 ## Evidências de homologação
-- Nenhuma ainda — skill DOCUMENTED, aguardando o primeiro uso real registrado (protocolo homologacao-real).
+- 2026-12-09: TESTED — re-verificação de 5 citações reais (sync-2026-12-09 + REPORT da triage) — 2 VIVA confirmadas na fonte, 3 MUDOU com providência declarada. Entregável e QC: ~/workspace/hades-10-skills/testes/fonte-viva/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.

@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-SEG-003
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 5 do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
+- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: passe adversarial real sobre o Dossiê Turnover v2 — 6 achados novos (1 ALTA, 3 MÉDIA, 2 BAIXA) com severidade e destino; veredito LIBERADA COM DECLARAÇÕES; entregável e QC em ~/workspace/hades-10-skills/testes/adversario-interno/REPORT.md))
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "encontra brecha, vazamento e promessa impossível antes do usuário encontrar".
 
 ## Propósito
@@ -90,4 +90,4 @@ Antes de entregar trabalho relevante, o próprio agente troca de lado e **ataca 
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/adversario-interno.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
 ## Evidências de homologação
-- Nenhuma ainda — skill DOCUMENTED, aguardando o primeiro uso real registrado (protocolo homologacao-real).
+- 2026-12-09: TESTED — passe adversarial real sobre o Dossiê Turnover v2 — 6 achados novos (1 ALTA, 3 MÉDIA, 2 BAIXA) com severidade e destino; veredito LIBERADA COM DECLARAÇÕES. Entregável e QC: ~/workspace/hades-10-skills/testes/adversario-interno/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.

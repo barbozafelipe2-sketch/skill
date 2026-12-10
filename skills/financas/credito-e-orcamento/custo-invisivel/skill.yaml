@@ -2,5 +2,5 @@ name: custo-invisivel
 title: "SKILL-HERMES-FIN-002 — Custo Invisível"
 description: "Estima ANTES de executar o custo total real de um trabalho não trivial — tokens, chamadas de API e gerações pagas, tempo de agente, tempo do Felipe e retrabalho provável (taxa histórica de rejeição aplicada como % explícita) — em faixa tripla (otimista/provável/pessimista), confronta com o teto aprovado e, ao fim, registra estimado × real por componente com a causa de cada desvio no CONTINUAR.md da missão; causa repetida vira ajuste permanente do método. Travas: estimativa escrita depois da execução não conta; preço desconhecido entra como 'a verificar', nunca zero; teto é teto — apontando estouro, para no ponto seguro e reporta durante, não no relatório final. Relação com as primas: a regra anti-swarm/VIGIA exige teto pré-calculado pra multi-agente; esta skill é o método de calcular esse teto e qualquer outro. dossie-de-decisao precifica decisões do Felipe; esta precifica execuções do agente. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 3 do Hades. Nasce DOCUMENTED; vira TESTED após uma missão real com pré-estimativa e pós-confronto registrados e veredito do Felipe."
 category: Finance
-status: DOCUMENTED
+status: TESTED
 include_in_prompt: false

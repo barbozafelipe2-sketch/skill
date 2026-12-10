@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-COM-001
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 2 do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
+- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: pedido vago real (vinheta verde) convertido em contrato fechado por contexto + contra-teste: "Cataloga"/"E testa" classificados EXECUTA DIRETO sem trava; entregável e QC em ~/workspace/hades-10-skills/testes/contrato-anti-vagueza/REPORT.md))
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "transforma pedido vago em contrato fechado" — com a adaptação obrigatória ao estilo do Felipe: comando curto dele **não é vagueza**, é ordem de quem já deu o contexto antes.
 
 ## Propósito
@@ -90,4 +90,4 @@ Pedido genuinamente ambíguo de projeto novo não vira horas de retrabalho: ante
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/contrato-anti-vagueza.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
 ## Evidências de homologação
-- Nenhuma ainda — skill DOCUMENTED, aguardando o primeiro uso real registrado (protocolo homologacao-real).
+- 2026-12-09: TESTED — pedido vago real (vinheta verde) convertido em contrato fechado por contexto + contra-teste: "Cataloga"/"E testa" classificados EXECUTA DIRETO sem trava. Entregável e QC: ~/workspace/hades-10-skills/testes/contrato-anti-vagueza/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.

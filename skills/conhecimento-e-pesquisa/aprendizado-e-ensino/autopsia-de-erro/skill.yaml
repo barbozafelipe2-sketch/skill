@@ -2,5 +2,5 @@ name: autopsia-de-erro
 title: "SKILL-HERMES-APR-001 — Autópsia de Erro"
 description: "Disseca toda falha relevante (rejeição do Felipe, reprovação de QC, processo quebrado, erro repetido) numa autópsia curta e arquivada: o tentado, onde exatamente quebrou com a evidência da quebra, a causa-raiz separada do sintoma e classificada (premissa falsa, verificação ausente/insuficiente, ferramenta inadequada, instrução ambígua, limite real), e a regra nova — formulada como verificação executável com ponto de aplicação e promovida pro endereço onde será lida (checklist da frente, SKILL.md da frente ou AGENTS.md). Travas: sem regra nova promovida a autópsia não fecha; a falha original nunca é editada; 'foi erro do modelo' sem a cadeia premissa→quebra não é causa; regra vaga ('prestar mais atenção') não promove. A regra é verificada na próxima ocorrência e, se a falha repetir com ela aplicada, nova autópsia referencia a anterior. Relação com as primas: AGENTS.md é o destino das regras, esta skill é o processo que as produz; a Auditoria Cruzada audita a obra alheia e pode disparar uma autópsia, mas não a substitui. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 4 do Hades. Nasce DOCUMENTED; vira TESTED após uma autópsia real completa com veredito do Felipe."
 category: Quality
-status: DOCUMENTED
+status: TESTED
 include_in_prompt: false

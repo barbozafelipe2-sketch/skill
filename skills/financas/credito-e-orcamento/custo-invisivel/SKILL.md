@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-FIN-002
 - **Versão:** 1.1 (2026-12-09)
-- **Status:** DOCUMENTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 3 do Hades; nasce documentada — vira TESTED após o primeiro uso real com evidência registrada)
+- **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: pré-estimativa da Fase 4 registrada ANTES da execução (20:43 EST) e pós-confronto estimado × real ao fim da fase, no REPORT do teste; entregável e QC em ~/workspace/hades-10-skills/testes/custo-invisivel/REPORT.md))
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "mostra o preço real da decisão, não só o preço da chamada" — somada à regra anti-swarm do Felipe (2026-12-03: nenhum processo multi-agente sem teto de custo pré-calculado).
 
 ## Propósito
@@ -95,4 +95,4 @@ Antes de executar trabalho não trivial, estimar o **custo total real** — toke
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/custo-invisivel.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
 ## Evidências de homologação
-- Nenhuma ainda — skill DOCUMENTED, aguardando o primeiro uso real registrado (protocolo homologacao-real).
+- 2026-12-09: TESTED — pré-estimativa da Fase 4 registrada ANTES da execução (20:43 EST) e pós-confronto estimado × real ao fim da fase, no REPORT do teste. Entregável e QC: ~/workspace/hades-10-skills/testes/custo-invisivel/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.
