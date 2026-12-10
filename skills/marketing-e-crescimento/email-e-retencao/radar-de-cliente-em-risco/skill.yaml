@@ -1,0 +1,6 @@
+name: radar-de-cliente-em-risco
+title: "SKILL-HERMES-BIZ-007 — Radar de Cliente em Risco"
+description: "Define e opera o radar de risco de saída das frentes do Felipe: a partir das causas documentadas de cancelamento da frente, deriva sinais observáveis em 4 famílias (uso, silêncio, reclamação, pagamento), cada sinal com limiar numérico, janela e o gesto de retenção proporcional com canal e dono; com dados reais gera a fila de risco do ciclo ordenada por força do sinal × valor, e sem dados entrega a especificação operacional rotulada + o mapa de instrumentação — nunca uma lista fabricada de clientes em risco. Gestos que custam (desconto, cortesia, mudança de termo) são prescritos como proposta e marcados 'exige decisão do Felipe'; quem executa o contato é o atendimento-ao-cliente. Pós-morte de cancelamento recalibra os limiares. Relação com as primas sem duplicar: motor-de-reputacao é a imagem pública depois do fato, o radar é o comportamento privado antes da saída; guardiao-de-pipeline vigia quem ainda não comprou, o radar vigia quem já comprou e pode sair. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 7 do lote business tool do Hades. Nasce DOCUMENTED; vira TESTED após tabela real aplicada a uma frente, com QC registrado."
+category: Business
+status: TESTED
+include_in_prompt: false

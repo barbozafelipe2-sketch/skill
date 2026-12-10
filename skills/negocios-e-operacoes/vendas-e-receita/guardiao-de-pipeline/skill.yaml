@@ -1,0 +1,6 @@
+name: guardiao-de-pipeline
+title: "SKILL-HERMES-BIZ-002 — Guardião de Pipeline"
+description: "Mantém o mapa vivo do pipeline de qualquer frente comercial do Felipe: etapas REAIS (não as do plano ideal), cada item com etapa, idade e próximo passo registrado (ou a ausência declarada), o vazamento principal sustentado por números do próprio funil (maior perda proporcional ou maior estoque vencido, com o critério declarado), os itens críticos vencidos e UMA ação de hoje — concreta, executável hoje, nomeando o item — que ataca o vazamento ou resgata o item de maior valor. Travas: vazamento sem número vira hipótese rotulada; lista de 10 ações equivale a nenhuma; o guardião não contata cliente nem altera proposta, aponta e registra; item vencido não some do mapa até fechar, perder com motivo ou sair por decisão registrada. Relação com as primas sem duplicar: prospeccao-local-b2b ENCHE o funil, o guardião vigia o que entrou; automacao-de-follow-up executa a cadência que o guardião direciona; financeiro-da-operacao cuida do dinheiro depois da venda, o guardião para na porta da venda. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 2 do lote business tool do Hades. Nasce DOCUMENTED; vira TESTED após mapa real de funil real com QC registrado."
+category: Business
+status: TESTED
+include_in_prompt: false
