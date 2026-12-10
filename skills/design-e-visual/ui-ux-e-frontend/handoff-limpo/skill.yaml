@@ -1,0 +1,6 @@
+name: handoff-limpo
+title: "SKILL-HERMES-DSN-008 — Handoff Limpo"
+description: "Handoff de tela que o dev constrói sem perguntar nada: inventário de componentes com nomes estáveis, medidas e tokens com fonte declarada (token do sistema, medida do print com método, ou A DEFINIR — nunca valor inventado), TODOS os estados por componente e pela tela (normal, vazio, carregando, erro, indisponível/não-configurado, sucesso) com textos literais, comportamentos ação → resultado → falha → reação, e a lista fechada de pendências A DEFINIR com a pergunta que resolve cada uma. Fecha com o teste do dev mudo: reler como quem não pode perguntar — dúvida escondida em frase vaga reprova o documento. Fronteiras: engenharia-reversa-de-website extrai spec de site de terceiro; esta entrega a NOSSA tela ao NOSSO dev, consumindo os tokens do guardiao-de-sistema e alimentando o QC da skill_hermes_ui_001. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 8 do Hades (lote designer). TESTED em 2026-12-09 (teste real registrado em ~/workspace/hades-10-skills-design/testes/handoff-limpo/REPORT.md). Nasce DOCUMENTED; virou TESTED após handoff real com evidência."
+category: Design
+status: TESTED
+include_in_prompt: false

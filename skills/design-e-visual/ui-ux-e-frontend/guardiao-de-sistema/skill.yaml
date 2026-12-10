@@ -1,0 +1,6 @@
+name: guardiao-de-sistema
+title: "SKILL-HERMES-DSN-001 — Guardião de Sistema"
+description: "Auditoria de aderência a design system: extrai os tokens reais das telas entregues (cores por amostragem de pixel, escala tipográfica relativa, raios, espaçamentos, inventário de componentes), compara tela contra tela e contra a baseline declarada (sistema ou tela aprovada pelo Felipe) e lista violações verificáveis com valor medido × valor esperado, severidade (QUEBRA/DESVIO/RUÍDO) e veredito (SISTEMA COESO / COESO COM DESVIOS / FRAGMENTADO). Diferenças intencionais decididas pelo Felipe saem da lista com citação. Não desenha nem corrige — quem constrói é a skill_hermes_ui_001; o guardião audita o que foi construído, por quem quer que seja. Fronteiras: cor-que-inclui prova que o token é usável por todos; hierarquia-implacavel julga a tela parada, o guardião julga a consistência entre telas. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 1 do Hades (lote designer). TESTED em 2026-12-09 (teste real registrado em ~/workspace/hades-10-skills-design/testes/guardiao-de-sistema/REPORT.md). Nasce DOCUMENTED; virou TESTED após auditoria real com evidência registrada."
+category: Design
+status: TESTED
+include_in_prompt: false

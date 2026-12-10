@@ -1,0 +1,6 @@
+name: tradutor-de-marca
+title: "SKILL-HERMES-DSN-005 — Tradutor de Marca"
+description: "Marca virando decisão visual auditável: extrai dos artefatos reais (logo, assinatura, peças aprovadas) e das falas do Felipe uma lista de 5–7 regras FAZ/NUNCA cobrindo cor, luz, tipografia, densidade, forma e movimento — cada regra com fonte citada, validada contra uma peça conhecida boa antes de valer — e audita qualquer tela/peça nova regra a regra, com PASSA/FALHA e evidência por linha. Veredito É A MARCA / COM DESVIOS / PARECE OUTRA MARCA. Decisão nova do Felipe atualiza a regra com data, nunca conta como violação. Fronteiras: guardiao-de-voz (lote social) audita o TEXTO da marca, esta audita o PIXEL; guardiao-de-sistema confere tokens entre telas, esta confere se os tokens expressam a marca certa. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 5 do Hades (lote designer). TESTED em 2026-12-09 (teste real registrado em ~/workspace/hades-10-skills-design/testes/tradutor-de-marca/REPORT.md). Nasce DOCUMENTED; virou TESTED após tradução real com evidência."
+category: Design
+status: TESTED
+include_in_prompt: false

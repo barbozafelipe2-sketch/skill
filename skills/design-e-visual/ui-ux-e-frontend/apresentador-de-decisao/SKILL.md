@@ -1,0 +1,68 @@
+# SKILL-HERMES-DSN-010 — Apresentador de Decisão
+
+- **ID:** SKILL-HERMES-DSN-010
+- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo pós-scan — ver registro no fim)
+- **Status:** TESTED (homologada em 2026-12-09 — teste real sobre material do Zeus/OlyHub, relatório em ~/workspace/hades-10-skills-design/testes/apresentador-de-decisao/REPORT.md; criada por ordem do Felipecriada por ordem do Felipe em 2026-12-09, a partir da proposta nº 10 do Hades, lote designer; nasce documentada — vira TESTED após a primeira apresentação real com evidência registrada)
+- **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "apresenta design pela decisão, não pelo efeito: explica problema, opção descartada e por que essa solução ficou; cliente aprova porque entendeu, não porque achou bonito".
+
+## Propósito
+Montar a apresentação de uma decisão de DESIGN em **uma página** (one-pager) que se sustenta sem o apresentador do lado: o problema, as opções que existiram (incluindo as descartadas e o custo de cada descarte), a escolhida e o porquê dela — com a evidência (medida, auditoria, regra de marca) citada por afirmação. Quem lê deve conseguir aprovar, reprovar ou pedir UMA coisa específica — nunca apenas "gostei/não gostei".
+
+## Quando usar (gatilho)
+- Decisão de design tomada ou em disputa que o Felipe (ou cliente dele) precisa aprovar: troca de cor, assinatura, layout, identidade.
+- Fechamento de auditoria deste lote que exige decisão (violações do guardião, cortes da hierarquia, falhas da cor-que-inclui).
+- Quando uma escolha visual já foi feita na prática e precisa virar registro defensável.
+
+## Quando NÃO usar
+- Para decidir NEGÓCIO com prazo e custo de espera — isso é **dossie-de-decisao (DEC-001)**, que decide com dono, prazo e consequência; o apresentador vende/explica decisão **de design** já tomada ou em aprovação. (Os dois se encontram quando a decisão de design tem prazo: o dossiê carrega a decisão, o one-pager é o anexo visual dela.)
+- Para apresentar resultado bonito sem decisão dentro (portfólio, vitrine) — sem problema e sem opção descartada, não há o que esta skill monte.
+- Para esconder fraqueza: opção descartada boa demais para o texto é sinal de que a escolha precisa ser reexaminada, não editada.
+
+## Relação com as primas (sem duplicar)
+- **dossie-de-decisao (DEC-001):** dossiê é o instrumento de decisão de negócio com prazo, dono e custo de não decidir; o apresentador é a **peça de comunicação** da decisão de design — problema/opções/escolha em uma página. Dossiê sem design não chama esta skill; design com prazo chama as duas.
+- **critico-honesto (DSN-007):** o crítico ataca a peça ANTES; o apresentador defende a decisão DEPOIS, com as críticas e auditorias como evidência — inclusive as que doeram.
+- **tradutor-de-marca (DSN-005):** as regras da marca são a régua citada no "por que esta ficou"; decisão que fere a regra precisa dizer isso e justificar, ou atualizar a regra (decisão do Felipe).
+
+## Entradas
+1. A decisão (tomada ou em aprovação) em uma frase.
+2. O problema real que a forçou (com a evidência: print, auditoria, reclamação, medida).
+3. As opções que existiram de verdade — incluindo "não fazer nada" — e o destino de cada uma.
+4. Quem aprova e o que a aprovação libera.
+
+## Saídas — o one-pager, com as seções fixas:
+1. **A decisão** (1 frase, no topo).
+2. **O problema** (o que estava errado/custando, com evidência citada).
+3. **Opções consideradas:** tabela opção × o que resolve × o que custa × destino (escolhida/descartada e por quê).
+4. **Por que esta ficou:** 2–4 razões, cada uma com a evidência ou a regra que a sustenta.
+5. **O que muda / o que NÃO muda** (escopo honesto da decisão).
+6. **Aprovação:** quem decide, o que a decisão libera, e o que reabriria a discussão.
+
+## Ferramentas e permissões
+- **Ferramentas:** as evidências das auditorias do lote (DSN-001..009), os artefatos da decisão (antes/depois), montagem do one-pager em documento ou página (infograficos quando a peça for visual de uma página).
+- **Permissões:** apresentar e registrar. O apresentador não aprova por ninguém nem executa a decisão — aprovação é do Felipe; execução, da frente dona da tela/peça.
+
+## Procedimento
+1. **Escrever a decisão em uma frase** — se não couber, a decisão ainda não está tomada; devolver como questão, não como one-pager.
+2. **Reconstruir o problema com evidência** — sem evidência, o problema é opinião e o one-pager declara isso.
+3. **Listar as opções REAIS** (as que foram consideradas de fato, mais "não fazer nada"), com custo honesto de cada descarte — opção de palha para enfeitar a tabela reprova a peça.
+4. **Amarrar cada razão da escolha** a uma evidência ou regra citada.
+5. **Delimitar o escopo:** o que muda, o que não muda, o que fica para depois.
+6. **Teste do leitor ausente:** reler como quem aprova sem o autor do lado — toda pergunta óbvia ("e se…?", "quanto custa voltar atrás?") respondida no texto ou listada como risco declarado.
+
+## Critérios de aceite (QC)
+- [ ] Cabe em uma página e a decisão está na primeira frase.
+- [ ] Toda opção descartada é real e tem custo declarado — zero opção de palha.
+- [ ] Toda razão da escolha cita evidência ou regra — zero "ficou melhor" solto.
+- [ ] Escopo (muda/não muda) e quem aprova estão explícitos.
+
+## Limites
+- One-pager defende decisão, não a ressuscita: se a reconstrução mostrar que a escolha não se sustenta, a skill manda reabrir a decisão em vez de maquiar a apresentação — e diz isso ao Felipe.
+- Decisão ainda em aberto vira peça de APROVAÇÃO (com o pedido explícito), nunca texto que finge que já foi decidido.
+
+## Teste de homologação
+- **Teste oficial:** one-pager real da decisão "vinheta mais verde + Empowered by Olympus Systems" — relatório em ~/workspace/hades-10-skills-design/testes/apresentador-de-decisao/REPORT.md. Só com QC aprovado contra os critérios desta skill o status sobe para TESTED, com a evidência citada na ficha.
+
+## Registro de auditoria (v1.1, 2026-12-09)
+- Scan SkillSpector (estático, --no-llm): SAFE — relatório em ~/workspace/tools/skillspector-reports/hermes-dsn/apresentador-de-decisao.json, registrado em ~/workspace/skill-intake/vereditos.json.
+- Auditoria de conteúdo contra o Protocolo Universal (SKILL MODE): ficha com ID/versão/status, entradas, saídas, ferramentas/permissões, limites, critérios de aceite e teste de homologação — completa nesta versão (a v1.0 não trazia a seção de teste explícita; adicionada aqui).
+- Fronteiras com as primas conferidas uma a uma na seção própria de cada skill; nenhum procedimento duplicado encontrado.

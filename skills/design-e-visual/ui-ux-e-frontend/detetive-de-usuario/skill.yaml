@@ -1,0 +1,6 @@
+name: detetive-de-usuario
+title: "SKILL-HERMES-DSN-006 — Detetive de Usuário"
+description: "Reconstrução do caminho REAL do usuário numa tarefa, tela a tela e só com ações visíveis nas telas reais: mapa passo a passo (tela → ação → resultado), tabela de fricções tipadas (TRAVA = não sabe o próximo passo; DESISTE = custo supera o motivo; CLIQUE ERRADO = a tela promete o que não entrega), becos nomeados (tela que informa problema sem oferecer ação, saída ou explicação) e promessas quebradas (rótulo × destino). Veredito COMPLETA / COMPLETA COM CUSTO / MORRE NO PASSO N, com o próximo passo ausente recomendado por ponto. Declarado como reconstrução de artefatos, não observação de usuários. Fronteiras: hierarquia-implacavel julga a tela parada; guardiao-de-sistema, a consistência visual — esta mede a consistência de promessa entre telas. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 6 do Hades (lote designer). TESTED em 2026-12-09 (teste real registrado em ~/workspace/hades-10-skills-design/testes/detetive-de-usuario/REPORT.md). Nasce DOCUMENTED; virou TESTED após mapa real com evidência."
+category: Design
+status: TESTED
+include_in_prompt: false

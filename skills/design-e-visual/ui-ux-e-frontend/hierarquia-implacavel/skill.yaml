@@ -1,0 +1,6 @@
+name: hierarquia-implacavel
+title: "SKILL-HERMES-DSN-004 — Hierarquia Implacável"
+description: "Teste dos 2 segundos sobre UMA tela parada: declara antes a tarefa e o 1º olhar esperado, reconstrói a ordem real de leitura (1º/2º/3º) com justificativa por massa visual, contraste, posição e cor, confronta com a ordem que a tarefa exige, nomeia cada competidor que captura atenção fora do turno e recomenda o corte mínimo (remover, rebaixar cor/peso/tamanho, mover para depois da ação). Veredito FLUI / FLUI COM ATRITO / PERDE O USUÁRIO. É modelo fundamentado de atenção, não eye-tracking — declarado como tal. Fronteiras: detetive-de-usuario julga o fluxo entre telas; guardiao-de-sistema, a consistência entre telas; tipografia-viva, se o texto se lê — esta, se o texto certo se lê primeiro. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 4 do Hades (lote designer). TESTED em 2026-12-09 (teste real registrado em ~/workspace/hades-10-skills-design/testes/hierarquia-implacavel/REPORT.md). Nasce DOCUMENTED; virou TESTED após teste real com evidência."
+category: Design
+status: TESTED
+include_in_prompt: false

@@ -1,0 +1,6 @@
+name: apresentador-de-decisao
+title: "SKILL-HERMES-DSN-010 — Apresentador de Decisão"
+description: "One-pager que apresenta decisão de DESIGN pela decisão, não pelo efeito: decisão em uma frase no topo, problema com evidência citada, tabela de opções REAIS (incluindo 'não fazer nada') com custo honesto de cada descarte — opção de palha reprova a peça —, 2–4 razões da escolha cada uma amarrada a evidência ou regra de marca, escopo explícito (o que muda / o que NÃO muda) e quem aprova e o que a aprovação libera. Fecha com o teste do leitor ausente. Se a reconstrução mostrar que a escolha não se sustenta, manda reabrir a decisão em vez de maquiar. Fronteiras: dossie-de-decisao decide negócio com prazo, dono e custo de espera — esta é a peça de comunicação da decisão de design, que pode ir anexa ao dossiê; critico-honesto ataca antes, esta defende depois com as auditorias como evidência. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 10 do Hades (lote designer). TESTED em 2026-12-09 (teste real registrado em ~/workspace/hades-10-skills-design/testes/apresentador-de-decisao/REPORT.md). Nasce DOCUMENTED; virou TESTED após apresentação real com evidência."
+category: Design
+status: TESTED
+include_in_prompt: false

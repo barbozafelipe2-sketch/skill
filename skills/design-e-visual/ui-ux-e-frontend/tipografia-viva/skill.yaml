@@ -1,0 +1,6 @@
+name: tipografia-viva
+title: "SKILL-HERMES-DSN-002 — Tipografia Viva"
+description: "Tipografia julgada pelo leitor, não pela moda: inventaria os níveis reais de texto das telas (título/corpo/secundário/ação), mede tamanho relativo (corpo = 1,0), peso aparente e contraste texto×fundo por amostragem de pixels (régua WCAG: corpo ≥ 4,5:1, texto grande ≥ 3:1), aplica o teste dos 2 segundos no celular e devolve veredito de leitura rápida com correções mínimas e concretas por item. Sem problema de leitura medido ou desalinhamento de marca demonstrado, recomenda não mexer. Fronteiras: infograficos manda no texto de página visual renderizada; guardiao-de-sistema confere consistência da escala entre telas, esta confere se a escala funciona para ler; tradutor-de-marca define a sensação-alvo que esta traduz em fonte/peso/tamanho testáveis. Criada em 2026-12-09 por ordem do Felipe, da proposta nº 2 do Hades (lote designer). TESTED em 2026-12-09 (teste real registrado em ~/workspace/hades-10-skills-design/testes/tipografia-viva/REPORT.md). Nasce DOCUMENTED; virou TESTED após medição real com evidência."
+category: Design
+status: TESTED
+include_in_prompt: false
