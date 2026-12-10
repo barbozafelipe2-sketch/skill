@@ -1,7 +1,7 @@
 # SKILL-HERMES-MKT-036 — Guardião de Voz
 
 - **ID:** SKILL-HERMES-MKT-036
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo do mesmo dia — ver Changelog)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver Changelog)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável e QC aprovados; ver Evidências e testes)
 - **Fonte:** proposta nº 2 da lista de Social Media Manager do Hades (Meta AI), 2026-12-09 — usada só como TEMA. Método: auditoria item a item contra ficha de voz explícita, com trecho exato como evidência.
 - **Origem:** ordem do Felipe (2026-12-09, "Mesmo pipeline").
@@ -56,6 +56,9 @@ Fichas vigentes nascem dos fatos já decididos pelo Felipe (ex.: Olympus Adventu
 - **freio-de-crise (MKT-043):** simula a leitura pública hostil. O Guardião não avalia crise; peça na voz pode ir ao freio em seguida.
 - **caçador-de-hook (MKT-035):** usa o critério "voz" desta ficha na pontuação; a ficha mora aqui.
 
+- **Delimitação (v1.2):** Use o guardião-de-voz quando a dúvida é consistência de voz de marca no dia a dia (tom, vocabulário, assinatura de um rascunho comum); use o freio-de-crise quando a peça é polêmica/sensível e a dúvida é risco de leitura pública hostil antes de publicar.
+- **Delimitação (v1.2):** Use o guardião-de-voz quando o objeto é a voz verbal dos canais (texto falado/escrito); use o tradutor-de-marca quando o objeto é a identidade de marca traduzida em design (visual, logo, decisões gráficas).
+
 ## Limites e riscos
 
 - Ficha de voz envelhece: canal muda de fase (ex.: pós-Gate 2 o CTA muda). Revisar a ficha a cada mudança de fase decidida pelo Felipe, e versionar.
@@ -78,7 +81,16 @@ Trabalha sobre rascunhos e fichas em arquivo local/memória. NADA é publicado, 
 
 - **Teste de homologação (2026-12-09):** ficha de voz v1 da Blue Blood construída das decisões do Felipe + auditoria item a item dos 10 ganchos dos Shorts existentes: 10 DENTRO, 0 FORA, 2 observações registradas (sem reativar a produção, parada por ordem dele) Entregável: `/home/hatch/workspace/hades-10-skills-social/testes/guardiao-de-voz/AUDITORIA.md`; QC completo em `/home/hatch/workspace/hades-10-skills-social/testes/guardiao-de-voz/REPORT.md`. Scan SkillSpector SAFE (score 0). **Veredito: PASSOU → TESTED.**
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+
+- A ficha de voz v1 da Blue Blood nasceu corretamente rotulada “aguarda validação do Felipe”; a regra “ficha v1 não validada não reprova sozinha” não precisou ser acionada (0 itens FORA). Entregável do teste: `AUDITORIA.md` (ficha v1 + auditoria dos 10 ganchos dos Shorts).
+- Limite de escopo descoberto: o material público completo (narração + CTA) está no Google Doc, não no arquivo local — a auditoria declarou o escopo em vez de auditar o que não tinha.
+- Zero desvios foi plausível, não forçado: os ganchos já vinham da auditoria de 2026-12-03, e a skill não inventou desvio pra “ter o que corrigir” (2 observações fora das classes registradas, incl. prompts visuais em inglês = fora do escopo da voz).
+
 ## Changelog
+
+- 2026-12-10 — v1.2: poda de descrição (≤500 caracteres), lições do teste real incorporadas, fronteiras delimitadas.
 
 - 2026-12-09 — v1.1: auditoria de conteúdo contra o Protocolo Universal (SKILL MODE completo conferido: ID/versão, entradas, saídas, procedimento com critérios, fronteiras com as primas, limites, ferramentas/permissões, critérios de aceite) + scan SkillSpector SAFE (score 0, 0 issues, cobertura 100% — relatório em ~/workspace/tools/skillspector-reports/hades-social/guardiao-de-voz.json). Ajuste aplicado nesta versão: ver o passo/regra nova no Procedimento (melhoria registrada no CONTINUAR do lote).
 - 2026-12-09 — Homologação: status promovido a TESTED após o teste real acima (entregável + QC em REPORT.md). Conteúdo inalterado nesta promoção.

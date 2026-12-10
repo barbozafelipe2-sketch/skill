@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-DEV-007
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
@@ -54,8 +54,18 @@ Leitura do código e do histórico (git log/blame quando houver). Execução do 
 ## Evidências
 - **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** Carta do Legado completa de redact-pass.py: fluxo, entradas/saídas e 4 intocáveis com risco concreto (regra do acerto exato, conferência pós-substituição, atomicidade por arquivo, textos literais), fato × inferência separados e afirmações conferidas linha a linha no QC. Relatório: `~/workspace/hades-10-skills-coder/testes/tradutor-de-legado/REPORT.md`.
 
+### Lições do teste real (v1.2, 2026-12-10)
+
+- A Carta do Legado do `redact-pass.py` (137 linhas, sem README, só docstring de 5 linhas) separou FATO conferido com linha de INFERÊNCIA marcada HYPOTHESIS — ex.: a lista de trechos literais como escolha deliberada de segurança é inferência, não fato.
+- Intocáveis com risco concreto nomeado: a regra do acerto exato (`!= 1`), a conferência pós-substituição e a atomicidade por arquivo — "corrigir" qualquer um muda o comportamento em falha parcial e é outra decisão.
+- Limite descoberto: o código não responde se os 9 manuais ainda contêm os trechos antigos ou já foram redigidos — só rodando em cópia (como fez o teste do Refatorador Seguro em fixtures). Entregável: a Carta em `REPORT.md` deste teste.
+
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 
 - **Scan (Skill Factory Etapa 7):** SkillSpector = SAFE, score 0 (relatório: `tools/skillspector-reports/hades-coder/tradutor-de-legado.json`).
 - **Auditoria de conteúdo (Protocolo Universal):** estrutura de skill mode conferida completa — ID/versão, propósito, quando usar / quando NÃO usar, fronteira com as primas, entradas, procedimento, saídas, ferramentas/permissões, limites, critérios de aceite e de homologação, evidências.
 - **Refinamento aplicado nesta versão:** A carta passa a abrir com um resumo de 3 linhas (o que é / por que não tocar sem ler / maior risco) antes do corpo — quem herda com pressa lê o essencial sem pular a carta.
+
+## Auditoria e melhoria — v1.2 (2026-12-10)
+
+- **Changelog:** v1.2 — skill.yaml instalado criado, lições do teste real incorporadas, fronteiras delimitadas.

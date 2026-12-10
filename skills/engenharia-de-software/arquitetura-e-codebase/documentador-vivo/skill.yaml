@@ -1,6 +1,6 @@
 name: documentador-vivo
 title: "SKILL-HERMES-DEV-009 — Documentador Vivo"
-description: "Mantém a documentação dizendo o que o código faz hoje: detecta drift doc × realidade, corrige com evidência e apaga o que ficou mentiroso."
+description: "Mantém a documentação dizendo o que o código faz hoje: detecta drift entre doc e realidade (contagens, status e afirmações verificáveis primeiro), corrige com evidência datada e apaga o que ficou mentiroso. Use para reconciliar README/docs com o estado real; explicar código legado a quem herda é do tradutor-de-legado, e ADRs pontuais são de documentation-and-adrs."
 category: Engineering
 status: TESTED
 include_in_prompt: false

@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-DEV-008
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
@@ -55,8 +55,18 @@ Leitura de código e schema; EXPLAIN em banco de leitura/teste quando disponíve
 ## Evidências
 - **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** 3 queries reais do Zeus Proxy analisadas contra os índices reais das migrations: Q3 tasks sem LIMIT (maior risco), Q2 dedupe por expressão sem índice possível (prescrito índice de expressão), Q1 memories com sort sem índice composto (prescrito). Limite declarado: sem Postgres local, projeção estrutural, não EXPLAIN. Relatório: `~/workspace/hades-10-skills-coder/testes/otimizador-de-query/REPORT.md`.
 
+### Lições do teste real (v1.2, 2026-12-10)
+
+- Limite de ambiente declarado, não escondido: banco Postgres remoto (Neon) sem instância local — `psql` ausente na VM e `sqlite3` não fala o dialeto; todas as fundamentações foram ESTRUTURAIS (query × índices das migrations), marcadas como projeção, não medida.
+- Ordenação por risco de escala das 3 queries do Zeus Proxy: Q3 primeiro (lista de tarefas por projeto SEM LIMIT e ordenação em 3 chaves sem índice — índice sozinho não resolve sem paginação), Q2 (dedupe sobre expressão de `content`, degrada por escrita em silêncio), Q1 por último (degrada, mas o LIMIT 200 limita o dano).
+- Prescrições executáveis com DDL concreto e custo do índice notado, incluindo a ressalva de que `project_id IS NULL` não casa com índice comum de igualdade. Entregável: análise Q1–Q3 em `REPORT.md` deste teste.
+
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 
 - **Scan (Skill Factory Etapa 7):** SkillSpector = SAFE, score 0 (relatório: `tools/skillspector-reports/hades-coder/otimizador-de-query.json`).
 - **Auditoria de conteúdo (Protocolo Universal):** estrutura de skill mode conferida completa — ID/versão, propósito, quando usar / quando NÃO usar, fronteira com as primas, entradas, procedimento, saídas, ferramentas/permissões, limites, critérios de aceite e de homologação, evidências.
 - **Refinamento aplicado nesta versão:** Toda prescrição de índice passa a exigir a verificação de índice existente equivalente (mesmo prefixo de colunas) — índice duplicado é custo sem benefício.
+
+## Auditoria e melhoria — v1.2 (2026-12-10)
+
+- **Changelog:** v1.2 — skill.yaml instalado criado, lições do teste real incorporadas, fronteiras delimitadas.

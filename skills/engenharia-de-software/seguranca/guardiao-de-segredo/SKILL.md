@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-SEG-004
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
@@ -19,6 +19,7 @@ Ser o PORTÃO pré-push do agente: antes de qualquer commit/push/upload, varrer 
 ## Fronteira com as primas
 - `secret-scanning` (quando instalada) é a varredura como capacidade genérica; o Guardião é o PROCEDIMENTO de portão no fluxo do agente: quando roda, o que trava, como reporta e o que nunca expõe.
 - `pericia-de-seguranca-e-evidencia` (SKILL-HERMES-SEC-001) investiga incidentes e provas; o Guardião PREVINE a subida. Achado confirmado em material já publicado vira caso da Perícia.
+- Use `guardiao-de-segredo` quando é portão preventivo pré-push (varrer ANTES de subir); use `secret-scanning` quando é caça/resposta a credencial JÁ exposta em código ou histórico.
 
 ## Entradas
 - O conjunto exato que vai subir: diff staged, arquivos novos, logs e anexos incluídos no pacote.
@@ -54,8 +55,18 @@ Leitura do pacote; grep/ferramentas de scan locais. Nenhuma ferramenta externa r
 ## Evidências
 - **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** Portão executado sobre o pacote real skill-repo: 0 segredos confirmados em 7 padrões de credencial; suspeitos (9 api_key em docs de exemplo, 1 password = propriedade de URL vazia) classificados por contexto sem exposição de nenhum valor no relatório. Portão: LIBERADO após classificação. Relatório: `~/workspace/hades-10-skills-coder/testes/guardiao-de-segredo/REPORT.md`.
 
+### Lições do teste real (v1.2, 2026-12-10)
+
+- O portão abriu TRAVADO e só liberou após classificar os suspeitos por contexto: 9 ocorrências de `api_key` eram placeholders em docs de exemplo e 1 `password` era propriedade de URL vazia — 0 segredos confirmados em 7 padrões sobre o pacote real `skill-repo` (537+ arquivos).
+- Limite declarado no entregável: 435 cadeias longas de alta entropia em .md/.yaml são majoritariamente hashes/IDs/exemplos — a camada decisiva é o scan por padrão conhecido; segredo ofuscado ou partido NÃO é pego por este portão.
+- Relatório sem nenhum valor exposto, só contagens, tipos e localizações. Entregável: varredura e veredito LIBERADO em `REPORT.md` deste teste.
+
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 
 - **Scan (Skill Factory Etapa 7):** SkillSpector = SAFE, score 0 (relatório: `tools/skillspector-reports/hades-coder/guardiao-de-segredo.json`).
 - **Auditoria de conteúdo (Protocolo Universal):** estrutura de skill mode conferida completa — ID/versão, propósito, quando usar / quando NÃO usar, fronteira com as primas, entradas, procedimento, saídas, ferramentas/permissões, limites, critérios de aceite e de homologação, evidências.
 - **Refinamento aplicado nesta versão:** O portão passa a cobrir explicitamente ARQUIVOS DE IMAGEM E ANEXOS binários do pacote (prints podem conter token visível): listá-los e declará-los como superfície não varrível por padrão, exigindo conferência visual ou exclusão do pacote.
+
+## Auditoria e melhoria — v1.2 (2026-12-10)
+
+- **Changelog:** v1.2 — skill.yaml instalado criado, lições do teste real incorporadas, fronteiras delimitadas.

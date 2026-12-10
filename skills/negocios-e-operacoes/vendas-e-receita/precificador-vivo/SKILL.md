@@ -1,7 +1,7 @@
 # SKILL-HERMES-BIZ-004 — Precificador Vivo
 
 - **ID:** SKILL-HERMES-BIZ-004
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 4 do lote business tool do Hades; nasce documentada — vira TESTED após o primeiro teste de preço real com QC aprovado, conforme homologacao-real)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "testa preço com número real, não com achismo; mostra quanto subir sem perder cliente e quanto descer sem perder lucro; preço que cresce o caixa, não só o volume".
 
@@ -24,6 +24,7 @@ Preço definido por achismo é margem doada ou cliente perdido sem saber qual do
 - **psicologia-do-consumidor / vendas-psicologia-do-cliente:** cuidam da percepção e da conversa de valor. Esta skill é a matemática: percepção não muda conta; se a psicologia sugere um preço, é aqui que ele é testado contra custo e margem.
 - **financeiro-da-operacao (NEG-004):** mantém custo real e P&L da operação — é a **fonte** dos custos que esta skill consome, e recebe de volta o preço testado pra virar tabela. Precificador sem NEG-004 usa estimativa rotulada e diz isso.
 - **dossie-de-decisao (DEC-001):** mudança de preço com prazo e dinheiro em risco vira decisão da fila do DEC-001; os cenários daqui são o miolo factual do dossiê.
+- **custo-invisivel (FIN-002):** revela o custo escondido **dentro de uma decisão ou execução** já em curso. Use esta skill quando é formar/testar o preço de uma oferta com margem (piso e cenários); use custo-invisivel quando é expor o custo oculto que uma decisão específica carrega.
 
 ## Ferramentas e permissões
 - **Ferramentas:** documentos da oferta (dossiês, fichas, propostas), custos da frente (NEG-004 ou fonte primária), cálculo refeito e conferido.
@@ -97,6 +98,13 @@ Preço definido por achismo é margem doada ou cliente perdido sem saber qual do
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — lote business tool das propostas do Hades, ordem do Felipe ("mesmo pipeline"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo contra o Protocolo Universal (skill mode completo: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, evidências — todos presentes) e contra as fronteiras com as primas declaradas; SkillSpector estático (--no-llm): **SAFE, score 0, 0 issues** (relatório em ~/workspace/tools/skillspector-reports/hades-10-business/precificador-vivo.json). Nenhuma correção estrutural necessária; versão promovida pelo ciclo de auditoria.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
 
 ## Evidências de homologação
 - **TESTED em 2026-12-09** (teste real do pipeline do lote business): teste de preço do Better do STR turnover (TESTE-PRECO-TURNOVER.md) — pisos calculados (US$108/US$144/US$154,29), 7 cenários conferidos por duas vias contra o Dossiê §3–§4, custo do desconto quantificado, validações do Step 0 nomeadas. Relatório: ~/workspace/hades-10-skills-business/testes/precificador-vivo/REPORT.md.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Entregável do teste: TESTE-PRECO-TURNOVER.md — teste de preço do Better do STR turnover (US$150, faixa US$125–175, reserva de US$8) com 7 cenários conferidos por duas vias contra o Dossiê §3–§4.
+- Achado central: o piso pra margem de 30% é US$154,29 — acima do preço atual de US$150 (piso margem zero US$108; 25% → US$144,00); o achado foi reportado, não escondido.
+- Custo do desconto quantificado: 150→125 exige 2,47× o volume só pra empatar; 150→110 exige 21× — desconto sem essa conta é doação de margem.
+- Limite descoberto: toda a base é ESTIMATIVA/MODELO e a mão de obra (A6) não tem lastro; a confiança dos cenários depende do Step 0 (6 itens nomeados, incl. a decisão §4.3), e a reação de cliente foi declarada desconhecida onde não há dado.

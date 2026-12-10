@@ -1,6 +1,6 @@
 name: cacador-de-bug-fantasma
 title: "SKILL-HERMES-DEV-002 — Caçador de Bug Fantasma"
-description: "Caça o bug que só aparece em produção (outro usuário, fuso, dado): matriz de dimensões de ambiente, reprodução do cenário raro antes de qualquer "não reproduzi", causa só com prova."
+description: "Caça o bug que só aparece em produção (outro usuário, fuso, dado, volume ou ambiente): monta a matriz de dimensões de ambiente, tenta reproduzir o cenário raro antes de qualquer \"não reproduzi\" e só afirma causa com prova. Use quando a falha é intermitente ou não reproduz localmente; defeito reproduzível vai para diagnosing-bugs."
 category: Engineering
 status: TESTED
 include_in_prompt: false

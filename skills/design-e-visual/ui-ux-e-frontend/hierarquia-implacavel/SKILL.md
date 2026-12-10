@@ -1,7 +1,7 @@
 # SKILL-HERMES-DSN-004 — Hierarquia Implacável
 
 - **ID:** SKILL-HERMES-DSN-004
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo pós-scan — ver registro no fim)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver registro no fim)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real sobre material do Zeus/OlyHub, relatório em ~/workspace/hades-10-skills-design/testes/hierarquia-implacavel/REPORT.md; criada por ordem do Felipecriada por ordem do Felipe em 2026-12-09, a partir da proposta nº 4 do Hades, lote designer; nasce documentada — vira TESTED após o primeiro teste real com evidência registrada)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "deixa óbvio em 2 segundos o que olhar primeiro, segundo e onde clicar; usuário não fica perdido, ele flui".
 
@@ -58,7 +58,17 @@ Submeter UMA tela parada ao **teste dos 2 segundos**: reconstruir a ordem real d
 ## Teste de homologação
 - **Teste oficial:** teste dos 2 segundos sobre o print real do Chat OlyHub de 2026-12-09 — relatório em ~/workspace/hades-10-skills-design/testes/hierarquia-implacavel/REPORT.md. Só com QC aprovado contra os critérios desta skill o status sobe para TESTED, com a evidência citada na ficha.
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+- O banner de erro rosa (#da938f, único na tela, no topo, largura quase total) sequestrou o 1º olhar do Chat: a ordem real (erro → enviar → rascunho) inverteu a tarefa (composer → enviar) e a frase em 2s virou "deu erro" (entregável: REPORT.md do teste, print do Chat 1206×2622).
+- Corte que resolve sem perder informação: rebaixar o banner para aviso inline fino acima do composer, mantendo texto e fechamento; o vazio central (~50% da tela) reforçava o sequestro.
+- Limite/separação aprendida: o rascunho em caixa alta é conteúdo, não layout — parte da "poluição" não se corta na UI; e a ordem é modelo fundamentado de atenção sobre print estático, não eye-tracking.
+
 ## Registro de auditoria (v1.1, 2026-12-09)
 - Scan SkillSpector (estático, --no-llm): SAFE — relatório em ~/workspace/tools/skillspector-reports/hermes-dsn/hierarquia-implacavel.json, registrado em ~/workspace/skill-intake/vereditos.json.
 - Auditoria de conteúdo contra o Protocolo Universal (SKILL MODE): ficha com ID/versão/status, entradas, saídas, ferramentas/permissões, limites, critérios de aceite e teste de homologação — completa nesta versão (a v1.0 não trazia a seção de teste explícita; adicionada aqui).
 - Fronteiras com as primas conferidas uma a uma na seção própria de cada skill; nenhum procedimento duplicado encontrado.
+
+## Registro v1.2 (2026-12-10)
+- v1.2 — poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+- Status TESTED permanece; evidência do teste real em ~/workspace/hades-10-skills-design/testes/hierarquia-implacavel/REPORT.md.

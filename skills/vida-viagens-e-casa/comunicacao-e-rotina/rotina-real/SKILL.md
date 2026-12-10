@@ -1,7 +1,7 @@
 # SKILL-HERMES-ROT-001 — Rotina Real
 
 - **ID:** SKILL-HERMES-ROT-001
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
@@ -85,7 +85,17 @@ Montar a rotina **possível** do dia real — não a rotina ideal. Esta skill ol
 2. **Memória do Felipe (`~/USER.md`, `~/MEMORY.md`):** escala Acqualina qui–dom (folga seg–qua), estudos seg–sex 19h, fins de semana com a Alice como prioridade declarada — o padrão real sobre o qual a rotina se monta.
 3. **Skills primas (fronteiras):** `automacao-de-agenda` (o compromisso individual), `relogio-de-decisao` SKILL-HERMES-DEC-002 (decisões abertas, não o dia), `termometro-de-energia` SKILL-HERMES-ENE-001 (o sinal de energia que esta skill consome).
 
+**Delimitação (v1.2):** Use `rotina-real` quando for desenhar a rotina do dia a partir da medida de energia e da vida real (fixos, cortes, margem); use `termometro-de-energia` quando for medir a energia real do momento (sinal, sono, carga) que alimenta esse desenho.
+
+## Lições do teste real
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Horário exato do turno no Acqualina não consta na memória: o plano de 2026-12-10 (entregável `ROTINA-2026-12-10.md`) usou blocos relativos ao turno e declarou a lacuna, em vez de inventar horas — a soma exata em horas não foi afirmada.
+- A margem funcionou como bloco pós-turno designado ("margem viva") e a lista de cortes cobriu 100% dos candidatos não encaixados, cada um com destino declarado.
+- A energia entrou via sinal substituto rotulado do `termometro-de-energia` (1º dia da sequência qui–dom); a homologação cobre o caso "dia de trabalho com estudos" — o caso "dia de folga" fica como evidência futura.
+
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline (criar, melhorar, catalogar, testar). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — renumeração dos passos da Etapa 3 (saltava do 1 pro 3); completude do skill mode confirmada (ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, evidências).
 - **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: rotina real de qui 2026-12-10 montada dos fixos de fonte (turno Acqualina + estudos 19h com as Aulas 2 nomeadas), cortes explícitos com destino e margem declarada; lacuna do horário do turno declarada em vez de inventada. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/rotina-real/REPORT.md`.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.

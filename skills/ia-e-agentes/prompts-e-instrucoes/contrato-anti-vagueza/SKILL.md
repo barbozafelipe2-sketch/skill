@@ -1,7 +1,7 @@
 # SKILL-HERMES-COM-001 — Contrato Anti-Vagueza
 
 - **ID:** SKILL-HERMES-COM-001
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: pedido vago real (vinheta verde) convertido em contrato fechado por contexto + contra-teste: "Cataloga"/"E testa" classificados EXECUTA DIRETO sem trava; entregável e QC em ~/workspace/hades-10-skills/testes/contrato-anti-vagueza/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "transforma pedido vago em contrato fechado" — com a adaptação obrigatória ao estilo do Felipe: comando curto dele **não é vagueza**, é ordem de quem já deu o contexto antes.
 
@@ -89,5 +89,12 @@ Pedido genuinamente ambíguo de projeto novo não vira horas de retrabalho: ante
 - **v1.0 (2026-12-09):** criação da skill por ordem do Felipe ("Cria as 10"), já com a adaptação ao estilo dele (comando curto ≠ vagueza) como trava inviolável. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/contrato-anti-vagueza.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+
 ## Evidências de homologação
 - 2026-12-09: TESTED — pedido vago real (vinheta verde) convertido em contrato fechado por contexto + contra-teste: "Cataloga"/"E testa" classificados EXECUTA DIRETO sem trava. Entregável e QC: ~/workspace/hades-10-skills/testes/contrato-anti-vagueza/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Teste real (entregável: `~/workspace/hades-10-skills/testes/contrato-anti-vagueza/REPORT.md`): o pedido da vinheta verde era vago na superfície ("aquele vídeo", "mais verde", sem formato), mas o contexto fechou o contrato sem perguntas — print do logo com a tagline visível + precedente dos dois formatos na v1.
+- Ajuste descoberto: vagueza de superfície ≠ vagueza real — checar prints e precedente da frente antes de travar; as ≤3 perguntas ficam preparadas como condicionais para quando o contexto não fechar.
+- Trava inversa confirmada no contra-teste: "Cataloga", "E testa" e "Cria as 10" (2026-12-09) classificados EXECUTA DIRETO — travar comando curto com contexto fechado seria desobediência por zelo.

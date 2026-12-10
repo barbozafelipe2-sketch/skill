@@ -1,7 +1,7 @@
 # SKILL-HERMES-BIZ-007 — Radar de Cliente em Risco
 
 - **ID:** SKILL-HERMES-BIZ-007
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 7 do lote business tool do Hades; nasce documentada — vira TESTED após a primeira tabela de sinais real aplicada a uma frente, com QC aprovado, conforme homologacao-real)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "detecta cliente que vai embora antes dele ir: queda de uso, silêncio, reclamação não resolvida; reter é mais barato que conquistar de novo".
 
@@ -25,6 +25,7 @@ Cliente raramente cancela do nada: ele esfria antes — usa menos, some, reclama
 - **automacao-de-follow-up (AUTO-003):** cadência automática de contato comercial. Gesto de retenção sensível (cliente esfriando) não é cadência automática: o radar pode apontar o cliente, mas a abordagem de retenção segue o NEG-001 com aprovação quando a política exigir.
 - **guardiao-de-pipeline (BIZ-002):** vigia quem ainda **não** comprou (funil). O radar vigia quem **já** comprou e pode sair — o funil termina onde o radar começa.
 - **build-kpi-dashboard:** pode exibir os agregados do radar (quantos em risco por sinal); o radar é a definição dos sinais e a fila de ação, não o painel.
+- **Delimitação explícita:** Use o radar quando o objeto é o risco de perda de um **cliente específico** (sinal, gesto, fila); use guardiao-de-pipeline quando o objeto é a **saúde do funil inteiro** de quem ainda não comprou.
 
 ## Ferramentas e permissões
 - **Ferramentas:** dados de uso/cobrança/contato da frente quando existirem (sistema da frente, planilhas, relatórios), diagnósticos documentados da frente (ex.: diagnóstico de retenção do Hercules Hub).
@@ -95,6 +96,13 @@ Cliente raramente cancela do nada: ele esfria antes — usa menos, some, reclama
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — lote business tool das propostas do Hades, ordem do Felipe ("mesmo pipeline"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo contra o Protocolo Universal (skill mode completo: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, evidências — todos presentes) e contra as fronteiras com as primas declaradas; SkillSpector estático (--no-llm): **SAFE, score 0, 0 issues** (relatório em ~/workspace/tools/skillspector-reports/hades-10-business/radar-de-cliente-em-risco.json). Nenhuma correção estrutural necessária; versão promovida pelo ciclo de auditoria.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
 
 ## Evidências de homologação
 - **TESTED em 2026-12-09** (teste real do pipeline do lote business): especificação de sinais do Hercules Hub a partir do diagnóstico real de retenção (RADAR-HUB.md) — 8 sinais em 4 famílias com limiar/janela/gesto, rotulada especificação, mapa de instrumentação com a pré-condição do login. Relatório: ~/workspace/hades-10-skills-business/testes/radar-de-cliente-em-risco/REPORT.md.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Entregável do teste: RADAR-HUB.md — especificação operacional rotulada do Hercules Hub (nenhum cliente avaliado, declarado na abertura), construída do diagnóstico real de retenção de 2026-11-29.
+- Ajuste de desenho descoberto: como a causa documentada de cancelamento no 2º mês é a dificuldade de seguir a rotina — não o preço — os sinais de aderência pesam mais que os de preço; momento de risco definido nas semanas 5–8, com aperto de limiares.
+- A tabela fechou com 8 sinais nas 4 famílias (uso S1–S2, silêncio S3–S4, reclamação S5–S6, pagamento S7–S8), cada um com limiar, janela e gesto; teto de insistência: 1 intervenção/14 dias, e desconto nunca automático.
+- Limite descoberto: a pré-condição nº 1 do mapa de instrumentação é o login — o beta do Hub não tem login, logo não há dado de uso por cliente pra operar o radar ainda.

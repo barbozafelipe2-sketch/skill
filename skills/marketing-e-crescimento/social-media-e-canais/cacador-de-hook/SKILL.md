@@ -1,7 +1,7 @@
 # SKILL-HERMES-MKT-035 — Caçador de Hook
 
 - **ID:** SKILL-HERMES-MKT-035
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo do mesmo dia — ver Changelog)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver Changelog)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável e QC aprovados; ver Evidências e testes)
 - **Fonte:** proposta nº 1 da lista de Social Media Manager do Hades (Meta AI), 2026-12-09 — usada só como TEMA. Método construído sobre a disciplina de hooks da casa (Loewenstein/Schwartz, via write-hooks) aplicada à SELEÇÃO competitiva de aberturas.
 - **Origem:** ordem do Felipe (2026-12-09, "Mesmo pipeline"): criar, melhorar, catalogar e testar as 10 skills sociais do Hades.
@@ -54,6 +54,8 @@ Nenhum post sai com a primeira abertura que apareceu. Dada uma peça pronta (ou 
 - **guardião-de-voz (MKT-036):** o critério "voz" desta skill aplica a ficha do guardião; divergência de voz elimina o hook mesmo com nota alta nos demais.
 - **autópsia-de-post (MKT-040):** consome a hipótese registrada aqui (hook vencedor + nota) e confronta com o desempenho real.
 
+- **Delimitação (v1.2):** Use o caçador-de-hook quando a peça está pronta e 5 candidatos competem por 1 vaga de abertura nos canais do Felipe; use a write-hooks quando ainda não há peça e o que falta é repertório amplo (20 hooks por fórmulas, pra qualquer mídia).
+
 ## Limites e riscos
 
 - Nota é hipótese estruturada, não previsão de retenção: sem A/B real ou dado de plataforma, o vencedor é a melhor aposta fundamentada — declarar isso na entrega.
@@ -76,7 +78,16 @@ Nenhuma ferramenta externa obrigatória: trabalha sobre a peça e os candidatos.
 
 - **Teste de homologação (2026-12-09):** competição de 5 hooks para o Post 1 do Olympus Adventures (Reel Light and Shadow, P38): vencedor nº 3 (10/10) como candidato a teste contra o hook oficial do plano, contrarian eliminado pelo filtro anti-clickbait Entregável: `/home/hatch/workspace/hades-10-skills-social/testes/cacador-de-hook/HOOKS.md`; QC completo em `/home/hatch/workspace/hades-10-skills-social/testes/cacador-de-hook/REPORT.md`. Scan SkillSpector SAFE (score 0). **Veredito: PASSOU → TESTED.**
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+
+- A regra v1.1 salvou o teste de virar troca por capricho: sem ela, a skill teria substituído o hook oficial aprovado do plano por 1 ponto de diferença — o vencedor sai como candidato a teste, não como troca. Entregável do teste: `HOOKS.md` (competição dos 5 hooks do Post 1 do Olympus Adventures, Reel P38).
+- O filtro anti-clickbait pegou um caso real e sutil: o hook contrarian era gramaticalmente perfeito, mas afirmava um fato sobre a página P38 impossível de verificar sem a página — eliminado pelo filtro, não pela nota.
+- Limite descoberto: a pontuação é hipótese estruturada; a confirmação empírica depende de publicação futura e da autópsia-de-post — nada foi publicado no teste.
+
 ## Changelog
+
+- 2026-12-10 — v1.2: poda de descrição (≤500 caracteres), lições do teste real incorporadas, fronteiras delimitadas.
 
 - 2026-12-09 — v1.1: auditoria de conteúdo contra o Protocolo Universal (SKILL MODE completo conferido: ID/versão, entradas, saídas, procedimento com critérios, fronteiras com as primas, limites, ferramentas/permissões, critérios de aceite) + scan SkillSpector SAFE (score 0, 0 issues, cobertura 100% — relatório em ~/workspace/tools/skillspector-reports/hades-social/cacador-de-hook.json). Ajuste aplicado nesta versão: ver o passo/regra nova no Procedimento (melhoria registrada no CONTINUAR do lote).
 - 2026-12-09 — Homologação: status promovido a TESTED após o teste real acima (entregável + QC em REPORT.md). Conteúdo inalterado nesta promoção.

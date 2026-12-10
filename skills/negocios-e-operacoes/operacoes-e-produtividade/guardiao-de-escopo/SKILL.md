@@ -1,7 +1,7 @@
 # SKILL-HERMES-GES-001 — Guardião de Escopo
 
 - **ID:** SKILL-HERMES-GES-001
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: aplicação retrospectiva real ao Zeus Proxy Fase C — tabela baseline × 6 extras com custo e destino, incl. o flip corretamente enfileirado e 1 CONTRADITO congelado; entregável e QC em ~/workspace/hades-10-skills/testes/guardiao-de-escopo/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "é o que separa projeto que termina de projeto que nunca termina".
 
@@ -24,6 +24,8 @@ Projeto que cresce no meio sem ninguém declarar é projeto que não termina. Es
 - **ancora (SKILL-HERMES-ANCORA-001):** mantém o **estado vivo** de cada frente (onde está, o que mudou). O Guardião usa esse estado como sensor, mas seu ato é outro: **congelar o extra e forçar a decisão** — a Âncora registra; o Guardião trava.
 - **custo-invisivel (FIN-002):** precifica o extra detectado (a coluna "custo" da tabela sai do método dela) e o custo de absorvê-lo agora × depois.
 - **dossie-de-decisao (DEC-001):** extra grande o bastante pra ser decisão do Felipe (dinheiro/prazo relevantes) é encaminhado pra fila dela com a tabela do Guardião como insumo.
+
+- **Delimitação explícita:** Use contrato-anti-vagueza quando o problema é pedido vago na entrada, antes de executar; use guardiao-de-escopo quando o escopo cresce no meio da execução, contra a baseline já fechada.
 
 ## Ferramentas e permissões
 - **Ferramentas:** a linha de base (contrato, spec, mockup, plano de fases), o estado da frente (CONTINUAR.md/Âncora), o registro do trabalho executado, e custo-invisivel pro preço do extra.
@@ -94,5 +96,12 @@ Projeto que cresce no meio sem ninguém declarar é projeto que não termina. Es
 - **v1.0 (2026-12-09):** criação da skill por ordem do Felipe ("Cria as 10"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/guardiao-de-escopo.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+
 ## Evidências de homologação
 - 2026-12-09: TESTED — aplicação retrospectiva real ao Zeus Proxy Fase C — tabela baseline × 6 extras com custo e destino, incl. o flip corretamente enfileirado e 1 CONTRADITO congelado. Entregável e QC: ~/workspace/hades-10-skills/testes/guardiao-de-escopo/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Teste real (entregável: `~/workspace/hades-10-skills/testes/guardiao-de-escopo/REPORT.md`): aplicação retrospectiva ao Zeus Proxy Fase C — a baseline foi respeitada no essencial, mas os extras E1–E5 foram todos absorvidos sem versionamento de baseline.
+- Custo descoberto da absorção silenciosa: reconstruir o que era escopo × acréscimo custou uma auditoria de 46 afirmações sobre código que já não era o da entrega — o registro na hora é mais barato que a reconstrução depois.
+- O que funcionou: o flip da raiz (E6, fora da baseline) foi corretamente enfileirado como spec própria com portões — o comportamento prescrito; micro-extras imateriais (E4, rótulo/posição) registram-se como desvio menor, sem congelar; E2 segue congelado aguardando decisão do Felipe.

@@ -1,6 +1,6 @@
 name: arquiteto-de-divida
 title: "SKILL-HERMES-DEV-006 — Arquiteto de Dívida"
-description: "Mapeia a dívida técnica e precifica deixar assim por 30/90/180 dias: dívida vira decisão com dono e gatilho, não acidente."
+description: "Mapeia a dívida técnica de um projeto e precifica deixar cada item como está por 30/90/180 dias, ordenando por juro — o que a dívida cobra enquanto vive — e não por feiura. Cada item sai com localização, dono e recomendação com gatilho. Use para decidir o que pagar agora, monitorar ou conviver; não inventa custo em dólar sem premissa declarada."
 category: Engineering
 status: TESTED
 include_in_prompt: false

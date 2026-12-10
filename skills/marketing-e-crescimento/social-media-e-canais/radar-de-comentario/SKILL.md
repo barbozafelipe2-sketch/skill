@@ -1,7 +1,7 @@
 # SKILL-HERMES-MKT-039 — Radar de Comentário
 
 - **ID:** SKILL-HERMES-MKT-039
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo do mesmo dia — ver Changelog)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver Changelog)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável e QC aprovados; ver Evidências e testes)
 - **Fonte:** proposta nº 5 da lista de Social Media Manager do Hades (Meta AI), 2026-12-09 — usada só como TEMA. Método: classificação de comentários reais em 4 classes com critérios de fronteira e resposta sugerida por classe.
 - **Origem:** ordem do Felipe (2026-12-09, "Mesmo pipeline").
@@ -90,7 +90,16 @@ Leitura via conectores sociais (Instagram/Facebook/Threads) — SOMENTE leitura,
 
 - **Teste de homologação (2026-12-09):** classificação de 20 comentários REAIS do @hub.hercules via conector (leitura apenas): 7 PRÓPRIA CONTA, 13 REAÇÃO, 0 nas 4 classes de triagem; a lacuna da taxonomia (reações/própria conta) foi achada neste dado real e corrigida na v1.1 antes do teste formal Entregável: `/home/hatch/workspace/hades-10-skills-social/testes/radar-de-comentario/CLASSIFICACAO.md`; QC completo em `/home/hatch/workspace/hades-10-skills-social/testes/radar-de-comentario/REPORT.md`. Scan SkillSpector SAFE (score 0). **Veredito: PASSOU → TESTED.**
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+
+- O dado real quebrou a taxonomia original: dos 20 comentários reais do @hub.hercules, 7 são da própria conta e 13 são reações (emoji/elogio) — a pré-classificação PRÓPRIA CONTA / REAÇÃO nasceu desse achado e entrou na v1.1 antes do teste formal. Entregável do teste: `CLASSIFICACAO.md` (20/20 classificados, soma fechada).
+- Relatório “nada a responder” é resultado válido: 0 itens nas 4 classes de triagem, “Alertas de crise: NENHUM” destacado no topo, sem inventar comentário nem sugerir resposta pra emoji.
+- Limite declarado no teste: escopo de 6 de 37 posts e divergência de contagem (4 na listagem × 3 na leitura de um post) registrados, não escondidos.
+
 ## Changelog
+
+- 2026-12-10 — v1.2: poda de descrição (≤500 caracteres), lições do teste real incorporadas, fronteiras delimitadas.
 
 - 2026-12-09 — v1.1: auditoria de conteúdo contra o Protocolo Universal (SKILL MODE completo conferido: ID/versão, entradas, saídas, procedimento com critérios, fronteiras com as primas, limites, ferramentas/permissões, critérios de aceite) + scan SkillSpector SAFE (score 0, 0 issues, cobertura 100% — relatório em ~/workspace/tools/skillspector-reports/hades-social/radar-de-comentario.json). Ajuste aplicado nesta versão: ver o passo/regra nova no Procedimento (melhoria registrada no CONTINUAR do lote).
 - 2026-12-09 — Homologação: status promovido a TESTED após o teste real acima (entregável + QC em REPORT.md). Conteúdo inalterado nesta promoção.

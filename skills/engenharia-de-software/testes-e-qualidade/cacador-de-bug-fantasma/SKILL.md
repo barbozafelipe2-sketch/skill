@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-DEV-002
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
@@ -20,6 +20,7 @@ Caçar o bug que NÃO aparece no ambiente do desenvolvedor: o que só surge em p
 ## Fronteira com as primas
 - `diagnosing-bugs` = método geral de diagnóstico (reproduzir → isolar → corrigir → travar com teste). Esta skill é a especialização para o caso em que a reprodução local FALHA: ela constrói a matriz de dimensões de ambiente e caça a dimensão divergente. Quando o fantasma é reproduzido, o fluxo volta para `diagnosing-bugs`.
 - `adversario-interno` ataca entregas; esta skill caça defeitos de comportamento, não de argumentação.
+- Use `cacador-de-bug-fantasma` quando o bug é intermitente/dependente de ambiente e NÃO reproduz localmente; use `diagnosing-bugs` quando o defeito é reproduzível e pede causa raiz + correção + teste de regressão.
 
 ## Entradas
 - Relato do sintoma com evidência bruta (print, log, horário, usuário afetado).
@@ -58,8 +59,18 @@ Ferramentas de dev/teste do projeto; acesso de leitura a logs e CI. Nunca altera
 ## Evidências
 - **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** Matriz de dimensões aplicada às 3 falhas reais de ~11s do job verify do repo skill (29/11, 04/12, 08/12): dimensões classificadas VERIFIED/HYPOTHESIS/BLOCKED, hipótese testável ordenada (conteúdo do lote de sync quebra passo inicial) e limite declarado — a causa exata mora nas anotações do run, que só abrem logadas como Felipe. Nenhuma causa afirmada sem prova. Relatório: `~/workspace/hades-10-skills-coder/testes/cacador-de-bug-fantasma/REPORT.md`.
 
+### Lições do teste real (v1.2, 2026-12-10)
+
+- A matriz de hipóteses das 3 falhas de CI de ~11s (29/11, 04/12, 08/12) separou VERIFIED/HYPOTHESIS/BLOCKED por dimensão: tempo de falha, tipo de push e ausência de segredo customizado foram VERIFIED a partir do `ci.yml` real; conteúdo do lote como causa ficou HYPOTHESIS ordenada e testável.
+- Limite descoberto: a causa exata ficou BLOCKED — está nas 2 annotations do run, que só abrem logadas como Felipe; a skill declarou o bloqueio em vez de chutar a causa.
+- Cuidado registrado no entregável (`REPORT.md` deste teste): o job irmão sync downstream, que falhou em ~8s em 09/12, é job DIFERENTE e não pode ser confundido com o `verify`.
+
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 
 - **Scan (Skill Factory Etapa 7):** SkillSpector = SAFE, score 0 (relatório: `tools/skillspector-reports/hades-coder/cacador-de-bug-fantasma.json`).
 - **Auditoria de conteúdo (Protocolo Universal):** estrutura de skill mode conferida completa — ID/versão, propósito, quando usar / quando NÃO usar, fronteira com as primas, entradas, procedimento, saídas, ferramentas/permissões, limites, critérios de aceite e de homologação, evidências.
 - **Refinamento aplicado nesta versão:** Toda afirmação do relatório (relato, tentativa, veredito por dimensão) passa a exigir carimbo de data/hora COM fuso — bug fantasma mora no relógio; registro sem fuso é evidência mutilada.
+
+## Auditoria e melhoria — v1.2 (2026-12-10)
+
+- **Changelog:** v1.2 — skill.yaml instalado criado, lições do teste real incorporadas, fronteiras delimitadas.

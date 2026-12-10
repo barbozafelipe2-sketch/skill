@@ -1,7 +1,7 @@
 # SKILL-HERMES-BIZ-008 — Construtor de Processo
 
 - **ID:** SKILL-HERMES-BIZ-008
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 8 do lote business tool do Hades; nasce documentada — vira TESTED após o primeiro SOP real construído com QC aprovado, conforme homologacao-real)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "transforma 'jeito que só o dono sabe' em processo que qualquer um consegue seguir: passo a passo, responsável e critério de pronto; empresa que não para quando o dono sai de férias".
 
@@ -25,6 +25,7 @@ Conhecimento que só existe na cabeça do dono é um funcionário que nunca pode
 - **herdeiro-silencioso (CONT-001):** escreve a página de legado quando o projeto **morre ou troca de agente**. O SOP é do projeto **vivo e recorrente**; quando ele morre, o herdeiro aponta pros SOPs como artefatos — não os reescreve.
 - **automatizador-seguro (BIZ-003):** decide o que pode ser automatizado com segurança. O SOP é o insumo obrigatório dessa decisão: sem SOP, não há o que classificar.
 - **construtor × detector-de-gargalo (BIZ-005):** o detector acha onde o processo trava; o construtor registra o processo inteiro — e os pontos de quebra que o detector provou entram no SOP como seção obrigatória.
+- **operations-sops:** biblioteca **genérica** de SOPs e boas práticas de operações. Use esta skill quando é construir o processo/SOP de uma frente do Felipe a partir do caso real e das evidências dele; use operations-sops como referência genérica de formato/prática, nunca como fonte do processo real.
 
 ## Ferramentas e permissões
 - **Ferramentas:** os registros reais do processo (logs de execução, CONTINUAR.md, documentos da frente, histórico de sessões), a prática declarada do Felipe quando o registro é incompleto (rotulada como declarada, não observada).
@@ -98,6 +99,13 @@ Conhecimento que só existe na cabeça do dono é um funcionário que nunca pode
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — lote business tool das propostas do Hades, ordem do Felipe ("mesmo pipeline"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo contra o Protocolo Universal (skill mode completo: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, evidências — todos presentes) e contra as fronteiras com as primas declaradas; SkillSpector estático (--no-llm): **SAFE, score 0, 0 issues** (relatório em ~/workspace/tools/skillspector-reports/hades-10-business/construtor-de-processo.json). Nenhuma correção estrutural necessária; versão promovida pelo ciclo de auditoria.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
 
 ## Evidências de homologação
 - **TESTED em 2026-12-09** (teste real do pipeline do lote business): SOP executável do sync diário da library reconstruído do ciclo real de 2026-12-09 (SOP-SYNC-LIBRARY.md) — 10 passos com critério de pronto e o ponto de quebra atual nomeado (sync downstream pro Zeus). Relatório: ~/workspace/hades-10-skills-business/testes/construtor-de-processo/REPORT.md.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Entregável do teste: SOP-SYNC-LIBRARY.md — SOP do sync diário da library reconstruído da evidência do ciclo real de 2026-12-09: 10 passos com responsável, entrada, saída e critério de pronto verificável (ex.: push só está pronto com o SHA do novo HEAD).
+- Pontos de quebra reais nomeados com evidência datada: downstream pro Zeus quebrado (commit e17cf38, token ZEUS_PROXY_SYNC_TOKEN — causa provável rotulada como não provada), push interrompido por restart, limite de 486.627 B e paginação do Drive.
+- Ajuste descoberto: a releitura a frio gerou as perguntas do executor novo (onde leio o GitHub? o que prova o push? o que faço com divergência?) e elas foram respondidas nos passos 4, 6 e 7 — não deixadas como conhecimento tácito.
+- Limite: lacunas declaradas — endereço canônico do estado do monitor e o interior da Action do Zeus, não inspecionável sem o login do Felipe; a quebra do downstream ficou registrada como quebra, não "resolvida".

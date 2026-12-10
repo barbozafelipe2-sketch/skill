@@ -1,6 +1,6 @@
 name: conversor-silencioso
 title: "SKILL-HERMES-MKT-044 — Conversor Silencioso"
-description: "Escada de CTAs do orgânico por estágio do canal × estágio do seguidor: relação → prova → convite → venda, onde venda exige as 3 condições juntas (gate do canal aberto, oferta real, seguidor quente) — faltando uma, desce um degrau. Prova de valor segurando CTA de compra onde a regra manda (Olympus Adventures pré-Gate 2: zero compra, CTA de relação no lugar), com bloqueios declarados, destinos nomeados e proibição de 'link na bio' genérico. Fronteira: anúncio pago é do especialista-em-anuncios. Criada em 2026-12-09 por ordem do Felipe, da lista de Social Media Manager do Hades. Nasce DOCUMENTED; vira TESTED após teste real com entregável e QC registrado."
+description: "Escada de CTAs do orgânico por estágio do canal × estágio do seguidor: relação → prova → convite → venda, onde venda exige as 3 condições juntas (gate do canal aberto, oferta real, seguidor quente); faltando uma, desce um degrau. Use pra definir o CTA de cada post de uma sequência, respeitando tetos do plano (ex.: Olympus Adventures pré-Gate 2: zero compra). Proíbe 'link na bio' genérico. Fronteira: anúncio pago é do especialista-em-anuncios."
 category: Marketing
 status: TESTED
 include_in_prompt: false

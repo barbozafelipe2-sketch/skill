@@ -1,7 +1,7 @@
 # SKILL-HERMES-CASA-001 — Casa que se Cuida
 
 - **ID:** SKILL-HERMES-CASA-001
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
@@ -82,7 +82,17 @@ Antecipar a manutenção **antes de virar emergência**. Casa (e a vida material
 2. **Caso real fundador:** domínio olympus-hub.live expirado em 2026-11-15 sem decisão — registrado em `~/MEMORY.md`; o padrão de falha que esta skill existe pra não repetir.
 3. **Skills primas (fronteiras):** `radar-de-trials-e-renovacoes` SKILL-HERMES-FIN-001 (assinaturas e cobranças digitais; esta cuida da manutenção física e dos vencimentos-coisa), `filtro-de-atencao` SKILL-HERMES-FOC-001 (classifica como os alertas chegam).
 
+**Delimitação (v1.2):** Use `casa-que-se-cuida` quando for manutenção física da casa e vencimentos-coisa (garantia, domínio, documento); use `radar-de-trials-e-renovacoes` quando forem trials e renovações digitais varridos do e-mail e assinaturas de software.
+
+## Lições do teste real
+
+### Lições do teste real (v1.2, 2026-12-10)
+- O braço de manutenção física nasceu vazio declarado (ele busca moradia; nenhum item físico registrado): a homologação cobre o calendário de vencimentos-coisa e a fronteira, não a manutenção física (entregável `calendario.md` da skill).
+- A fronteira com o Radar foi aplicada item a item: assinaturas (ElevenLabs, trials GitHub, ChatGPT Plus) só no Radar; domínio como vencimento-coisa na Casa; o item de fronteira Netlify foi resolvido com regra escrita — cobrança no Radar, efeito-manutenção aqui, alerta por um canal só, sem duplicidade.
+- 100% dos itens com data e fonte; o preço de resgate do domínio olympus-hub.live ficou marcado como não verificado, como a fonte manda.
+
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — completude do skill mode confirmada; regra de fronteira com FIN-001 conferida nas Travas e nos Critérios. Scan SkillSpector SAFE.
 - **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: calendario.md criado com itens reais datados e fronteira aplicada item a item (domínio vencido = caso-escola; ElevenLabs/GitHub trials → Radar; físico declarado vazio). Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/casa-que-se-cuida/REPORT.md`.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.

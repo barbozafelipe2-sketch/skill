@@ -1,7 +1,7 @@
 # SKILL-HERMES-SEG-003 — Adversário Interno
 
 - **ID:** SKILL-HERMES-SEG-003
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: passe adversarial real sobre o Dossiê Turnover v2 — 6 achados novos (1 ALTA, 3 MÉDIA, 2 BAIXA) com severidade e destino; veredito LIBERADA COM DECLARAÇÕES; entregável e QC em ~/workspace/hades-10-skills/testes/adversario-interno/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "encontra brecha, vazamento e promessa impossível antes do usuário encontrar".
 
@@ -89,5 +89,12 @@ Antes de entregar trabalho relevante, o próprio agente troca de lado e **ataca 
 - **v1.0 (2026-12-09):** criação da skill por ordem do Felipe ("Cria as 10"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/adversario-interno.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+
 ## Evidências de homologação
 - 2026-12-09: TESTED — passe adversarial real sobre o Dossiê Turnover v2 — 6 achados novos (1 ALTA, 3 MÉDIA, 2 BAIXA) com severidade e destino; veredito LIBERADA COM DECLARAÇÕES. Entregável e QC: ~/workspace/hades-10-skills/testes/adversario-interno/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Teste real (entregável: `~/workspace/hades-10-skills/testes/adversario-interno/REPORT.md`, alvo Dossiê Turnover v2): 6 achados novos (1 ALTA, 3 MÉDIA, 2 BAIXA) que a auditoria de conformidade anterior não tinha — o passe adversarial ataca o que sobrou de pé, não repete a auditoria.
+- Achado-tipo (A1, ALTA): a tagline prometia o resultado ("Your guest walks in. Guaranteed.") e os termos garantiam só o remédio com teto — gap claim × termos é o ataque que concorrente/advogado desmonta; copy só sai casada com os termos ou com validação jurídica.
+- Limite/destino descoberto: veredito LIBERADA COM DECLARAÇÕES — a ALTA bloqueia só o uso externo da copy, não o documento interno cercado (RASCUNHO, selos de hipótese); robustez também se registra: ataques que a entrega já resistia foram descartados, sem inflar a lista.

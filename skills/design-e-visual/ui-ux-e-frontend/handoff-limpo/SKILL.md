@@ -1,7 +1,7 @@
 # SKILL-HERMES-DSN-008 — Handoff Limpo
 
 - **ID:** SKILL-HERMES-DSN-008
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo pós-scan — ver registro no fim)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver registro no fim)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real sobre material do Zeus/OlyHub, relatório em ~/workspace/hades-10-skills-design/testes/handoff-limpo/REPORT.md; criada por ordem do Felipecriada por ordem do Felipe em 2026-12-09, a partir da proposta nº 8 do Hades, lote designer; nasce documentada — vira TESTED após o primeiro handoff real com evidência registrada)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "entrega arquivo que dev consegue construir sem adivinhar: nomes certos, estados, medidas, comportamento de erro e de tela vazia".
 
@@ -23,6 +23,8 @@ Transformar uma tela (print, mockup ou build) num **documento de handoff que um 
 - **guardiao-de-sistema (DSN-001):** fornece os tokens e aponta desvios; o handoff consome os tokens como valores oficiais da tela.
 - **skill_hermes_ui_001 (UI-001):** constrói e faz QC contra o mockup; o handoff é o contrato entre o mockup aprovado dela e o código — e o QC dela confere o código contra este documento.
 - **detetive-de-usuario (DSN-006):** os becos que o detetive acha (erro sem ação, vazio sem saída) viram, no handoff, estados obrigatórios com comportamento definido.
+
+- **Delimitação (v1.2):** Use handoff-limpo quando a passagem é design → desenvolvimento (tela aprovada virando especificação construível); use traducao-inter-ia quando a passagem é de frente/contexto entre IAs.
 
 ## Entradas
 1. A tela-fonte (print nítido, mockup aprovado ou build) — de preferência com mais de um estado visível.
@@ -63,7 +65,17 @@ Transformar uma tela (print, mockup ou build) num **documento de handoff que um 
 ## Teste de homologação
 - **Teste oficial:** handoff completo do card Agenda (print real de 2026-12-09) no formato da skill — relatório em ~/workspace/hades-10-skills-design/testes/handoff-limpo/REPORT.md. Só com QC aprovado contra os critérios desta skill o status sobe para TESTED, com a evidência citada na ficha.
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+- O handoff do card Agenda inventariou 6/6 componentes com medidas e cores amostradas do print, e registrou o defeito a NÃO replicar: folga ≈ 0 entre botão e link, com folga mínima de 16px marcada como decisão de correção, não como medida (entregável: REPORT.md do teste, print 1 — 1177×436).
+- Estados não mostrados na fonte (configurado, vazio, carregando, erro) viraram lista fechada A DEFINIR com a pergunta que resolve cada um — 6 pendências explícitas, zero valor inventado.
+- O beco achado pelo detetive-de-usuario entrou como comportamento documentado: "Abrir calendário" sem integração cai em tela sem ação, e o comportamento-alvo ficou A DEFINIR, não presumido.
+
 ## Registro de auditoria (v1.1, 2026-12-09)
 - Scan SkillSpector (estático, --no-llm): SAFE — relatório em ~/workspace/tools/skillspector-reports/hermes-dsn/handoff-limpo.json, registrado em ~/workspace/skill-intake/vereditos.json.
 - Auditoria de conteúdo contra o Protocolo Universal (SKILL MODE): ficha com ID/versão/status, entradas, saídas, ferramentas/permissões, limites, critérios de aceite e teste de homologação — completa nesta versão (a v1.0 não trazia a seção de teste explícita; adicionada aqui).
 - Fronteiras com as primas conferidas uma a uma na seção própria de cada skill; nenhum procedimento duplicado encontrado.
+
+## Registro v1.2 (2026-12-10)
+- v1.2 — poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+- Status TESTED permanece; evidência do teste real em ~/workspace/hades-10-skills-design/testes/handoff-limpo/REPORT.md.

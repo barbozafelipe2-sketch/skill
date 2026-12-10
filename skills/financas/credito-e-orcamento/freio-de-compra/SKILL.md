@@ -1,7 +1,7 @@
 # SKILL-HERMES-FIN-004 — Freio de Compra
 
 - **ID:** SKILL-HERMES-FIN-004
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
@@ -82,7 +82,17 @@ Antes de comprar, **simular a vida 72h depois com o objeto em casa**. O impulso 
 2. **Contexto real do Felipe (`~/MEMORY.md`):** objetivos financeiros declarados dele (carro, reserva do curso de aviação, crédito em limpeza) — a régua do deslocamento financeiro.
 3. **Skills primas (fronteiras):** `shopping` (executa a compra quando decidida), `espelho-de-gasto` FIN-003 (mostra o hábito DEPOIS, no agregado; o Freio decide ANTES, item a item).
 
+**Delimitação (v1.2):** Use `freio-de-compra` quando for decidir ANTES de uma compra pessoal, inclusive impulsiva; use `espelho-de-gasto` quando for mostrar pra onde o dinheiro já foi num hábito; use `negociador-de-fornecedor` quando for contratação ou renovação de fornecedor de uma frente de negócio.
+
+## Lições do teste real
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Sem total confirmado, o veredito declara o limite: o crédito de US$ 24,97 do Avantera Elevate não foi verificado (e-mail não localizado) e virou condição objetiva de revisita do veredito ESPERAR (entregável `SIMULACAO.md`).
+- Motor classificado como planejada-por-análise (não impulso), mas o freio completo se justificou por ser assinatura recorrente nova em tensão com os objetivos declarados.
+- O uso projetado foi alto porque o hábito de cápsulas já existe (não depende de hábito novo); o deslocamento identificado foi a recorrência nova contra limpeza de crédito, carro e reserva da aviação.
+
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — correção tipográfica ("encosto/arrependimento"); completude do skill mode confirmada. Scan SkillSpector SAFE.
 - **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: simulação 72h real do Avantera Elevate: veredito ESPERAR fundamentado (crédito de US$ 24,97 não verificado + recorrência nova na semana de arrumar os cartões), condições de revisita objetivas. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/freio-de-compra/REPORT.md`.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.

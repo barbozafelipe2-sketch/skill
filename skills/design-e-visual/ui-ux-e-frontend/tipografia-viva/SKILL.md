@@ -1,7 +1,7 @@
 # SKILL-HERMES-DSN-002 — Tipografia Viva
 
 - **ID:** SKILL-HERMES-DSN-002
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo pós-scan — ver registro no fim)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver registro no fim)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real sobre material do Zeus/OlyHub, relatório em ~/workspace/hades-10-skills-design/testes/tipografia-viva/REPORT.md; criada por ordem do Felipecriada por ordem do Felipe em 2026-12-09, a partir da proposta nº 2 do Hades, lote designer; nasce documentada — vira TESTED após a primeira medição real com evidência registrada)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "escolhe fonte pelo que ela faz o usuário sentir e ler, não pelo que está na moda; texto que é lido, não só admirado".
 
@@ -57,7 +57,17 @@ Julgar e especificar tipografia pelo efeito mensurável no leitor: **leitura rá
 ## Teste de homologação
 - **Teste oficial:** medição tipográfica real dos prints do Zeus/OlyHub de 2026-12-09 (escala relativa + contrastes amostrados) — relatório em ~/workspace/hades-10-skills-design/testes/tipografia-viva/REPORT.md. Só com QC aprovado contra os critérios desta skill o status sobe para TESTED, com a evidência citada na ficha.
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Todos os contrastes medidos passaram (mínimo 6,86:1 > 4,5:1) e a skill recomendou NÃO mexer em tamanho nem cor — sem reprovação medida, mexer é moda, não leitura (entregável: REPORT.md do teste, prints Agenda/Chat).
+- O atrito real era competição, não leitura: link e botão com o mesmo glifo (≈26px) e o link somando negrito + acento empatava com a ação principal; a correção mínima foi tirar o negrito do link, mantendo tamanho e contraste.
+- Limite: tamanhos são razões relativas (corpo = 1,0) — print redimensionado não preserva px de CSS, então a tabela se declara relativa.
+
 ## Registro de auditoria (v1.1, 2026-12-09)
 - Scan SkillSpector (estático, --no-llm): SAFE — relatório em ~/workspace/tools/skillspector-reports/hermes-dsn/tipografia-viva.json, registrado em ~/workspace/skill-intake/vereditos.json.
 - Auditoria de conteúdo contra o Protocolo Universal (SKILL MODE): ficha com ID/versão/status, entradas, saídas, ferramentas/permissões, limites, critérios de aceite e teste de homologação — completa nesta versão (a v1.0 não trazia a seção de teste explícita; adicionada aqui).
 - Fronteiras com as primas conferidas uma a uma na seção própria de cada skill; nenhum procedimento duplicado encontrado.
+
+## Registro v1.2 (2026-12-10)
+- v1.2 — poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+- Status TESTED permanece; evidência do teste real em ~/workspace/hades-10-skills-design/testes/tipografia-viva/REPORT.md.

@@ -1,7 +1,7 @@
 # SKILL-HERMES-REL-002 — Radar de Pendência Emocional
 
 - **ID:** SKILL-HERMES-REL-002
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
@@ -82,7 +82,17 @@ Detectar, **antes de virar mágoa silenciosa**, o que está aberto entre o Felip
 2. **Memória do Felipe:** `~/memory/people/` (Lorenzo, Alice e demais próximos), `~/MEMORY.md` e notas diárias — onde promessas e abertos reais estão registrados.
 3. **Skills primas (fronteiras):** `memoria-de-pessoas` SKILL-HERMES-REL-001 (lembra os fatos e as pessoas; esta vigia o que está ABERTO entre ele e elas).
 
+**Delimitação (v1.2):** Use `radar-de-pendencia-emocional` quando for vigiar pendências emocionais abertas com pessoas próximas; use `memoria-de-pessoas` quando for manter as páginas de pessoas atualizadas e lembrar os fatos sobre cada uma.
+
+## Lições do teste real
+
+### Lições do teste real (v1.2, 2026-12-10)
+- A varredura real (entregável `PENDENCIAS.md`) achou 3 pendências com evidência relível — fotos com Lorenzo (pasta vazia), xadrez fora do repo `lorenzos-world` e visita ao Rio/green card — e declarou o que NÃO foi achado (Alice e demais), sem inflar a lista.
+- Conferir fechamento posterior é decisivo: o xadrez foi conferido nas duas superfícies (publicado no Space em 2026-12-07 × repo pendente) antes de entrar como aberto.
+- Pendência de projeto só entra pelo ângulo relacional registrado; a visita ao Rio foi classificada como aberto estrutural, sem gesto indevido — escopo comercial/projeto ficou fora.
+
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — completude do skill mode confirmada; trava de evidência conferida contra os critérios de aceite. Scan SkillSpector SAFE.
 - **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: varredura real da memória: 3 pendências com evidência relível (fotos com Lorenzo vazias desde 2026-10-06; xadrez fora do repo; visita ao Rio/green card) + declaração do que não foi achado; zero sentimento inferido. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/radar-de-pendencia-emocional/REPORT.md`.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.

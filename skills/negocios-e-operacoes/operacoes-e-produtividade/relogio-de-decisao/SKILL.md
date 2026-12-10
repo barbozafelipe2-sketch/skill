@@ -1,7 +1,7 @@
 # SKILL-HERMES-DEC-002 — Relógio de Decisão
 
 - **ID:** SKILL-HERMES-DEC-002
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: fila real de 6 decisões abertas do Felipe com relógio — prazos ancorados/rotulados, custo/dia com premissas, 1 item vencido reclassificado e 1 sem-relógio declarado; entregável e QC em ~/workspace/hades-10-skills/testes/relogio-de-decisao/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "acaba com pendência eterna".
 
@@ -23,6 +23,8 @@ Decisão aberta não é neutra: ela **custa por dia** — janela que fecha, taxa
 - **dossie-de-decisao (DEC-001):** a DEC-001 **prepara** a decisão (fila + dossiê de uma página com fatos verificados) e registra o desfecho. O Relógio **vigia o tempo** das decisões abertas: atribui prazo e custo/dia, dispara o retorno à mesa e proíbe adiamento sem data. O dossiê responde "o que decidir?"; o Relógio responde "até quando, custando quanto por dia?". Os dois moram na mesma fila (`dossie-de-decisao/fila.md`), com o relógio como campos do item.
 - **custo-invisivel (FIN-002):** o custo/dia de espera sai do método dela (componentes e faixas), aplicado ao custo de **não** agir.
 - **radar-de-trials-e-renovacoes:** vigia vencimentos de assinaturas/trials; quando um vencimento exige decisão (renovar/cancelar), ele nasce lá e ganha relógio aqui.
+
+- **Delimitação explícita:** Use relogio-de-decisao quando o foco é o custo e o prazo de uma decisão que segue aberta (quanto custa esperar, até quando); use dossie-de-decisao quando o foco é o documento de decisão com prazo (fatos verificados numa página para decidir).
 
 ## Ferramentas e permissões
 - **Ferramentas:** a fila de decisões (`~/workspace/custom-skills/dossie-de-decisao/fila.md`), as fontes primárias dos prazos (e-mails oficiais, páginas dos serviços, calendários de ciclo), e o canal de apresentação ao Felipe.
@@ -91,5 +93,12 @@ Decisão aberta não é neutra: ela **custa por dia** — janela que fecha, taxa
 - **v1.0 (2026-12-09):** criação da skill por ordem do Felipe ("Cria as 10"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/relogio-de-decisao.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+
 ## Evidências de homologação
 - 2026-12-09: TESTED — fila real de 6 decisões abertas do Felipe com relógio — prazos ancorados/rotulados, custo/dia com premissas, 1 item vencido reclassificado e 1 sem-relógio declarado. Entregável e QC: ~/workspace/hades-10-skills/testes/relogio-de-decisao/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Teste real (entregável: `FILA-RELOGIO.md` em `~/workspace/hades-10-skills/testes/relogio-de-decisao/`, QC no REPORT.md da mesma pasta): fila real com 6 decisões abertas do Felipe — prazos externos verificados, 1 proposto e rotulado, 1 declarado `a apurar`; zero prazos chutados.
+- Casos-limite exercitados: item vencido (volume Railway/rocky-data) foi reclassificado como verificação, não mantido como decisão viva; GUARDIAN-001 ficou sem relógio, declarado — sem urgência fabricada.
+- Limite descoberto: nenhum custo/dia monetário foi inventado (custos são risco nomeado); dois fatos seguem não verificados na fonte primária (preço de resgate do domínio, data do lapse do ChatGPT Plus) e pedem verificação antes de qualquer item voltar à mesa como dossiê.

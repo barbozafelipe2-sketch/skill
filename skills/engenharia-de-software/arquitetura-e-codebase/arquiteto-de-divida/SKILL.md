@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-DEV-006
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
@@ -56,8 +56,18 @@ Leitura de código, issues, auditorias e histórico. Não paga dívida nenhuma: 
 ## Evidências
 - **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** Mapa de dívida real do Zeus Proxy a partir da auditoria de 2026-12-08 (46 afirmações): 6 itens com localização, juro e custo 30/90/180 em premissas declaradas; ordenação por juro inverte a por feiura (contratos CONTRADITO D1/D2 lideram; CSS morto D6 é o último de propósito). Relatório: `~/workspace/hades-10-skills-coder/testes/arquiteto-de-divida/REPORT.md`.
 
+### Lições do teste real (v1.2, 2026-12-10)
+
+- A inversão juro × feiura se provou no Zeus Proxy: ordenado por feiura, CSS morto (D6) e tela `call` dormente (D3) liderariam; ordenado por JURO lideram D1/D2, dois itens de CONTRATO baratos de pagar agora e caros em auditorias e integrações futuras.
+- Preço sem dólar inventado funcionou: custo em sessões de trabalho e risco, com premissas declaradas, e recomendação com dono ou gatilho por item (ex.: D4 = pagar antes de uso comercial; D3 = conviver monitorado com gatilho em `callState`).
+- Fonte do mapa: auditoria real de 2026-12-08 (46 afirmações: 38 IMPLEMENTADO · 4 PARCIAL · 2 AUSENTE · 2 CONTRADITO). Entregável: mapa D1–D6 em `REPORT.md` deste teste.
+
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 
 - **Scan (Skill Factory Etapa 7):** SkillSpector = SAFE, score 0 (relatório: `tools/skillspector-reports/hades-coder/arquiteto-de-divida.json`).
 - **Auditoria de conteúdo (Protocolo Universal):** estrutura de skill mode conferida completa — ID/versão, propósito, quando usar / quando NÃO usar, fronteira com as primas, entradas, procedimento, saídas, ferramentas/permissões, limites, critérios de aceite e de homologação, evidências.
 - **Refinamento aplicado nesta versão:** O mapa passa a registrar também o DONO da dívida (quem decide pagar) por item; dívida sem dono é automaticamente CONVIVER NÃO MONITORADO — e sobe um nível de alerta.
+
+## Auditoria e melhoria — v1.2 (2026-12-10)
+
+- **Changelog:** v1.2 — skill.yaml instalado criado, lições do teste real incorporadas, fronteiras delimitadas.

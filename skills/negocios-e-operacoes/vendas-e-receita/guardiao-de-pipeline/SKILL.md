@@ -1,7 +1,7 @@
 # SKILL-HERMES-BIZ-002 — Guardião de Pipeline
 
 - **ID:** SKILL-HERMES-BIZ-002
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 2 do lote business tool do Hades; nasce documentada — vira TESTED após o primeiro mapa de funil real com QC aprovado, conforme homologacao-real)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "mostra onde o cliente trava no funil, qual etapa vaza mais e qual vendedor precisa de ajuda hoje; pipeline que vira dinheiro, não lista de contatos esquecida".
 
@@ -25,6 +25,9 @@ Funil sem vigia vira lista de contatos esquecida. Esta skill mantém o **mapa vi
 - **atendimento-ao-cliente (NEG-001):** conduz a conversa com o cliente. O guardião não conversa — ele garante que nenhuma conversa necessária esteja esquecida numa etapa.
 - **build-kpi-dashboard:** mostra os indicadores permanentes (conversão, ciclo). O guardião é a leitura operacional por ciclo: mapa, vazamento e ação de hoje; o dashboard pode exibir o que o guardião mede.
 - **financeiro-da-operacao (NEG-004):** cuida do dinheiro depois da venda (livro, P&L). O guardião para na porta da venda: item fechado sai do funil e entra no livro.
+- **detector-de-gargalo (BIZ-005):** diagnostica o gargalo que trava **várias frentes ao mesmo tempo** (dependência compartilhada). Use o guardião quando é o mapa vivo de UM funil comercial (etapas, donos, ação de hoje); use o detector quando o travamento atravessa frentes e processos diferentes.
+- **diagnose-funnel:** faz o diagnóstico **matemático** de um funil de conversão de marketing (taxas entre etapas de mídia/aquisição). Use o guardião quando o funil é de vendas/operação, com itens nomeados e donos; use diagnose-funnel quando a pergunta é a matemática de conversão do funil de marketing.
+- **radar-de-cliente-em-risco (BIZ-007):** vigia o risco de perda de **cliente específico que já comprou**. Use o guardião quando o objeto é a saúde do funil inteiro (quem ainda não comprou); use o radar quando o objeto é o cliente que pode sair.
 
 ## Ferramentas e permissões
 - **Ferramentas:** o registro do funil (planilha, CRM, documento da frente — ex.: Dossiê Turnover v2), histórico de movimentações quando existir.
@@ -96,6 +99,13 @@ Funil sem vigia vira lista de contatos esquecida. Esta skill mantém o **mapa vi
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — lote business tool das propostas do Hades, ordem do Felipe ("mesmo pipeline"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo contra o Protocolo Universal (skill mode completo: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, evidências — todos presentes) e contra as fronteiras com as primas declaradas; SkillSpector estático (--no-llm): **SAFE, score 0, 0 issues** (relatório em ~/workspace/tools/skillspector-reports/hades-10-business/guardiao-de-pipeline.json). Nenhuma correção estrutural necessária; versão promovida pelo ciclo de auditoria.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
 
 ## Evidências de homologação
 - **TESTED em 2026-12-09** (teste real do pipeline do lote business): mapa do funil real do STR turnover a partir do Dossiê v2 §8–§9 (MAPA-FUNIL.md) — vazamento de 100% na Etapa 1 (Passo 0) sustentado pela evidência do próprio dossiê. Relatório: ~/workspace/hades-10-skills-business/testes/guardiao-de-pipeline/REPORT.md.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Entregável do teste: MAPA-FUNIL.md — mapa do funil real do STR turnover a partir do Dossiê v2 §8–§9, com os 6 portões reais da pista (não um funil idealizado).
+- Achado central: vazamento de 100% na Etapa 1 (Passo 0), pelo critério de maior estoque vencido; conversão por etapa foi declarada não mensurável (só há foto atual, sem histórico de movimentação).
+- Ajuste descoberto: sem CRM nem SLA por etapa, o mapa se limita aos documentos da frente — buraco declarado, não disfarçado com taxa inventada.
+- A ação de hoje única funcionou: ligações da taxa de mão de obra (maior insumo, claim A6 SEM LASTRO), nomeando o item exato do §4.1.

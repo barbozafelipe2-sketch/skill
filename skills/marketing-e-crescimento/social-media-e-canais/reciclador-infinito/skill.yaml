@@ -1,6 +1,6 @@
 name: reciclador-infinito
 title: "SKILL-HERMES-MKT-041 — Reciclador Infinito"
-description: "Derivação de 7 formatos de UM conteúdo-fonte forte (Reel, carrossel, thread, e-mail, corte, stories, post de texto), cada um com ângulo, abertura e CTA próprios extraídos da dissecação da fonte, mapa de derivação auditável e teste de repetição (zero frase literal repetida fora do núcleo). Se a fonte só sustenta 4 formatos honestos, entrega 4 e declara. Fronteira: adaptar a MESMA peça entre plataformas é do tradutor-de-plataforma; o reciclador cria peças novas da mesma fonte. Criada em 2026-12-09 por ordem do Felipe, da lista de Social Media Manager do Hades. Nasce DOCUMENTED; vira TESTED após teste real com entregável e QC registrado."
+description: "Derivação de peças NOVAS de UM conteúdo-fonte forte em 7 formatos (Reel, carrossel, thread, e-mail, corte, stories, post de texto), cada um com ângulo, abertura e CTA próprios, mapa de derivação auditável e teste de repetição (zero frase literal fora do núcleo). Se a fonte só sustenta 4 formatos honestos, entrega 4 e declara. Use quando uma fonte rende peças novas. Fronteira: adaptar a MESMA peça entre plataformas é do tradutor-de-plataforma."
 category: Marketing
 status: TESTED
 include_in_prompt: false

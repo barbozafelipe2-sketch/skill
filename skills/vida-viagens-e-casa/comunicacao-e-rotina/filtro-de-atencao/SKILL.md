@@ -1,7 +1,7 @@
 # SKILL-HERMES-FOC-001 — Filtro de Atenção
 
 - **ID:** SKILL-HERMES-FOC-001
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
@@ -86,7 +86,15 @@ Decidir **o que merece interromper o Felipe agora e o que pode esperar** — e o
 2. **`~/PROACTIVE_PREFERENCES.md`:** as preferências proativas registradas do Felipe — a constituição que este filtro aplica.
 3. **Prática do Olympus:** entregas consolidadas × itens suprimidos por falta de novidade (ex.: rodadas de teste de skills sem notícia, suprimidas em vez de despejadas) — o comportamento que esta skill formaliza.
 
+## Lições do teste real
+
+### Lições do teste real (v1.2, 2026-12-10)
+- A classificação dos 10 itens reais de 2026-12-09 (entregável `CLASSIFICACAO-2026-12-09.md`) reproduziu o comportamento real de entrega do dia — a skill foi validada contra a prática, não contra cenário inventado.
+- A trava central segurou: má notícia com prazo (correção do sync, escopo do Composio) foi INTERROMPE; SILÊNCIO ficou só pra repetição sem novidade, com registro recuperável (state.json/CONTINUAR) e nada apagado.
+- O lembrete das 19h, pedido por ele via cron, foi classificado como INTERROMPE programado — interrupção registrada em preferência não é exceção informal.
+
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — removido caractere invisível (soft hyphen U+00AD) que quebrava a palavra "prazo" nos Critérios de aceite; completude do skill mode confirmada. Scan SkillSpector SAFE.
 - **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: classificação dos 10 itens reais de 2026-12-09 em INTERROMPE/ESPERA/SILÊNCIO com critério por item, coerente com as entregas e supressões reais do dia. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/filtro-de-atencao/REPORT.md`.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.

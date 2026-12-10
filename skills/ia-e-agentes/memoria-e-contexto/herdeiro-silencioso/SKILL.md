@@ -1,7 +1,7 @@
 # SKILL-HERMES-CONT-001 — Herdeiro Silencioso
 
 - **ID:** SKILL-HERMES-CONT-001
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: página de legado real dos Shorts da Blue Blood (LEGADO.md no workspace do projeto) — checklist completo e armadilha real neutralizada (regra_visual superada no estado.json); entregável e QC em ~/workspace/hades-10-skills/testes/herdeiro-silencioso/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "a skill que faz um agente novo entrar sem destruir o que já foi feito".
 
@@ -24,6 +24,9 @@ Projeto que morre, pausa por ordem do dono ou troca de agente não pode depender
 - **ancora (SKILL-HERMES-ANCORA-001):** a Âncora mantém o estado vivo **por frente** durante a vida dela. O legado é o fechamento dessa história quando a frente para — pode nascer da Âncora, mas é documento de encerramento, não de acompanhamento.
 - **traducao-inter-ia (INT-001):** o handoff é de trabalho vivo entre IAs. O legado é o handoff **terminal**: quando não há receptor imediato, o bloco vai pra página de legado e espera o herdeiro.
 - **autopsia-de-erro (APR-001):** se o projeto parou **por** uma falha, a causa na página de legado referencia a autópsia — o legado não re-diseca a falha, aponta pra dissecação.
+
+- **Delimitação explícita (três herdeiros, objetos distintos):** Use herdeiro-silencioso quando o objeto é o legado de um projeto encerrado/pausado; use herdeiro-de-decisao quando o objeto é a página de decisão de uma sessão; use herdeiro-de-pr quando o objeto é assumir um PR abandonado.
+- **Delimitação explícita:** Use herdeiro-silencioso quando o projeto parou (legado, sem receptor imediato); use traducao-inter-ia quando uma frente viva está mudando de IA (handoff).
 
 ## Ferramentas e permissões
 - **Ferramentas:** os registros do projeto (CONTINUAR.md, relatórios, estado/estado.json, repos, pastas), a memória do Olympus e as decisões registradas do Felipe sobre o projeto.
@@ -90,5 +93,12 @@ Projeto que morre, pausa por ordem do dono ou troca de agente não pode depender
 - **v1.0 (2026-12-09):** criação da skill por ordem do Felipe ("Cria as 10"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/herdeiro-silencioso.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+
 ## Evidências de homologação
 - 2026-12-09: TESTED — página de legado real dos Shorts da Blue Blood (LEGADO.md no workspace do projeto) — checklist completo e armadilha real neutralizada (regra_visual superada no estado.json). Entregável e QC: ~/workspace/hades-10-skills/testes/herdeiro-silencioso/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Teste real (entregável: `~/workspace/blue-blood-shorts-prod/LEGADO.md`, gravado no workspace do projeto como a skill manda; QC em `~/workspace/hades-10-skills/testes/herdeiro-silencioso/REPORT.md`): página de legado dos Shorts da Blue Blood com checklist completo — onde parou (10/10, nada publicado), causa só do registro (ordem do Felipe, 2026-12-03 17:00, cron removido) e automação conferida (nenhuma órfã ativa).
+- Armadilha real detectada na reconstrução: o campo `regra_visual` do estado.json está superado e contradiz a lei estética vigente — a página o marca explicitamente, em vez de deixar o herdeiro seguir a regra morta.
+- Pendências que sobrevivem nomeadas (fila de refeitos [6, 9, 2, 3, 4, 5, 7]; ElevenLabs até 2026-12-23) e próximo passo único, seguro e reversível (reler + conferir 1 frame do Short 06), com proibição de retomada automática.

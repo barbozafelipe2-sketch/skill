@@ -1,7 +1,7 @@
 # SKILL-HERMES-DSN-001 — Guardião de Sistema
 
 - **ID:** SKILL-HERMES-DSN-001
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo pós-scan — ver registro no fim)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver registro no fim)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real sobre material do Zeus/OlyHub, relatório em ~/workspace/hades-10-skills-design/testes/guardiao-de-sistema/REPORT.md; criada por ordem do Felipecriada por ordem do Felipe em 2026-12-09, a partir da proposta nº 1 do Hades, lote designer; nasce documentada — vira TESTED após a primeira auditoria real com evidência registrada)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "não deixa cada tela inventar um botão novo; produto que parece um só, não 20 telas de 20 pessoas".
 
@@ -23,6 +23,8 @@ Auditar a aderência de telas reais a um design system: extrair os tokens de fat
 - **design-mobile-apps:** guia de design mobile genérico. O guardião trabalha sobre o sistema **deste** produto, com valores medidos das telas reais dele.
 - **cor-que-inclui (DSN-003):** o guardião trava o token (a cor certa é esta); a cor-que-inclui prova que o token é **usável por todos** (contraste, daltonismo). Auditoria de cor completa = as duas.
 - **hierarquia-implacavel (DSN-004):** hierarquia julga a tela parada (ordem de leitura); o guardião julga a **consistência entre telas**.
+
+- **Delimitação (v1.2):** Use guardiao-de-sistema quando a pergunta é se o que já foi construído mantém consistência com o design system/baseline existente; use skill_hermes_ui_001 quando a tarefa é construir UI a partir de mockup aprovado.
 
 ## Entradas
 1. Telas reais (prints, build rodando ou arquivos de UI) — no mínimo 2 superfícies do mesmo produto.
@@ -58,7 +60,18 @@ Auditar a aderência de telas reais a um design system: extrair os tokens de fat
 ## Teste de homologação
 - **Teste oficial:** auditoria real dos prints do Zeus/OlyHub de 2026-12-09 (tokens extraídos por amostragem + violações) — relatório em ~/workspace/hades-10-skills-design/testes/guardiao-de-sistema/REPORT.md. Só com QC aprovado contra os critérios desta skill o status sobe para TESTED, com a evidência citada na ficha.
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Mediu a QUEBRA real do card Agenda: o link "Ver conexões" colado no botão "Abrir calendário", com gap ≈ 0 (sobreposição de ~2/1000) — grounding + amostragem de pixel sustentam a violação, não impressão (entregável: REPORT.md do teste, prints Zeus/OlyHub 2026-12-09).
+- Ajuste descoberto: acento em dois tons (#70e7d1 × #7affe8) e fundo em dois valores (#0e1213 × #111214) são DESVIO/drift de token, mesmo parecendo "quase iguais" a olho.
+- Limite descoberto: sem documento de tokens publicado, a baseline foi provisória (as próprias telas em uso) e as medidas de pixel são relativas ao print recebido — declarar baseline e resolução sempre.
+
 ## Registro de auditoria (v1.1, 2026-12-09)
 - Scan SkillSpector (estático, --no-llm): SAFE — relatório em ~/workspace/tools/skillspector-reports/hermes-dsn/guardiao-de-sistema.json, registrado em ~/workspace/skill-intake/vereditos.json.
 - Auditoria de conteúdo contra o Protocolo Universal (SKILL MODE): ficha com ID/versão/status, entradas, saídas, ferramentas/permissões, limites, critérios de aceite e teste de homologação — completa nesta versão (a v1.0 não trazia a seção de teste explícita; adicionada aqui).
 - Fronteiras com as primas conferidas uma a uma na seção própria de cada skill; nenhum procedimento duplicado encontrado.
+
+## Registro v1.2 (2026-12-10)
+- v1.2 — poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+- Status TESTED permanece; evidência do teste real em ~/workspace/hades-10-skills-design/testes/guardiao-de-sistema/REPORT.md.
+- Scan v1.2 (2026-12-10, SkillSpector --no-llm): SAFE, score 20 — inalterado em relação à v1.1; o YR4 (falso positivo YARA sobre o texto da description, linha 3 do skill.yaml) persiste mesmo com a descrição podada.

@@ -1,7 +1,7 @@
 # SKILL-HERMES-FIN-002 — Custo Invisível
 
 - **ID:** SKILL-HERMES-FIN-002
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: pré-estimativa da Fase 4 registrada ANTES da execução (20:43 EST) e pós-confronto estimado × real ao fim da fase, no REPORT do teste; entregável e QC em ~/workspace/hades-10-skills/testes/custo-invisivel/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "mostra o preço real da decisão, não só o preço da chamada" — somada à regra anti-swarm do Felipe (2026-12-03: nenhum processo multi-agente sem teto de custo pré-calculado).
 
@@ -23,6 +23,8 @@ Antes de executar trabalho não trivial, estimar o **custo total real** — toke
 - **Regra anti-swarm / VIGIA (2026-12-03):** a regra **exige** teto pré-calculado pra processo multi-agente; esta skill é o **método** de calcular esse teto (e o de qualquer outra tarefa cara). Sem ela, o teto da regra era um número solto.
 - **dossie-de-decisao (DEC-001):** o dossiê precifica **decisões do Felipe** (opções e custo de não decidir). Esta skill precifica **execuções do agente** (o trabalho em si). Quando uma execução nasce de uma decisão, o dossiê cita o custo da opção; esta skill detalha o custo de executá-la.
 - **zeus-proxy-telemetria-de-provedores-e-custos:** telemetria real de uso dentro do produto Zeus. Esta skill é estimativa prévia e confronto pós-execução, em qualquer frente — a telemetria do Zeus, quando existe, é uma das fontes do "real".
+
+- **precificador-vivo:** Use custo-invisivel quando quer o custo escondido de uma decisão ou execução do agente (antes de executar, com teto); use precificador-vivo quando está precificando um serviço próprio para vender.
 
 ## Ferramentas e permissões
 - **Ferramentas:** histórico de custos observados (relatórios de missões anteriores, CONTINUAR.md), tabelas de preço dos serviços quando públicas, contagem de chamadas/gerações planejadas, relógio da execução.
@@ -94,5 +96,12 @@ Antes de executar trabalho não trivial, estimar o **custo total real** — toke
 - **v1.0 (2026-12-09):** criação da skill por ordem do Felipe ("Cria as 10"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/custo-invisivel.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+
 ## Evidências de homologação
 - 2026-12-09: TESTED — pré-estimativa da Fase 4 registrada ANTES da execução (20:43 EST) e pós-confronto estimado × real ao fim da fase, no REPORT do teste. Entregável e QC: ~/workspace/hades-10-skills/testes/custo-invisivel/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Teste real (entregáveis: `PRE-ESTIMATIVA.md` + `~/workspace/hades-10-skills/testes/custo-invisivel/REPORT.md`): ciclo completo sobre a Fase 4 — pré-estimativa registrada antes da execução (2026-12-09 20:43 EST), confronto estimado × real ao fim; teto não estourado em nenhum componente, dinheiro US$ 0.
+- Ajuste descoberto: tempo real ≈6 min contra 55 min prováveis (−89%) — a faixa ancorada em missões com mídia superestima fase só de texto/CLI; fases sem geração de mídia nem varredura grande ancoram no comparável "só texto/CLI" (≈10 min).
+- O que segurou: chamadas −20% (dentro da faixa) porque as fontes estavam nos caminhos previstos; o único retrabalho (correção cosmética, ≈8% das chamadas) ficou dentro dos 15% previstos.

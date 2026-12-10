@@ -1,6 +1,6 @@
 name: tradutor-de-plataforma
 title: "SKILL-HERMES-MKT-038 — Tradutor de Plataforma"
-description: "Adaptação nativa de UMA peça para várias plataformas sem copiar-e-colar: extrai o núcleo intocável (fato/cena + promessa + prova) e reescreve abertura, ritmo, formato, CTA e comportamento de link por plataforma (matriz Reels × carrossel × Threads), com teste de cópia (nenhum trecho não-núcleo idêntico entre versões) e alertas de dependências que não traduzem. Fronteira: peças NOVAS de uma fonte são do reciclador-infinito; o tradutor mantém a peça e muda a língua. Criada em 2026-12-09 por ordem do Felipe, da lista de Social Media Manager do Hades. Nasce DOCUMENTED; vira TESTED após teste real com entregável e QC registrado."
+description: "Adaptação nativa de UMA peça pra várias plataformas sem copiar-e-colar: extrai o núcleo intocável (fato/cena + promessa + prova) e reescreve abertura, ritmo, formato, CTA e link por plataforma (Reels × carrossel × Threads), com teste de cópia e alerta de dependências que não traduzem. Use quando a mesma peça precisa viver em plataformas diferentes. Fronteira: peças NOVAS derivadas de uma fonte são do reciclador-infinito; aqui a peça é a mesma, muda a língua."
 category: Marketing
 status: TESTED
 include_in_prompt: false

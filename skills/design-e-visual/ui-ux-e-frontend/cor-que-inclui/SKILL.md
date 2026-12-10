@@ -1,7 +1,7 @@
 # SKILL-HERMES-DSN-003 — Cor que Inclui
 
 - **ID:** SKILL-HERMES-DSN-003
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo pós-scan — ver registro no fim)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver registro no fim)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real sobre material do Zeus/OlyHub, relatório em ~/workspace/hades-10-skills-design/testes/cor-que-inclui/REPORT.md; criada por ordem do Felipecriada por ordem do Felipe em 2026-12-09, a partir da proposta nº 3 do Hades, lote designer; nasce documentada — vira TESTED após a primeira análise real com evidência registrada)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "garante que cor não é o único jeito de entender nada; design que todo mundo consegue usar, não só quem enxerga perfeito".
 
@@ -56,7 +56,17 @@ Provar que a cor de uma interface **funciona para quem não vê como a maioria**
 ## Teste de homologação
 - **Teste oficial:** análise de contraste real + mapa de canal único sobre os prints do Zeus/OlyHub de 2026-12-09 — relatório em ~/workspace/hades-10-skills-design/testes/cor-que-inclui/REPORT.md. Só com QC aprovado contra os critérios desta skill o status sobe para TESTED, com a evidência citada na ficha.
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+- O problema da interface não era contraste — todos os pares passaram com folga (até 15,14:1) — era canal: significado carregado só pela cor (entregável: REPORT.md do teste, prints Agenda/Chat).
+- Falha leve achada: o link "Ver conexões" se distingue só por cor teal + negrito, sem sublinhado; já o item ativo da nav passa com ressalva porque forma (círculo), posição e luminosidade redundam a cor.
+- Limite: modo claro e estado de sucesso não foram auditados (não aparecem nos prints) e a simulação de daltonismo por análise de canais é aproximação declarada, não simulação clínica.
+
 ## Registro de auditoria (v1.1, 2026-12-09)
 - Scan SkillSpector (estático, --no-llm): SAFE — relatório em ~/workspace/tools/skillspector-reports/hermes-dsn/cor-que-inclui.json, registrado em ~/workspace/skill-intake/vereditos.json.
 - Auditoria de conteúdo contra o Protocolo Universal (SKILL MODE): ficha com ID/versão/status, entradas, saídas, ferramentas/permissões, limites, critérios de aceite e teste de homologação — completa nesta versão (a v1.0 não trazia a seção de teste explícita; adicionada aqui).
 - Fronteiras com as primas conferidas uma a uma na seção própria de cada skill; nenhum procedimento duplicado encontrado.
+
+## Registro v1.2 (2026-12-10)
+- v1.2 — poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+- Status TESTED permanece; evidência do teste real em ~/workspace/hades-10-skills-design/testes/cor-que-inclui/REPORT.md.

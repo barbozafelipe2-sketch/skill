@@ -1,7 +1,7 @@
 # SKILL-HERMES-MKT-043 — Freio de Crise
 
 - **ID:** SKILL-HERMES-MKT-043
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo do mesmo dia — ver Changelog)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver Changelog)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável e QC aprovados; ver Evidências e testes)
 - **Fonte:** proposta nº 9 da lista de Social Media Manager do Hades (Meta AI), 2026-12-09 — usada só como TEMA. Método: simulação de leitura hostil (quem não tem contexto) sobre a peça exata, frase a frase, com reescrevo seguro.
 - **Origem:** ordem do Felipe (2026-12-09, "Mesmo pipeline").
@@ -59,6 +59,8 @@ Antes de publicar qualquer coisa polêmica, comparativa ou com promessa forte, s
 - **radar-de-comentario (MKT-039):** detecta a crise nascendo nos comentários; o Freio prepara a comunicação de resposta e julga peças futuras.
 - **adversario-interno (SEG-003, lote de agente):** red team geral de entregas. O Freio é o recorte de reputação pública em social — usa a mesma postura, com os 5 leitores próprios do meio.
 
+- **Delimitação (v1.2):** Use o freio-de-crise quando há risco de crise/leitura hostil numa peça polêmica ou sensível antes de publicar; use o guardião-de-voz quando a dúvida é só consistência de voz de marca no dia a dia, sem risco público.
+
 ## Limites e riscos
 
 - Simulação não é garantia: leitura pública real sempre pode surpreender. O Freio reduz superfície de ataque; não promete imunidade.
@@ -81,7 +83,16 @@ Trabalha sobre a peça fornecida, em arquivo local. NADA é publicado, editado o
 
 - **Teste de homologação (2026-12-09):** simulação de leitura hostil da peça real do Hercules Hub com o diagnóstico de retenção: 5 frases de risco mapeadas (1 ALTA — promessa implícita em área sensível, regra v1.1), reescrita segura preservando a tese, veredito PUBLICAR COM REESCRITOS Entregável: `/home/hatch/workspace/hades-10-skills-social/testes/freio-de-crise/ANALISE.md`; QC completo em `/home/hatch/workspace/hades-10-skills-social/testes/freio-de-crise/REPORT.md`. Scan SkillSpector SAFE (score 0). **Veredito: PASSOU → TESTED.**
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+
+- O risco maior não era a frase polêmica (“não é o preço”) e sim a simpática: “builds the next one around your real life” recebeu ALTA pelo gatilho automático (área sensível + promessa implícita de resultado sem evidência citada) — um freio que só caça palavrão/acusação aprovaria a peça. Entregável do teste: `ANALISE.md` (anúncio do Hercules Hub com o diagnóstico de retenção).
+- Segurar sem matar a tese: a reescrita preservou inteira a tese aprovada do Felipe e o veredito foi PUBLICAR COM REESCRITOS — existe ALTA (a peça não sai como está), mas nenhum risco é insanável (não é BLOQUEAR).
+- Fronteira respeitada na prática: a frase 1 também é fato não-verificado, mas o risco dela aqui é de leitura pública — domínio do Freio, não do portão-de-claims.
+
 ## Changelog
+
+- 2026-12-10 — v1.2: poda de descrição (≤500 caracteres), lições do teste real incorporadas, fronteiras delimitadas.
 
 - 2026-12-09 — v1.1: auditoria de conteúdo contra o Protocolo Universal (SKILL MODE completo conferido: ID/versão, entradas, saídas, procedimento com critérios, fronteiras com as primas, limites, ferramentas/permissões, critérios de aceite) + scan SkillSpector SAFE (score 0, 0 issues, cobertura 100% — relatório em ~/workspace/tools/skillspector-reports/hades-social/freio-de-crise.json). Ajuste aplicado nesta versão: ver o passo/regra nova no Procedimento (melhoria registrada no CONTINUAR do lote).
 - 2026-12-09 — Homologação: status promovido a TESTED após o teste real acima (entregável + QC em REPORT.md). Conteúdo inalterado nesta promoção.

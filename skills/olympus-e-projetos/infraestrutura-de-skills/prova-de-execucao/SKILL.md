@@ -1,7 +1,7 @@
 # SKILL-HERMES-VER-001 — Prova de Execução
 
 - **ID:** SKILL-HERMES-VER-001
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: auditoria real de 3 afirmações do Hermes (vinheta verde, triage TESTED, catálogo 507) — 3× VERIFICADO com prova primária (arquivos+SHA-256, state.json/vereditos, catalogo.json@e17cf383); entregável e QC em ~/workspace/hades-10-skills/testes/prova-de-execucao/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "não deixa o agente dizer que fez algo sem prova" — escolhida pelo Felipe como a primeira das 10 e depois incluída na ordem de criar as 10. Formaliza a disciplina que o Protocolo Hermes já exige (distinguir solicitado / preparado / executado / verificado / pendente), agora como portão executável sobre qualquer afirmação de execução.
 
@@ -23,6 +23,8 @@ Nenhuma afirmação de execução sai sem prova anexada. Antes de um agente do O
 - **homologacao-real (HOM-001):** homologa **skills** (DOCUMENTED → TESTED) usando tarefa real. Esta skill é mais ampla e mais rasa: governa **qualquer afirmação de execução** de qualquer agente, em qualquer tarefa — inclusive as afirmações feitas dentro de uma homologação. HOM-001 decide status de skill; VER-001 decide o que pode ser afirmado.
 - **zeus-proxy-evidencias-de-execucao:** é o recorte dessa disciplina dentro do repo/produto Zeus Proxy (pipeline de evidências do Trace Lab). VER-001 é a regra geral do Olympus; onde o Zeus tiver pipeline próprio, ele é a prova — esta skill só exige que ela exista e seja citada.
 - **Protocolo Hermes:** o protocolo enuncia a disciplina; esta skill é o procedimento que a executa (checklist, estados, formato de correção).
+
+- **portao-de-claims-dos-canais (PUB-001):** Use prova-de-execucao quando a afirmação é de execução de um agente (fez/enviou/salvou/testou); use o portão de claims quando a afirmação é pública, de canal/marketing, voltada ao público.
 
 ## Ferramentas e permissões
 - **Ferramentas:** o artefato afirmado (arquivo, commit, doc, e-mail, log), ferramentas de leitura/verificação (hash SHA-256, listagem, leitura de retorno de ferramenta, `git log`, status de conector).
@@ -89,5 +91,12 @@ Nenhuma afirmação de execução sai sem prova anexada. Antes de um agente do O
 - **v1.0 (2026-12-09):** criação da skill por ordem do Felipe ("Cria as 10"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/prova-de-execucao.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+
 ## Evidências de homologação
 - 2026-12-09: TESTED — auditoria real de 3 afirmações do Hermes (vinheta verde, triage TESTED, catálogo 507) — 3× VERIFICADO com prova primária (arquivos+SHA-256, state.json/vereditos, catalogo.json@e17cf383). Entregável e QC: ~/workspace/hades-10-skills/testes/prova-de-execucao/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Teste real (entregável: `~/workspace/hades-10-skills/testes/prova-de-execucao/REPORT.md`): 3 afirmações reais do Hermes auditadas na fonte primária — 3× VERIFICADO, sem promoção por cortesia (arquivos+SHA-256 da vinheta verde, state.json/vereditos da triage, catalogo.json@e17cf383).
+- Limite descoberto: provar existência/data/hash do arquivo não revalida o conteúdo — a fidelidade visual da vinheta foi QC da sessão de origem, não refeita na auditoria; declarar essa limitação faz parte do veredito.
+- Ajuste descoberto (caso-fronteira): "catálogo em 507" era VERIFICADO na data da afirmação e vencido depois (517) — afirmação com prova na origem pode envelhecer; o reuso sem data cai no portão da fonte-viva.

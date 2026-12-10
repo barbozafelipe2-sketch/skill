@@ -1,7 +1,7 @@
 # SKILL-HERMES-MKT-042 — Radar de Trend Viva
 
 - **ID:** SKILL-HERMES-MKT-042
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo do mesmo dia — ver Changelog)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver Changelog)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável e QC aprovados; ver Evidências e testes)
 - **Fonte:** proposta nº 8 da lista de Social Media Manager do Hades (Meta AI), 2026-12-09 — usada só como TEMA. Método: avaliação de tendência em 4 eixos (sinal, fit, duração, risco) com veredito fundamentado e data de revisão.
 - **Origem:** ordem do Felipe (2026-12-09, "Mesmo pipeline").
@@ -81,7 +81,16 @@ Leitura de posts/feeds via conectores e web pública — somente leitura, soment
 
 - **Teste de homologação (2026-12-09):** avaliação da trend real do post do @robonuggets (2026-12-08; pacote instagram-agent-skill, 28,2k views): Sinal 1, Fit 1, Duração 1, Risco 1 = OBSERVAR, revisão 2026-12-16; adoção do pacote separada do veredito de conteúdo (segue no portão de scan) Entregável: `/home/hatch/workspace/hades-10-skills-social/testes/radar-de-trend-viva/AVALIACAO.md`; QC completo em `/home/hatch/workspace/hades-10-skills-social/testes/radar-de-trend-viva/REPORT.md`. Scan SkillSpector SAFE (score 0). **Veredito: PASSOU → TESTED.**
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+
+- A regra v1.1 de trend-produto foi essencial: veredito de conteúdo ≠ adoção — um ENTRAR não pode virar endosso de pacote de terceiro não auditado com funil (Skool); o pacote instagram-agent-skill segue no portão de scan, pendente do Felipe. Entregável do teste: `AVALIACAO.md` (trend do post do @robonuggets, 2026-12-08).
+- A skill resistiu à inflação de sinal: 28,2k views é número bonito, mas com uma única fonte documentada o Sinal ficou em 1 (nota sem evidência vale 0; uma fonte não vale 2) — soma 4 → OBSERVAR, revisão em 2026-12-16.
+- Limite do caso: a trend não cabia em nenhum dos dois canais dark do Felipe (fit 0 neles = IGNORAR se o alvo fosse um deles) — o veredito OBSERVAR vale pro contexto avaliado, não pros canais dark.
+
 ## Changelog
+
+- 2026-12-10 — v1.2: poda de descrição (≤500 caracteres), lições do teste real incorporadas, fronteiras delimitadas.
 
 - 2026-12-09 — v1.1: auditoria de conteúdo contra o Protocolo Universal (SKILL MODE completo conferido: ID/versão, entradas, saídas, procedimento com critérios, fronteiras com as primas, limites, ferramentas/permissões, critérios de aceite) + scan SkillSpector SAFE (score 0, 0 issues, cobertura 100% — relatório em ~/workspace/tools/skillspector-reports/hades-social/radar-de-trend-viva.json). Ajuste aplicado nesta versão: ver o passo/regra nova no Procedimento (melhoria registrada no CONTINUAR do lote).
 - 2026-12-09 — Homologação: status promovido a TESTED após o teste real acima (entregável + QC em REPORT.md). Conteúdo inalterado nesta promoção.

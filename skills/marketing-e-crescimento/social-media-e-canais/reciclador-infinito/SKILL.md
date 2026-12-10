@@ -1,7 +1,7 @@
 # SKILL-HERMES-MKT-041 — Reciclador Infinito
 
 - **ID:** SKILL-HERMES-MKT-041
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo do mesmo dia — ver Changelog)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver Changelog)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável e QC aprovados; ver Evidências e testes)
 - **Fonte:** proposta nº 7 da lista de Social Media Manager do Hades (Meta AI), 2026-12-09 — usada só como TEMA. Método: derivação de 7 formatos a partir de um conteúdo-fonte, cada um com ângulo e abertura próprios.
 - **Origem:** ordem do Felipe (2026-12-09, "Mesmo pipeline").
@@ -60,6 +60,8 @@ Um conteúdo bom rende uma semana — se cada formato for uma peça de verdade, 
 - **automacao-de-conteudo:** o pipeline pode PRODUZIR os derivados aprovados; o Reciclador os DESENHA.
 - **calendario-real (MKT-037):** recebe os derivados e decide quando cada um sai (ou se sai).
 
+- **Delimitação (v1.2):** Use o reciclador-infinito quando uma fonte forte deve gerar peças NOVAS (7 formatos, ângulos próprios por formato); use o tradutor-de-plataforma quando a MESMA peça só precisa ser distribuída nativamente por plataforma (mesmo núcleo, forma adaptada).
+
 ## Limites e riscos
 
 - Fonte única saturada: 7 derivados na mesma semana podem cansar o tema. O calendário espaça; o Reciclador sinaliza quando a fonte já rendeu demais.
@@ -82,7 +84,16 @@ Trabalha sobre a fonte e as fichas do canal, em arquivo local. NADA é publicado
 
 - **Teste de homologação (2026-12-09):** comparativo real de cafés de cogumelo (Everyday Dose × RYZE × MUD\WTR, veredito do Felipe) derivado em 7 formatos completos (Reel, carrossel, thread, e-mail, corte, stories, post de texto), ângulos distintos, zero repetição literal fora do núcleo Entregável: `/home/hatch/workspace/hades-10-skills-social/testes/reciclador-infinito/FORMATOS.md`; QC completo em `/home/hatch/workspace/hades-10-skills-social/testes/reciclador-infinito/REPORT.md`. Scan SkillSpector SAFE (score 0). **Veredito: PASSOU → TESTED.**
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+
+- O formato “corte” sem vídeo-fonte exigiu adaptação declarada: a fonte era um comparativo em texto, então o corte de 15s foi derivado do Reel derivado — adaptação registrada no entregável, não escondida. Entregável do teste: `FORMATOS.md` (comparativo de cafés de cogumelo derivado em 7 formatos).
+- Derivar não virou publicar: os preços saíram com o carimbo “de dezembro/2026, confira antes de comprar” e o entregável nomeia os portões que faltam (claims pros preços, freio-de-crise pro comparativo com marcas nomeadas).
+- Fidelidade à fonte sob pressão: o “quarto concorrente” (as cápsulas do Felipe, o verdadeiro vencedor do comparativo) foi preservado nos derivados — derivado que o perdesse trairia a fonte.
+
 ## Changelog
+
+- 2026-12-10 — v1.2: poda de descrição (≤500 caracteres), lições do teste real incorporadas, fronteiras delimitadas.
 
 - 2026-12-09 — v1.1: auditoria de conteúdo contra o Protocolo Universal (SKILL MODE completo conferido: ID/versão, entradas, saídas, procedimento com critérios, fronteiras com as primas, limites, ferramentas/permissões, critérios de aceite) + scan SkillSpector SAFE (score 0, 0 issues, cobertura 100% — relatório em ~/workspace/tools/skillspector-reports/hades-social/reciclador-infinito.json). Ajuste aplicado nesta versão: ver o passo/regra nova no Procedimento (melhoria registrada no CONTINUAR do lote).
 - 2026-12-09 — Homologação: status promovido a TESTED após o teste real acima (entregável + QC em REPORT.md). Conteúdo inalterado nesta promoção.

@@ -1,7 +1,7 @@
 # SKILL-HERMES-MKT-040 — Autópsia de Post
 
 - **ID:** SKILL-HERMES-MKT-040
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo do mesmo dia — ver Changelog)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver Changelog)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável e QC aprovados; ver Evidências e testes)
 - **Fonte:** proposta nº 6 da lista de Social Media Manager do Hades (Meta AI), 2026-12-09 — usada só como TEMA. Método: atribuição causal por fator, com a regra de que fator sem dado vira "indeterminado" — nunca palpite.
 - **Origem:** ordem do Felipe (2026-12-09, "Mesmo pipeline").
@@ -75,7 +75,16 @@ Leitura via conectores sociais/insights — somente leitura. NADA é publicado, 
 
 - **Teste de homologação (2026-12-09):** autópsia do Reel real de 2026-08-24 do @hub.hercules com métricas da fonte (Views 134, Viewers 94, Likes 28 — máximo da conta —, Shares 14 = 10,4%, Saves 2): Tema e Entrega SUSTENTADOS, Hook e Horário INDETERMINADOS com o buraco nomeado (retenção não retornada) Entregável: `/home/hatch/workspace/hades-10-skills-social/testes/autopsia-de-post/AUTOPSIA.md`; QC completo em `/home/hatch/workspace/hades-10-skills-social/testes/autopsia-de-post/REPORT.md`. Scan SkillSpector SAFE (score 0). **Veredito: PASSOU → TESTED.**
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+
+- Hook ficou INDETERMINADO por falta de retenção na fonte: o conector não retornou retenção, o buraco foi nomeado (regra v1.1) e Hook/Horário geraram zero lições — lição só nasce de fator sustentado. Entregável do teste: `AUTOPSIA.md` (Reel de 2026-08-24 do @hub.hercules, o de maior Likes da conta).
+- O ajuste que a disciplina de selos produziu: a legenda pedia salvar e enviar, mas o público só enviou (Shares 14 × Saves 2) — o crédito foi pra Tema e pro desenho do CTA, não pro hook, como uma leitura casual diria.
+- Limite da base declarado: N=31 vídeos com média/mediana/máximo de Likes, janela de vida toda ≈107 dias, sem Views/Shares por post na base comparativa.
+
 ## Changelog
+
+- 2026-12-10 — v1.2: poda de descrição (≤500 caracteres), lições do teste real incorporadas, fronteiras delimitadas.
 
 - 2026-12-09 — v1.1: auditoria de conteúdo contra o Protocolo Universal (SKILL MODE completo conferido: ID/versão, entradas, saídas, procedimento com critérios, fronteiras com as primas, limites, ferramentas/permissões, critérios de aceite) + scan SkillSpector SAFE (score 0, 0 issues, cobertura 100% — relatório em ~/workspace/tools/skillspector-reports/hades-social/autopsia-de-post.json). Ajuste aplicado nesta versão: ver o passo/regra nova no Procedimento (melhoria registrada no CONTINUAR do lote).
 - 2026-12-09 — Homologação: status promovido a TESTED após o teste real acima (entregável + QC em REPORT.md). Conteúdo inalterado nesta promoção.

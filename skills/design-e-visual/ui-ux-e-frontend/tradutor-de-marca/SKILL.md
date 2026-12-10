@@ -1,7 +1,7 @@
 # SKILL-HERMES-DSN-005 — Tradutor de Marca
 
 - **ID:** SKILL-HERMES-DSN-005
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo pós-scan — ver registro no fim)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver registro no fim)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real sobre material do Zeus/OlyHub, relatório em ~/workspace/hades-10-skills-design/testes/tradutor-de-marca/REPORT.md; criada por ordem do Felipecriada por ordem do Felipe em 2026-12-09, a partir da proposta nº 5 do Hades, lote designer; nasce documentada — vira TESTED após a primeira tradução real com evidência registrada)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "transforma marca em decisão visual: se a marca é ousada, o layout não pode ser tímido; se é premium, não pode parecer promoção".
 
@@ -23,6 +23,8 @@ Traduzir a identidade de uma marca em **decisões visuais verificáveis**: um co
 - **guardiao-de-sistema (DSN-001):** o guardião confere tokens entre telas; o tradutor define se os tokens **expressam a marca certa** — sistema coeso na marca errada passa no guardião e reprova aqui.
 - **brand-identity / logo-systems (library):** referências de método de identidade; o tradutor é o procedimento operacional sobre as marcas do Felipe, com veredito por regra.
 - **clarify-brand-positioning:** posicionamento estratégico (para quem, contra quem); o tradutor começa onde o posicionamento termina: na decisão visual.
+
+- **Delimitação (v1.2):** Use tradutor-de-marca quando a identidade da marca precisa virar design visual (pixel, cor, forma, assinatura visual); use guardiao-de-voz quando o objeto é a voz verbal dos canais (texto, tom, wording).
 
 ## Entradas
 1. Artefatos reais da marca: logo, assinatura/tagline, peças aprovadas pelo Felipe, cores em uso.
@@ -58,7 +60,17 @@ Traduzir a identidade de uma marca em **decisões visuais verificáveis**: um co
 ## Teste de homologação
 - **Teste oficial:** tradução da marca OlyHub em decisões visuais a partir do logo verde real + conferência dos prints — relatório em ~/workspace/hades-10-skills-design/testes/tradutor-de-marca/REPORT.md. Só com QC aprovado contra os critérios desta skill o status sobe para TESTED, com a evidência citada na ficha.
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+- As 6 regras FAZ/NUNCA foram validadas contra a peça conhecida boa (logo verde aprovado) antes de auditar os prints — lista calibrada passa na peça boa (entregável: REPORT.md do teste, marca OlyHub/Zeus).
+- Os desvios coincidiram com os medidos pelo guardiao-de-sistema (segundo tom mint #7affe8, fundo órfão #2b2525 do botão X): o que faltava à marca era o sistema de exceções — a cor de estado #da938f não estava registrada como exceção em nenhum lugar.
+- A decisão nova do Felipe (azul → verde, 2026-12-09) atualizou a regra 2 com data e não contou como violação — regra superada não é desvio.
+
 ## Registro de auditoria (v1.1, 2026-12-09)
 - Scan SkillSpector (estático, --no-llm): SAFE — relatório em ~/workspace/tools/skillspector-reports/hermes-dsn/tradutor-de-marca.json, registrado em ~/workspace/skill-intake/vereditos.json.
 - Auditoria de conteúdo contra o Protocolo Universal (SKILL MODE): ficha com ID/versão/status, entradas, saídas, ferramentas/permissões, limites, critérios de aceite e teste de homologação — completa nesta versão (a v1.0 não trazia a seção de teste explícita; adicionada aqui).
 - Fronteiras com as primas conferidas uma a uma na seção própria de cada skill; nenhum procedimento duplicado encontrado.
+
+## Registro v1.2 (2026-12-10)
+- v1.2 — poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+- Status TESTED permanece; evidência do teste real em ~/workspace/hades-10-skills-design/testes/tradutor-de-marca/REPORT.md.

@@ -1,7 +1,7 @@
 # SKILL-HERMES-FIN-003 — Espelho de Gasto
 
 - **ID:** SKILL-HERMES-FIN-003
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
@@ -82,7 +82,17 @@ Mostrar o **custo real do hábito em 30 dias** — não o valor de uma compra. "
 2. **Conector Plaid** (`/opt/hatch/connectors/plaid/CONNECTOR.md`): transações e recorrências das contas ligadas — a fonte primária quando acessível.
 3. **Skills primas (fronteiras):** `financial-planning` (o orçamento inteiro e o plano — esta skill ilumina um hábito), `radar-de-trials-e-renovacoes` FIN-001 (o que VAI cobrar; esta mostra o que o hábito JÁ custa), `freio-de-compra` FIN-004 (decide ANTES da compra; esta mostra DEPOIS, no agregado).
 
+**Delimitação (v1.2):** Use `espelho-de-gasto` quando for mostrar pra onde o dinheiro já foi num hábito (gasto pessoal via extratos/Plaid); use `freio-de-compra` quando for decidir ANTES de uma compra; use `guardiao-de-caixa` quando for o caixa das frentes de negócio, com frescor de dado conferido.
+
+## Lições do teste real
+
+### Lições do teste real (v1.2, 2026-12-10)
+- O Plaid só enxergou as contas ligadas (Chime e Capital One): o padrão de 30 dias foi 10 transferências a JELYN OSORTO somando US$ 1.687,55 (entregável `ESPELHO.md`); Wells Fargo e Cash App, não ligadas, ficaram declaradas como limite — espelho de hábito de consumo segue impossível até ligá-las.
+- O detector de recorrência do Plaid voltou vazio mesmo com padrão real presente; a soma por contraparte com critério declarado foi o caminho que funcionou.
+- A finalidade das transferências é a ambiguidade do caso: declarada desconhecida em vez de rotulada, e ocorrências de outras contrapartes ficaram fora do total.
+
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — completude do skill mode confirmada; critério de inclusão e tratamento de ambíguas conferidos contra os critérios de aceite. Scan SkillSpector SAFE.
 - **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: espelho Plaid de 30 dias: 10 transferências a JELYN OSORTO = US$ 1.687,55 (média 168,76), conta aberta e reconstruível, finalidade declarada desconhecida, limite das contas não ligadas declarado, zero julgamento. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/espelho-de-gasto/REPORT.md`.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.

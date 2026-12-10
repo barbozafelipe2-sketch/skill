@@ -1,7 +1,7 @@
 # SKILL-HERMES-DSN-009 — Curador de Referência
 
 - **ID:** SKILL-HERMES-DSN-009
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo pós-scan — ver registro no fim)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver registro no fim)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real sobre material do Zeus/OlyHub, relatório em ~/workspace/hades-10-skills-design/testes/curador-de-referencia/REPORT.md; criada por ordem do Felipecriada por ordem do Felipe em 2026-12-09, a partir da proposta nº 9 do Hades, lote designer; nasce documentada — vira TESTED após a primeira curadoria real com evidência registrada)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "busca referência sem copiar: mostra o que roubar de estrutura e o que não pode roubar de identidade; inspiração que gera original, não plágio disfarçado".
 
@@ -59,7 +59,17 @@ Para cada problema de design concreto, montar uma curadoria curta de referência
 ## Teste de homologação
 - **Teste oficial:** curadoria real para os problemas achados nos testes DSN-001..006 — relatório em ~/workspace/hades-10-skills-design/testes/curador-de-referencia/REPORT.md. Só com QC aprovado contra os critérios desta skill o status sobe para TESTED, com a evidência citada na ficha.
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Cinco problemas reais (DSN-001 a DSN-006) geraram cinco referências, cada uma com APROVEITAR × NÃO TOCAR e aplicação traduzida para os tokens próprios (folga de 16px, sublinhado em link, token nomeado por papel) — nada colado da referência (entregável: REPORT.md do teste).
+- Ajuste descoberto: o padrão de erro inline (Slack/WhatsApp) só vale com adaptação — a severidade precisa ser classificada antes; se o executor bloqueia todas as respostas, o banner de topo se justifica.
+- A curadoria recomenda o mecanismo (ex.: um token `accent` nomeado por papel), mas não escolhe qual valor/cor vence — essa decisão é do Felipe/dev.
+
 ## Registro de auditoria (v1.1, 2026-12-09)
 - Scan SkillSpector (estático, --no-llm): SAFE — relatório em ~/workspace/tools/skillspector-reports/hermes-dsn/curador-de-referencia.json, registrado em ~/workspace/skill-intake/vereditos.json.
 - Auditoria de conteúdo contra o Protocolo Universal (SKILL MODE): ficha com ID/versão/status, entradas, saídas, ferramentas/permissões, limites, critérios de aceite e teste de homologação — completa nesta versão (a v1.0 não trazia a seção de teste explícita; adicionada aqui).
 - Fronteiras com as primas conferidas uma a uma na seção própria de cada skill; nenhum procedimento duplicado encontrado.
+
+## Registro v1.2 (2026-12-10)
+- v1.2 — poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+- Status TESTED permanece; evidência do teste real em ~/workspace/hades-10-skills-design/testes/curador-de-referencia/REPORT.md.

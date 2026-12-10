@@ -1,7 +1,7 @@
 # SKILL-HERMES-MKT-038 — Tradutor de Plataforma
 
 - **ID:** SKILL-HERMES-MKT-038
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo do mesmo dia — ver Changelog)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver Changelog)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável e QC aprovados; ver Evidências e testes)
 - **Fonte:** proposta nº 4 da lista de Social Media Manager do Hades (Meta AI), 2026-12-09 — usada só como TEMA. Método: matriz de adaptação por plataforma (formato, abertura, ritmo, CTA, link) aplicada peça a peça.
 - **Origem:** ordem do Felipe (2026-12-09, "Mesmo pipeline").
@@ -63,6 +63,8 @@ Uma ideia, várias línguas. A skill pega UMA peça-fonte (a mesma ideia/conteú
 - **caçador-de-hook (MKT-035):** compete a abertura de cada versão adaptada, se houver candidatos.
 - **social-publishing:** publica as versões aprovadas, uma a uma, com aprovação exata por destino.
 
+- **Delimitação (v1.2):** Use o tradutor-de-plataforma quando a MESMA peça precisa sair nativamente em várias plataformas (mesmo núcleo, língua de cada plataforma); use o reciclador-infinito quando uma fonte deve gerar peças NOVAS (7 formatos, ângulos e aberturas próprios).
+
 ## Limites e riscos
 
 - Limites de formato das plataformas mudam (tamanho de legenda, duração, link): conferir no doc do conector da plataforma antes de fechar a peça, quando a peça depender do limite.
@@ -85,7 +87,16 @@ Trabalha sobre a peça-fonte e as fichas do canal. Leitura de docs de conectores
 
 - **Teste de homologação (2026-12-09):** demo real P09 Count the Stars adaptada para Reels, carrossel (6 slides) e Threads (6 posts) — 3 peças distintas, revelação preservada como arte do cartão, nenhum fato inventado (o número de estrelas não existe em texto na fonte) Entregável: `/home/hatch/workspace/hades-10-skills-social/testes/tradutor-de-plataforma/PECAS.md`; QC completo em `/home/hatch/workspace/hades-10-skills-social/testes/tradutor-de-plataforma/REPORT.md`. Scan SkillSpector SAFE (score 0). **Veredito: PASSOU → TESTED.**
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+
+- A armadilha central se resolveu sem invenção: o número de estrelas só existe na arte da P09, não em texto — em vez de inventar “12 estrelas”, a skill preservou a revelação como imagem (o cartão da lanterna) nas 3 versões, como a fonte desenha. Entregável do teste: `PECAS.md` (demo P09 em Reels, carrossel de 6 slides e Threads de 6 posts).
+- Teste de cópia sustentado: fora do núcleo/assinatura (hook oficial, nome do livro, end prompt), nenhuma frase se repete entre versões; as aberturas de carrossel e thread são frases novas.
+- Dependência que não traduz vira alerta dentro da peça: na Threads, a imagem do post 5 é obrigatória e está marcada na própria peça.
+
 ## Changelog
+
+- 2026-12-10 — v1.2: poda de descrição (≤500 caracteres), lições do teste real incorporadas, fronteiras delimitadas.
 
 - 2026-12-09 — v1.1: auditoria de conteúdo contra o Protocolo Universal (SKILL MODE completo conferido: ID/versão, entradas, saídas, procedimento com critérios, fronteiras com as primas, limites, ferramentas/permissões, critérios de aceite) + scan SkillSpector SAFE (score 0, 0 issues, cobertura 100% — relatório em ~/workspace/tools/skillspector-reports/hades-social/tradutor-de-plataforma.json). Ajuste aplicado nesta versão: ver o passo/regra nova no Procedimento (melhoria registrada no CONTINUAR do lote).
 - 2026-12-09 — Homologação: status promovido a TESTED após o teste real acima (entregável + QC em REPORT.md). Conteúdo inalterado nesta promoção.

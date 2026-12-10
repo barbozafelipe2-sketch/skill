@@ -1,7 +1,7 @@
 # SKILL-HERMES-MKT-044 — Conversor Silencioso
 
 - **ID:** SKILL-HERMES-MKT-044
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo do mesmo dia — ver Changelog)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver Changelog)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável e QC aprovados; ver Evidências e testes)
 - **Fonte:** proposta nº 10 da lista de Social Media Manager do Hades (Meta AI), 2026-12-09 — usada só como TEMA. Método: escada de CTAs por estágio do seguidor e do canal, com portão de permissão antes de qualquer CTA de venda.
 - **Origem:** ordem do Felipe (2026-12-09, "Mesmo pipeline").
@@ -81,7 +81,16 @@ Trabalha sobre o plano da sequência e as regras do canal, em arquivo local. NAD
 
 - **Teste de homologação (2026-12-09):** escada de CTAs dos Posts 1–6 do Olympus Adventures: os 6 em RELAÇÃO (envio nomeado/seguir), CONVITE bloqueado pelo teto do Gate 2 (regra v1.1), nenhum CTA de compra ou disfarçado Entregável: `/home/hatch/workspace/hades-10-skills-social/testes/conversor-silencioso/ESCADA.md`; QC completo em `/home/hatch/workspace/hades-10-skills-social/testes/conversor-silencioso/REPORT.md`. Scan SkillSpector SAFE (score 0). **Veredito: PASSOU → TESTED.**
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+
+- O teto do plano do canal (regra v1.1) venceu a escada geral: pela escada, o Post 3 já empurraria CONVITE (lista de lançamento); a regra do Gate 2 bloqueou e os 6 posts ficaram em RELAÇÃO — empurrar o convite violaria decisão registrada do Felipe. Entregável do teste: `ESCADA.md` (CTAs dos Posts 1–6 do Olympus Adventures).
+- A escada certa aqui é monótona no estágio e variada na execução: 4 envios com destinatários diferentes (mystery / counter / story lover / builder) e 2 pedidos de seguir com motivos diferentes — nada de “link na bio” trocado de roupa.
+- Bloqueio se registra, não se esquece: o CONVITE ficou registrado com a condição de desbloqueio (Gate 2), em vez de a escada pular o estágio.
+
 ## Changelog
+
+- 2026-12-10 — v1.2: poda de descrição (≤500 caracteres), lições do teste real incorporadas, fronteiras delimitadas.
 
 - 2026-12-09 — v1.1: auditoria de conteúdo contra o Protocolo Universal (SKILL MODE completo conferido: ID/versão, entradas, saídas, procedimento com critérios, fronteiras com as primas, limites, ferramentas/permissões, critérios de aceite) + scan SkillSpector SAFE (score 0, 0 issues, cobertura 100% — relatório em ~/workspace/tools/skillspector-reports/hades-social/conversor-silencioso.json). Ajuste aplicado nesta versão: ver o passo/regra nova no Procedimento (melhoria registrada no CONTINUAR do lote).
 - 2026-12-09 — Homologação: status promovido a TESTED após o teste real acima (entregável + QC em REPORT.md). Conteúdo inalterado nesta promoção.

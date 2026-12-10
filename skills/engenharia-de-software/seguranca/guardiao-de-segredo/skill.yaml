@@ -1,6 +1,6 @@
 name: guardiao-de-segredo
 title: "SKILL-HERMES-SEG-004 — Guardião de Segredo"
-description: "Portão pré-push do agente: varre código, log e pacote de subida atrás de chave, token, senha e dado pessoal; achado trava o envio e o relatório nunca expõe valores."
+description: "Portão preventivo pré-push do agente: varre código, log e pacote de subida atrás de chave, token, senha e dado pessoal antes de subir; achado ou suspeito não classificado trava o envio, e o relatório nunca expõe valores. Use antes de qualquer push/publicação; credencial já exposta em código ou histórico é caça/resposta, não este portão."
 category: Engineering
 status: TESTED
 include_in_prompt: false

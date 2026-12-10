@@ -1,7 +1,7 @@
 # SKILL-HERMES-DSN-006 — Detetive de Usuário
 
 - **ID:** SKILL-HERMES-DSN-006
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo pós-scan — ver registro no fim)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver registro no fim)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real sobre material do Zeus/OlyHub, relatório em ~/workspace/hades-10-skills-design/testes/detetive-de-usuario/REPORT.md; criada por ordem do Felipecriada por ordem do Felipe em 2026-12-09, a partir da proposta nº 6 do Hades, lote designer; nasce documentada — vira TESTED após o primeiro mapa de fluxo real com evidência registrada)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "segue o caminho real do usuário, não o caminho ideal do Figma; mostra onde ele trava, desiste e clica errado".
 
@@ -59,7 +59,17 @@ Reconstruir o **caminho real** de um usuário numa tarefa — tela a tela, toque
 ## Teste de homologação
 - **Teste oficial:** mapa de fricção do fluxo real da Agenda (prints de 2026-12-09) — relatório em ~/workspace/hades-10-skills-design/testes/detetive-de-usuario/REPORT.md. Só com QC aprovado contra os critérios desta skill o status sobe para TESTED, com a evidência citada na ficha.
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+- O fluxo "ver meus compromissos de hoje" morre no passo 2: o card Compromissos informa que o login "não está disponível neste ambiente" sem ação, saída ou explicação — beco de severidade máxima (entregável: REPORT.md do teste, prints Agenda 1–2).
+- Promessa quebrada nomeada: "Abrir calendário" não abre calendário nenhum; e o vocabulário de sistema ("neste ambiente", "no recorte consultado") aumenta a fricção exatamente no ponto de falha.
+- Limite: é reconstrução a partir dos prints — o ramo "Ver conexões" declara onde a evidência para; beco se fecha com ação real ou com verdade acionável, nunca com silêncio.
+
 ## Registro de auditoria (v1.1, 2026-12-09)
 - Scan SkillSpector (estático, --no-llm): SAFE — relatório em ~/workspace/tools/skillspector-reports/hermes-dsn/detetive-de-usuario.json, registrado em ~/workspace/skill-intake/vereditos.json.
 - Auditoria de conteúdo contra o Protocolo Universal (SKILL MODE): ficha com ID/versão/status, entradas, saídas, ferramentas/permissões, limites, critérios de aceite e teste de homologação — completa nesta versão (a v1.0 não trazia a seção de teste explícita; adicionada aqui).
 - Fronteiras com as primas conferidas uma a uma na seção própria de cada skill; nenhum procedimento duplicado encontrado.
+
+## Registro v1.2 (2026-12-10)
+- v1.2 — poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+- Status TESTED permanece; evidência do teste real em ~/workspace/hades-10-skills-design/testes/detetive-de-usuario/REPORT.md.

@@ -1,7 +1,7 @@
 # SKILL-HERMES-ENE-001 — Termômetro de Energia
 
 - **ID:** SKILL-HERMES-ENE-001
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
@@ -84,7 +84,17 @@ Decidir **pela energia, não só pela hora**. A agenda diz o que cabe no relógi
 2. **Padrão real do Felipe (`~/MEMORY.md`):** trabalho no Acqualina qui–dom, folga seg–qua — a base do sinal substituto da semana.
 3. **Skills primas (fronteiras):** `fitness-tracking` (os dados de saúde que esta skill lê), skills de treino/nutrição adaptativa do Hercules (prescrevem treino/comida — esta skill não), `rotina-real` SKILL-HERMES-ROT-001 (consome a leitura pra montar o dia).
 
+**Delimitação (v1.2):** Use `termometro-de-energia` quando for medir a energia real do momento (sinal, sono, carga); use `rotina-real` quando for desenhar a rotina do dia a partir dessa medida e da vida real (fixos, cortes, margem).
+
+## Lições do teste real
+
+### Lições do teste real (v1.2, 2026-12-10)
+- O HealthKit foi consultado de verdade (`health-cli status`): `record_count = 0` em sleep/workout/daily-metrics — a ausência foi declarada em destaque no entregável `LEITURA-SEMANA.md` e nenhum nível foi afirmado como medido.
+- O teste homologa o caminho "sem dado": substituto rotulado (padrão semanal + carga) sustentou a recomendação por dia, com proteção explícita no domingo; o caminho "com dado" (sono registrado/relato) fica como evidência futura.
+- Health Connect não foi consultado porque o aparelho dele é iPhone — a fonte aplicável é o HealthKit, e a ausência vale sobre a fonte consultada, declarada como tal.
+
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — completude do skill mode confirmada; ordem de força dos sinais explicitada nas Entradas. Scan SkillSpector SAFE.
 - **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: leitura da semana real com coleta real de sinais (HealthKit consultado: 0 registros) — ausência declarada, substituto rotulado, zero energia inventada, proteção no dia de baixa. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/termometro-de-energia/REPORT.md`.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.

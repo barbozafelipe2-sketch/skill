@@ -1,7 +1,7 @@
 # SKILL-HERMES-DIA-001 — Encerramento do Dia
 
 - **ID:** SKILL-HERMES-DIA-001
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
@@ -77,7 +77,17 @@ Fechar o dia em **exatamente 3 linhas**: **o que foi feito, o que ficou, e o que
 2. **Fronteira registrada:** relatório diário das 23h do Olympus (desde 2026-11-12, Google Doc em RELATORIOS_DIARIOS) — o registro de trabalho do qual esta skill se separa explicitamente.
 3. **Skills primas (fronteiras):** `rotina-real` SKILL-HERMES-ROT-001 (planeja o dia; esta o fecha — e o plano de amanhã nunca entra no encerramento).
 
+**Delimitação (v1.2):** Use `encerramento-do-dia` quando for o ritual pessoal de fechamento do dia (3 linhas, sem plano); use `ancora` quando for consultar ou atualizar o estado vivo por frente de trabalho.
+
+## Lições do teste real
+
+### Lições do teste real (v1.2, 2026-12-10)
+- O entregável `ENCERRAMENTO-2026-12-09.md` saiu em exatamente 3 linhas (contagem verificada), com linha 2 sem plano nem prazo embutidos e linha 3 como peso soltado — não tarefa adiada disfarçada.
+- Todos os fatos foram conferidos contra o registro do dia (com horários); zero invenção e zero culpa.
+- O registro técnico (REPORT) fica separado do entregável: o encerramento em si não carrega rodapé, explicação nem oferta.
+
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — completude do skill mode confirmada; fronteira com o relatório das 23h conferida no Quando NÃO usar e nas Fontes. Scan SkillSpector SAFE.
 - **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: encerramento real de 2026-12-09 em exatamente 3 linhas (contagem verificada), fatos conferidos contra o registro do dia, linha 3 como peso soltado. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/encerramento-do-dia/REPORT.md`.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.

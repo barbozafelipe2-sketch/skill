@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-DEV-005
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
@@ -59,8 +59,18 @@ Leitura do repo/diff; execução de testes/lint quando disponíveis para confirm
 ## Evidências
 - **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** Revisão real do PR #52 do zeus-proxy (diff lido integralmente no arquivo central): 3 achados MAIOR (amarra de projeto no modo setup, orçamento de timeout compartilhado entre duas chamadas, corpo de erro não-JSON mascara status) e 3 MENOR, com categorias limpas declaradas. Veredito da revisão: APROVAR COM CORREÇÕES, sem bloqueantes. Relatório: `~/workspace/hades-10-skills-coder/testes/revisor-implacavel/REPORT.md`.
 
+### Lições do teste real (v1.2, 2026-12-10)
+
+- Revisão real do PR #52 do zeus-proxy: veredito APROVAR COM CORREÇÕES — nenhum BLOQUEANTE; os 3 MAIOR são de robustez/diagnóstico (amarra de projeto afrouxada no modo `setup`, orçamento de timeout único compartilhado por duas chamadas sequenciais, corpo de erro não-JSON mascarando o status HTTP).
+- Os 3 MENOR mostram o valor da varredura completa: alternância duplicada no regex, fallback morto (`??` inalcançável) e condição de paginação inalcançável — código que finge tratar caso impossível.
+- Categorias varridas e limpas foram declaradas (escopo pós-execução, vazamento/redação, limite de corpo de 512 KB), como manda a skill. Entregável: `REPORT.md` deste teste.
+
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 
 - **Scan (Skill Factory Etapa 7):** SkillSpector = SAFE, score 0 (relatório: `tools/skillspector-reports/hades-coder/revisor-implacavel.json`).
 - **Auditoria de conteúdo (Protocolo Universal):** estrutura de skill mode conferida completa — ID/versão, propósito, quando usar / quando NÃO usar, fronteira com as primas, entradas, procedimento, saídas, ferramentas/permissões, limites, critérios de aceite e de homologação, evidências.
 - **Refinamento aplicado nesta versão:** Achado sem correção sugerida executável passa a ser rebaixado para observação: implacável não é vago — cada BLOQUEANTE/MAIOR nomeia a correção mínima.
+
+## Auditoria e melhoria — v1.2 (2026-12-10)
+
+- **Changelog:** v1.2 — skill.yaml instalado criado, lições do teste real incorporadas, fronteiras delimitadas.

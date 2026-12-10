@@ -1,7 +1,7 @@
 # SKILL-HERMES-DSN-007 — Crítico Honesto
 
 - **ID:** SKILL-HERMES-DSN-007
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo pós-scan — ver registro no fim)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver registro no fim)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real sobre material do Zeus/OlyHub, relatório em ~/workspace/hades-10-skills-design/testes/critico-honesto/REPORT.md; criada por ordem do Felipecriada por ordem do Felipe em 2026-12-09, a partir da proposta nº 7 do Hades, lote designer; nasce documentada — vira TESTED após a primeira crítica real com evidência registrada)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "critica o próprio trabalho antes do cliente criticar; sem elogio vazio; revisão que melhora, não que só aprova".
 
@@ -58,7 +58,17 @@ Criticar um entregável de DESIGN (tela, vídeo, peça, identidade) como o clien
 ## Teste de homologação
 - **Teste oficial:** crítica real da vinheta verde OlyHub (2026-12-09), só problemas acionáveis — relatório em ~/workspace/hades-10-skills-design/testes/critico-honesto/REPORT.md. Só com QC aprovado contra os critérios desta skill o status sobe para TESTED, com a evidência citada na ficha.
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+- O problema nº 1 da vinheta verde foi objetivo: pillarbox — conteúdo 1152×688 encaixado em 1280×720 com faixas pretas laterais, corrigível por reenquadramento sem regenerar a arte (entregável: REPORT.md do teste, vinheta desktop 5s + frames 0,4s e 2,5s).
+- A vinheta já nasce pronta no frame de 0,4s (still com pulso, sem construção/revelação) e a assinatura fica ilegível no tamanho real de uso — testar no tamanho final de exibição, não no still grande.
+- Ruídos fora da paleta/função contam como problema: faísca amarelada na ponta do raio e tracinho solto sob a assinatura; restrições declaradas (image-to-video, teto ~720p) entram no juízo, mas não anulam defeito de acabamento.
+
 ## Registro de auditoria (v1.1, 2026-12-09)
 - Scan SkillSpector (estático, --no-llm): SAFE — relatório em ~/workspace/tools/skillspector-reports/hermes-dsn/critico-honesto.json, registrado em ~/workspace/skill-intake/vereditos.json.
 - Auditoria de conteúdo contra o Protocolo Universal (SKILL MODE): ficha com ID/versão/status, entradas, saídas, ferramentas/permissões, limites, critérios de aceite e teste de homologação — completa nesta versão (a v1.0 não trazia a seção de teste explícita; adicionada aqui).
 - Fronteiras com as primas conferidas uma a uma na seção própria de cada skill; nenhum procedimento duplicado encontrado.
+
+## Registro v1.2 (2026-12-10)
+- v1.2 — poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+- Status TESTED permanece; evidência do teste real em ~/workspace/hades-10-skills-design/testes/critico-honesto/REPORT.md.

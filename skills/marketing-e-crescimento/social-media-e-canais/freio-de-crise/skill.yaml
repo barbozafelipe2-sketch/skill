@@ -1,6 +1,6 @@
 name: freio-de-crise
 title: "SKILL-HERMES-MKT-043 — Freio de Crise"
-description: "Simulação de leitura hostil antes de publicar o polêmico: passa a peça exata por 5 leitores (descontextualizado do print, má-fé, citado/concorrente, regulador/jurídico, fã decepcionado), monta mapa de risco por frase (trecho, leitor, tipo print/cancelamento/processo/promessa, severidade), caça promessas implícitas e entrega reescrevo seguro de cada frase de risco — ou recomendação de corte. Fronteiras: fato/claim é do portão-de-claims; voz é do guardião-de-voz; os portões são independentes. Criada em 2026-12-09 por ordem do Felipe, da lista de Social Media Manager do Hades. Nasce DOCUMENTED; vira TESTED após teste real com entregável e QC registrado."
+description: "Freio de publicação em risco: simulação de leitura hostil da peça exata por 5 leitores (print descontextualizado, má-fé, citado/concorrente, regulador/jurídico, fã decepcionado), mapa de risco por frase (trecho, leitor, tipo, severidade), caça a promessas implícitas e reescrita segura de cada frase de risco — ou recomendação de corte. Use antes de publicar peça polêmica ou sensível. Fronteiras: fato/claim é do portão-de-claims; voz é do guardião-de-voz."
 category: Marketing
 status: TESTED
 include_in_prompt: false

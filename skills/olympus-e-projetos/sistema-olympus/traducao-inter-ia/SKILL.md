@@ -1,7 +1,7 @@
 # SKILL-HERMES-INT-001 — Tradução Inter-IA
 
 - **ID:** SKILL-HERMES-INT-001
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: dois handoffs reais produzidos (Hermes→Hades: decisão das 10; Hermes→Athena: GUARDIAN-001) com checklist de preservação 8/8 e aprovação pendente marcada NÃO CONSTA; entregável e QC em ~/workspace/hades-10-skills/testes/traducao-inter-ia/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "converte o que uma IA quis dizer para o que a outra precisa saber para continuar, sem inventar consulta que nunca aconteceu".
 
@@ -23,6 +23,8 @@ No Olympus, trabalho muda de mãos entre IAs (Hermes, Athena, Artemis, Apollo, P
 - **Auditoria Cruzada do Olympus:** audita a obra registrada no HISTORY_LOG entre IAs. O handoff desta skill é o que **alimenta** essa troca com contexto íntegro; a auditoria confere a obra, o handoff preserva o contexto.
 - **herdeiro-silencioso (CONT-001):** o legado é o handoff **final** de um projeto que morreu ou trocou de dono, em uma página. Handoff desta skill é de trabalho **vivo**, em andamento.
 - **prova-de-execucao (VER-001):** o bloco "executado" do handoff só carrega o que passa no portão dela; o resto entra como pendente ou não verificado.
+
+- **Delimitação explícita:** Use traducao-inter-ia quando uma frente viva muda de IA (handoff entre IAs diferentes, no formato executável); use claude-handoff quando é só passar uma conversa/sessão para um agente novo. E use herdeiro-silencioso, não esta, quando o projeto parou (legado terminal).
 
 ## Ferramentas e permissões
 - **Ferramentas:** as fontes primárias da frente (documentos, repos, STATUS/HISTORY do Intercom quando aplicável, CONTINUAR.md da frente, memória do Olympus) e o canal de entrega (texto pro Felipe colar, doc, arquivo).
@@ -90,5 +92,12 @@ No Olympus, trabalho muda de mãos entre IAs (Hermes, Athena, Artemis, Apollo, P
 - **v1.0 (2026-12-09):** criação da skill por ordem do Felipe ("Cria as 10"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/traducao-inter-ia.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+
 ## Evidências de homologação
 - 2026-12-09: TESTED — dois handoffs reais produzidos (Hermes→Hades: decisão das 10; Hermes→Athena: GUARDIAN-001) com checklist de preservação 8/8 e aprovação pendente marcada NÃO CONSTA. Entregável e QC: ~/workspace/hades-10-skills/testes/traducao-inter-ia/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Teste real (entregável: `HANDOFFS.md` em `~/workspace/hades-10-skills/testes/traducao-inter-ia/`, QC no REPORT.md da mesma pasta): dois handoffs reais nas 8 seções do formato, com checklist de preservação conferido item a item.
+- Trava exercitada de verdade: no bloco Hermes→Athena (GUARDIAN-001), a aprovação do Felipe foi registrada como NÃO CONSTA, com dono e pendência — o "se você aprovar" do Hades não foi presumido como aprovação dada.
+- Limite declarado nos blocos: handoff é mapa, não fonte — autoridade não viaja; a importação segue dependendo da aprovação do Felipe e do arquivo-fonte, citados com endereço relível.

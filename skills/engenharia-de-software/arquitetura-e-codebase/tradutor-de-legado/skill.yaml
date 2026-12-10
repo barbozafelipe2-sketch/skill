@@ -1,6 +1,6 @@
 name: tradutor-de-legado
 title: "SKILL-HERMES-DEV-007 — Tradutor de Legado"
-description: "Lê código antigo sem documentação e escreve a Carta do Legado: o que faz, por que existe (fato × inferência) e o que não pode ser tocado."
+description: "Lê código antigo sem documentação e escreve a Carta do Legado: o que faz, por que existe (fato conferido com linha × inferência marcada como hipótese) e o que não pode ser tocado sem entender o risco. Use ao herdar ou precisar explicar um artefato legado; manter a documentação viva depois da carta é do documentador-vivo."
 category: Engineering
 status: TESTED
 include_in_prompt: false

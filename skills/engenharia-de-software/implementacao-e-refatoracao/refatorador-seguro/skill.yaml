@@ -1,6 +1,6 @@
 name: refatorador-seguro
 title: "SKILL-HERMES-DEV-004 — Refatorador Seguro"
-description: "Refatora sem mudar comportamento: rede de segurança e fotografia de saídas antes/depois; qualquer saída diferente trava a refatoração."
+description: "Refatora sem mudar comportamento: constrói rede de segurança e fotografia de saídas antes/depois (stdout, arquivos, exit code, casos positivo e negativo) e qualquer saída diferente trava a refatoração. Use para extrair, renomear ou reorganizar código preservando exatamente o comportamento observável; mudar comportamento é outra mudança, com outro teste."
 category: Engineering
 status: TESTED
 include_in_prompt: false

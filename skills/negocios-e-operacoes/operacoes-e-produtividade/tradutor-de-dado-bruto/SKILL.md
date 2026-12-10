@@ -1,7 +1,7 @@
 # SKILL-HERMES-BIZ-001 — Tradutor de Dado Bruto
 
 - **ID:** SKILL-HERMES-BIZ-001
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 1 do lote business tool do Hades; nasce documentada — vira TESTED após a primeira tradução real com QC aprovado, conforme homologacao-real)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "pega planilha confusa e devolve em português claro o que está subindo, caindo e por quê; dono entende o negócio sem precisar de analista".
 
@@ -23,6 +23,7 @@ Nenhuma decisão do Felipe espera um analista: esta skill pega uma tabela, plani
 - **mesa-de-pesquisa-cientifica (PESQ-001):** produz consenso científico a partir de literatura. Nada a ver com tabela operacional: PESQ-001 responde "o que a ciência diz"; BIZ-001 responde "o que os SEUS números dizem".
 - **build-kpi-dashboard:** monta o painel permanente de indicadores. Esta skill é a leitura pontual e narrativa de uma tabela específica; se a mesma tradução se repetir toda semana, ela vira candidata a KPI do dashboard — a skill recomenda, não constrói o painel.
 - **financeiro-da-operacao (NEG-004):** produz os números da operação (livro, P&L, reserva). Quando o Felipe quer a leitura narrada desses números, é esta skill que traduz — sem recalcular nem alterar o livro.
+- **reports-to-decisions:** transforma relatório **de marketing** em 5 decisões, 5 ações e 5 perguntas numa revisão periódica. Use reports-to-decisions quando o relatório é de marketing e o destino é a revisão periódica de decisões; use esta skill quando é uma tabela/relatório bruto qualquer pedindo a leitura de dono pontual ('o que está acontecendo aqui?').
 
 ## Ferramentas e permissões
 - **Ferramentas:** leitura da fonte (arquivo, planilha, documento, retorno de conector), cálculo conferível (somas, variações, proporções — sempre refeitos, nunca copiados de memória).
@@ -96,6 +97,13 @@ Nenhuma decisão do Felipe espera um analista: esta skill pega uma tabela, plani
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — lote business tool das propostas do Hades, ordem do Felipe ("mesmo pipeline"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo contra o Protocolo Universal (skill mode completo: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, evidências — todos presentes) e contra as fronteiras com as primas declaradas; SkillSpector estático (--no-llm): **SAFE, score 0, 0 issues** (relatório em ~/workspace/tools/skillspector-reports/hades-10-business/tradutor-de-dado-bruto.json). Nenhuma correção estrutural necessária; versão promovida pelo ciclo de auditoria.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
 
 ## Evidências de homologação
 - **TESTED em 2026-12-09** (teste real do pipeline do lote business): tradução da tabela de 31 claims da AUDITORIA do Dossiê Turnover em leitura de dono (LEITURA.md) — QC aprovado, percentuais recalculados e conferidos, buracos declarados (incl. o veredito duplo da A4). Relatório: ~/workspace/hades-10-skills-business/testes/tradutor-de-dado-bruto/REPORT.md.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Entregável do teste: LEITURA.md — tradução da tabela de 31 claims da AUDITORIA do Dossiê Turnover nas 6 seções fixas, com QC completo aprovado.
+- O que travou/ajuste: percentuais foram recalculados (32,3 / 12,9 / 19,4 / 35,5; soma 100,1 por arredondamento de 1 casa) em vez de copiados — a conferência por recálculo é o que sustenta a leitura.
+- Limite descoberto: o veredito duplo da claim A4 entrou como buraco declarado, com seu efeito no placar — caso-limite em que a fonte se contradiz e a skill reporta, não resolve.
+- A causa usada ("corpus de escritório, zero operação real") era declaração da própria auditoria, não inferência — a trava de causa sustentada funcionou como desenhada.

@@ -1,7 +1,7 @@
 # SKILL-HERMES-PREF-001 — Gosto Vivo
 
 - **ID:** SKILL-HERMES-PREF-001
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
@@ -84,7 +84,15 @@ Aprender o gosto do Felipe **pelo que ele realmente escolhe**, não pelo que ele
 2. **Preferências declaradas do Felipe:** `~/USER.md`, `~/MEMORY.md`, `~/PROACTIVE_PREFERENCES.md` — o lado "declarado" da reconciliação.
 3. **Escolhas reais registradas:** vereditos e listas dele no workspace (ex.: comparativo de cafés de cogumelo com veredito dele, lista de animes mantida por escolhas dele) — o lado "observado".
 
+## Lições do teste real
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Padrão só com 3+ escolhas funcionou: o domínio suplementos sustentou perfil com 4 escolhas datadas (2026-12-07/08) registradas em `observacoes.md`; domínios sem base foram declarados sem perfil no entregável `PERFIL.md`.
+- Duas mudanças de gosto foram provadas com antes/depois e escolhas causadoras: suplementos (café de cogumelo → cápsulas + Elevate com skip) e visual do OlyHub (azul/ciano → verde).
+- Na reconciliação, a recomendação seguiu o observado e a divergência foi registrada — a memória declarada NÃO foi editada por esta skill sem confirmação dele.
+
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — completude do skill mode confirmada; hierarquia de reconciliação (escolha > declaração velha; declaração nova > tudo) conferida nas Travas e no Procedimento. Scan SkillSpector SAFE.
 - **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: perfil por domínio das escolhas reais com DUAS mudanças provadas (suplementos: café de cogumelo → cápsulas+Elevate; visual OlyHub: azul → verde) e registro de observações criado. Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/gosto-vivo/REPORT.md`.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.

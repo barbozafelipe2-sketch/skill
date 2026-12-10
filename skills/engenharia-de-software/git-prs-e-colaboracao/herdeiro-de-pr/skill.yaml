@@ -1,6 +1,6 @@
 name: herdeiro-de-pr
 title: "SKILL-HERMES-DEV-010 — Herdeiro de PR"
-description: "Assume PR abandonado e reconstrói em 1 página: feito, falta, bloqueado e o próximo commit seguro — ninguém recomeça do zero."
+description: "Assume um PR abandonado e reconstrói em 1 página: intenção, feito, falta, bloqueado (com evidência) e o próximo commit seguro — ninguém recomeça do zero. Use ao herdar um PR órfão, inclusive para concluir NÃO retomar como está; herdar projeto inteiro encerrado é do herdeiro-silencioso e página de decisão de sessão é do herdeiro-de-decisao."
 category: Engineering
 status: TESTED
 include_in_prompt: false

@@ -1,6 +1,6 @@
 name: guardiao-de-regressao
 title: "SKILL-HERMES-DEV-003 — Guardião de Regressão"
-description: "Antes de aprovar uma mudança, mapeia o que ela pode quebrar em outros lugares e lista os testes que precisam existir, não só os que já existem."
+description: "Antes de aprovar uma mudança, mapeia o que ela pode quebrar em outros lugares — consumidores diretos e indiretos, dados e observabilidade — e lista os testes que precisam existir, não só os que já existem. Use ao avaliar um commit/PR pelo risco de regressão; revisão de qualidade do diff em si é do revisor-implacavel."
 category: Engineering
 status: TESTED
 include_in_prompt: false

@@ -1,7 +1,7 @@
 # SKILL-HERMES-REL-001 — Memória de Pessoas
 
 - **ID:** SKILL-HERMES-REL-001
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
@@ -82,7 +82,17 @@ Ninguém próximo vira estranho a cada conversa. Esta skill **opera sobre o sist
 2. **Sistema de memória do Felipe:** `~/memory/people/INDEX.md` + páginas individuais e `~/memory/groups/` — a base que esta skill opera (não substitui).
 3. **Skills primas (fronteiras):** `radar-de-pendencia-emocional` SKILL-HERMES-REL-002 (vigia o aberto entre Felipe e a pessoa; esta lembra os fatos).
 
+**Delimitação (v1.2):** Use `memoria-de-pessoas` quando for manter as páginas de pessoas atualizadas e montar o briefing factual de alguém; use `radar-de-pendencia-emocional` quando for vigiar pendências emocionais abertas com essa pessoa.
+
+## Lições do teste real
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Briefing de Lorenzo, Alice e Greg Isenberg (entregável `BRIEFING.md`): 13/13 afirmações conferidas contra as páginas-fonte; a lacuna da Alice ("sem interação registrada") foi declarada em vez de preenchida.
+- Limite descoberto: páginas podem divergir por dentro — na página do Lorenzo, Facts dizia que o link público ainda não tinha xadrez, mas a History registrava a publicação em 2026-12-07; o briefing seguiu o registro mais recente.
+- A Etapa 4 (registrar fato novo na página) não foi exercitada neste teste — cobertura parcial declarada, sem invenção.
+
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo pós-criação (Protocolo Universal) + scan SkillSpector SAFE (score 0) — completude do skill mode confirmada; fronteira com REL-002 reforçada no Quando NÃO usar. Scan SkillSpector SAFE.
 - **v1.1 → TESTED (2026-12-09) — Registro de homologação:** primeiro uso real executado pelo procedimento desta skill, com desenho de teste registrado antes da conferência e QC item a item: briefing de Lorenzo, Alice e Greg Isenberg com 13/13 afirmações conferidas contra as páginas-fonte; lacuna da Alice declarada; inconsistência interna da página do Lorenzo registrada (Facts × History 2026-12-07). Evidência completa: `~/workspace/hades-10-skills-pessoais/testes/memoria-de-pessoas/REPORT.md`.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.

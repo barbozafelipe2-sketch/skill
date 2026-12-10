@@ -1,7 +1,7 @@
 # SKILL-HERMES-BIZ-006 — Guardião de Caixa
 
 - **ID:** SKILL-HERMES-BIZ-006
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 6 do lote business tool do Hades; nasce documentada — vira TESTED após a primeira visão de caixa real com QC aprovado, conforme homologacao-real)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "mostra o caixa de verdade, não o faturamento: o que entra, o que sai, o que vence essa semana e o que não pode esperar; empresa que não quebra vendendo muito".
 
@@ -25,6 +25,8 @@ Faturamento bonito com caixa vazio quebra empresa que vende muito. Esta skill pr
 - **radar-de-trials-e-renovacoes (FIN-001):** vigia trials e renovações de assinaturas (o que vai cobrar e quando). Os vencimentos que ele detecta **alimentam** a lista de saídas desta skill; a decisão de renovar/cancelar continua sendo item do radar + Felipe.
 - **espelho-de-gasto (FIN-003, lote pessoal):** mostra o custo de 30 dias dos hábitos. O guardião é caixa (disponibilidade × vencimento), não comportamento de gasto.
 - **dossie-de-decisao (DEC-001):** gasto com prazo e consequência que exige decisão vira item da fila do DEC-001 com esta visão como anexo factual.
+- **espelho-de-gasto (FIN-003) — delimitação explícita:** Use o guardião de caixa quando é a liquidez das frentes de negócio (e do pessoal consolidado) com frescor de dado datado por fonte; use o espelho-de-gasto quando é o gasto pessoal lido de extratos/Plaid como comportamento de consumo.
+- **tradutor-de-dado-bruto (BIZ-001):** lê **uma tabela específica sob demanda** e devolve a leitura de dono dela. Use o guardião quando é vigiar o caixa continuamente, semana a semana; use o tradutor quando é interpretar um relatório/extrato pontual.
 
 ## Ferramentas e permissões
 - **Ferramentas:** fontes de saldo e movimentação disponíveis (conector Plaid quando acessível, e-mails de cobrança/falha, memória registrada, extratos que o Felipe fornecer).
@@ -96,6 +98,13 @@ Faturamento bonito com caixa vazio quebra empresa que vende muito. Esta skill pr
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — lote business tool das propostas do Hades, ordem do Felipe ("mesmo pipeline"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo contra o Protocolo Universal (skill mode completo: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, evidências — todos presentes) e contra as fronteiras com as primas declaradas; SkillSpector estático (--no-llm): **SAFE, score 0, 0 issues** (relatório em ~/workspace/tools/skillspector-reports/hades-10-business/guardiao-de-caixa.json). Nenhuma correção estrutural necessária; versão promovida pelo ciclo de auditoria.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
 
 ## Evidências de homologação
 - **TESTED em 2026-12-09** (teste real do pipeline do lote business): visão de caixa da semana só de itens documentados de ~/MEMORY.md (VISAO-CAIXA.md) — saldo velho rotulado (Wells Fargo 2026-12-02), total consolidado deliberadamente não calculado, desconhecidos nomeados. Relatório: ~/workspace/hades-10-skills-business/testes/guardiao-de-caixa/REPORT.md.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Entregável do teste: VISAO-CAIXA.md — visão da semana construída só de itens documentados em ~/MEMORY.md, com data de emissão e data de cada fonte.
+- Disciplina provada: o saldo do Wells Fargo (US$1,05, leitura de 2026-12-02) foi rotulado VELHO e o total consolidado foi deliberadamente NÃO calculado, porque somar datas incompatíveis fingiria precisão.
+- A skill recusou somar dado velho: Capital One entrou como desconhecido nomeado e o salário como entrada incerta (pergunta de 2026-12-02 sem resposta registrada) — desconhecido declarado, nunca estimado.
+- Mesmo sem precisão, a visão entregou o acionável: 3 itens que não podem esperar (cartão do ChatGPT Plus, apurar a conta de luz, confirmar o salário), com vencimentos documentados (DashPass US$9,99; ElevenLabs até 2026-12-23).

@@ -1,7 +1,7 @@
 # SKILL-HERMES-APR-001 — Autópsia de Erro
 
 - **ID:** SKILL-HERMES-APR-001
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: autópsia real da remada-baixa v1 (Fábrica de Vídeos) — cadeia completa, causa classificada (verificação insuficiente) e regra do frame de 0,2s confirmada na ocorrência seguinte (puxada v2); entregável e QC em ~/workspace/hades-10-skills/testes/autopsia-de-erro/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "sem isso o agente erra o mesmo erro em outro projeto com outro nome".
 
@@ -23,6 +23,8 @@ Toda falha relevante ganha uma **autópsia** curta e arquivada: o que foi tentad
 - **AGENTS.md:** é o **destino** das regras novas de método de trabalho (convenções e lições duráveis). Esta skill é o **processo** que produz a lição com evidência; a regra promovida mora lá (ou na skill da frente), não num cemitério de autópsias.
 - **Auditoria Cruzada do Olympus:** audita a **obra** de outro agente sobre o log. A autópsia é do **próprio** erro, feita por quem errou (ou por quem detectou), e termina em regra — a auditoria cruzada pode disparar uma autópsia, mas não a substitui.
 - **prova-de-execucao (VER-001):** fornece o padrão de evidência que a autópsia usa pra provar onde quebrou. A autópsia sem prova da quebra é narrativa, e esta skill a rejeita pelo mesmo portão.
+
+- **adversario-interno (SEG-003):** Use autopsia-de-erro quando o erro já foi cometido e é preciso aprender com ele (causa-raiz + regra nova); use adversario-interno quando ainda dá para atacar preventivamente a entrega antes de ela sair.
 
 ## Ferramentas e permissões
 - **Ferramentas:** o artefato que falhou e suas versões, logs e relatórios de QC, o histórico da frente (CONTINUAR.md, qa-reports), e os destinos de promoção da regra (AGENTS.md, SKILL.md, checklists).
@@ -93,5 +95,12 @@ Toda falha relevante ganha uma **autópsia** curta e arquivada: o que foi tentad
 - **v1.0 (2026-12-09):** criação da skill por ordem do Felipe ("Cria as 10"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/autopsia-de-erro.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+
 ## Evidências de homologação
 - 2026-12-09: TESTED — autópsia real da remada-baixa v1 (Fábrica de Vídeos) — cadeia completa, causa classificada (verificação insuficiente) e regra do frame de 0,2s confirmada na ocorrência seguinte (puxada v2). Entregável e QC: ~/workspace/hades-10-skills/testes/autopsia-de-erro/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Teste real (entregável: `~/workspace/hades-10-skills/testes/autopsia-de-erro/REPORT.md`, fonte primária `lote-1-QA.md`): na remada-baixa v1 a quebra foi na verificação, não na geração — causa-raiz classificada como verificação insuficiente.
+- O que travou o QC antigo: amostragem em 1s/3,5s/6s/8,5s não via o defeito de abertura (0–1s) e a lista não tinha item de geometria de polia — a amostragem cobria o defeito esperado, não os defeitos reais já conhecidos do gerador.
+- Regra nascida e verificada: amostrar desde 0,2s + conferir origem/trajetória do cabo em exercício de polia, promovida ao QC da Fábrica — na ocorrência seguinte (puxada-alta-peito v2) o mesmo defeito de abertura foi detectado pelo QC, não pelo Felipe.

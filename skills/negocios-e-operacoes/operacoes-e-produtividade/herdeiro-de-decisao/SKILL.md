@@ -1,7 +1,7 @@
 # SKILL-HERMES-BIZ-010 — Herdeiro de Decisão
 
 - **ID:** SKILL-HERMES-BIZ-010
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 10 do lote business tool do Hades; nasce documentada — vira TESTED após a primeira página real de decisão com QC aprovado, conforme homologacao-real)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "pega reunião longa e devolve em 1 página: o que foi decidido, quem faz o quê e até quando; reunião que vira ação, não só conversa".
 
@@ -24,6 +24,7 @@ Reunião sem herdeiro vira conversa que ninguém consegue cobrar depois. Esta sk
 - **traducao-inter-ia (INT-001, lote 1):** traduz handoffs entre IAs em trabalho vivo. Quando o handoff carrega decisões de uma sessão, a página daqui é a fonte que a tradução preserva — a INT-001 não resume decisão por conta própria.
 - **dossie-de-decisao (DEC-001):** prepara a decisão **antes** dela (fatos, opções, prazo). O herdeiro registra a decisão **depois** dela, com os compromissos que nasceram. Decisão registrada aqui que exige dossiê futuro vira item da fila do DEC-001.
 - **ancora (ANCORA-001):** estado vivo da frente. A página de decisão é um artefato datado e imutável da sessão; a âncora pode apontar pra ela, mas não a reescreve.
+- **Delimitação explícita (três herdeiros):** Use o herdeiro-de-decisao quando é a página de decisão de **uma sessão** (reunião/thread) com o projeto vivo; use herdeiro-silencioso quando é o legado de um **projeto encerrado** que morre ou troca de agente; use herdeiro-de-pr quando é **assumir um PR abandonado** no GitHub.
 
 ## Ferramentas e permissões
 - **Ferramentas:** a fonte da sessão (thread do chat, transcrição, notas, log), o arquivo onde a página vive (workspace da frente ou do projeto).
@@ -97,6 +98,13 @@ Reunião sem herdeiro vira conversa que ninguém consegue cobrar depois. Esta sk
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — lote business tool das propostas do Hades, ordem do Felipe ("mesmo pipeline"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo contra o Protocolo Universal (skill mode completo: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, evidências — todos presentes) e contra as fronteiras com as primas declaradas; SkillSpector estático (--no-llm): **SAFE, score 0, 0 issues** (relatório em ~/workspace/tools/skillspector-reports/hades-10-business/herdeiro-de-decisao.json). Nenhuma correção estrutural necessária; versão promovida pelo ciclo de auditoria.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
 
 ## Evidências de homologação
 - **TESTED em 2026-12-09** (teste real do pipeline do lote business): página única da sessão das skills do Hades de 2026-12-09 20:29–20:41 (PAGINA-DECISAO-2026-12-09.md) — 9 decisões com supersessões e antecipações rotuladas, 5 itens abertos com decisor. Relatório: ~/workspace/hades-10-skills-business/testes/herdeiro-de-decisao/REPORT.md.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Entregável do teste: PAGINA-DECISAO-2026-12-09.md — página única da sessão das skills do Hades de 2026-12-09 (20:29–20:41 EST): 9 decisões com decisor e horário, 5 itens abertos com decisor.
+- Ajuste descoberto: a supersessão explícita é onde páginas de decisão costumam mentir — aqui D2 registra que D3 revogou o arranjo de D1 (o Hades não cria mais a Prova de Execução), em vez de fingir que a primeira decisão ainda vale.
+- Antecipações D7/D8 foram rotuladas como decisão do Hermes por padrão, sujeita a veto — não atribuídas ao Felipe; prazos sem registro saíram como "sem prazo fechado registrado".
+- Limite: a página só usa o que está na conversa e na memória registrada — nenhum prazo, número ou compromisso fora da fonte.

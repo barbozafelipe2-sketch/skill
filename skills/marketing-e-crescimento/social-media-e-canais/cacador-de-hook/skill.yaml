@@ -1,6 +1,6 @@
 name: cacador-de-hook
 title: "SKILL-HERMES-MKT-035 — Caçador de Hook"
-description: "Seleção competitiva de aberturas: dada uma peça pronta, gera 5 hooks de famílias diferentes, pontua cada um em 5 critérios de retenção (lacuna, especificidade, pagamento, velocidade de 2s/primeira linha, voz) com filtro anti-clickbait eliminatório, e entrega 1 vencedor + 1 vice fundamentados, com a hipótese registrada para a autópsia-de-post cobrar depois. Não escreve o lote amplo (isso é a write-hooks MKT-013): compete candidatos prontos e decide. Nada publica. Criada em 2026-12-09 por ordem do Felipe, da lista de Social Media Manager do Hades. Nasce DOCUMENTED; vira TESTED após teste real com entregável e QC registrado."
+description: "Seleção competitiva de hooks: dada uma peça pronta dos canais do Felipe, gera 5 candidatos de famílias diferentes, pontua em 5 critérios de retenção (lacuna, especificidade, pagamento, velocidade 2s/primeira linha, voz), elimina clickbait sem pagamento e entrega vencedor + vice fundamentados, com hipótese registrada pra autópsia-de-post cobrar. Use quando a peça já existe e a abertura é decidida por gosto. Não escreve o lote amplo (write-hooks) nem publica."
 category: Marketing
 status: TESTED
 include_in_prompt: false

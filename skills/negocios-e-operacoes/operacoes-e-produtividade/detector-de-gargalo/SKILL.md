@@ -1,7 +1,7 @@
 # SKILL-HERMES-BIZ-005 — Detector de Gargalo
 
 - **ID:** SKILL-HERMES-BIZ-005
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 5 do lote business tool do Hades; nasce documentada — vira TESTED após o primeiro diagnóstico real com QC aprovado, conforme homologacao-real)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "acha o ponto exato onde o processo trava: uma pessoa, uma etapa, uma ferramenta; resolve o gargalo, não contrata mais gente pra contornar o problema".
 
@@ -24,6 +24,7 @@ Processo lento quase nunca é lento inteiro: ele trava num ponto. Esta skill enc
 - **guardiao-de-pipeline (BIZ-002):** vigia o funil **comercial** (onde o cliente trava). O detector é o método geral pra qualquer processo — produção, publicação, operação, aprovação — e o funil comercial é só um dos processos que ele pode examinar (aí, trabalha com o mapa do BIZ-002).
 - **guardiao-de-escopo (GES-001):** congela escopo que cresce. Escopo inchado pode SER o gargalo; o detector prova o travamento, o guardião impede o próximo inchaço.
 - **dossie-de-decisao (DEC-001):** gargalo cujo destrave tem prazo e custo vira item da fila do DEC-001, com este diagnóstico como miolo factual.
+- **Delimitação explícita:** Use o detector quando o gargalo trava **várias frentes/processos ao mesmo tempo** (ou um processo qualquer, provado por estoque parado); use guardiao-de-pipeline quando é o mapa vivo de **um funil comercial** específico, com etapas, donos e a ação de hoje dele.
 
 ## Ferramentas e permissões
 - **Ferramentas:** os registros reais do processo (CONTINUAR.md das frentes, relatórios, logs, filas, e-mails de alerta do provedor), linha do tempo reconstruída das fontes.
@@ -94,6 +95,13 @@ Processo lento quase nunca é lento inteiro: ele trava num ponto. Esta skill enc
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — lote business tool das propostas do Hades, ordem do Felipe ("mesmo pipeline"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo contra o Protocolo Universal (skill mode completo: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, evidências — todos presentes) e contra as fronteiras com as primas declaradas; SkillSpector estático (--no-llm): **SAFE, score 0, 0 issues** (relatório em ~/workspace/tools/skillspector-reports/hades-10-business/detector-de-gargalo.json). Nenhuma correção estrutural necessária; versão promovida pelo ciclo de auditoria.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
 
 ## Evidências de homologação
 - **TESTED em 2026-12-09** (teste real do pipeline do lote business): diagnóstico do gargalo Netlify travando Zeus, Mundo do Lorenzo e Residence (DIAGNOSTICO-NETLIFY.md) — 1 dependência comum provada por 4 itens parados, contrafactual honesto, 4 opções de destrave com custo. Relatório: ~/workspace/hades-10-skills-business/testes/detector-de-gargalo/REPORT.md.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Entregável do teste: DIAGNOSTICO-NETLIFY.md — diagnóstico do travamento comum aos deploys do Zeus Proxy, Mundo do Lorenzo e Olympus Residence.
+- Achado central: 1 dependência comum (créditos Netlify das equipes Gaia/Hércules Hub) provada por 4 itens parados nomeados, com sinal quantitativo do dia (Gaia 50%→75%, ~250 créditos restantes) e janela datada (virada 2026-12-21).
+- Ajuste descoberto: o contrafactual honesto separou o que é crédito do que é decisão pendente (autorização do flip do Zeus, ordem do porte do xadrez) — destravar o crédito não anda tudo.
+- Limite: 4 opções de destrave custeadas, incluindo "esperar até a virada", que existe de verdade; nenhum destrave foi executado pelo diagnóstico.

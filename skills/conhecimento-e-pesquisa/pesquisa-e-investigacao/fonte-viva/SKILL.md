@@ -1,7 +1,7 @@
 # SKILL-HERMES-PESQ-004 — Fonte Viva
 
 - **ID:** SKILL-HERMES-PESQ-004
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: re-verificação de 5 citações reais (sync-2026-12-09 + REPORT da triage) — 2 VIVA confirmadas na fonte, 3 MUDOU com providência declarada; entregável e QC em ~/workspace/hades-10-skills/testes/fonte-viva/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "mata citação morta, link quebrado e dado de 2023 usado como se fosse de agora".
 
@@ -23,6 +23,8 @@ Citação não é decoração: é uma promessa de que a fonte **existe, diz aqui
 - **pesquisa-rapida (PESQ-002) / pesquisa-profunda (PESQ-003):** produzem resposta nova com fontes. Esta skill **re-verifica fontes já citadas** em trabalhos anteriores; quando uma fonte morre, a reposição usa as primas.
 - **source-verification / source-verification-fact-checking (catálogo):** verificam fontes no ato da pesquisa original. Fonte Viva é a **re-verificação temporal** — a mesma fonte, meses depois, antes da reutilização.
 - **prova-de-execucao (VER-001):** VER-001 prova que algo foi feito; Fonte Viva prova que o que foi **citado** continua de pé. Um relatório pode passar em VER-001 e falhar aqui (foi entregue mesmo — citando fonte morta).
+
+- **mesa-de-pesquisa-cientifica:** Use fonte-viva quando a pergunta é se uma citação antiga continua valendo hoje (re-verificação temporal); use a mesa de pesquisa quando há uma pergunta nova a responder com funil de literatura.
 
 ## Ferramentas e permissões
 - **Ferramentas:** abertura da fonte (browser/CLI do conector dono), o documento que cita (relatório, dossiê, memória), e registro de checagem com data.
@@ -89,5 +91,12 @@ Citação não é decoração: é uma promessa de que a fonte **existe, diz aqui
 - **v1.0 (2026-12-09):** criação da skill por ordem do Felipe ("Cria as 10"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/fonte-viva.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
 
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+
 ## Evidências de homologação
 - 2026-12-09: TESTED — re-verificação de 5 citações reais (sync-2026-12-09 + REPORT da triage) — 2 VIVA confirmadas na fonte, 3 MUDOU com providência declarada. Entregável e QC: ~/workspace/hades-10-skills/testes/fonte-viva/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Teste real (entregável: `~/workspace/hades-10-skills/testes/fonte-viva/REPORT.md`): 5 citações reais reabertas na fonte primária em 2026-12-09 — 2 VIVA, 3 MUDOU, nenhuma MORTA.
+- Ajuste descoberto: 3 citações mudaram em menos de um dia por causa da própria missão que as re-verificava (catálogo 507→517, HEAD e17cf383→7acff0f0, contagens do Drive) — relatório de sync é retrato datado, não estado permanente; reuso exige citar a data ou reabrir.
+- Providência sem reescrever história: o documento citante não foi editado — a superação ficou registrada no REPORT e no CONTINUAR.md da missão; uma citação (#3, Drive) foi classificada MUDOU por construção, com a causa nomeada e a recontagem integral deixada para a próxima sync.

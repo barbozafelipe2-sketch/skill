@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-DEV-004
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
@@ -56,8 +56,18 @@ Ferramentas de teste do projeto; edição restrita ao escopo declarado. Nada de 
 ## Evidências
 - **2026-12-09 — Teste de homologação (pipeline Hades coder, Fase 4):** redact-pass.py refatorado (extração de group_by_file/process_file) SOMENTE na pasta do teste, com caracterização executada antes/depois: stdout, arquivos resultantes e exit codes IDÊNTICOS byte a byte no caso positivo (9 arquivos, 0 misses) e no negativo (MISS/SKIPPED, exit 1). Script original intocado. Relatório: `~/workspace/hades-10-skills-coder/testes/refatorador-seguro/REPORT.md`.
 
+### Lições do teste real (v1.2, 2026-12-10)
+
+- A prova funcionou nos dois sentidos sobre o `redact-pass.py` real: caso positivo e caso negativo (trecho duplicado → `MISS (2)`, arquivo pulado, exit 1) com stdout, arquivos e exit code IDÊNTICOS byte a byte antes × depois da extração para `group_by_file()` + `process_file()`.
+- Contenção que funcionou: o script original NÃO foi tocado — a refatoração viveu só na pasta do teste, com a constante `EX` apontada para fixtures locais, para não reescrever manuais reais.
+- Comportamento fotografado e preservado de propósito, não "corrigido": a atomicidade é por arquivo, não global, e a conferência pós-substituição pode pular arquivo em silêncio se um texto novo contiver um trecho antigo.
+
 ## Auditoria e melhoria — v1.1 (2026-12-09)
 
 - **Scan (Skill Factory Etapa 7):** SkillSpector = SAFE, score 0 (relatório: `tools/skillspector-reports/hades-coder/refatorador-seguro.json`).
 - **Auditoria de conteúdo (Protocolo Universal):** estrutura de skill mode conferida completa — ID/versão, propósito, quando usar / quando NÃO usar, fronteira com as primas, entradas, procedimento, saídas, ferramentas/permissões, limites, critérios de aceite e de homologação, evidências.
 - **Refinamento aplicado nesta versão:** Acrescentado o passo 0: confirmar que o working tree está limpo ou registrar o estado sujo — refatoração sobre árvore suja contamina o par antes/depois.
+
+## Auditoria e melhoria — v1.2 (2026-12-10)
+
+- **Changelog:** v1.2 — skill.yaml instalado criado, lições do teste real incorporadas, fronteiras delimitadas.

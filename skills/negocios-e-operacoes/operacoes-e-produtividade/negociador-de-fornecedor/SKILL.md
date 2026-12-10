@@ -1,7 +1,7 @@
 # SKILL-HERMES-BIZ-009 — Negociador de Fornecedor
 
 - **ID:** SKILL-HERMES-BIZ-009
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 9 do lote business tool do Hades; nasce documentada — vira TESTED após a primeira comparação real por custo total com QC aprovado, conforme homologacao-real)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "compara fornecedor por custo total, não só preço: prazo, falha, retrabalho e risco entram na conta; compra barata que não sai cara depois".
 
@@ -24,6 +24,8 @@ Preço é a parte visível do custo; o resto — frete, prazo, taxa de falha, re
 - **freio-de-compra (FIN-004, lote pessoal):** freia o impulso **pessoal** simulando 72h com o objeto. O negociador é frio e contábil: planilha de custo total entre fornecedores de uma operação.
 - **financeiro-da-operacao (NEG-004):** registra o custo real dos fornecedores na operação (a fonte histórica de falha e preço). O negociador usa esse histórico pra comparar e projetar; a contratação decidida volta pro NEG-004 como custo vigente.
 - **precificador-vivo (BIZ-004):** precifica o que o Felipe **vende**. O negociador precifica o que ele **compra** — custo de fornecedor é insumo direto dos cenários do BIZ-004.
+- **Delimitação explícita (comprar × vender):** Use o negociador quando é custo total de fornecedor/prestador de uma frente de negócio (comprar bem); use o precificador-vivo quando é formar o preço do serviço/produto próprio do Felipe (vender bem) — o custo apurado aqui é insumo dele.
+- **Delimitação explícita (fornecedor × impulso pessoal):** Use o negociador quando o objeto é fornecedor/prestador de frente de negócio, comparado por custo total; use freio-de-compra quando é uma compra pessoal por impulso do Felipe.
 - **dossie-de-decisao (DEC-001):** troca de fornecedor com prazo/dinheiro em risco vira decisão da fila do DEC-001, com esta comparação como miolo.
 
 ## Ferramentas e permissões
@@ -99,6 +101,13 @@ Preço é a parte visível do custo; o resto — frete, prazo, taxa de falha, re
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — lote business tool das propostas do Hades, ordem do Felipe ("mesmo pipeline"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo contra o Protocolo Universal (skill mode completo: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, evidências — todos presentes) e contra as fronteiras com as primas declaradas; SkillSpector estático (--no-llm): **SAFE, score 0, 0 issues** (relatório em ~/workspace/tools/skillspector-reports/hades-10-business/negociador-de-fornecedor.json). Nenhuma correção estrutural necessária; versão promovida pelo ciclo de auditoria.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
 
 ## Evidências de homologação
 - **TESTED em 2026-12-09** (teste real do pipeline do lote business): comparação por custo total dos cafés de cogumelo (COMPARACAO-CAFES.md) — empate falso RYZE×MUD exposto, componentes não apurados declarados como buracos, recomendação com condição de queda quantificada. Relatório: ~/workspace/hades-10-skills-business/testes/negociador-de-fornecedor/REPORT.md.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Entregável do teste: COMPARACAO-CAFES.md — comparação por custo total dos cafés de cogumelo (Everyday Dose US$45 × RYZE US$50 × MUD\WTR US$50, unidade = mês de 30 porções).
+- Achado central: o empate de US$50 entre RYZE e MUD\WTR é falso — exposto por 3 mecanismos na frase "onde o preço engana" (empate falso, dominância invisível e a 4ª opção já paga: as cápsulas que o Felipe já tem).
+- Ajuste descoberto: frete não apurado foi tratado como buraco, nunca como zero; a recomendação saiu com condição de queda quantificada (frete > US$5/mês de diferença derruba a recomendação).
+- Limite: custo de falha entrou como falha de adequação (MUD\WTR não é café pra necessidade declarada) e o custo do prazo foi pra linha de risco — a soma não finge capturar o que a fonte não mede.

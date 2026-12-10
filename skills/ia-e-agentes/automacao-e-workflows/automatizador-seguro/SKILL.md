@@ -1,7 +1,7 @@
 # SKILL-HERMES-BIZ-003 — Automatizador Seguro
 
 - **ID:** SKILL-HERMES-BIZ-003
-- **Versão:** 1.1 (2026-12-09)
+- **Versão:** 1.2 (2026-12-10)
 - **Status:** TESTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 3 do lote business tool do Hades; nasce documentada — vira TESTED após a primeira auditoria real de automações com QC aprovado, conforme homologacao-real)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "automatiza só o que é repetitivo e seguro; trava automação que mexe em dinheiro, cliente e reputação sem aprovação; automação que economiza tempo sem criar incêndio".
 
@@ -102,6 +102,13 @@ Regras de rebaixamento: sem dono declarado → sobe uma classe de risco. Sem log
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — lote business tool das propostas do Hades, ordem do Felipe ("mesmo pipeline"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo contra o Protocolo Universal (skill mode completo: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, evidências — todos presentes) e contra as fronteiras com as primas declaradas; SkillSpector estático (--no-llm): **SAFE, score 0, 0 issues** (relatório em ~/workspace/tools/skillspector-reports/hades-10-business/automatizador-seguro.json). Nenhuma correção estrutural necessária; versão promovida pelo ciclo de auditoria.
+- **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
 
 ## Evidências de homologação
 - **TESTED em 2026-12-09** (teste real do pipeline do lote business): auditoria das 10 automações reais em operação (crons relidos + hooks vazios) com a régua de 4 perguntas (AUDITORIA-AUTOMACOES.md) — 6 seguras, 3 exige portão, 0 proibidas rodando; portões nomeados. Relatório: ~/workspace/hades-10-skills-business/testes/automatizador-seguro/REPORT.md.
+
+### Lições do teste real (v1.2, 2026-12-10)
+- Entregável do teste: AUDITORIA-AUTOMACOES.md — inventário relido das fontes reais (cron.list: 10 automações do Felipe + 3 de sistema fora do perímetro; hooks.list vazio), nada de memória.
+- Resultado da régua: 6 SEGURAS (2 pela exceção escrita — objeto aprovado: relatório 23h e auditoria cruzada), 3 EXIGE PORTÃO, 0 PROIBIDAS rodando; portões nomeados com ponto exato (exclusão de skill, push que sobrescreva divergência, gate de scan).
+- Evidência viva do portão: durante a própria missão, um push ao GitHub passou por cartão de aprovação e expirou sem resposta — o portão de escrita externa funcionou e o push virou pendência registrada, não foi refeito por conta própria.
+- Limite: a auditoria classifica e deixa 3 decisões nomeadas pro Felipe; não criou, pausou nem alterou nenhuma automação.

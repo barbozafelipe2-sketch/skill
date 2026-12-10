@@ -1,6 +1,6 @@
 name: guardiao-de-voz
 title: "SKILL-HERMES-MKT-036 — Guardião de Voz"
-description: "Portão de voz dos canais do Felipe: mantém a ficha de voz de cada canal (persona, tom, vocabulário permitido/proibido, promessas da marca, assinatura) e audita qualquer rascunho item a item ANTES de publicar — cada desvio com trecho exato, regra violada, classificação (gíria/tom/promessa/assinatura) e reescrita na voz. Promessa proibida reprova a peça sozinha. Fronteiras: fato/claim é do portão-de-claims; crise é do freio-de-crise; publicar é da social-publishing. Criada em 2026-12-09 por ordem do Felipe, da lista de Social Media Manager do Hades. Nasce DOCUMENTED; vira TESTED após teste real com entregável e QC registrado."
+description: "Portão de voz dos canais do Felipe: mantém a ficha de voz de cada canal (persona, tom, vocabulário permitido/proibido, promessas, assinatura) e audita rascunhos item a item antes de publicar, com trecho exato, regra violada, tipo do desvio e reescrita na voz. Promessa proibida reprova sozinha. Use em qualquer rascunho pré-publicação. Fronteiras: fato/claim é do portão-de-claims; crise é do freio-de-crise; publicar é da social-publishing."
 category: Marketing
 status: TESTED
 include_in_prompt: false

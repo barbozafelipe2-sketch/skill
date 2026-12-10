@@ -1,7 +1,7 @@
 # SKILL-HERMES-DSN-010 — Apresentador de Decisão
 
 - **ID:** SKILL-HERMES-DSN-010
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo pós-scan — ver registro no fim)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver registro no fim)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real sobre material do Zeus/OlyHub, relatório em ~/workspace/hades-10-skills-design/testes/apresentador-de-decisao/REPORT.md; criada por ordem do Felipecriada por ordem do Felipe em 2026-12-09, a partir da proposta nº 10 do Hades, lote designer; nasce documentada — vira TESTED após a primeira apresentação real com evidência registrada)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "apresenta design pela decisão, não pelo efeito: explica problema, opção descartada e por que essa solução ficou; cliente aprova porque entendeu, não porque achou bonito".
 
@@ -22,6 +22,8 @@ Montar a apresentação de uma decisão de DESIGN em **uma página** (one-pager)
 - **dossie-de-decisao (DEC-001):** dossiê é o instrumento de decisão de negócio com prazo, dono e custo de não decidir; o apresentador é a **peça de comunicação** da decisão de design — problema/opções/escolha em uma página. Dossiê sem design não chama esta skill; design com prazo chama as duas.
 - **critico-honesto (DSN-007):** o crítico ataca a peça ANTES; o apresentador defende a decisão DEPOIS, com as críticas e auditorias como evidência — inclusive as que doeram.
 - **tradutor-de-marca (DSN-005):** as regras da marca são a régua citada no "por que esta ficou"; decisão que fere a regra precisa dizer isso e justificar, ou atualizar a regra (decisão do Felipe).
+
+- **Delimitação (v1.2):** Use apresentador-de-decisao quando uma decisão precisa ser apresentada visualmente em uma página para escolha/aprovação; use dossie-de-decisao quando a decisão exige dossiê documental com prazo, dono e custo de não decidir.
 
 ## Entradas
 1. A decisão (tomada ou em aprovação) em uma frase.
@@ -62,7 +64,17 @@ Montar a apresentação de uma decisão de DESIGN em **uma página** (one-pager)
 ## Teste de homologação
 - **Teste oficial:** one-pager real da decisão "vinheta mais verde + Empowered by Olympus Systems" — relatório em ~/workspace/hades-10-skills-design/testes/apresentador-de-decisao/REPORT.md. Só com QC aprovado contra os critérios desta skill o status sobe para TESTED, com a evidência citada na ficha.
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+- O entregável do teste foi a própria decisão real (vinheta/assinatura azul → verde + "Empowered by Olympus Systems", ordem do Felipe em 2026-12-09): one-pager com a decisão na primeira frase e 4 opções reais, incluindo "não fazer nada" com custo (entregável: REPORT.md do teste, que contém o one-pager).
+- As razões se sustentaram em evidência medida (DSN-001/DSN-005): a UI já vivia em verde-água #70e7d1, o logo azul era o corpo estranho — não em gosto.
+- Escopo explícito protegeu a decisão: o que NÃO muda ficou registrado e o pillarbox/corpo da assinatura (crítica DSN-007) ficou como "para depois", antes de a vinheta virar abertura oficial.
+
 ## Registro de auditoria (v1.1, 2026-12-09)
 - Scan SkillSpector (estático, --no-llm): SAFE — relatório em ~/workspace/tools/skillspector-reports/hermes-dsn/apresentador-de-decisao.json, registrado em ~/workspace/skill-intake/vereditos.json.
 - Auditoria de conteúdo contra o Protocolo Universal (SKILL MODE): ficha com ID/versão/status, entradas, saídas, ferramentas/permissões, limites, critérios de aceite e teste de homologação — completa nesta versão (a v1.0 não trazia a seção de teste explícita; adicionada aqui).
 - Fronteiras com as primas conferidas uma a uma na seção própria de cada skill; nenhum procedimento duplicado encontrado.
+
+## Registro v1.2 (2026-12-10)
+- v1.2 — poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+- Status TESTED permanece; evidência do teste real em ~/workspace/hades-10-skills-design/testes/apresentador-de-decisao/REPORT.md.

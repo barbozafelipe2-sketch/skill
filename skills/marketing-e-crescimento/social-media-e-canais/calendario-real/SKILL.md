@@ -1,7 +1,7 @@
 # SKILL-HERMES-MKT-037 — Calendário Real
 
 - **ID:** SKILL-HERMES-MKT-037
-- **Versão:** 1.1 (2026-12-09; auditoria de conteúdo do mesmo dia — ver Changelog)
+- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver Changelog)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável e QC aprovados; ver Evidências e testes)
 - **Fonte:** proposta nº 3 da lista de Social Media Manager do Hades (Meta AI), 2026-12-09 — usada só como TEMA. Método: encaixe do plano de conteúdo na capacidade real da semana, com regra explícita de redução.
 - **Origem:** ordem do Felipe (2026-12-09, "Mesmo pipeline").
@@ -75,7 +75,16 @@ Trabalha sobre o plano do canal e a agenda conhecida (memória/contexto do Felip
 
 - **Teste de homologação (2026-12-09):** grade real da semana 1 do Mês 1 do Olympus Adventures (14–20/12/2026) encaixada na escala do Acqualina e nos estudos das 19h, com a redução explícita do Post 3 para 21/12 e piso de presença em dois cenários Entregável: `/home/hatch/workspace/hades-10-skills-social/testes/calendario-real/CALENDARIO.md`; QC completo em `/home/hatch/workspace/hades-10-skills-social/testes/calendario-real/REPORT.md`. Scan SkillSpector SAFE (score 0). **Veredito: PASSOU → TESTED.**
 
+
+### Lições do teste real (v1.2, 2026-12-10)
+
+- A regra v1.1 de dependência externa nomeada foi decisiva: o master do Post 1 (T2) está bloqueado sem o render da P38 — sem a regra, a grade o trataria como “produzir segunda” e a falha do pull viraria surpresa de quarta-feira. Entregável do teste: `CALENDARIO.md` (semana 1 do Mês 1 do OA, 14–20/12/2026).
+- Ordem fixa da série + gargalo de aprovação qui–dom produzem redução real mesmo numa semana “boa”: Post 3 adiado pra 21/12 com a condição de compensação da semana 2 escrita — reduzir pela regra, não pela esperança.
+- Limite descoberto: com a ordem da série intocável, o piso de presença pode ser zero posts + retomada marcada e avisada, em vez de publicar fora de ordem pra “não sumir”.
+
 ## Changelog
+
+- 2026-12-10 — v1.2: poda de descrição (≤500 caracteres), lições do teste real incorporadas, fronteiras delimitadas.
 
 - 2026-12-09 — v1.1: auditoria de conteúdo contra o Protocolo Universal (SKILL MODE completo conferido: ID/versão, entradas, saídas, procedimento com critérios, fronteiras com as primas, limites, ferramentas/permissões, critérios de aceite) + scan SkillSpector SAFE (score 0, 0 issues, cobertura 100% — relatório em ~/workspace/tools/skillspector-reports/hades-social/calendario-real.json). Ajuste aplicado nesta versão: ver o passo/regra nova no Procedimento (melhoria registrada no CONTINUAR do lote).
 - 2026-12-09 — Homologação: status promovido a TESTED após o teste real acima (entregável + QC em REPORT.md). Conteúdo inalterado nesta promoção.

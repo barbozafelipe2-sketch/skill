@@ -1,6 +1,6 @@
 name: revisor-implacavel
 title: "SKILL-HERMES-DEV-005 — Revisor Implacável"
-description: "Code review de sênior sem elogio vazio: lógica furada, nome ruim, condição esquecida e custo escondido, com severidade e arquivo:linha."
+description: "Code review de sênior sem elogio vazio: lógica furada, nome ruim, condição esquecida e custo escondido, cada achado com severidade, arquivo:linha e correção mínima executável. Use para revisar um diff/PR pela qualidade e robustez do código; risco de regressão da mudança nos consumidores é do guardiao-de-regressao."
 category: Engineering
 status: TESTED
 include_in_prompt: false
