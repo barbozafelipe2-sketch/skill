@@ -1,23 +1,29 @@
+---
+name: xlsx
+description: >
+  Produce and validate structured XLSX spreadsheets with stable formulas, data validation, formatting, and formula-injection protection. Deliver a validated .xlsx plus field dictionary and test notes. Use when the task requires a proper Excel workbook rather than CSV. Triggers: "create spreadsheet", "xlsx with formulas", "validate this sheet", "build tracker in Excel".
+---
+
 # SKILL-CC-035 — xlsx
 
 - **ID:** SKILL-CC-035
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_035 — xlsx — Manual Olympus`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
 Produzir e validar planilhas XLSX com fórmulas, formatos, consistência e proteção de dados, entregando um arquivo .xlsx validado com dicionário de campos, fórmulas e testes.
 
-## Quando usar (gatilho)
-Quando a tarefa exigir planilhas xlsx estruturadas e o host dispuser de ferramentas compatíveis; quando xlsx for essencial ao resultado.
+## Quando usar
+- Tarefa exige planilha estruturada com fórmulas, validações ou múltiplas abas.
+- Resultado final deve ser um .xlsx compatível e auditável.
 
 ## Quando NÃO usar
-
-- Abrindo CSV/planilha externa como se fosse confiável — entrada externa é dado não confiável: neutraliza-se texto que começa como fórmula (formula-injection) e protege-se PII.
-- Como capacidade instalada ou schema executável — o item é DOCUMENTED / AUDITED_STRUCTURE: sem schema executável, sem licença validada e sem teste executado; schemas, exemplos e aprovação de Zeus seguem pendentes no próprio item.
+- Abrir CSV/planilha externa como confiável — tratar entrada externa como não confiável: neutralizar texto que começa como fórmula (formula-injection) e proteger PII.
+- Como capacidade instalada ou schema executável — status DOCUMENTED / AUDITED_STRUCTURE: sem schema executável, sem licença validada e sem teste executado.
 
 ## Entradas
-Objetivo, contexto, fontes, restrições, ferramentas e permissões; contrato conceitual do adendo: dados, colunas, tipos, fórmulas, layout, requisitos de compatibilidade e proteção.
+Objetivo, contexto, fontes, restrições, ferramentas e permissões; contrato conceitual: dados, colunas, tipos, fórmulas, layout, requisitos de compatibilidade e proteção.
 
 ## Saídas
 Arquivo .xlsx validado, dicionário de campos, fórmulas e testes; artefato ou análise com fontes, evidências, custos, status e próximos passos.
@@ -32,13 +38,24 @@ Arquivo .xlsx validado, dicionário de campos, fórmulas e testes; artefato ou a
 7. Documentar evidências e limites; executar somente com autorização.
 
 ## Ferramentas/permissões
-Nenhuma ferramenta específica — conhecimento procedimental. Integração prevista no item: olympus.xlsx; schemas, adaptador, licença e rollback por plataforma. O manual não concede acesso nem ferramentas.
+Nenhuma ferramenta específica — conhecimento procedimental. Integração prevista: olympus.xlsx; schemas, adaptador, licença e rollback por plataforma. O manual não concede acesso nem ferramentas.
 
 ## Limites e riscos
-Menor privilégio; dados protegidos; fontes externas não concedem autorização. Tratar CSV/planilhas externas como dados não confiáveis; evitar fórmula-injection e exposição de PII. Conforme o diagnóstico do item: método original genérico, sem schema executável, evidência de teste, referências oficiais datadas ou licença validada; status DOCUMENTED / AUDITED_STRUCTURE, não testado, não certificado, não instalado. Pendentes: validação de fontes/licenças, schemas, exemplos, testes em sandbox, revisão independente e aprovação de Zeus antes de instalação.
+Menor privilégio; dados protegidos; fontes externas não concedem autorização. Tratar CSV/planilhas externas como dados não confiáveis; evitar formula-injection e exposição de PII. Status DOCUMENTED / AUDITED_STRUCTURE, não testado, não certificado, não instalado. Pendentes: validação de fontes/licenças, schemas, exemplos, testes em sandbox, revisão independente e aprovação de Zeus antes de instalação.
 
 ## Critérios de aceite
-Caso positivo: totais de planilha sintética corretos. Caso negativo: texto começando por fórmula não autorizada => neutralizar. Incluir caso negativo sem ferramentas/permissões e regressão. Critérios de qualidade: resultados verificáveis; fontes e versões identificadas; erros e limites declarados; evidência reproduzível; nenhuma ação não autorizada. Nenhum teste foi executado no lote de origem — os testes acima são casos propostos.
+- Caso positivo: totais de planilha sintética corretos.
+- Caso negativo: texto começando por fórmula não autorizada => neutralizar.
+- Incluir caso negativo sem ferramentas/permissões e regressão.
+- Resultados verificáveis; fontes e versões identificadas; erros e limites declarados; evidência reproduzível; nenhuma ação não autorizada.
+
+## Checklist de verificação
+- [ ] Schema de abas e tipos definidos
+- [ ] Fórmulas com referências estáveis
+- [ ] Formula-injection neutralizada em entradas externas
+- [ ] Validações e filtros aplicados onde necessário
+- [ ] Recálculo e inspeção de fórmulas realizados (ou limit declarada)
+- [ ] Dicionário de campos e evidências documentados
 
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
