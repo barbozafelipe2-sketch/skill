@@ -1,8 +1,15 @@
+---
+name: source-verification-fact-checking
+description: "Verifica alegações contra o artefato primário com proveniência, data, tipo de fonte e veredito fixo (confirmed/contradicted/unverifiable). Use ao auditar obra de outros agentes, avaliar alegação externa sem artefato, registrar fontes ou quando fontes conflitam e a alegação dirige pagamento, publicação ou build. Não converta ausência de evidência em falsidade nem repetção em corroboração."
+type: workflow
+lifecycle: active
+---
+
 # SKILL-SL-010 — Source Verification & Fact-Checking
 
 - **ID:** SKILL-SL-010
 - **Fonte:** Skills Library (Hermes) — manual local `Source Verification & Fact-Checking`
-- **Versão:** 1.0.1
+- **Versão:** 1.1 (2026-12-12)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -15,7 +22,6 @@ Capacita a verificar alegações contra o artefato primário — não contra o r
 - Quando fontes conflitam ou quando uma alegação vai dirigir pagamento, publicação ou o build de outro agente.
 
 ## Quando NÃO usar
-
 - Convertendo 'o artefato não menciona' em 'a alegação é falsa' — ausência de evidência é achado, não veredito; o veredito honesto é 'unverifiable'.
 - Contando repetição como corroboração — dez páginas repetindo o mesmo press release são uma fonte; independência é não se copiarem.
 - Checando contra resumo, thread ou relato sobre o artefato — verifica-se contra o artefato primário; snippet de busca e resumo de IA são ponteiros, nunca fontes.
@@ -41,7 +47,7 @@ Capacita a verificar alegações contra o artefato primário — não contra o r
 8. Arquive o resultado onde o próximo checador o encontrará: o registro deve permitir a outro agente reproduzir o veredito sem ajuda; se não permite, é resumo, não auditoria.
 
 ## Ferramentas/permissões
-nenhuma ferramenta específica — conhecimento procedimental (método SIFT de Mike Caulfield; pesquisa Civic Online Reasoning do Stanford History Education Group; IFCN Code of Principles; orientação de verificação do First Draft News)
+Nenhuma ferramenta específica — conhecimento procedimental (método SIFT de Mike Caulfield; pesquisa Civic Online Reasoning do Stanford History Education Group; IFCN Code of Principles; orientação de verificação do First Draft News).
 
 ## Limites e riscos
 - Ausência de evidência é achado, não veredito: "o artefato não menciona" ≠ "a alegação é falsa" — 'unverifiable' existe para relatar not-found honestamente, sem arredondar para "provavelmente ok".
@@ -62,6 +68,16 @@ nenhuma ferramenta específica — conhecimento procedimental (método SIFT de M
 - Rótulo tested vs. hypothesis aplicado
 - Conflitos preservados com ambas as proveniências, não mediados
 - Resultado arquivado onde o próximo checador o encontrará
+
+## Checklist de verificação
+- [ ] Alegação reformulada com objeto + data
+- [ ] Artefato primário localizado ou inacessibilidade declarada
+- [ ] Leitura lateral e tipo de fonte registrados
+- [ ] Versão/cânone confirmados a partir do artefato
+- [ ] Comparação com ponteiros exatos
+- [ ] Veredito em formato fixo com NOT CHECKED
+- [ ] Direito de réplica aplicado ou escalado
+- [ ] Resultado arquivado de forma reproduzível
 
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
