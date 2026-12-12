@@ -1,7 +1,14 @@
+---
+name: autopsia-de-erro
+description: "Gera autópsia curta de falha relevante com evidência, causa-raiz e regra nova executável promovida a destino legível (AGENTS.md, SKILL.md ou checklist). Use quando entrega for rejeitada, processo falhar após conserto, erro repetir ou missão fechar com falhas. Não use para erro trivial ou durante emergência."
+type: workflow
+lifecycle: active
+---
+
 # SKILL-HERMES-APR-001 — Autópsia de Erro
 
 - **ID:** SKILL-HERMES-APR-001
-- **Versão:** 1.2 (2026-12-10)
+- **Versão:** 1.3 (2026-12-12)
 - **Status:** TESTED (2026-12-09 — pipeline completo ordenado pelo Felipe: criar → melhorar → catalogar → testar; teste real executado com QC contra os critérios desta skill: autópsia real da remada-baixa v1 (Fábrica de Vídeos) — cadeia completa, causa classificada (verificação insuficiente) e regra do frame de 0,2s confirmada na ocorrência seguinte (puxada v2); entregável e QC em ~/workspace/hades-10-skills/testes/autopsia-de-erro/REPORT.md)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "sem isso o agente erra o mesmo erro em outro projeto com outro nome".
 
@@ -94,8 +101,8 @@ Toda falha relevante ganha uma **autópsia** curta e arquivada: o que foi tentad
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill por ordem do Felipe ("Cria as 10"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo da Fase 2 do pipeline (Protocolo Universal — skill mode completo conferido item a item: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, relação com as primas — tudo presente) + SkillSpector SAFE (score 0, 0 issues; relatório em ~/workspace/tools/skillspector-reports/hades-10/autopsia-de-erro.json). Correção aplicada: adicionada a seção "Evidências de homologação" (padrão das skills de referência HOM-001/DEC-001), que faltava na v1.0.
-
 - **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+- **v1.3 (2026-12-12):** frontmatter YAML adicionado com description forte e triggers; densificação mínima; checklist reforçado. Poseidon daily audit.
 
 ## Evidências de homologação
 - 2026-12-09: TESTED — autópsia real da remada-baixa v1 (Fábrica de Vídeos) — cadeia completa, causa classificada (verificação insuficiente) e regra do frame de 0,2s confirmada na ocorrência seguinte (puxada v2). Entregável e QC: ~/workspace/hades-10-skills/testes/autopsia-de-erro/REPORT.md. Scan SkillSpector SAFE (score 0) arquivado em ~/workspace/skill-intake/vereditos.json.
