@@ -1,8 +1,8 @@
 {
-  "last_run": "2026-12-11T15:17:30Z",
-  "total_skills": 506,
-  "processed_count": 15,
-  "remaining": 491,
+  "last_run": "2026-12-12T15:18:00Z",
+  "total_skills": 567,
+  "processed_count": 20,
+  "remaining": 547,
   "cycle_complete": false,
   "processed": [
     {
@@ -124,13 +124,54 @@
       "improvements": "Added YAML frontmatter. Streamlined method and rules. Added Verification checklist. Preserved short output contract, timebox escalation, and NÃO CONFIRMADO discipline. Version 1.1.",
       "score_before": 7.5,
       "score_after": 9
+    },
+    {
+      "name": "autopsia-de-erro",
+      "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/autopsia-de-erro",
+      "processed_at": "2026-12-12T15:16:52Z",
+      "improvements": "Added YAML frontmatter with strong description and triggers. Bumped to v1.3. Added changelog entry. Preserved all procedure, travas, checklist, homologation evidence and lessons from real test.",
+      "score_before": 8.5,
+      "score_after": 9.5
+    },
+    {
+      "name": "source-verification-fact-checking",
+      "path": "skills/conhecimento-e-pesquisa/pesquisa-e-investigacao/source-verification-fact-checking",
+      "processed_at": "2026-12-12T15:17:20Z",
+      "improvements": "Added YAML frontmatter. Bumped to v1.1. Added Verification checklist. Preserved SIFT method, fixed verdict format, replica rights and all limits.",
+      "score_before": 8,
+      "score_after": 9.5
+    },
+    {
+      "name": "wide-research",
+      "path": "skills/conhecimento-e-pesquisa/pesquisa-e-investigacao/wide-research",
+      "processed_at": "2026-12-12T15:17:26Z",
+      "improvements": "Added YAML frontmatter. Added When NOT to Use and Verification checklist. Made rules denser while preserving manager contracts, concurrency guidance and coverage reporting.",
+      "score_before": 7,
+      "score_after": 9
+    },
+    {
+      "name": "yeknal-research-analysis",
+      "path": "skills/conhecimento-e-pesquisa/pesquisa-e-investigacao/yeknal-research-analysis",
+      "processed_at": "2026-12-12T15:17:40Z",
+      "improvements": "Added YAML frontmatter. Bumped to v1.1. Added Verification checklist. Preserved primary sources priority, fact/inference separation and confidence grading.",
+      "score_before": 7.5,
+      "score_after": 9
+    },
+    {
+      "name": "algorithmic-art",
+      "path": "skills/design-e-visual/design-grafico-e-marca/algorithmic-art",
+      "processed_at": "2026-12-12T15:17:53Z",
+      "improvements": "Added YAML frontmatter. Bumped to v1.1. Added Verification checklist. Preserved seed determinism, license checks, sandbox rules and documented-status limits.",
+      "score_before": 7.5,
+      "score_after": 9
     }
   ],
   "next_candidates": [
-    "source-verification-fact-checking",
-    "wide-research",
-    "yeknal-research-analysis",
-    "(next alphabetical in pesquisa-e-investigacao or following subcategory)"
+    "brand-identity",
+    "canvas-design",
+    "color-theory",
+    "design-e-branding-contraste-tipografia-e-tokens-apolo",
+    "design-for-print"
   ],
-  "notes": "Ordering by alphabetical path as stable fallback. Daily batch of 5 completed on main. All commits on main. Next batch starts at source-verification-fact-checking."
+  "notes": "Ordering by alphabetical path as stable fallback. Daily batch of 5 completed on main. All commits on main. Next batch starts at brand-identity."
 }
