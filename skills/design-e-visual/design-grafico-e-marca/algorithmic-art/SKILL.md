@@ -1,8 +1,15 @@
+---
+name: algorithmic-art
+description: "Gera arte procedural reprodutível com seed, parâmetros e revisão estética de modo que o mesmo gerador, seed e ambiente reproduzam o mesmo resultado rastreável. Use somente quando a tarefa exigir arte procedural reprodutível e ferramentas adequadas estiverem disponíveis. Não use como capacidade certificada nem execute código não confiável fora de sandbox."
+type: workflow
+lifecycle: active
+---
+
 # SKILL-CC-017 — algorithmic-art
 
 - **ID:** SKILL-CC-017
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_017 — algorithmic-art — Manual Olympus`
-- **Versão:** 1.0.1
+- **Versão:** 1.1 (2026-12-12)
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -12,7 +19,6 @@ Gerar arte procedural reprodutível com semente (seed), parâmetros e revisão e
 Somente quando a tarefa exigir arte procedural reprodutível e o host tiver ferramentas adequadas; quando algorithmic-art for essencial ao resultado.
 
 ## Quando NÃO usar
-
 - Como capacidade instalada ou certificada — o manual é DOCUMENTED / AUDITED_STRUCTURE, sem contrato técnico validado nem evidências de execução; instalação exige as pendências do item e aprovação de Zeus.
 - Executando código não confiável fora de sandbox.
 - Sem declarar variações dependentes de versão/renderer no resultado.
@@ -50,6 +56,15 @@ Somente quando a tarefa exigir arte procedural reprodutível e o host tiver ferr
 - Negativo: parâmetro inválido ou consumo excessivo => falha controlada.
 - Regressão conforme o método original.
 - Qualidade: saída rastreável, critério de sucesso explícito, registro de ferramenta, versão, ambiente, custos e falhas, comparação com requisitos, sem alegar execução inexistente. Nenhum teste foi executado no lote de origem — os cenários são propostas.
+
+## Checklist de verificação
+- [ ] Seed fixada e gerador determinístico definido
+- [ ] Fontes e licenças verificadas
+- [ ] Parâmetros separados de implementação
+- [ ] Execução apenas com autorização
+- [ ] Amostras renderizadas e revisadas esteticamente
+- [ ] Metadados de reprodução exportados
+- [ ] Evidências, custos e limites documentados
 
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
