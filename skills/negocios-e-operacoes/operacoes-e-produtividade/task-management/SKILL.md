@@ -1,5 +1,7 @@
 # Task Management
 
+- **Status:** DOCUMENTED (declarado em 2026-12-12, reconciliação Hermes × Athena: o arquivo não declarava status; a skill nunca foi testada — conhecimento documentado, não capacidade certificada)
+
 ## Keep the user's list separate from yours
 
 - `todo.write` is your own checklist for the work in front of you. Never put the user's tasks there or read it as their list.

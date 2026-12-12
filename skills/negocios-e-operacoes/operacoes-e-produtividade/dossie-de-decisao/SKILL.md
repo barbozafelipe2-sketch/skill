@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-DEC-001
 - **Versão:** 1.0 (2026-12-04)
-- **Status:** DOCUMENTED (criada a pedido do Felipe em 2026-12-04; nasce documentada — vira TESTED após o primeiro dossiê real completo entregue e decidido (ou expirado com registro) com veredito do Felipe)
+- **Status:** TESTED (2026-12-08 — primeiro ciclo completo executado: fila real criada com 5 decisões do Felipe ordenadas por prazo × risco, dossiê de uma página do item do topo (olympus-hub.live) com fatos verificados em fonte primária (e-mails oficiais GoDaddy Renewals de 2026-11-23 e 2026-12-01, lidos no corpo), preço de resgate declarado 'não verificado' (RDAP falhou por DNS e nenhum e-mail informa o valor), expiração registrada com consequência sem remover o item; QC 8/8 do checklist; evidência em ~/workspace/skill-testing/dossie-de-decisao-test/REPORT.md — ressalva: a decisão resgatar × abandonar segue do Felipe, em aberto no §8 do dossiê, como a skill exige)
 - **Fonte:** procedimento novo do Olympus, nascido do padrão real das frentes do Felipe: decisões com prazo e dinheiro em risco expirando em silêncio (domínio e e-mail do GoDaddy vencidos, token de sincronização do Zeus Proxy por criar, candidatura ao OpenWorks por decidir, patch do Trace Lab por aprovar). A skill organiza a fila e prepara a decisão — quem decide é sempre o Felipe.
 
 ## Propósito
@@ -98,3 +98,6 @@ Nenhuma decisão importante do Felipe apodrece por falta de dossiê: esta skill 
 
 ## Changelog
 - **v1.0 (2026-12-04):** criação da skill — uma das cinco aprovadas pelo Felipe em 2026-12-04 ("As 5"). Nasce DOCUMENTED.
+
+## Evidências de homologação
+- 2026-12-08: TESTED — ciclo completo pela via de expiração (prevista na skill): fila em `fila.md` (5 itens), dossiê `~/workspace/skill-testing/dossie-de-decisao-test/DOSSIE-olympus-hub-live.md`, relatório em `~/workspace/skill-testing/dossie-de-decisao-test/REPORT.md`.

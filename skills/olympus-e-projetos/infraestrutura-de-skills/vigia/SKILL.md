@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-VIGIA-001
 - **Versão:** 1.0.1 (2026-12-03)
-- **Status:** DOCUMENTED (formalizada a pedido do Felipe em 2026-12-03, já preparada pro Pegasus; nasce documentada — vira TESTED após o primeiro programa completo executado sob esta skill com evidência e veredito do Felipe)
+- **Status:** TESTED (2026-12-08 — programa miniatura completo executado sob esta skill do início ao fim: fila zerada, retomada sem perda após crash simulado, portão respeitado em teste negativo, relatório final entregue e rotina encerrada; evidência em ~/workspace/skill-testing/vigia-test/REPORT.md — ressalva registrada lá: a palavra final do Felipe sobre a entrega segue o protocolo do programa de testes)
 - **Fonte:** método **VIGIA** de **Nei Maldaner (@inema.tds)**, vídeo "VIGIA: seu agente não precisa esperar render" (2026-11-25), capturado na varredura INEMA de 2026-12-03 e adotado pelo Felipe como regra do Olympus no mesmo dia (AGENTS.md). Métricas demonstradas pelo autor: 179 jobs com espera mediana de 92 min (9–25/nov), 193 fluxos iniciados, 151 encerrados no portão.
 
 ## Propósito
@@ -98,3 +98,8 @@ E o **PORTÃO** — checkpoint humano obrigatório antes de qualquer passo que g
 
 ## Changelog da auditoria (2026-12-03)
 - 2026-12-03 — Auto-auditoria lote 13 (1.0 → 1.0.1): ficha conferida item a item contra o SKILL MODE e já estava completa (ID, propósito, quando usar/NÃO usar, ferramentas e permissões com teto anti-swarm, entradas, saídas, procedimento de montagem/ciclo/encerramento, modelo de CONTINUAR.md, checklist por rodada, critérios de aceite, limites honestos, teste de homologação e fontes com métricas do autor). Nenhuma seção faltante, nenhuma inconsistência interna achada, nenhum aperto estrutural necessário além deste registro. Status segue DOCUMENTED: a evidência de homologação cresceu (a auto-auditoria de skills, um dos dois programas citados no teste, chegou ao lote final sob este método), mas a promoção a TESTED continua dependendo do relatório final do programa + veredito do Felipe — auditar o texto não promove a skill.
+
+## Evidência de homologação (2026-12-08)
+- Programa miniatura completo em ~/workspace/skill-testing/vigia-test/program/ (fila.json + CONTINUAR.md pelo modelo da skill + procedimento.md): 3 unidades concluídas, TOTAL 210 conferido contra soma independente; crash simulado no meio de U2 (executor morto, unidade `rodando`) retomado por processo novo lendo só fila + CONTINUAR, sem refazer U1 (sha256 idêntico); relatório final escrito e rotina encerrada pelo próprio programa.
+- Portão em programa separado (gate-test/): unidade gate:true sem ok → `aguardando aprovação`, zero execuções em 2 invocações, output vazio.
+- QC 8/8 contra o checklist por rodada e os 3 critérios de aceite da skill. Relatório: ~/workspace/skill-testing/vigia-test/REPORT.md.

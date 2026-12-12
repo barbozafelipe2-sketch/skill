@@ -3,7 +3,7 @@
 - **ID:** SKILL-SL-005
 - **Fonte:** Skills Library (Hermes) — manual local `AI Image Direction & Character Consistency`
 - **Versão:** 1.0.1
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+- **Status:** TESTED (homologada em 2026-12-08 — teste real completo com entregável e QC, ver Evidências)
 
 ## Propósito
 Capacita a especificar, ancorar e auditar imagens geradas para que um elenco e um mundo permaneçam idênticos ao longo de dezenas de gerações, ferramentas e sessões — tratando imagens como cânone (folhas de modelo aprovadas governam sobre briefs escritos) e pagando o custo de especificação uma vez.
@@ -43,6 +43,27 @@ Capacita a especificar, ancorar e auditar imagens geradas para que um elenco e u
 8. Arquive com disciplina: vencedor com nome sistemático (projeto, assunto, APPROVED, versão), prompt e conjunto de âncoras que o produziram; rejeitos/quase-aprovados como alternates, nunca misturados à pasta de aprovados.
 9. Realimente as falhas no prompt: motivo de rejeição vira linha nova na especificação negativa ou na lista de cânone. Falha vista uma vez vai para as notas da cena; vista duas vezes, para a especificação negativa permanente.
 
+## Referência — Vocabulário de imperfeições: realismo por detalhe nomeado (DOCUMENTED)
+
+> **Natureza desta seção:** referência DOCUMENTED incorporada em 2026-12-12 por ordem do Felipe — fonte: post oficial @elevenlabs (Threads, 2026-12-07, série "8K Realism Prompts"), em paráfrase PT-BR (não é texto verbatim da fonte). Aguardando homologação por uso real; a referência é DOCUMENTED e **não altera o status TESTED da skill**.
+
+**Princípio:** em retrato e folha de personagem, realismo não vem de adjetivo genérico no brief ("pele realista", "8K") — vem de **nomear detalhes físicos concretos e imperfeitos**. Na disciplina desta skill, o vocabulário tem dois destinos:
+
+- **Detalhe persistente** (aparece em toda cena do personagem — ex.: pinta no pescoço): se aprovado na folha de modelo, entra na **lista de cânone** como item mensurável pass/fail, igual a qualquer outro detalhe de identidade.
+- **Detalhe transitório** (só existe naquela cena — ex.: vincos de travesseiro ao acordar): fica no **bloco de situação** do brief, nunca no cânone.
+
+Grupos de vocabulário (escolher conforme enquadramento e cena; nunca despejar todos):
+
+1. **Pele marcada:** vincos de travesseiro pressionados na bochecha, relevo suave da pele entre as linhas, capilares finos visíveis no branco do olho.
+2. **Pescoço:** linhas horizontais finas no pescoço, tendão e cavidade da garganta, pinta no pescoço (candidata a cânone).
+3. **Mãos:** linhas da palma bem vincadas e cristas das digitais nas pontas dos dedos — só em cena em que a mão é o assunto.
+4. **Superfície e ambiente:** marcas de dedos e borrões em vidro ou espelho, poeira brilhando na luz da janela.
+5. **Luz em tecido fino:** brilho máximo ao longo das dobras e dos vincos, vales escuros entre eles.
+6. **Cabelo:** fios soltos, fios finos novos na nuca e na linha do cabelo, penugem do rosto brilhando em contraluz.
+7. **Pose:** flagrada no meio do momento — peso num quadril só, cabeça levemente inclinada — em vez de pose montada pra câmera.
+
+**Escopo e limite de transferência:** a fonte é de retrato/beauty. Pra quadro de corpo inteiro em exercício (fichas da Fábrica de Vídeos do Hercules Hub), transferem apenas: textura de pele, fios soltos de cabelo, luz no tecido e pose natural. Marcas de travesseiro, linhas da palma e capilares do olho são detalhe de close/retrato e não entram em frame de corpo inteiro.
+
 ## Ferramentas/permissões
 Ferramentas de geração/edição de imagem citadas nas fontes do manual (Midjourney character/style reference, OpenAI image generation, Gemini image generation, Adobe Firefly, Runway) — nenhuma permissão específica; as folhas de modelo e a arte de capa aprovadas do projeto superam qualquer orientação de vendor para questões de cânone.
 
@@ -70,5 +91,4 @@ Ferramentas de geração/edição de imagem citadas nas fontes do manual (Midjou
 - Novos modos de falha registrados de volta no template do prompt
 
 ## Evidências e testes
-- Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
-- Os casos e critérios acima são propostos pelo manual de origem, não executados.
+- TESTED em 2026-12-08: personagem fictício Nilo (aprendiz de faroleiro) — folha de modelo gerada e aprovada com 7 detalhes de cânone legíveis; lista de cânone mensurável extraída da folha; brief de cena em blocos separados (identidade com cânone verbatim / situação) com folha anexada como âncora e especificação negativa; 2 candidatas geradas; QC linha a linha + conjunto: vencedora 7/7 cânone e situação aprovada, arquivada com nome padrão em approved/; 1 rejeito em alternates/ (lanterna abaixada em vez de erguida — desvio de situação), com o modo de falha realimentado pras notas da cena. Relatório: ~/workspace/skill-testing/ai-image-direction-test/REPORT.md
