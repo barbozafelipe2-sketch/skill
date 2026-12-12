@@ -1,3 +1,10 @@
+---
+name: wide-research
+description: "Coordena um manager subagent que distribui a mesma tarefa de pesquisa em muitos inputs independentes e retorna conjunto normalizado de resultados. Use para wide research, parallel research, high-volume lookup ou screening com subtasks independentes e schema fixo. Não use para tarefa single-item ou subtasks dependentes."
+type: workflow
+lifecycle: active
+---
+
 # Wide Research
 
 ## Purpose
@@ -8,7 +15,10 @@ Coordinate one manager subagent that fans out the same research task across many
 - Each subtask should return the same structured fields.
 - The user asks for "wide research", "parallel research", or high-volume lookup/screening.
 
-Do not use this workflow for single-item tasks or when subtasks depend on each other.
+## When NOT to Use
+- Single-item tasks.
+- Subtasks that depend on each other.
+- Cases where normalized schema cannot be defined in advance.
 
 ## Tooling
 Use exactly one manager subagent for the overall operation.
@@ -37,10 +47,16 @@ Manager output contract:
 6. Reply to the user immediately that wide research has started; do not block on completion.
 7. In the final user-facing output, report verified coverage (`success_count/total`) and unresolved gaps. Distinguish pending, failed, stopped, and never-started inputs. Count completed items once, even if they needed several attempts.
 
+## Verification checklist
+- [ ] Inputs deduplicated and normalized
+- [ ] Schema minimal and explicit
+- [ ] Exactly one manager used
+- [ ] Workers scoped to single items
+- [ ] Immediate user acknowledgment sent
+- [ ] Coverage and gaps reported in final output
+- [ ] Failures and retries distinguished
+
 ## Available connectors
-
 - This skill uses native tools and does not require an account connector.
-
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
 - If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
