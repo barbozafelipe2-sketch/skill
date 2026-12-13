@@ -1,0 +1,5 @@
+name: teoria-dos-jogos
+title: SKILL-HERMES-DEC-003 — Teoria dos Jogos (Polak, Yale)
+description: Análise de situações estratégicas pelo método do curso Game Theory de Ben Polak (Yale ECON 159, Open Yale Fall 2007, via OpenCulture) — modelar jogadores/estratégias/payoffs, dominância e deleção iterada, melhores respostas e equilíbrio de Nash, estratégias mistas, estabilidade evolutiva, indução retroativa e perfeição em subjogos, jogos repetidos e cooperação, informação assimétrica, sinalização e leilões/maldição do vencedor. Para negociações, concorrência e decisões estratégicas do Felipe e para as aulas de Teoria dos Jogos em Conhecimentos Gerais; não é previsão certa de comportamento nem ensino de manipulação.
+category: Decision
+include_in_prompt: false

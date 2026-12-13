@@ -1,0 +1,5 @@
+name: valuation-damodaran
+title: SKILL-HERMES-FIN-005 — Valuation & Finanças Corporativas (Damodaran, NYU)
+description: Avaliação de empresas e projetos pelo método do curso Corporate Finance de Aswath Damodaran (NYU Stern, via OpenCulture) — hurdle rate montada por componentes (taxa livre de risco, prêmio de risco, beta bottom-up, custo da dívida, WACC), retornos incrementais vs. custo de capital, DCF de FCFF/FCFE com valor terminal disciplinado, valuation relativo por múltiplos ajustados sem confundir preço com valor, opções reais, estrutura de capital (custo de capital/APV) e política de dividendos. Para as perguntas de valuation e as aulas de Economia do Felipe; não é recomendação de investimento.
+category: Finance
+include_in_prompt: false

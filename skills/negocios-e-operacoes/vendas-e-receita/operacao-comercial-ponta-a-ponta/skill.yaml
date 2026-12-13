@@ -1,0 +1,6 @@
+name: operacao-comercial-ponta-a-ponta
+title: "SKILL-HERMES-NEG-007 — Operação Comercial Ponta a Ponta (serviços locais / STR turnover, Miami)"
+description: "Pipeline comercial único lista → contato → diagnóstico/preço → proposta → follow-up → fechamento → entrega para serviços locais em Miami (foco STR turnover, corredor Collins), fundindo prospeccao-local-b2b, automacao-de-follow-up, diagnostico-4l-e-ficha-de-precos, operacao-de-campo-turnover e guardiao-de-pipeline. Três portões de aprovação do Felipe: lista qualificada, campanha/canal novo e proposta fora do padrão — a skill orienta e prepara, NÃO executa outreach sozinha. Inclui condições de parada anti-spam, log auditável do funil e a ação de hoje do guardião."
+category: Business
+status: DOCUMENTED
+include_in_prompt: false

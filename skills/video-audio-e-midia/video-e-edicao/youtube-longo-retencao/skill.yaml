@@ -1,0 +1,6 @@
+name: youtube-longo-retencao
+title: "SKILL-HERMES-VID-010 — YouTube Longo com Retenção"
+description: "Estrutura episódios longos de YouTube pra reter até o fim: promessa testável alinhada a título/thumbnail, esqueleto em atos com open loops registrados e pagos, abertura nos primeiros 30 segundos no padrão da métrica Intro oficial, mini-payoffs a cada bloco, capítulos no formato oficial do YouTube Help (primeiro timestamp 00:00, mínimo de 3, capítulos de 10s ou mais) e leitura sistemática da curva de retenção do Analytics pelos 4 momentos oficiais (Intro, top moments, spikes, dips) comparada à retenção típica do canal, terminando em 1–3 mudanças pro próximo episódio. Irmã de short-form-video-editing (curto) e faceless-channel-operations (operação do canal), sem duplicá-las."
+category: Video
+status: DOCUMENTED
+include_in_prompt: false

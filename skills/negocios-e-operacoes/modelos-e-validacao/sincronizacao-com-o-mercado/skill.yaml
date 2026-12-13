@@ -1,0 +1,6 @@
+name: sincronizacao-com-o-mercado
+title: "SKILL-HERMES-BIZ-013 — Sincronização com o Mercado (ciclo curto de sinais e ajustes)"
+description: "Manter preço, oferta e calendário da operação sincronizados com o mercado por um ciclo curto e fixo: coletar poucos sinais verificáveis (preço de concorrente real, demanda sazonal, custo de insumo), decidir ajustes pequenos e registrá-los — em vez de reagir a cada ruído ou acordar defasado uma vez por ano."
+category: Operations
+status: DOCUMENTED
+include_in_prompt: false

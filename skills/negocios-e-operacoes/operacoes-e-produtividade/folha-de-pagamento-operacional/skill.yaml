@@ -1,0 +1,6 @@
+name: folha-de-pagamento-operacional
+title: "SKILL-HERMES-NEG-008 — Folha de Pagamento Operacional (custo total e calendário)"
+description: "Operar a folha de uma equipe pequena sem surpresa: custo total real por pessoa (salário + encargos + benefícios + provisões), calendário de obrigações com datas, e conferência pré-pagamento — pra folha nunca ser descoberta no dia de pagar."
+category: Operations
+status: DOCUMENTED
+include_in_prompt: false

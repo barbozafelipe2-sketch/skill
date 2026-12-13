@@ -1,0 +1,6 @@
+name: scanner-de-recibos
+title: "SKILL-HERMES-FIN-008 — Scanner de Recibos"
+description: "Foto de recibo → OCR → extrai fornecedor, data, valor e categoria → registra em ledger local de despesas (CSV com colunas fixas, foto arquivada como prova) → relatório por período com totais por categoria e fornecedor. Conferência campo a campo obrigatória: campo ilegível vai como 'ilegível' com revisão pendente — nunca inventar valor. Deduplicação por fornecedor+data+valor antes de gravar. Categorias alinhadas ao espelho-de-gasto (FIN-003); recibos etiquetados como potencial evidência de dedução nos EUA servem à us-taxes-for-individuals (SL-085) — a skill organiza registros, NÃO faz declaração nem dá aconselhamento fiscal. Privacidade: fotos e ledger só em uso local, sem OCR em nuvem de terceiro sem aprovação do Felipe."
+category: Finance
+status: DOCUMENTED
+include_in_prompt: false

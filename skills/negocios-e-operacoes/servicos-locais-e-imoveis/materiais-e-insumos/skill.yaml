@@ -1,0 +1,6 @@
+name: materiais-e-insumos
+title: "SKILL-HERMES-LOCAL-004 — Materiais e Insumos (especificar, comparar e comprar certo pra obra e operação)"
+description: "Especificar materiais e insumos de obra/operação por desempenho e custo total (não pelo menor preço da etiqueta): ficha por aplicação com 2–3 opções comparáveis, custo por unidade de uso, durabilidade esperada e onde comprar — pra kitnet, reforma ou operação não pagar duas vezes pelo barato que falha."
+category: Operations
+status: DOCUMENTED
+include_in_prompt: false

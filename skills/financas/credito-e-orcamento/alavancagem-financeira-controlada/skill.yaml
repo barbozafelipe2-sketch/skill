@@ -1,0 +1,6 @@
+name: alavancagem-financeira-controlada
+title: "SKILL-HERMES-FIN-007 — Alavancagem Financeira Controlada"
+description: "Avaliar e usar alavancagem (crédito, financiamento, parcelamento) como ferramenta com trava numérica: só entra dívida cuja parcela cabe no caixa projetado com folga, cujo custo total é conhecido antes de assinar, e cuja saída (quitação antecipada) está escrita antes de entrar."
+category: Operations
+status: DOCUMENTED
+include_in_prompt: false

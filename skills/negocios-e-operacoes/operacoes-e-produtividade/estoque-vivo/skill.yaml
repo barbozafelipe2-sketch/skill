@@ -1,0 +1,6 @@
+name: estoque-vivo
+title: "SKILL-HERMES-NEG-009 — Estoque Vivo (inventário que se atualiza sozinho no processo)"
+description: "Manter o inventário de uma operação pequena (insumos de turnover, produtos, materiais) sempre igual ao físico, embutindo a baixa e a reposição no próprio processo de uso — com ponto de reposição por item e divergência caçada na semana em que nasce."
+category: Operations
+status: DOCUMENTED
+include_in_prompt: false

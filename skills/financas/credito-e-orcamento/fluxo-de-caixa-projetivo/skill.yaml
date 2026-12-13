@@ -1,0 +1,6 @@
+name: fluxo-de-caixa-projetivo
+title: "SKILL-HERMES-FIN-006 — Fluxo de Caixa Projetivo (13 semanas rolantes)"
+description: "Manter uma projeção rolante de caixa de 13 semanas da operação: entradas e saídas previstas semana a semana, com premissas declaradas, pra que falta de caixa seja vista 4+ semanas antes de acontecer — nunca na véspera."
+category: Operations
+status: DOCUMENTED
+include_in_prompt: false

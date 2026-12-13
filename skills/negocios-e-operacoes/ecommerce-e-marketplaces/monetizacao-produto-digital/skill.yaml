@@ -1,0 +1,6 @@
+name: monetizacao-produto-digital
+title: "SKILL-HERMES-BIZ-011 — Monetização de Produto Digital"
+description: "Transforma produto digital em comercial (contexto Hercules Hub): decisão do trilho de cobrança (web com Stripe Checkout/assinaturas vs. compra dentro do app pelas regras da loja), desenho do modelo de assinatura (flat, por assento, por uso, tiered; trial e dunning), checkout testado em sandbox com portal do cliente, páginas legais mínimas (termos, privacidade, reembolso — estrutura e checklist, não parecer jurídico) e observabilidade básica (eventos nomeados do funil, conversão semanal, MRR/churn do painel de cobrança, alertas com dono e limiar). Go-live comercial só com o portão da Etapa 6 e aprovação do Felipe."
+category: Business
+status: DOCUMENTED
+include_in_prompt: false

@@ -1,0 +1,6 @@
+name: mapa-de-licencas-e-alvaras
+title: "SKILL-HERMES-LOCAL-003 — Mapa de Licenças e Alvarás (o que a operação precisa, onde, até quando)"
+description: "Mapear, por negócio e localidade, todas as licenças, alvarás, registros e seguros obrigatórios da operação — com órgão emissor, custo, prazo de obtenção, validade e renovação — num mapa único que avisa antes de vencer e prova o que já está regular."
+category: Operations
+status: DOCUMENTED
+include_in_prompt: false

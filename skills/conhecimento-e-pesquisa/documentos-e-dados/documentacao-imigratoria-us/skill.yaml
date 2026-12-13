@@ -1,0 +1,6 @@
+name: documentacao-imigratoria-us
+title: "SKILL-HERMES-PESQ-005 — Documentação Imigratória EUA (organização e acompanhamento documental)"
+description: "SOMENTE organização e acompanhamento documental de processo imigratório nos EUA: pasta por processo com índice, registro de recibos USCIS (número de 13 caracteres, received date, formulário, escritório, a partir do I-797C), checklist administrativo derivado das instruções oficiais do formulário em uscis.gov (com edition date), acompanhamento de status no Case Status Online e de tempos no Check Case Processing Times, e calendário de marcos datados. NÃO é aconselhamento jurídico: não avalia elegibilidade, não escolhe estratégia, não preenche nem protocola formulário e não prevê resultado — questões jurídicas viram 'pergunta pro advogado' registrada. Categoria conhecimento-e-pesquisa/documentos-e-dados, justificada no SKILL.md."
+category: Research
+status: DOCUMENTED
+include_in_prompt: false
