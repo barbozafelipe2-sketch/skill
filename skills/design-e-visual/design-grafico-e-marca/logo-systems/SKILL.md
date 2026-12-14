@@ -1,8 +1,13 @@
+---
+name: logo-systems
+description: Keep a brand mark intact and legible everywhere it appears by using a single master file from Felipe's own bank, composited — never redrawn, retyped, or approximated — with clear space, approved variants, and version discipline. Use when producing any branded artwork, post, cover, or product that carries a logo. Triggers: "place logo", "logo system", "brand mark", "composite logo", "logo placement".
+---
+
 # SKILL-SL-071 — Logo Systems
 
 - **ID:** SKILL-SL-071
 - **Fonte:** Skills Library (Hermes) — manual local `Logo Systems`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -14,7 +19,6 @@ Keep a brand mark intact and legible everywhere it appears by using a single mas
 - When supplying the mark to a third party, printer, or partner
 
 ## Quando NÃO usar
-
 - Redesenhando, traçando, redigitando, recolorindo, contornando, sombreando, esticando, inclinando, rotacionando ou cortando a marca — a única transformação permitida é escala proporcional.
 - Criando variantes ad-hoc — só alternates pré-aprovados em fundos adequados; abaixo da largura mínima registrada, variante simplificada aprovada ou muda-se o layout.
 - Fornecendo a terceiros screenshot ou download de rede social — fornece-se o arquivo master e a spec.
@@ -64,6 +68,14 @@ Keep a brand mark intact and legible everywhere it appears by using a single mas
 - No recoloring, outlining, or effects were applied to the mark itself
 - Placement matches the approved template from the last approved piece
 - Superseded logo versions are out of the working set
+
+## Checklist de verificação
+- [ ] Master localizado no bank de Felipe e confirmado atual
+- [ ] Escala apenas proporcional
+- [ ] Verificado zoomed contra master
+- [ ] Clear space respeitado
+- [ ] Fundo calmo; arte muda, logo não
+- [ ] Versões antigas removidas
 
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
