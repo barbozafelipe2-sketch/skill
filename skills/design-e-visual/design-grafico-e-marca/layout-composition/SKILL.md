@@ -1,8 +1,13 @@
+---
+name: layout-composition
+description: Compose pages and assets as explicit rules and measurements — geometry and binding first, a numeric grid, fixed series furniture, one template per page type, one dominant element per page, a designed eye path, and spreads checked as pairs. Use when laying out workbook pages, covers, post art, or any delivered document; when building or changing a page template. Triggers: "layout page", "compose workbook", "grid composition", "spread check", "layout composition".
+---
+
 # SKILL-SL-069 — Layout & Composition
 
 - **ID:** SKILL-SL-069
 - **Fonte:** Skills Library (Hermes) — manual local `Layout & Composition`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -12,7 +17,6 @@ Compose pages and assets as explicit rules and measurements — geometry and bin
 When laying out workbook pages, covers, post art, or any delivered document; when building or changing a page template; or when a composed page "feels wrong" and needs triage before proof.
 
 ## Quando NÃO usar
-
 - Decorando antes de travar a geometria do documento de produção — decisão que ignora o blueprint gera página não imprimível ou conta de reimpressão.
 - Com páginas internas full-bleed "para variar" — a borda branca do workbook é sistema deliberado; a variedade mora dentro da moldura.
 - Tratando layout como imagem achatada ou com palavras embutidas na arte — layout como regras sobrevive à troca de assets; palavras nunca entram na arte.
@@ -60,6 +64,14 @@ The programmatic composition pipeline (for the workbook: HTML/CSS rendered throu
 - Workspace test passed with a real pencil: the activity's physical action fits the space
 - The spread was checked as a pair, not as single pages, including density balance
 - Export is at full production resolution and proofed at 100% and at distance
+
+## Checklist de verificação
+- [ ] Geometria travada antes de qualquer desenho
+- [ ] Grid expresso em números no template
+- [ ] Furniture na posição padrão
+- [ ] Teste de lápis/workspace passado
+- [ ] Spread verificado como par
+- [ ] Proof a 100% e à distância
 
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
