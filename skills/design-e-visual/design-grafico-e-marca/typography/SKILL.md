@@ -1,8 +1,13 @@
+---
+name: typography
+description: Choose, set, and check type across Felipe's print and screen work so text is legible for its actual reader — early-reader workbook pages a 5-year-old can work on, functional answer keys a parent can scan, covers that carry the brand — using each brand's locked type pair, deliberate size/line-height/line-length settings, real type set in layout (never baked into generated art), and a final-size paper proof as the judge. Use when setting any text-bearing asset. Triggers: "set type", "typography", "type audit", "early reader text", "line height".
+---
+
 # SKILL-SL-067 — Typography
 
 - **ID:** SKILL-SL-067
 - **Fonte:** Skills Library (Hermes) — manual local `Typography`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -12,7 +17,6 @@ Choose, set, and check type across Felipe's print and screen work so text is leg
 When setting any text-bearing asset: workbook pages, covers, captions, sales pages, saga prose, or digital club pages — and when adopting a typeface or auditing a page's typography before approval.
 
 ## Quando NÃO usar
-
 - Trocando legibilidade por personalidade — quando a fonte display conflita com a leitura do corpo, a legibilidade vence.
 - Com fontes condensadas, decorativas ou faux-handwriting em texto instrucional pra leitor iniciante (early readers pedem letterforms claros: a e g de um andar, I/l/1 distintos, aberturas abertas).
 - Com lettering de display embutido na arte gerada — display é tipografia real composta no layout, nunca baked-in (irreprodutível e ineditável).
@@ -58,6 +62,14 @@ The layout/production pipeline (for Olympus Adventures: text-free generated art 
 - Hierarchy readable at a glance on the proof (title > instruction > body); three-second test passed
 - Page proof printed at final size and checked before approval
 - Quote style and punctuation conventions consistent (series style: double curly quotes), inherited from the production template
+
+## Checklist de verificação
+- [ ] Texto classificado antes de setar
+- [ ] Par travado da marca usado; teste de glyphs PT/EN/ES
+- [ ] Line-height e line length adequados ao leitor
+- [ ] Display como type real, nunca baked-in
+- [ ] Proof em papel a tamanho final
+- [ ] Teste de 3 segundos passado
 
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
