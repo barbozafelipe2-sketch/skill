@@ -1,8 +1,13 @@
+---
+name: thumbnail-design
+description: Design thumbnails that win the click honestly at feed size: one idea, one large focal subject, the project's signature element as the recurring brand anchor, text rationed to 0–4 words, designed together with the title at script stage, and verified by shrink, grid and grayscale tests. Use when packaging an episode at script lock or choosing among candidate stills. Triggers: "thumbnail design", "YouTube thumbnail", "package episode", "CTR packaging", "thumbnail test".
+---
+
 # SKILL-SL-019 — Thumbnail Design
 
 - **ID:** SKILL-SL-019
 - **Fonte:** Skills Library (Hermes) — manual local `Thumbnail Design`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -15,7 +20,6 @@ Design thumbnails that win the click honestly at feed size: one idea, one large 
 - Reviewing a published episode's CTR together with its early retention.
 
 ## Quando NÃO usar
-
 - Como clickbait — a thumbnail precisa ser paga pelo vídeo: nada de imagem que o episódio nunca mostra.
 - Montando várias cenas numa thumbnail só, frase inteira em letra pequena, ou repetindo o título palavra por palavra.
 - Colocando rosto na thumbnail de canal faceless porque "rostos funcionam" — no Blue Blood, o personagem recorrente é o brilho azul; a regra zero-texto mantém a thumbnail idêntica nos feeds PT/EN/ES.
@@ -65,6 +69,14 @@ Design thumbnails that win the click honestly at feed size: one idea, one large 
 - Grayscale separation check passed
 - Alternates filed for post-publish testing, testing a real question
 - CTR logged together with early retention after publish
+
+## Checklist de verificação
+- [ ] Conceito nomeado no script lock
+- [ ] ≥3 stills do próprio episódio, variações de composição
+- [ ] Texto 0–4 palavras, não repete título
+- [ ] Shrink test + grid + grayscale passados
+- [ ] Alternates testam pergunta real
+- [ ] CTR + retenção logados pós-publish
 
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
