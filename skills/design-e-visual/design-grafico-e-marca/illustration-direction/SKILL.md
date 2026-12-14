@@ -1,8 +1,13 @@
+---
+name: illustration-direction
+description: Direct illustration generation so characters, worlds, and style stay consistent with approved canon across a series, using reference anchors, written feature lists, and forbidden lists to raise first-pass yield. Use when commissioning, generating, or compositing art for Olympus Adventures, Blue Blood plates, or any scene with a canon character or defined world. Triggers: "generate illustration", "direct art for page", "keep character consistent", "canon art", "illustration direction".
+---
+
 # SKILL-SL-070 — Illustration Direction
 
 - **ID:** SKILL-SL-070
 - **Fonte:** Skills Library (Hermes) — manual local `Illustration Direction`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -14,7 +19,6 @@ Direct illustration generation so characters, worlds, and style stay consistent 
 - When a new page type, volume, medium, or generation tool is introduced
 
 ## Quando NÃO usar
-
 - Gerando personagem de cânone só com texto quando existe model sheet — e, em conflito, vale a referência aprovada, não o brief ou a memória (o brief é que se corrige).
 - Com texto, números ou marca d'água essenciais dentro da arte gerada — contagens e textos vivem em overlays editáveis.
 - Com cena lotada em página infantil — um sujeito, uma ação; o ponto de ensino se perde na multidão.
@@ -67,6 +71,15 @@ Direct illustration generation so characters, worlds, and style stay consistent 
 - One clear subject and action per image
 - Rejections logged by cause; recurring causes promoted into the standard brief
 - The file is delivered as a candidate for Felipe's pick, not as a finished official
+
+## Checklist de verificação
+- [ ] Model sheets lidos e features escritas no brief (não memória)
+- [ ] Forbidden list explícita presente
+- [ ] Âncoras fornecidas na geração
+- [ ] Checagem zoomed de emblema, mãos, cabelo
+- [ ] Sem texto essencial baked-in
+- [ ] Superfícies blank para overlays
+- [ ] Entregue como candidato, não oficial
 
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
