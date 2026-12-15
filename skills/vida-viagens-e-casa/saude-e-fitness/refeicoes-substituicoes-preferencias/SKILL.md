@@ -3,7 +3,7 @@
 - **ID:** SKILL-HERMES-COACH-007
 - **Fonte:** Proposta Athena nº 8 (2026-11-20), verificada como lacuna real contra a coleção (a skill `groceries` cobre compra/entrega, não composição de refeições) e formada por Hermes
 - **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+- **Status:** TESTED (2026-12-09 — programa horário de testes: perfil fictício com os 4 critérios de aceite de uma vez — sem frango com ≥2 equivalentes por função e zero frango disfarçado, alergia a amendoim como restrição dura declarada e ausente de tudo, 3 refeições ≤15 min com lote semanal declarado, 5 funções cobertas nas 3; QC por script 16/16; entregável em ~/workspace/skill-testing/refeicoes-test/PLANO.md, relatório em ~/workspace/skill-testing/refeicoes-test/REPORT.md)
 
 ## Objetivo
 Sugerir combinações de refeições e substituições compatíveis com o que o usuário **informou** — preferências, restrições, cultura alimentar, orçamento e rotina — preservando a função de cada componente (fonte de proteína, base energética, vegetal, gordura) em vez de trocar alimento por alimento ao acaso.
