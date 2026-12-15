@@ -3,7 +3,7 @@
 - **ID:** SKILL-HERMES-3D-008
 - **Fonte:** Proposta Athena nº 28 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
 - **Versão:** 1.0.1
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+- **Status:** TESTED (2026-12-09 — ver evidências no fim deste arquivo)
 
 ## Objetivo
 Fazer peças impressas **encaixarem de verdade** — nem soldadas de tanta interferência, nem dançando de folga — definindo por interface o tipo de ajuste (folga, transição, interferência), a compensação numérica por processo/material e o cupom de teste que valida o número antes da peça final.
@@ -53,3 +53,8 @@ Nenhuma ferramenta externa para especificar. **Validar ajuste exige imprimir e m
 
 ## Changelog da auditoria (2026-12-03)
 - 2026-12-03 — Auto-auditoria lote 11 (1.0 → 1.0.1): adicionada a seção Quando NÃO usar que faltava na ficha; corrigido o `skill.yaml`, que era YAML inválido (a descrição sem aspas continha ": " e quebrava o parser) — descrição agora entre aspas, conteúdo idêntico. Referência à SKILL-HERMES-3D-001 conferida (cad-parametrico, instalada). Nenhuma promoção a TESTED.
+
+## Homologação (2026-12-09, programa horário de testes)
+- **TESTED:** projeto fictício completo "Atlas Box" (FDM/PLA, 6 interfaces): tabela com classe única e valor por lado por interface, decomposição folga × compensação de furo conferida por recomputação independente (eixo Ø8,80; rolamento 608 Ø22,20; ímã Ø6,51; tampa 56,24×56,00; inserto M3 Ø4,60 de datasheet sem comp. extra declarada), efeitos tratados (pé-de-elefante, encolhimento 0,2% aplicado em 100→100,20 mm e declarado irrelevante onde cancela, costura fora do encaixe), cupom em degraus modelado/exportado (7 furos Ø8,20–8,80, STL watertight, volume × analítico). QC por script 13/13.
+- **Ressalva:** o vencedor do cupom exige impressão física + paquímetro (pendente, registrado no entregável) — sem ele, os valores seguem pontos de partida documentados, como a própria skill declara. Sem espelho em skill-repo (verificado nesta rodada).
+- Entregáveis: ~/workspace/skill-testing/tolerancias-e-ajustes-3d-test/TOLERANCES.md + deliver/ (cupom STEP/STL, caixa STEP); relatório: ~/workspace/skill-testing/tolerancias-e-ajustes-3d-test/REPORT.md.

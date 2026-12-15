@@ -3,7 +3,7 @@
 - **ID:** SKILL-HERMES-3D-005
 - **Fonte:** Proposta Athena nº 25 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
 - **Versão:** 1.0
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
+- **Status:** TESTED (2026-12-09, programa horário de testes: folha de configuração completa pra peça real aprovada — suporte de parede da rodada cad-parametrico, PETG/funcional leve — com orientação decidida por medição de overhang em trimesh (11,92% de área pra baixo × 18,27%/20,33% das alternativas), os 9 blocos preenchidos sem campo vazio, única face funcional com suporte como exceção justificada com mitigação, estimativas marcadas como estimativa e nenhum G-code alegado (sem fatiador na VM — a folha executável é a saída prevista); QC 18/18; evidência em ~/workspace/skill-testing/preparacao-fdm-test/REPORT.md + SHEET.md)
 
 ## Objetivo
 Transformar um modelo aprovado na auditoria (SKILL-HERMES-3D-004) numa especificação de fatiamento FDM completa e justificável — orientação, suportes, adesão, paredes, preenchimento e parâmetros por material — pronta para executar no fatiador (PrusaSlicer/OrcaSlicer/Bambu Studio/Cura) ou entregar como folha de configuração.
@@ -52,6 +52,9 @@ Transformar um modelo aprovado na auditoria (SKILL-HERMES-3D-004) numa especific
 - Toda face funcional está livre de suporte ou com a exceção justificada.
 - Material × temperatura × gabinete coerentes entre si.
 - Estimativa de tempo/material presente e marcada como estimativa.
+
+## Evidências de homologação
+- **2026-12-09 — TESTED:** folha completa executada sobre peça real do programa (suporte de parede, STL watertight 55,0 × 36,7 × 50,0 mm, 19,74 cm³), impressora declarada classe Ender-3 (bico 0,4, gabinete aberto), PETG funcional leve. Orientação escolhida por medição, não por palpite: área voltada pra baixo 11,92% (como modelada) × 18,27% (rot. X ±90°) × 20,33% (rot. Y 90°), carga ao longo das linhas das paredes. Critério de pronto conferido item a item por script (18/18): folha sem campo vazio, face funcional com suporte só como exceção justificada (teto do slot, folga Z 0,20 + bloqueadores nas demais faces), material × temperatura × gabinete coerentes (PETG 240/80 como ponto de partida declarado), estimativas presentes e marcadas (≈23 g, ≈50–70 min, sem fatiador). Relatório: ~/workspace/skill-testing/preparacao-fdm-test/REPORT.md. Sem espelho em ~/workspace/skill-repo/ — verificado nesta rodada.
 
 ## Changelog da auditoria (2026-12-03)
 - 2026-12-03 — Auto-auditoria lote 9: adicionada a seção Quando NÃO usar (resina → 3D-006; malha defeituosa → 3D-003; imprimibilidade → 3D-004; tolerância isolada → 3D-008). Versão **Versão:** 1.0 → **Versão:** 1.0.1. Nenhuma promoção a TESTED (auditar o texto não é usar a skill).
