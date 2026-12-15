@@ -78,7 +78,9 @@ Any further notes about the feature.
 
 ## SKILL MODE — camada Olympus (expansão 2026-11-20, auditoria de skills)
 
-**Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada). Substitui os aliases removidos da coleção; o fluxo completo é conversa → esta skill → `implement-spec`.
+**Status:** TESTED (2026-12-09, programa horário de testes — ver evidência abaixo). Substitui os aliases removidos da coleção; o fluxo completo é conversa → esta skill → `implement-spec`.
+
+**Evidência de homologação (2026-12-09):** spec real sintetizada sem entrevista da conversa do flip da raiz do Zeus Proxy (Fase C), com repo explorado, Etapa 0 em 3 linhas, seam único mais alto proposto, template completo com 14 user stories no formato, gate respeitado (spec local, NÃO publicada — seams/publicação aguardam confirmação do Felipe), QC por script 20/20 e leitura fria listando 5 módulos a tocar com 0 perguntas de escopo. Entregável: ~/workspace/skill-testing/to-spec-test/SPEC.md; relatório: ~/workspace/skill-testing/to-spec-test/REPORT.md. Sem espelho em skill-repo (verificado).
 
 ### Entradas
 - A conversa corrente já contendo o pedido e as decisões tomadas (esta skill NÃO entrevista — sintetiza).

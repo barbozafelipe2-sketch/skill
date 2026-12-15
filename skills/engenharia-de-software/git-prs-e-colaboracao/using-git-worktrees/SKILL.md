@@ -169,7 +169,7 @@ Ready to implement <feature-name>
 
 ## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 12)
 
-- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de obra/superpowers; corpo preservado sem alteração de método). Detecção de isolamento com guarda de submódulo, preferência por ferramentas nativas, fallback git, verificação de baseline e tabelas de referência já estavam completos no corpo.
+- **Ficha local:** v1.0.1 · **Status:** TESTED (importada de obra/superpowers; corpo preservado sem alteração de método). Detecção de isolamento com guarda de submódulo, preferência por ferramentas nativas, fallback git, verificação de baseline e tabelas de referência já estavam completos no corpo.
 - **Quando NÃO usar:** quando o usuário recusou o worktree no Passo 0 (trabalhar no lugar, como o corpo manda), quando já se está num worktree vinculado (Passo 0 pula a criação), ou para tarefas de leitura que não vão editar arquivos.
 - **Entradas:** o repositório atual, a branch/feature a isolar e a preferência de diretório declarada nas instruções do usuário, quando houver.
 - **Saídas:** o workspace isolado pronto (ou o trabalho no lugar, nos casos acima) + o relatório do corpo: caminho, resultado da baseline (`<N>` testes, falhas) e prontidão para implementar.
@@ -178,3 +178,6 @@ Ready to implement <feature-name>
 
 ## Changelog da auditoria (2026-12-03)
 - 2026-12-03 — Auto-auditoria lote 12: adicionado este Adendo Olympus com a ficha SKILL MODE que faltava (Quando NÃO usar, Entradas, Saídas, Ferramentas/permissões — incluindo a edição+commit do `.gitignore` e as instalações do setup —, Critérios). Corpo importado preservado. Nenhuma promoção a TESTED.
+
+## Evidência de homologação (2026-12-09)
+- TESTED em 2026-12-09 pelo programa horário: sandbox git fictício — Passo 0 executado no repo principal (GIT_DIR==GIT_COMMON, main, não-submódulo) e dentro do worktree criado (GIT_DIR!=GIT_COMMON, feature-login, criação pulada); sem ferramenta nativa → fallback 1b; `.worktrees/` default, `.gitignore`+commit antes da criação por não ser ignorado; baseline 2 tests PASS no worktree e na main; isolamento provado (mudança no worktree invisível na main). QC script 18/18. Relatório: ~/workspace/skill-testing/using-git-worktrees-test/REPORT.md. Sem espelho em skill-repo (verificado).

@@ -310,7 +310,7 @@ Before proceeding to implementation, confirm:
 
 ## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 10)
 
-- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de addyosmani/agent-skills; corpo preservado sem alteração de método). When to Use / When NOT to use, workflow com gates, racionalizações, red flags e Verification já estavam completos no corpo.
+- **Ficha local:** v1.0.1 · **Status:** TESTED (importada de addyosmani/agent-skills; corpo preservado sem alteração de método). When to Use / When NOT to use, workflow com gates, racionalizações, red flags e Verification já estavam completos no corpo.
 - **Entradas:** o pedido/projeto a especificar + o contexto do repo (stack, comandos, estrutura) que alimenta o template da spec; requisito ambíguo é entrada válida — a spec existe para resolvê-lo antes do código.
 - **Saídas:** a spec salva em arquivo no repo (e, conforme a fase aprovada, `tasks/plan.md`/`tasks/todo.md`, mapa de capacidades e delta specs), cada fase encerrada com o turno parado aguardando aprovação humana, como manda o gate do corpo.
 - **Ferramentas/permissões:** leitura do repo e escrita dos arquivos de spec/plano no escopo do projeto; nenhuma fase além da aprovada é executada — em especial, salvar a spec e começar o plano ou o código no mesmo turno é red flag do próprio corpo.
@@ -320,3 +320,6 @@ Before proceeding to implementation, confirm:
 
 ## Changelog da auditoria (2026-12-03)
 - 2026-12-03 — Auto-auditoria lote 10: adicionado este Adendo Olympus com a ficha SKILL MODE que faltava (Entradas, Saídas, Ferramentas/permissões, Limites) e a sinalização das quatro skills referenciadas e não instaladas localmente. Corpo importado preservado. Nenhuma promoção a TESTED.
+
+## Evidências de homologação (2026-12-09)
+- TESTED pelo programa horário: 3 casos contra o Verification do corpo, QC por script 29/29 — (A) Phase 0: mapa de capacidades de iniciativa agregada (4 módulos, ids kebab, grafo acíclico, build order = ordem topológica) com gate respeitado (nenhuma spec de módulo antes da aprovação); (B) Phase 1: spec completa de capacidade única com assumptions antes do conteúdo, requisito vago reenquadrado em critérios mensuráveis (LCP < 2,5 s, load < 500 ms, CLS < 0,1), deferred V2 capturado e GATE STOP verificado (sem plan/todo/código no mesmo turno); (C) delta spec sobre spec shipped (Status: proposed, original byte-idêntica por sha256). Limites: aprovação humana entre fases não ocorre em rodada detached; fases Plan/Tasks/Implement atrás do gate não exercitadas; skills referenciadas seguem não instaladas. Relatório: ~/workspace/skill-testing/spec-driven-development-test/REPORT.md

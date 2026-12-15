@@ -72,7 +72,7 @@ The knowledge graph JSON has this structure:
 
 ## Adendo Olympus — ficha SKILL MODE (auditoria 2026-12-03, lote 12)
 
-- **Ficha local:** v1.0.1 · **Status:** DOCUMENTED (importada de Egonex-AI/Understand-Anything; corpo preservado sem alteração de método). Referência de estrutura do grafo, leitura eficiente e as seções do guia já estavam completas no corpo.
+- **Ficha local:** v1.0.1 · **Status:** TESTED (importada de Egonex-AI/Understand-Anything; corpo preservado sem alteração de método). Referência de estrutura do grafo, leitura eficiente e as seções do guia já estavam completas no corpo.
 - **Quando NÃO usar:** projeto sem `knowledge-graph.json` gerado, ou onboarding que precise de processo/time/pessoas (acessos, rituais, responsáveis) — o grafo só sustenta a parte de arquitetura e arquivos; o resto exige fonte humana declarada.
 - **Entradas:** o grafo em `$UA_DIR/knowledge-graph.json` (metadados do projeto, layers, tour e nós de nível de arquivo).
 - **Saídas:** o guia de onboarding em markdown com as 6 seções do passo 8 (visão geral, camadas, conceitos, tour guiado, mapa de arquivos, hotspots de complexidade); gravação em `docs/UA_ONBOARDING.md` **só se o usuário aceitar a oferta** do passo 10.
@@ -82,3 +82,8 @@ The knowledge graph JSON has this structure:
 
 ## Changelog da auditoria (2026-12-03)
 - 2026-12-03 — Auto-auditoria lote 12: adicionado este Adendo Olympus com a ficha SKILL MODE que faltava (Quando NÃO usar, Entradas, Saídas, Ferramentas/permissões — incluindo a escrita condicionada ao aceite —, Critérios) e a sinalização do `/understand` ausente. Corpo importado preservado. Nenhuma promoção a TESTED.
+
+
+## Evidências de homologação (2026-12-09)
+
+- TESTED pelo programa horário: projeto fictício Atlas Billing com knowledge-graph.json no formato da skill, frescor verificado (commit do grafo == HEAD, diffs vazios ignorando .ua/; negativo de stale detectado), guia com as 6 seções só de nós de arquivo, hotspots por complexity — QC 8/8. Relatório: ~/workspace/skill-testing/understand-onboard-test/REPORT.md; entregável: deliver/UA_ONBOARDING.md.

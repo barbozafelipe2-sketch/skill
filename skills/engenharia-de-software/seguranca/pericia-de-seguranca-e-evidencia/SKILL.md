@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-SEC-001
 - **Versão:** 1.0 (2026-12-04)
-- **Status:** DOCUMENTED (criada a pedido do Felipe em 2026-12-04, a partir da lista "50 sites úteis" do post de @linojpx/@dicascomluciano no Threads; nasce documentada — vira TESTED após a primeira perícia real executada com este procedimento, com evidência registrada e veredito do Felipe)
+- **Status:** TESTED (homologada em 2026-12-09 pelo programa horário de testes — perícia real Etapa 1 executada com evidência registrada; ver seção de evidências no fim deste arquivo)
 - **Fonte:** seleção de 7 serviços gratuitos da lista citada, cruzados com os riscos reais do Olympus (alerta de recuperação de conta Google de 2026-12-03, segredos expostos apontados pelo Aikido, instalação de skills/repos de terceiros, claims de criadores do Radar).
 
 ## Propósito
@@ -115,3 +115,7 @@ Primeira perícia real pedida pelo Felipe (um link, arquivo, conta ou claim conc
 
 ## Changelog
 - **v1.0 (2026-12-04):** criação da skill (proposta do Hermes a partir da lista dos 50 sites, aprovada pelo Felipe com "Cria essa agora"). Nasce DOCUMENTED.
+- **v1.1 (2026-12-09):** homologação TESTED pelo programa horário (ver evidências abaixo). Sem mudança de procedimento.
+
+## Evidências de homologação
+- **2026-12-09 — TESTED:** perícia real Etapa 1 (link/arquivo) sobre o arquivo de teste oficial EICAR (`https://secure.eicar.org/eicar.com.txt`): destino real sem redirects (200, 68 bytes, HSTS), hash primeiro sem upload — SHA-256/MD5/SHA-1 idênticos aos valores-padrão publicados —, VirusTotal por hash 65/67 sinalizando com rótulo `EICAR-Test-File` lido corretamente como assinatura de teste (não malware), snapshot Wayback de 2026-12-07 localizado, veredito CAUTELA em uma linha com lacunas e próximo passo; checklist 7/7, QC por script 14/14, nenhuma trava violada. Entregável: `~/workspace/skill-testing/pericia-test/PERICIA.md`; relatório: `~/workspace/skill-testing/pericia-test/REPORT.md`. Limite: Etapas 2/4/5/6 não exercitadas (não aplicáveis ao objeto / dependem de insumos do Felipe); Etapa 3 exercitada só como localização de snapshot existente.
