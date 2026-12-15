@@ -50,7 +50,7 @@ Return concise purpose-specific text: release/tag/deployment identity, checks an
 
 ## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
 
-- **ID:** childhood · **Versão:** 1.0.1 · **Status:** DOCUMENTED (importada de thedotmack/claude-mem; não testada no ambiente do Felipe — auditar o texto não promove a TESTED).
+- **ID:** childhood · **Versão:** 1.0.1 · **Status:** TESTED em 2026-12-11 pelo Teste Horário de Skills — babysitting completo de release fixture executável sparkline v1.2.0 (tag v1.2.0, commit dbf41a6c…) nas 3 superfícies aplicáveis: source/CI (tag resolve pro commit shipped, CI tardio verde assentado), pacote publicado (versão exata no registry local, sha256, entry points, smoke de CLI instalado em diretório isolado), serviço hospedado (health, alias, caminho do usuário alterado). 2 achados operacionais verificados e reparados pelo caminho normal da release — F1 dist-tag `latest` defasada (lag de publicação tratado como pendente, não como saúde) e F2 alias servindo o deployment antigo —, janela de observação pedida (90 s, polls de 30 s) reiniciada pras superfícies alteradas com 3/3 PASS e varredura final fresca; reports de usuário verificados contra o código shipped: Report 1 classificado pré-existente (idêntico na 1.1.0) e Report 2 confirmado e resolvido via F2. QC 6/6. Lacunas declaradas: superfície de plugin instalado e probes específicos de claude-mem não exercidos (não aplicáveis à fixture). Relatório: ~/workspace/skill-testing/childhood-test/REPORT.md.
 - **Entradas:** identidade da release (repositório, versão, commit da tag, commit de merge, deploy de produção) e superfícies de entrega afetadas; janela de observação pedida, se houver.
 - **Saídas:** relatório conciso com identidade da release, checks executados e horários de observação, achados verificados e reparos feitos, e o que segue pendente (release parcialmente verificada quando houver lacuna de cobertura).
 - **Quando NÃO usar:** antes da release, para prontidão de PR — isso é a skill `babysit` (instalada neste catálogo); nem para fazer uma release nova, rollback ou migração de produção sem autorização própria.
@@ -61,3 +61,4 @@ Return concise purpose-specific text: release/tag/deployment identity, checks an
 
 ### Changelog
 - 2026-12-03 — Auto-auditoria lote 3: adicionadas Entradas/Saídas, Quando NÃO usar, Ferramentas/permissões, Limites, Critérios de aceite e Status/Versão; referência quebrada a `version-bump` sinalizada. Versão registrada 1.0.1.
+- 2026-12-11 — Homologação TESTED pelo Teste Horário de Skills (ver Status acima e childhood-test/REPORT.md). Sem espelho em ~/workspace/skill-repo/ (verificado nesta rodada — a skill não consta do espelho), por isso a promoção foi registrada só na cópia instalada.
