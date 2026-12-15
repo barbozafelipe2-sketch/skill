@@ -1,8 +1,9 @@
 ---
 name: archify-review
-description: Review Archify issues, PRs, or code through value, cost, and impact to support evidence-based maintenance decisions. Use for issue triage, change reviews, and code quality assessments.
+description: Judge Archify issues, PRs, or code changes on value, cost, and impact to decide if work is worth doing now. Use for triage, change review, maintainability assessments, or evidence-based go/no-go. Triggers: review Archify, is this worth fixing, Archify PR review, maintenance decision.
 metadata:
   internal: true
+  version: "1.0.2"
 ---
 
 # Archify Review
@@ -21,11 +22,24 @@ Explain whether the work is worthwhile, the approach's cost and impact, any bett
 
 For repository-specific review and contribution requirements, consult [REVIEWING.md](../../../REVIEWING.md) and [CONTRIBUTING.md](../../../CONTRIBUTING.md) as needed.
 
+## When to use / When NOT to use
+
+- Use for Archify-specific issues, PRs, or code that need a value/cost/impact judgment.
+- Do NOT use for generic code review outside Archify, or as a substitute for skill audits (use skill-auto-auditoria).
+
+## Verification checklist
+
+- [ ] Target revision/version verified from primary source.
+- [ ] Facts separated from existing evidence and assumptions.
+- [ ] Recommendation grounded in Value × Cost × Impact with proportional detail.
+- [ ] Better alternatives and unresolved questions stated when material.
+- [ ] No merge/push/release authority claimed.
+
 ---
 
 ## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
 
-- **ID:** archify-review · **Versão:** 1.0.1 · **Status:** TESTED (2026-12-08 — ver seção de evidências abaixo).
+- **ID:** archify-review · **Versão:** 1.0.2 · **Status:** TESTED (2026-12-08 — ver seção de evidências abaixo).
 - **Entradas:** issue, PR ou trecho de código do Archify a julgar, com revisão/versão alvo identificada e evidência disponível (testes, diffs, relatos).
 - **Saídas:** parecer estruturado em Valor × Custo × Impacto, com recomendação (vale/não vale agora), alternativas melhores quando houver e perguntas não resolvidas relevantes à decisão.
 - **Quando NÃO usar:** para revisar código genérico fora do projeto Archify, nem como substituto da auditoria de uma skill (procedimento próprio em `skill-auto-auditoria/`).
@@ -34,6 +48,7 @@ For repository-specific review and contribution requirements, consult [REVIEWING
 - **Critérios de aceite:** revisão/versão alvo verificada; fatos diretos separados de evidência existente e de suposições; recomendação fundamentada nas três dimensões com escala proporcional à importância.
 
 ### Changelog
+- 2026-12-15 — Poseidon daily: strengthened description with triggers, added explicit When to use / NOT to use and Verification checklist. Version 1.0.2.
 - 2026-12-03 — Auto-auditoria lote 2: skill curta só com o critério Valor/Custo/Impacto; adicionadas Entradas/Saídas, Quando NÃO usar, Ferramentas/permissões, Limites, Critérios de aceite, Versão e Status; referências `../../../REVIEWING.md`/`CONTRIBUTING.md` sinalizadas como inexistentes localmente. Versão registrada 1.0.1.
 
 ### Evidências de homologação
