@@ -1,11 +1,17 @@
+---
+name: infograficos
+description: Transform sources (text, PDF, link, transcript) into a one-page visual infographic as editable HTML then JPG. Use when Felipe asks for infográfico, resumo visual, página de dados or CV visual. Triggers: infográfico, resumo visual, transforma isso numa página.
+---
+
 # Infográficos — SKILL-HERMES-INFO-001
 
 - **Status:** TESTED (criada em 2026-12-08 a pedido do Felipe, a partir da função de infográficos do NotebookLM; referências visuais dele arquivadas em `references/`. Homologação 2026-12-08: infográfico "Café de cogumelo: o que vale a pena" montado dos dados reais da conversa, renderizado e conferido visualmente — sem overflow, números rastreáveis às fontes; entregue em `~/workspace/infograficos/cafe-de-cogumelo/`)
 - **Ideia central:** fazer o que o NotebookLM faz — transformar fontes (texto, PDF, link, vídeo, dados soltos) num infográfico de uma página — com uma vantagem: o texto é renderizado de verdade em HTML, então **nunca sai letra errada**, e o arquivo-fonte fica editável.
 
-## Quando usar
+## Quando usar / Quando NÃO usar
 
-Felipe pede um infográfico, um "resumo visual", uma página de dados, um CV infográfico, ou manda material dizendo "transforma isso numa página".
+- Use quando Felipe pede um infográfico, um "resumo visual", uma página de dados, um CV infográfico, ou manda material dizendo "transforma isso numa página".
+- NÃO usar para gráficos científicos precisos, resumos de vídeo sem transcrição, ou quando a fonte é fraca demais (avisar antes).
 
 ## Entradas
 
@@ -34,7 +40,7 @@ Felipe pede um infográfico, um "resumo visual", uma página de dados, um CV inf
 7. **QC visual obrigatório:** ler a imagem renderizada (`muse.read` no JPG) e conferir: texto sem corte/overflow, números conferem com a fonte, blocos alinhados, nenhum bloco vazio. Falhou → corrigir o HTML e renderizar de novo. Nunca entregar sem olhar o render.
 8. **Entregar** o JPG anexado na conversa + guardar HTML e JPG em `~/workspace/infograficos/<slug-do-tema>/`.
 
-## Critérios de qualidade (checklist de homologação)
+## Checklist de verificação
 
 - [ ] Todo número da página existe na fonte (rastreável)
 - [ ] Título + subtítulo em ≤ 2 linhas cada
@@ -42,9 +48,13 @@ Felipe pede um infográfico, um "resumo visual", uma página de dados, um CV inf
 - [ ] Uma paleta só, das aprovadas em `references/estilo.md`
 - [ ] Render conferido visualmente, sem overflow nem corte
 - [ ] Entrega em JPG (nunca WebP/PNG solto pro Felipe)
+- [ ] HTML fonte preservado e editável
 
 ## Limites
 
 - Não resume vídeo sem transcrição acessível; link que não abre = pedir o conteúdo.
 - Não é ferramenta de chart preciso (gráfico científico) — é página de comunicação.
 - Foto de pessoa só no layout CV/perfil, e só foto que o Felipe fornecer.
+
+### Changelog
+- 2026-12-15 — Poseidon daily: added YAML frontmatter with strong description and triggers, explicit When NOT to use, renamed checklist to Checklist de verificação.
