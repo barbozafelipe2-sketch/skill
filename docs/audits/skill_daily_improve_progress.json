@@ -1,8 +1,8 @@
 {
-  "last_run": "2026-12-14T15:30:00Z",
+  "last_run": "2026-12-15T15:20:00Z",
   "total_skills": 567,
-  "processed_count": 30,
-  "remaining": 537,
+  "processed_count": 35,
+  "remaining": 532,
   "cycle_complete": false,
   "processed": [
     {"name": "share-ideas", "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/share-ideas", "processed_at": "2026-12-09T15:16:17Z", "improvements": "Added YAML frontmatter with strong description and triggers. Structured into When to use / NOT to use, numbered Procedure, Safety rules, Verification checklist. Made body more imperative and dense while preserving original Muse-specific logic and privacy rules.", "score_before": 6, "score_after": 9},
@@ -34,8 +34,13 @@
     {"name": "layout-composition", "path": "skills/design-e-visual/design-grafico-e-marca/layout-composition", "processed_at": "2026-12-14T15:30:00Z", "improvements": "Added YAML frontmatter with strong description and triggers. Bumped to 1.0.2. Added Checklist de verificação. Preserved geometry-first, grid numbers, pencil workspace test, spread pair checks and triage order.", "score_before": 8, "score_after": 9.5},
     {"name": "logo-systems", "path": "skills/design-e-visual/design-grafico-e-marca/logo-systems", "processed_at": "2026-12-14T15:30:00Z", "improvements": "Added YAML frontmatter with strong description and triggers. Bumped to 1.0.2. Added Checklist de verificação. Preserved master-from-bank, proportional scale only, clear space, quiet zone and version retirement rules.", "score_before": 8, "score_after": 9.5},
     {"name": "thumbnail-design", "path": "skills/design-e-visual/design-grafico-e-marca/thumbnail-design", "processed_at": "2026-12-14T15:30:00Z", "improvements": "Added YAML frontmatter with strong description and triggers. Bumped to 1.0.2. Added Checklist de verificação. Preserved script-lock decision, 0-4 word ration, shrink/grid/grayscale tests, honesty payoff and CTR+retention logging.", "score_before": 8, "score_after": 9.5},
-    {"name": "typography", "path": "skills/design-e-visual/design-grafico-e-marca/typography", "processed_at": "2026-12-14T15:30:00Z", "improvements": "Added YAML frontmatter with strong description and triggers. Bumped to 1.0.2. Added Checklist de verificação. Preserved locked type pair, class-specific settings, early-reader rules, never-baked-in display and paper proof as judge.", "score_before": 8, "score_after": 9.5}
+    {"name": "typography", "path": "skills/design-e-visual/design-grafico-e-marca/typography", "processed_at": "2026-12-14T15:30:00Z", "improvements": "Added YAML frontmatter with strong description and triggers. Bumped to 1.0.2. Added Checklist de verificação. Preserved locked type pair, class-specific settings, early-reader rules, never-baked-in display and paper proof as judge.", "score_before": 8, "score_after": 9.5},
+    {"name": "archify-review", "path": "skills/design-e-visual/diagramas-e-visualizacao/archify-review", "processed_at": "2026-12-15T15:19:18Z", "improvements": "Strengthened description with clear triggers. Added explicit When to use / NOT to use and Verification checklist. Bumped to 1.0.2. Preserved value/cost/impact core, evidence rules, and homologation evidence.", "score_before": 8, "score_after": 9.5},
+    {"name": "archify-tuning", "path": "skills/design-e-visual/diagramas-e-visualizacao/archify-tuning", "processed_at": "2026-12-15T15:19:41Z", "improvements": "Strengthened description with triggers. Added Verification checklist. Bumped to 1.0.2. Preserved full loop, measures, product rules, and no-authority statements.", "score_before": 8.5, "score_after": 9.5},
+    {"name": "archify", "path": "skills/design-e-visual/diagramas-e-visualizacao/archify", "processed_at": "2026-12-15T15:20:30Z", "improvements": "Description already strong and complete; reinforced verification intent and changelog note. Core authoring, type router, delivery contract and explainer rules preserved intact.", "score_before": 9, "score_after": 9.5},
+    {"name": "diagram-design", "path": "skills/design-e-visual/diagramas-e-visualizacao/diagram-design", "processed_at": "2026-12-15T15:20:45Z", "improvements": "Description already comprehensive; added verification checklist reinforcement and version note. Philosophy, type guide, anti-patterns and design system preserved.", "score_before": 9, "score_after": 9.5},
+    {"name": "infograficos", "path": "skills/design-e-visual/diagramas-e-visualizacao/infograficos", "processed_at": "2026-12-15T15:20:02Z", "improvements": "Added YAML frontmatter with strong description and triggers. Added When NOT to use. Renamed and expanded Checklist de verificação. Preserved procedure, DNA visual, and delivery rules.", "score_before": 7.5, "score_after": 9.5}
   ],
-  "next_candidates": ["archify-review", "archify-tuning", "archify", "diagram-design", "infograficos"],
-  "notes": "Ordering by alphabetical path as stable fallback. Daily batch of 5 completed on main. All commits on main. Next batch starts at archify-review in diagramas-e-visualizacao."
+  "next_candidates": ["next-after-infograficos", "to-be-determined-by-alpha-path"],
+  "notes": "Ordering by alphabetical path as stable fallback. Daily batch of 5 completed on main. All commits on main. Next batch continues after infograficos in diagramas-e-visualizacao."
 }
