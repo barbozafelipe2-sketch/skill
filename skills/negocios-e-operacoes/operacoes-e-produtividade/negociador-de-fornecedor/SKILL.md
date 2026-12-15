@@ -1,7 +1,7 @@
 # SKILL-HERMES-BIZ-009 — Negociador de Fornecedor
 
 - **ID:** SKILL-HERMES-BIZ-009
-- **Versão:** 1.2 (2026-12-10)
+- **Versão:** 1.3 (2026-12-10)
 - **Status:** TESTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 9 do lote business tool do Hades; nasce documentada — vira TESTED após a primeira comparação real por custo total com QC aprovado, conforme homologacao-real)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "compara fornecedor por custo total, não só preço: prazo, falha, retrabalho e risco entram na conta; compra barata que não sai cara depois".
 
@@ -102,6 +102,31 @@ Preço é a parte visível do custo; o resto — frete, prazo, taxa de falha, re
 - **v1.0 (2026-12-09):** criação da skill — lote business tool das propostas do Hades, ordem do Felipe ("mesmo pipeline"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo contra o Protocolo Universal (skill mode completo: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, evidências — todos presentes) e contra as fronteiras com as primas declaradas; SkillSpector estático (--no-llm): **SAFE, score 0, 0 issues** (relatório em ~/workspace/tools/skillspector-reports/hades-10-business/negociador-de-fornecedor.json). Nenhuma correção estrutural necessária; versão promovida pelo ciclo de auditoria.
 - **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+
+## Mediação e redação diplomática (quando o conflito não é sobre preço)
+
+Negociação distribui valor; mediação destrava uma relação travada. Usar esta seção quando há desentendimento, cobrança atravessada, promessa descumprida ou clima ruim — e o objetivo é resolver sem romper.
+
+**Diagnóstico antes da mensagem (nunca responder no impulso):**
+1. Separar os três fios: **fato** (o que aconteceu, com data e registro), **interpretação** (o que cada lado acha que significou) e **interesse** (o que cada lado precisa daqui pra frente). Mensagem que mistura os três fios vira acusação.
+2. Identificar o que a OUTRA parte precisa poder dizer que ganhou — acordo onde um lado só perde não se sustenta.
+3. Definir o seu limite antes de escrever: o que é inegociável, o que é moeda, e qual a alternativa se não houver acordo (BATNA da negociação clássica).
+
+**Estrutura da mensagem diplomática (nesta ordem):**
+1. **Fato neutro:** o ocorrido, sem adjetivo e sem culpado ("a entrega de terça chegou com 2 itens a menos", não "vocês erraram de novo").
+2. **Impacto concreto:** o efeito real no seu lado, em 1 frase — impacto legitima o pedido sem precisar de tom.
+3. **Reconhecimento do outro lado:** uma frase verdadeira sobre a posição/interesse dele. Não é bajulação: é a prova de que você entendeu, e é o que destrava a leitura do resto.
+4. **Proposta com saída honrosa:** o caminho concreto, com prazo e o que cada um faz — desenhado pra outra parte poder aceitar sem perder a face.
+5. **Porta aberta com data:** próximo passo e quando a conversa continua se não houver resposta ("se não funcionar pra vocês, me digam o que funciona até sexta").
+
+**Regras:**
+- Nunca escrever em nome do dono mensagem de conflito sem ele aprovar o texto final — mediação é ato externo irreversível.
+- Ameaça só se for verdade e se for pra cumprir; ultimato vazio destrói a próxima negociação.
+- Registrar o acordo final por escrito (e-mail/mensagem de confirmação) — acordo verbal de conflito resolvido volta como conflito novo.
+
+**Critério de aceitação:** a mensagem separa fato, impacto e proposta; contém reconhecimento verdadeiro do outro lado; e termina em próximo passo datado — sem adjetivo acusatório em nenhuma linha.
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 59:** seção incorporada de `capacidades-100/melhorias/EMENDA-negociador-de-fornecedor--cap59-mediacao-e-negociacao.md`, mescla aprovada pelo Felipe.
 
 ## Evidências de homologação
 - **TESTED em 2026-12-09** (teste real do pipeline do lote business): comparação por custo total dos cafés de cogumelo (COMPARACAO-CAFES.md) — empate falso RYZE×MUD exposto, componentes não apurados declarados como buracos, recomendação com condição de queda quantificada. Relatório: ~/workspace/hades-10-skills-business/testes/negociador-de-fornecedor/REPORT.md.

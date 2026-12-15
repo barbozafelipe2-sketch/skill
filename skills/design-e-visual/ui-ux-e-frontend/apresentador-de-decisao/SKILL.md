@@ -1,7 +1,7 @@
 # SKILL-HERMES-DSN-010 — Apresentador de Decisão
 
 - **ID:** SKILL-HERMES-DSN-010
-- **Versão:** 1.2 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver registro no fim)
+- **Versão:** 1.3 (2026-12-10; poda de descrição, lições do teste real e fronteiras delimitadas — ver registro no fim)
 - **Status:** TESTED (homologada em 2026-12-09 — teste real sobre material do Zeus/OlyHub, relatório em ~/workspace/hades-10-skills-design/testes/apresentador-de-decisao/REPORT.md; criada por ordem do Felipecriada por ordem do Felipe em 2026-12-09, a partir da proposta nº 10 do Hades, lote designer; nasce documentada — vira TESTED após a primeira apresentação real com evidência registrada)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "apresenta design pela decisão, não pelo efeito: explica problema, opção descartada e por que essa solução ficou; cliente aprova porque entendeu, não porque achou bonito".
 
@@ -78,3 +78,22 @@ Montar a apresentação de uma decisão de DESIGN em **uma página** (one-pager)
 ## Registro v1.2 (2026-12-10)
 - v1.2 — poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
 - Status TESTED permanece; evidência do teste real em ~/workspace/hades-10-skills-design/testes/apresentador-de-decisao/REPORT.md.
+
+## Construir uma apresentação (narrativa primeiro, slide depois)
+
+Apresentação não é documento fatiado: é uma história contada em telas, na ordem em que a audiência consegue absorver. Quem começa pelo template termina com slides bonitos que não levam a lugar nenhum.
+
+**Procedimento:**
+1. **Uma frase de destino:** o que a audiência deve pensar, sentir ou DECIDIR ao fim — em uma frase. Apresentação sem destino é relatório com plateia.
+2. **Roteiro em títulos-ação:** escrever só os títulos dos slides, em sequência, cada um uma afirmação completa ("O custo subiu 18% por causa de X"), não um rótulo ("Custos"). Se a sequência de títulos, lida sozinha, conta a história e chega ao destino, o roteiro está pronto; se não conta, nenhum design salva.
+3. **Um slide = uma ideia:** cada slide sustenta seu título com UMA evidência principal (gráfico, número, imagem). Segunda ideia importante = slide novo. Texto corrido em slide é documento disfarçado — vai pra nota do apresentador ou pro anexo.
+4. **Abertura e fecho dedicados:** o primeiro slide cria a tensão/pergunta; o último entrega o destino (decisão pedida, próximo passo, prazo). O meio é a prova; as pontas são o sentido.
+5. **Design a serviço da hierarquia:** título maior que evidência, evidência maior que rodapé; contraste e respiro antes de enfeite. Usar o sistema visual já definido (skill de design/marca) — não inventar um por apresentação.
+6. **Revisão em voz alta:** ler a apresentação como quem apresenta, cronometrando. Slide que precisa de explicação longa demais está com ideia demais ou evidência de menos. Cortar 20% é o padrão, não o fracasso.
+
+**Critério de aceitação:** os títulos sozinhos contam a história até o destino; cada slide tem uma ideia e uma evidência; o fecho pede algo concreto (decisão, ação ou data).
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 47:** seção incorporada de `capacidades-100/melhorias/EMENDA-apresentador-de-decisao--cap47-apresentacoes.md`, mescla aprovada pelo Felipe.
+
+## Registro — programa horário de testes (2026-12-15)
+- Revalidada pelo programa horário (skills-teste-horario): one-pager novo de decisão de design real distinta da original — a simplificação blank-start do Olympus Residence (correção do Felipe em 2026-12-14, verificada no ar no mesmo dia) — com as 6 seções fixas, 4 opções reais incl. "não fazer nada" com custos, razões amarradas a evidência datada e teste do leitor ausente; QC por script 19/19. Entregável e relatório em ~/workspace/skill-testing/apresentador-de-decisao-test/ (ONE-PAGER.md + REPORT.md). Homologação original de 2026-12-09 preservada; status TESTED mantido.

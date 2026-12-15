@@ -1,0 +1,5 @@
+name: sistemas-de-aeronaves
+title: SKILL-HERMES-AVI-001 — Sistemas de Aeronaves (MIT 16.885J)
+description: Análise de uma aeronave como sistema pelo método do curso Aircraft Systems Engineering do MIT (16.885J/ESD.35J, OCW Fall 2004, via OpenCulture) — enquadramento no sistema maior, requisitos/interfaces/verificação e validação, estimativas de custo e peso como drivers, performance no nível do sistema, mapa dos subsistemas principais (propulsão, ambiental, flight deck, aviônica, controles de voo, elétrico/hidráulico/pneumático, estrutura) e suas dependências, segurança arquitetada e confiabilidade/manutenção, análise de risco e análise retrospectiva de aeronave existente. Para a frente de Aviação do Felipe; não é manual de voo, de manutenção ou decisão de aeronavegabilidade.
+category: Aviation
+include_in_prompt: false

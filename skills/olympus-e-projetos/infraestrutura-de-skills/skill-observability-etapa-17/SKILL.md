@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-CC-PKG-17
 - **Fonte:** Conhecimento Compartilhado (Drive) — `SKILL_OBSERVABILITY_ETAPA_17.zip` (pacote .zip já-skill) Conteúdo do pacote também versionado neste repo, na subpasta `pacote/` desta skill (descompactado do .zip e trazido do Drive em 2026-11-29; o Drive segue como origem).
-- **Versão:** 1.1.0 (2026-12-08 — revisão Athena)
+- **Versão:** 1.0.3
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -46,15 +46,30 @@ Capacita auditar e medir o pipeline local de skills: `audit.py` instala triggers
 - `test_audit.py` e a suíte completa do pacote passam.
 - Toda transição (criação, claim, retry, sucesso, falha) aparece em `operation_events` na mesma transação; `events`/`metrics` de outro tenant/realm não vazam dados; `check_consistency` aponta exatamente as operações legadas sem eventos.
 
+## Padrão de log estruturado (JSON, níveis, correlação — e o que nunca logar)
+
+Log é a caixa-preta do sistema: se não dá pra reconstruir o incidente a partir dele, ele é decoração que ocupa disco.
+
+**Formato (uma linha JSON por evento, campos fixos):**
+- `ts` (timestamp ISO com fuso), `level` (DEBUG/INFO/WARN/ERROR), `service`, `event` (nome estável, ex.: `job.completed` — nome de evento é vocabulário controlado, não frase livre), `msg` (legível por humano), campos de contexto como chaves próprias (nunca embutidos na frase).
+- **ID de correlação:** um ID nasce no pedido/trabalho de entrada e acompanha TODOS os eventos dele, inclusive entre serviços/agentes. Sem correlação, log de sistema distribuído é um monte de frases soltas.
+- **Duração e resultado:** evento de fim registra `duration_ms` e `outcome` (ok/erro/código) — performance e falha se leem do log, não de impressão.
+
+**Níveis com disciplina:**
+- ERROR = algo que devia funcionar e não funcionou, exige olhar humano. WARN = degradação tolerada com registro. INFO = marcos do fluxo normal. DEBUG = detalhe de desenvolvimento, desligado por padrão em produção.
+- Erro conhecido e tratado não é ERROR repetido mil vezes: agrega (contagem por janela) ou desce pra WARN com a causa.
+
+**O que NUNCA entra no log:**
+- Senhas, tokens, chaves, códigos de verificação — nem truncados "só pra conferir" (ver guardiao-de-segredo).
+- Dado pessoal além do identificador mínimo necessário (ID interno sim; CPF/e-mail/telefone no log, não).
+- Payload completo de entrada quando ele pode conter qualquer um dos itens acima — logar tamanho e tipo, não o conteúdo.
+
+**Retenção e uso:** retenção declarada por serviço (log infinito é custo e passivo); rotação automática; e o teste de qualidade do padrão: pegar um incidente real e reconstruir a linha do tempo só com os logs, cronometrando — se passar de ~10 minutos, o padrão falhou naquele sistema e se corrige o que faltou (campo, correlação ou nível).
+
+**Critério de aceitação:** todo evento parseável como JSON com os campos fixos; 100% dos eventos de um trabalho ligados pelo ID de correlação; zero segredo encontrado em varredura dos logs (secret-scanning sobre o próprio log).
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 80:** seção incorporada de `capacidades-100/melhorias/EMENDA-skill-observability--cap80-logs-estruturados.md`, mescla aprovada pelo Felipe.
+
 ## Evidências e testes
 - Suíte do pacote de origem: `python -m unittest discover -p 'test_*.py' -q`, incluindo `test_audit.py`.
 - Nesta auditoria (2026-11-29) nenhum teste foi reexecutado; o status permanece DOCUMENTED.
-
-## Revisão Athena — 2026-12-08
-Status DOCUMENTED; nenhum teste de runtime executado.
-
-### Auditoria da trilha e limites de evidência v1.1
-- Fixar versão do pacote, schema, configuração SQLite e ambiente; conferir triggers reais e plano de migração antes de inicializar, pois inicialização modifica schema. Backup autorizado e teste em cópia descartável; nenhuma mudança silenciosa em produção.
-- Testar atomicidade sob rollback, claim concorrente, lease/epoch obsoleto, retries, falha após persistência, reinício, isolamento tenant/realm, paginação e mascaramento de worker/error. Detectar lacunas e transições ilegais, sem reconstruir eventos históricos como se fossem originais.
-- Registrar evidência por teste (comando, exit code, versão, banco de teste e saída sanitizada); métricas de erro e custo exigem definição de janela, denominador e cobertura. SQLite local não prova trilha imutável ou produção distribuída.
-- Fixtures adicionais NOT_RUN; o pacote de código não foi alterado. Validar antes de qualquer promoção de status.

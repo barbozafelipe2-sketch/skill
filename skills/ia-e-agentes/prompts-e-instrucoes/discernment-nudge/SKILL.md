@@ -229,9 +229,35 @@ Nenhuma ferramenta externa e nenhuma permissão: a skill só acrescenta texto ao
 - [ ] Formato exato: lead-in "A few things worth a second look:" + bullets em texto puro, sem nada depois.
 - [ ] Nenhum nudge nos casos de exclusão listados (lookup simples, escrita criativa, código executável, pedido explícito de verificação/citação, versão rápida, material fornecido pelo usuário, opinião solicitada).
 
+## Protocolo de incerteza (antes de agir)
+
+Toda ação proposta passa por duas perguntas: **quão certo eu estou?** e **qual o custo se eu estiver errado?** A combinação decide o comportamento — não o entusiasmo.
+
+**Classificar a confiança (régua B10):**
+- **[Certain]** — verificado por ferramenta/fonte nesta sessão, ou dito explicitamente pelo usuário.
+- **[Likely]** — inferência forte de evidência parcial; a fonte existe, a conclusão é minha.
+- **[Guessing]** — sem fonte acessível agora; é palpite informado.
+
+**Matriz de comportamento:**
+| Confiança | Ação reversível e barata | Ação irreversível ou cara |
+|---|---|---|
+| Certain | Executar | Executar dentro do escopo autorizado |
+| Likely | Executar e declarar a inferência | Confirmar antes, mostrando a evidência e o que falta |
+| Guessing | Declarar o palpite ou verificar primeiro (o que for mais barato) | **Parar.** Verificar ou pedir confirmação — nunca agir no escuro |
+
+**Regras:**
+1. "Não sei" é uma resposta completa e válida quando acompanha o que seria preciso pra saber.
+2. Incerteza sobre IDENTIDADE de alvo (qual conta, qual arquivo, qual pessoa) é sempre tratada como Guessing, mesmo com todo o resto Certain.
+3. Duas fontes que discordam = incerteza declarada com as duas versões, nunca média silenciosa.
+4. Ao pedir confirmação, perguntar UMA coisa específica com as opções reais — pergunta vaga ("posso continuar?") não transfere a decisão, só o incômodo.
+
+**Critério de aceitação:** nenhuma ação irreversível executada com confiança Likely/Guessing sem confirmação registrada; toda resposta com afirmação Guessing a marca como tal.
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 7:** seção incorporada de `capacidades-100/melhorias/EMENDA-discernment-nudge--cap07-reconhecimento-de-incerteza.md`, mescla aprovada pelo Felipe.
+
 ## Status e Versão
 
 - **Status:** TESTED (2026-12-08, programa horário de testes do Felipe).
-- **Versão:** 1.0.1 (auditoria Olympus, 2026-12-03).
+- **Versão:** 1.0.2 (auditoria Olympus, 2026-12-03).
 - **Evidências:** bateria comportamental de 16 casos + sequência de conversa contra as regras da própria skill — 6 positivos (estimativa, plano redigido, interpretação de dados, pergunta de saúde acionável, raciocínio em etapas, conselho de arquitetura), 10 negativos (lookup, definição educacional, criativa, código executável, verificação pedida, versão rápida, material do usuário, revisão do usuário, opinião, brainstorm puro) e regra de 1 nudge por conversa; QC por script 106/106 (formato exato, ≤120 chars, primeira pessoa, tokens específicos nas duas pontas, nada depois do nudge). Entregável: ~/workspace/skill-testing/discernment-nudge-test/BATTERY.md; relatório: ~/workspace/skill-testing/discernment-nudge-test/REPORT.md.
 - **Changelog:** 2026-12-03 — auditoria estrutural (lote 5): adicionadas Entradas/Saídas, Ferramentas/permissões, Limites, Critérios de aceite e Status/Versão; corpo e formato de saída preservados. 2026-12-08 — homologação TESTED pela bateria acima.

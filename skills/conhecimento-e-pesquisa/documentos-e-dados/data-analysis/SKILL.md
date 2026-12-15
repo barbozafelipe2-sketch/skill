@@ -1,9 +1,3 @@
----
-name: data-analysis
-description: >
-  Produce reproducible data analysis that informs a specific decision, with provenance, frozen metric definitions, logged cleaning, and confidence labels (verified/pending/hypothesis). Ensures two analysts reach the same answer from the same extract. Use for product readiness, platform metrics, inventory sweeps, or reconciling disagreeing numbers. Triggers: "analyze these metrics", "why do the numbers differ", "report on this data", "decision based on data".
----
-
 # SKILL-SL-074 — Data Analysis
 
 - **ID:** SKILL-SL-074
@@ -20,6 +14,7 @@ Produce reproducible analysis that informs a specific decision for Felipe — wi
 - When a metric will be reported repeatedly over time
 
 ## Quando NÃO usar
+
 - Deduplicando por nome ou título de exibição — dedupe é por chave de conteúdo ou ID único de verdade.
 - Reportando o contador de vitrine da plataforma como verdade quando a API devolve outro conjunto — reportam-se os dois números e o gap.
 - Emendando tendência através de mudança silenciosa de definição de métrica ou de schema de exportação — versiona-se a definição e recomeça-se a série com nota.
@@ -34,6 +29,25 @@ Produce reproducible analysis that informs a specific decision for Felipe — wi
 - Analysis answer tied to the stated decision, with caveats and confidence labels
 - Metric definition table, cleaning log, and provenance lines for reported figures
 - Filed query/method/extract date for reproducibility
+
+## Limpeza de dados (antes de qualquer análise)
+
+Nenhuma análise começa antes desta passada. Dado bruto não é dado: é uma alegação sobre dados.
+
+**Procedimento:**
+1. **Retrato do bruto:** linhas × colunas, tipos reais de cada coluna (não os declarados), e a contagem de problemas por coluna: nulos, vazios disfarçados ("-", "N/A", 0 onde 0 é impossível), duplicatas exatas e duplicatas por chave.
+2. **Decisões de limpeza, uma por tipo de problema, todas registradas:**
+   - **Nulo:** descartar a linha, preencher (com o quê e por quê) ou marcar como desconhecido — nunca preencher em silêncio; a escolha muda o resultado e entra no relatório.
+   - **Duplicata:** definir a chave do que conta como "o mesmo" registro antes de remover; duplicata removida sem chave declarada é dado apagado sem critério.
+   - **Tipo errado:** converter com registro de quantos valores falharam na conversão (data em texto livre, número com separador local) — falha de conversão vira nulo declarado, nunca zero silencioso.
+   - **Outlier:** separar "erro de digitação" (corrige ou remove, com evidência) de "valor extremo real" (fica, e a análise o declara). Outlier removido só por ser extremo é censura estatística.
+3. **Padronização:** categorias com grafias variantes viram uma só (mapa de sinônimos registrado); unidades convertidas pra uma única por coluna, com a conversão declarada.
+4. **Relatório de qualidade (saída obrigatória):** problemas encontrados por tipo, decisão tomada em cada um, linhas antes × depois. A análise seguinte cita este relatório — número sem relatório de limpeza é número sem procedência.
+5. **O bruto não é tocado:** limpeza acontece em cópia; o arquivo original fica intacto pra auditoria e repetição.
+
+**Critério de aceitação:** qualquer análise entregue referencia seu relatório de limpeza; reproduzir a limpeza a partir do bruto + decisões registradas gera o mesmo conjunto limpo.
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 31:** seção incorporada de `capacidades-100/melhorias/EMENDA-data-analysis--cap31-limpeza-de-dados.md`, mescla aprovada pelo Felipe.
 
 ## Procedimento
 1. Write the decision in one sentence: what will Felipe do differently depending on the answer?
@@ -75,13 +89,3 @@ Produce reproducible analysis that informs a specific decision for Felipe — wi
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
-
-## Verification checklist
-- [ ] Decision written in one sentence.
-- [ ] Sources inventoried with extraction time and timezone.
-- [ ] Profile completed before cleaning; anomalies flagged.
-- [ ] Metrics frozen in table.
-- [ ] Cleaning logged; raw preserved.
-- [ ] Sensitivity checks performed; fragility noted if present.
-- [ ] Provenance line on every reported figure.
-- [ ] Prior numbers reconciled.

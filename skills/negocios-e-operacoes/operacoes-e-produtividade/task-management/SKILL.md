@@ -85,3 +85,26 @@
 - Update teammates in a comment on the task itself rather than a separate message, so the history stays in one place.
 
 - When moving tasks between apps, use the target app's import, then spot-check dates, recurrence and assignees.
+
+## Matriz de priorização de fila (urgência × impacto × prazo × espera)
+
+Quando uma fila tem mais itens que o tempo disponível, a ordem não sai da intuição: sai desta matriz, aplicada item a item e registrada.
+
+**Pontuar cada item (1–3 em cada eixo):**
+- **Prazo:** vence em ≤48h = 3 · ≤2 semanas = 2 · sem prazo real = 1. (Prazo inventado por ansiedade = 1; só conta prazo com consequência datada.)
+- **Impacto:** destrava outros itens ou evita perda concreta = 3 · entrega valor direto = 2 · valor difuso/futuro = 1.
+- **Custo de espera:** piora com o tempo (juros, janela fechando, pessoa esperando) = 3 · estável = 2 · melhora com o tempo (informação a caminho) = 1.
+- **Esforço (inverso):** ≤30 min = 3 · horas = 2 · dias = 1.
+
+**Ordem:** soma dos quatro eixos; empate se resolve pelo prazo, depois pelo custo de espera. Itens com esforço 3 e soma alta são "quick wins" — entram na frente mesmo fora da ordem estrita, porque limpam a fila.
+
+**Regras de fila:**
+1. Item novo NÃO entra no topo por ser novo: pontua e encaixa.
+2. Item bloqueado por terceiros sai da fila ativa pra lista de espera com o nome do bloqueador e a data da cobrança — bloqueado não ocupa posição.
+3. Repriorizar é barato e esperado: a cada fato novo (prazo mudou, desbloqueou, cancelou), repontuar SÓ os itens afetados e registrar a mudança em 1 linha.
+4. Fila com mais de ~15 itens ativos está errada: ou agrupa, ou arquiva os de impacto 1 sem prazo — fila infinita é uma forma de não decidir.
+5. A decisão do dono sobrepõe a matriz sempre — a matriz propõe, o dono dispõe; registrar quando ele furar a fila e por quê (isso calibra a matriz).
+
+**Critério de aceitação:** qualquer pessoa (ou sessão nova) reconstrói a ordem da fila a partir das pontuações registradas; nenhum item está no topo "porque sim".
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 9:** seção incorporada de `capacidades-100/melhorias/EMENDA-task-management--cap09-priorizacao-de-tarefas.md`, mescla aprovada pelo Felipe.

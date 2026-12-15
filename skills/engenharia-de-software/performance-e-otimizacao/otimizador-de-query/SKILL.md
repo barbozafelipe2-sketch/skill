@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-DEV-008
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
-- **Versão:** 1.2
+- **Versão:** 1.3
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
@@ -70,3 +70,23 @@ Leitura de código e schema; EXPLAIN em banco de leitura/teste quando disponíve
 ## Auditoria e melhoria — v1.2 (2026-12-10)
 
 - **Changelog:** v1.2 — skill.yaml instalado criado, lições do teste real incorporadas, fronteiras delimitadas.
+
+## Consulta SQL exploratória (da pergunta ao dado, com segurança)
+
+Usar quando a pergunta é "quanto/como/quem/o quê" sobre dados estruturados e o banco é a fonte da verdade. Otimizar query é o passo 4 — os passos 1–3 vêm antes.
+
+**Procedimento:**
+1. **Descobrir o esquema antes de escrever qualquer SELECT:** listar tabelas e colunas (information_schema, `\d`, PRAGMA conforme o banco), identificar chaves e as 2–3 tabelas que provavelmente respondem à pergunta. Query escrita sem ler o esquema é chute com sintaxe.
+2. **Amostra antes da agregação:** `SELECT * ... LIMIT 10` nas tabelas candidatas pra ver formato real (datas como texto? valores nulos? status com códigos?). Agregar sobre formato presumido produz número errado com cara de certo.
+3. **Escrever a query em camadas:** filtro → junção → agregação, testando cada camada com LIMIT e conferindo a contagem de linhas a cada passo (junção que multiplica linhas sem querer é o erro clássico — conferir COUNT antes e depois do JOIN).
+4. **Somente leitura por padrão:** SELECT e nada mais. Qualquer escrita (UPDATE/DELETE/DDL) sai desta skill e entra no fluxo de aprovação com backup e contagem prévia de afetados.
+5. **Interpretar com o esquema na mão:** declarar na entrega quais tabelas/campos sustentam o número, o período e os filtros aplicados — e o que a query NÃO cobre (ex.: registros arquivados fora da tabela principal).
+
+**Guardas:**
+- Banco de produção: rodar primeiro com LIMIT e, se houver, em réplica/ambiente de leitura.
+- Dado pessoal no resultado: mostrar o mínimo necessário pra responder; exportar base inteira "pra analisar" é proibido sem a palavra do dono.
+- Resultado vazio é resultado: reportar "0 linhas com estes filtros" e os filtros — nunca afrouxar o filtro em silêncio até aparecer número.
+
+**Critério de aceitação:** toda entrega de consulta declara esquema consultado, query final, contagem de linhas e limites de cobertura; nenhuma escrita executada por este fluxo.
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 17:** seção incorporada de `capacidades-100/melhorias/EMENDA-otimizador-de-query--cap17-consulta-sql.md`, mescla aprovada pelo Felipe.

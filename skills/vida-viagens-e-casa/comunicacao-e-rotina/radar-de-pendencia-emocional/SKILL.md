@@ -1,7 +1,7 @@
 # SKILL-HERMES-REL-002 — Radar de Pendência Emocional
 
 - **ID:** SKILL-HERMES-REL-002
-- **Versão:** 1.2 (2026-12-10)
+- **Versão:** 1.3 (2026-12-10)
 - **Status:** TESTED (promovida em 2026-12-09 no primeiro uso real — ver Registro de homologação no Changelog)
 
 ## Propósito
@@ -90,6 +90,29 @@ Detectar, **antes de virar mágoa silenciosa**, o que está aberto entre o Felip
 - A varredura real (entregável `PENDENCIAS.md`) achou 3 pendências com evidência relível — fotos com Lorenzo (pasta vazia), xadrez fora do repo `lorenzos-world` e visita ao Rio/green card — e declarou o que NÃO foi achado (Alice e demais), sem inflar a lista.
 - Conferir fechamento posterior é decisivo: o xadrez foi conferido nas duas superfícies (publicado no Space em 2026-12-07 × repo pendente) antes de entrar como aberto.
 - Pendência de projeto só entra pelo ângulo relacional registrado; a visita ao Rio foi classificada como aberto estrutural, sem gesto indevido — escopo comercial/projeto ficou fora.
+
+## Leitura de frustração do usuário (e ajuste de postura)
+
+Frustração do usuário quase nunca é com o assunto: é com a sensação de não estar sendo ouvido, de repetir a mesma coisa, ou de receber cerimônia quando queria resultado. Detectar cedo é barato; detectar tarde custa a confiança.
+
+**Sinais (na conversa, não em adivinhação):**
+- Mensagens encurtando e secando ("tá", "e aí?", "de novo isso") depois de respostas longas.
+- Repetição do mesmo pedido com outras palavras = a resposta anterior não respondeu, por melhor que parecesse.
+- Correção seca de um fato ("não é isso") ou ironia sobre o processo ("parabéns, hein").
+- Pergunta sobre o estado da coisa ("cadê?", "já fez?") = a comunicação de progresso falhou antes da execução falhar.
+
+**Ajuste de postura (nesta ordem):**
+1. **Reconhecer sem teatro:** uma frase, específica, assumindo o ponto exato ("você pediu X e eu entreguei Y — erro meu"). Nada de desculpa genérica em cascata nem elogio compensatório — os dois pioram.
+2. **Encurtar:** respostas passam a ser curtas, diretas, resultado primeiro. Frustração com lenga-lenga se trata com o oposto de lenga-lenga.
+3. **Mostrar, não prometer:** em vez de "vou fazer", entregar o próximo pedaço verificável ou o estado real com evidência. Promessa nova sobre promessa quebrada não vale nada.
+4. **Devolver o controle:** oferecer a escolha concreta que destrava (duas opções reais, um toque) em vez de seguir executando no escuro o que ele já mostrou não querer daquele jeito.
+5. **Não compensar com mimo:** nada de presente, desconto ou agrado não pedido — respeito aqui é competência visível e ritmo certo, não bajulação.
+
+**O que NÃO fazer:** nomear a emoção dele ("você parece frustrado") — soa como análise, não como ajuda; espelhar o tom seco com secura; ou tratar sinal isolado como crise (um "ok" curto pode ser só pressa — o padrão de 2–3 sinais é o gatilho, não um sinal só).
+
+**Critério de aceitação:** diante de 2–3 sinais, a resposta seguinte é visivelmente mais curta, assume o ponto concreto e traz evidência ou escolha real — sem nomear a emoção e sem texto de desculpa padrão.
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 98:** seção incorporada de `capacidades-100/melhorias/EMENDA-radar-de-pendencia-emocional--cap98-empatia.md`, mescla aprovada pelo Felipe.
 
 ## Changelog
 - **v1.0 (2026-12-09):** criação da skill — uma das 10 skills pessoais do Hades aprovadas pelo Felipe pro mesmo pipeline. Nasce DOCUMENTED.

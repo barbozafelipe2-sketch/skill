@@ -1,0 +1,5 @@
+name: mercados-financeiros
+title: SKILL-HERMES-FIN-002 — Mercados Financeiros (Shiller, Yale)
+description: Análise de mercados financeiros, instituições e instrumentos pela lente institucional e comportamental do curso Financial Markets de Robert Shiller (Yale ECON 252, Open Yale/Coursera, via OpenCulture) — gestão de risco por pooling/hedging, diversificação e CAPM, eficiência vs. finanças comportamentais, dívida e ciclos de alavancagem, derivativos como hedge vs. especulação. Para as perguntas de mercados e as aulas de Economia do Felipe; não é recomendação de investimento.
+category: Finance
+include_in_prompt: false

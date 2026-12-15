@@ -1,7 +1,7 @@
 # SKILL-HERMES-BIZ-002 — Guardião de Pipeline
 
 - **ID:** SKILL-HERMES-BIZ-002
-- **Versão:** 1.2 (2026-12-10)
+- **Versão:** 1.3 (2026-12-10)
 - **Status:** TESTED (criada por ordem do Felipe em 2026-12-09, a partir da proposta nº 2 do lote business tool do Hades; nasce documentada — vira TESTED após o primeiro mapa de funil real com QC aprovado, conforme homologacao-real)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "mostra onde o cliente trava no funil, qual etapa vaza mais e qual vendedor precisa de ajuda hoje; pipeline que vira dinheiro, não lista de contatos esquecida".
 
@@ -100,6 +100,29 @@ Funil sem vigia vira lista de contatos esquecida. Esta skill mantém o **mapa vi
 - **v1.0 (2026-12-09):** criação da skill — lote business tool das propostas do Hades, ordem do Felipe ("mesmo pipeline"). Nasce DOCUMENTED.
 - **v1.1 (2026-12-09):** auditoria de conteúdo contra o Protocolo Universal (skill mode completo: ID/versão, entradas, saídas, ferramentas, permissões, limites, critérios, testes, evidências — todos presentes) e contra as fronteiras com as primas declaradas; SkillSpector estático (--no-llm): **SAFE, score 0, 0 issues** (relatório em ~/workspace/tools/skillspector-reports/hades-10-business/guardiao-de-pipeline.json). Nenhuma correção estrutural necessária; versão promovida pelo ciclo de auditoria.
 - **v1.2 (2026-12-10):** poda de descrição (≤500), lições do teste real incorporadas, fronteiras delimitadas.
+
+## Operação de CRM (registro vivo, não cemitério de contatos)
+
+CRM bom é memória externa da relação comercial: qualquer pessoa da operação abre um contato e sabe onde a conversa parou. CRM ruim é onde negócio vai pra morrer sem registro.
+
+**Rotina por interação (toda conversa relevante gera registro no mesmo dia):**
+1. **Contato:** nome, empresa, canal preferido, contexto (como chegou) — e a ÚLTIMA interação com data e resumo de 1 linha. Contato sem última-interação datada está abandonado, mesmo que ninguém tenha percebido.
+2. **Negócio:** etapa do funil (a real, não a desejada), valor, próximo passo com DONO e DATA. Negócio sem próximo passo datado não está em andamento — está estacionado, e se registra como tal.
+3. **Histórico:** o que foi prometido, por quem, pra quando — promessa fora do CRM é promessa que a operação não fez.
+
+**Higiene semanal (30 min):**
+- Duplicados de contato fundidos (mesma pessoa, dois registros = follow-up dobrado ou esquecido).
+- Negócios sem movimento há mais de X dias (X = ciclo típico de venda do negócio) → reativar com contato real ou mover pra perdido com motivo. Motivo de perda é dado de produto/preço, não fracasso a esconder.
+- Etapas infladas: negócio marcado "em negociação" sem evidência de negociação volta pra etapa verdadeira.
+
+**Regras:**
+- Atualizar o CRM faz parte da tarefa que gerou a informação — não é uma segunda tarefa pra "depois".
+- Campo que ninguém preenche é campo a apagar do formulário, não a cobrar eternamente.
+- Exportar/relatório só sobre dado higienizado: relatório de CRM sujo é ficção com gráfico.
+
+**Critério de aceitação:** qualquer contato aberto mostra última interação datada e próximo passo com dono e data; a varredura semanal não encontra negócio ativo sem movimento além do ciclo sem justificativa registrada.
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 48:** seção incorporada de `capacidades-100/melhorias/EMENDA-guardiao-de-pipeline--cap48-gestao-de-crm.md`, mescla aprovada pelo Felipe.
 
 ## Evidências de homologação
 - **TESTED em 2026-12-09** (teste real do pipeline do lote business): mapa do funil real do STR turnover a partir do Dossiê v2 §8–§9 (MAPA-FUNIL.md) — vazamento de 100% na Etapa 1 (Passo 0) sustentado pela evidência do próprio dossiê. Relatório: ~/workspace/hades-10-skills-business/testes/guardiao-de-pipeline/REPORT.md.

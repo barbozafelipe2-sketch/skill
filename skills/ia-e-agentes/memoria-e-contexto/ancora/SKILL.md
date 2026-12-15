@@ -1,7 +1,7 @@
 # SKILL-HERMES-ANCORA-001 — ÂNCORA (estado vivo por frente de trabalho)
 
 - **ID:** SKILL-HERMES-ANCORA-001
-- **Versão:** 1.0 (2026-12-04)
+- **Versão:** 1.1 (2026-12-04)
 - **Status:** DOCUMENTED (proposta pelo Hermes como irmã da VIGIA e aprovada pelo Felipe em 2026-12-04; nasce documentada — vira TESTED após a primeira frente real conduzida sob esta skill através de uma compactação ou de uma virada de dia, retomada corretamente só pelo ESTADO.md, com veredito do Felipe)
 - **Fonte:** método irmão do **VIGIA** (SKILL-HERMES-VIGIA-001, de Nei Maldaner/@inema.tds, adotado pelo Felipe em 2026-12-03): a ÂNCORA generaliza a peça central da VIGIA — o CONTINUAR.md — dos jobs agendados pra **todo o trabalho feito em conversa** com o Felipe.
 
@@ -114,6 +114,27 @@ As três peças do método:
 ## Fontes
 1. **SKILL-HERMES-VIGIA-001 (2026-12-03)** — a skill irmã: o CONTINUAR.md como memória do job, retomada do estado e nunca do zero. A ÂNCORA é a generalização desse princípio dos jobs agendados pro trabalho em conversa.
 2. **Proposta do Hermes e aprovação do Felipe (2026-12-04)** — apresentada como "o irmão da VIGIA que resolve a conversa longa perder o fio" e aprovada por ele ("Perfeito", "Pode seguir") nesta data.
+
+## Gestão da janela de contexto (sessão longa)
+
+Contexto é memória de trabalho: finito e disputado. O ÂNCORA decide o que fica na mesa, o que vai pra gaveta (arquivo) e o que sai da sala.
+
+**Três camadas, sempre:**
+1. **Mesa (contexto ativo):** o objetivo atual, as decisões vigentes, os fatos verificados desta frente e o próximo passo. Só isso fica "na cabeça".
+2. **Gaveta (estado salvo):** CONTINUAR.md/âncora da frente — tudo que pode ser necessário de novo, escrito de forma que uma sessão nova retome sem a conversa.
+3. **Fora (descartado):** tentativas mortas, rascunhos substituídos, conversa social — não carregar; se virar necessário, busca-se na fonte.
+
+**Regras de movimento:**
+- Decisão tomada → sai da discussão e entra na âncora como fato, em 1 linha. Discussão encerrada não ocupa a mesa.
+- Fato verificado por ferramenta → registra-se a conclusão + onde está a evidência, não a saída bruta inteira.
+- A cada troca de frente ou a cada ~10 trocas de turno na mesma frente: varredura de 1 minuto — o que está na mesa e não serve mais desce pra gaveta ou sai.
+- Antes de qualquer compactação/resumo de sessão: garantir que mesa + gaveta estão completas no arquivo; sessão nova lê o arquivo, nunca "lembra" da anterior.
+
+**Sinal de alerta:** quando a conversa começa a repetir perguntas já respondidas ou a contradizer decisão anterior, a causa provável é contexto poluído — parar, reler a âncora e corrigir a mesa antes de continuar.
+
+**Critério de aceitação:** em qualquer ponto da sessão, a âncora da frente responde sozinha: objetivo, estado verificado, decisões vigentes e próximo passo — sem precisar reler a conversa.
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 5:** seção incorporada de `capacidades-100/melhorias/EMENDA-ancora--cap05-memoria-curto-prazo.md`, mescla aprovada pelo Felipe.
 
 ## Changelog
 - **v1.0 (2026-12-04):** criação da skill — ESTADO.md por frente, leitura obrigatória na retomada e regra anti-deriva, como generalização do CONTINUAR.md da VIGIA. Nasce DOCUMENTED.

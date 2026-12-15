@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-CC-176
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_176 — Zeus Proxy — Filas e recuperação de trabalhos (Athena)`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -56,6 +56,26 @@ Operar e recuperar trabalhos em segundo plano do Zeus Proxy — jobs, snapshots,
 
 ## Critérios de aceite
 - Checklist derivado dos testes do item: requestId inválido rejeitado e replay de requestId retorna o mesmo job; owner distinto não compartilha job e conversa fora do projeto é rejeitada; branch malformada e requestText vazio rejeitados; fila por owner preserva sequence e lock impede dois ativos por owner; dispatchToken inválido não reclama job, claim gera workerToken e incrementa attempt_count, lease padrão é 240000 ms; renovação exige token correto, lease expirado não permite checkpoint e worker antigo não grava progresso; transição inválida rejeitada; checkpoint salva plano e snapshot com evento persistido; AWAITING_APPROVAL libera lease, aprovação exige estado correto e reencaminha; plano JSON inválido falha e plano limita fases; COMMITTING expirado marca commit_recovery e a recuperação verifica o commit remoto antes de duplicar; GET recovery não dispara provider e backgroundPayload exclui cookies/tokens; 202 não vira COMPLETED e falha de dispatch tem recuperação; retry respeita orçamento; Trace Lab não confunde evento com prova de deploy; smoke E2E em staging com falha de worker, lease expirado, retry e aprovação. Teste de aceite da auditoria: worker zumbi não finaliza após perder o lease; crash entre efeito e persistência não duplica cobrança.
+
+## Padrão geral de fila assíncrona (produtor → fila → consumidor, sem perda silenciosa)
+
+O desenho do Zeus Proxy (fila durável + recuperação) generaliza. Estes são os invariantes que qualquer fila do Olympus deve cumprir, em qualquer tecnologia:
+
+**Invariantes:**
+1. **Pelo-menos-uma-vez, com idempotência:** a fila pode entregar a mesma mensagem duas vezes (é assim que ela garante não perder); quem consome é que deve tolerar repetição — chave de idempotência por trabalho, e efeito repetido = efeito único.
+2. **Ack só depois do efeito:** a mensagem sai da fila quando o trabalho TERMINOU e foi registrado, nunca quando começou. Consumidor que morre no meio devolve a mensagem pra fila (visibilidade/timeout), não pro limbo.
+3. **Retry com backoff e teto:** falha transitória → nova tentativa com espera crescente (ex.: 1m, 5m, 25m) e número máximo declarado. Sem teto, mensagem venenosa vira loop eterno consumindo a fila.
+4. **Dead-letter (DLQ):** esgotadas as tentativas, a mensagem vai pra fila morta COM o erro e o histórico de tentativas — nunca é apagada em silêncio. DLQ se lê e se trata: corrigir a causa e reenfileirar, ou descartar com registro.
+5. **Ordenação só onde importa:** FIFO estrito custa caro e trava a fila num item ruim; exigir ordem apenas dentro da chave que precisa (por cliente, por conta), nunca global por padrão.
+
+**Operação:**
+- **Métricas mínimas:** profundidade da fila, idade da mensagem mais antiga, taxa de erro/DLQ. Idade da mais antiga é o termômetro real — fila pode estar "andando" e atrasando.
+- **Produtor não bloqueia no consumidor:** quem enfileira recebe confirmação de enfileiramento, não do processamento; status do trabalho se consulta pelo ID.
+- **Envenenamento declarado:** mensagem que sempre falha por dado inválido vai pra DLQ rápida (sem gastar todas as tentativas) quando o erro é de validação, não transitório.
+
+**Critério de aceitação:** nenhuma mensagem some sem ack, DLQ ou registro; consumidor idempotente demonstrado por teste de entrega duplicada; idade da mensagem mais antiga visível em qualquer relatório da fila.
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 77:** seção incorporada de `capacidades-100/melhorias/EMENDA-zeus-proxy-filas--cap77-gerenciamento-de-filas.md`, mescla aprovada pelo Felipe.
 
 ## Evidências e testes
 - Status DOCUMENTED: os 35 testes Q01–Q35 são especificados, não executados; nenhum teste foi reexecutado nesta auditoria (2026-11-29).

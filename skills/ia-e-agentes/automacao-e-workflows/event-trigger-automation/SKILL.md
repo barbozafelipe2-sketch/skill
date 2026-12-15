@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-CC-056
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_056 — event-trigger-automation — Manual Olympus`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -53,6 +53,30 @@ Disparar fluxos por eventos autenticados, com verificação de assinatura, valid
 - Caso positivo: evento duplicado gera um único efeito.
 - Caso negativo: assinatura inválida ⇒ evento rejeitado.
 - Qualidade: rastreabilidade, requisitos mensuráveis, dados/versões/custos explicitados, autorização verificada, evidência reproduzível e falhas reportadas.
+
+## Disparo de notificações (canal, destinatário, confirmação, freio)
+
+Notificação é uma interrupção que você compra na atenção de alguém. Esta seção garante que cada disparo vale a interrupção.
+
+**Antes de disparar, quatro definições escritas na automação:**
+1. **Evento:** o fato exato que dispara (não "algo errado" — o sinal e o limiar).
+2. **Destinatário:** pessoa ou canal nomeado, com substituto quando o assunto é crítico. Notificação "pro time" sem nome é notificação pra ninguém.
+3. **Canal pela urgência:** crítico e acionável agora = canal síncrono (mensagem direta/WhatsApp); informativo = canal assíncrono (e-mail/canal de avisos); registro = só log. Urgência inflada destrói o canal crítico em semanas.
+4. **Template com as variáveis que decidem:** o quê, onde, valor, desde quando, o que fazer. Template que obriga a abrir 3 sistemas pra entender falhou no desenho.
+
+**Disparo e confirmação:**
+- Registrar cada disparo (timestamp, evento, destinatário, canal, resposta da API/serviço). Sem registro, "avisei" é alegação.
+- Falha de entrega (API recusou, número inválido) é ela mesma um evento: cai pra canal de reserva uma vez e registra — nunca retry infinito silencioso.
+- Ação externa (mensagem em nome do usuário) segue a regra da casa: só dentro do escopo autorizado; notificação nova pra destinatário novo pede a palavra do dono.
+
+**Freio anti-tempestade:**
+- Mesmo evento repetindo: agrupar (1 notificação com contagem e janela), nunca uma por ocorrência.
+- Teto por hora por automação; estourou o teto, a próxima saída é um resumo do período + o registro de que o teto segurou o resto.
+- Notificação que ninguém lê há 30 dias: desligar ou redesenhar — o dono decide com o dado de leitura na mão.
+
+**Critério de aceitação:** todo disparo registrado e rastreável ao evento; nenhum canal crítico recebendo informativo; tempestade impossível por construção (agrupamento + teto).
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 75:** seção incorporada de `capacidades-100/melhorias/EMENDA-event-trigger-automation--cap75-notificacoes.md`, mescla aprovada pelo Felipe.
 
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.

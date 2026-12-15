@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-SEG-004
 - **Fonte:** Proposta do Hades (2026-12-09), construída por Hermes no pipeline "Mesmo pipeline" do Felipe
-- **Versão:** 1.2
+- **Versão:** 1.3
 - **Status:** TESTED (homologada em 2026-12-09 — teste real com entregável; ver Evidências)
 
 ## Propósito
@@ -70,3 +70,25 @@ Leitura do pacote; grep/ferramentas de scan locais. Nenhuma ferramenta externa r
 ## Auditoria e melhoria — v1.2 (2026-12-10)
 
 - **Changelog:** v1.2 — skill.yaml instalado criado, lições do teste real incorporadas, fronteiras delimitadas.
+
+## Cripto aplicada: a primitiva certa pro problema certo
+
+Criptografia raramente quebra no algoritmo: quebra no uso errado da primitiva certa, ou na primitiva errada pro problema. Este guia decide o uso; implementar primitiva própria está proibido — só biblioteca estabelecida.
+
+**Mapa problema → primitiva:**
+- **Provar que um dado não mudou (integridade):** hash criptográfico (SHA-256 ou superior). Hash NÃO é criptografia: não esconde nada, e hash de senha não é isto aqui (ver abaixo).
+- **Guardar senha:** função lenta e com sal por usuário (bcrypt, scrypt ou Argon2). SHA-256 puro pra senha é erro clássico — rápido demais, quebra em massa.
+- **Provar autoria/autenticidade de uma mensagem ou pacote:** assinatura digital (Ed25519, como já usado nos pacotes de skill) ou HMAC quando as duas pontas compartilham o segredo (webhook: HMAC com o segredo do provedor, comparado em tempo constante).
+- **Esconder conteúdo (confidencialidade):** criptografia autenticada (AES-GCM ou ChaCha20-Poly1305) com nonce único por mensagem e chave fora do código (cofre/env — ver gestão de segredos). Criptografia sem autenticação (ECB, CBC sem MAC) é vulnerabilidade com nome bonito.
+- **Token de sessão/acesso:** aleatoriedade de verdade (gerador criptográfico, ≥128 bits), opaco ou assinado (JWT com algoritmo fixado na verificação — nunca aceitar o `alg` que o token declara).
+
+**Regras que não têm exceção:**
+1. Nunca inventar algoritmo, modo ou construção ("criptografia própria" = texto puro com etapas extras).
+2. Nunca reutilizar nonce/IV com a mesma chave; nunca chave embutida em código, arquivo de skill ou chat.
+3. Comparação de segredo/HMAC sempre em tempo constante (a biblioteca oferece; comparação comum vaza por timing).
+4. MD5 e SHA-1 estão aposentados pra qualquer fim de segurança (colisão prática); aparecem só como checksum de arquivo sem valor de segurança, declarados como tal.
+5. Criptografar não resolve autorização: dado cifrado na mão de quem não devia é vazamento adiado.
+
+**Critério de aceitação:** toda decisão cripto de um projeto registra: problema, primitiva escolhida, biblioteca, onde a chave mora — e passa na pergunta "o que acontece se o banco vazar?" sem a resposta ser "estamos perdidos".
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 86:** seção incorporada de `capacidades-100/melhorias/EMENDA-guardiao-de-segredo--cap86-criptografia-e-hashing.md`, mescla aprovada pelo Felipe.

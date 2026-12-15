@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-SL-001
 - **Fonte:** Skills Library (Hermes) — manual local `Prompt Engineering`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -65,6 +65,25 @@ nenhuma ferramenta específica — conhecimento procedimental
 - Etapa de auto-checagem incluída para saída de alto risco/publicável
 - Auditoria humana feita pass/fail por restrição, não por impressão geral
 - Prompt salvo com data, nota de versão e changelog após execução bem-sucedida
+
+## Raciocínio em cadeia com verificação por etapa
+
+Raciocínio em cadeia não é "pensar em voz alta": é decompor o problema em etapas onde **cada etapa produz um resultado intermediário verificável** antes da próxima começar.
+
+**Procedimento:**
+1. **Decompor:** escrever as etapas em ordem, cada uma com entrada e saída definidas ("dado X, produzir Y"). Etapa sem saída definida é opinião, não etapa.
+2. **Executar uma etapa por vez**, registrando o resultado intermediário. Não pular pra conclusão com etapas "óbvias" não executadas — é nelas que mora o erro.
+3. **Verificar cada etapa** antes de seguir: o resultado é consistente com a entrada? Há um teste rápido (número confere, fonte diz isso mesmo, caso-limite não quebra)? Etapa reprovada = corrigir ali, não compensar depois.
+4. **Parar na incerteza:** se uma etapa depende de fato que não dá pra verificar, o raciocínio para nela e declara a dependência — não a atravessa com uma suposição silenciosa.
+5. **Sintetizar:** a conclusão cita apenas resultados de etapas verificadas; etapa não verificada aparece como ressalva, nunca como fundamento.
+
+**Quando usar:** problemas com 3+ dependências, cálculos, diagnósticos, decisões com premissas encadeadas. **Quando NÃO usar:** tarefa de uma etapa, busca direta, execução de procedimento já homologado — cadeia onde não há cadeia é cerimônia.
+
+**Em prompts pra outros modelos:** pedir as etapas numeradas com o resultado de cada uma, e a verificação explícita ("confira a etapa anterior antes de continuar") — o formato força o comportamento; pedir "pense passo a passo" sem formato não força nada.
+
+**Critério de aceitação:** qualquer conclusão produzida por este procedimento pode ser auditada etapa a etapa, e cada etapa tem seu resultado intermediário registrado ou sua não-verificação declarada.
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 4:** seção incorporada de `capacidades-100/melhorias/EMENDA-prompt-engineering--cap04-raciocinio-em-cadeia.md`, mescla aprovada pelo Felipe.
 
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.

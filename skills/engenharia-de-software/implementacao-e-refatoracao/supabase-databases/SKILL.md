@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-SL-078
 - **Fonte:** Skills Library (Hermes) — manual local `Supabase & Databases`
-- **Versão:** 1.0
+- **Versão:** 1.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Objetivo
@@ -61,3 +61,27 @@ Design, secure, and operate Supabase/Postgres databases for Felipe — schema as
 - Project active/paused state checked on a schedule; restore deadline calendared
 - Backup exported and one restore drill completed, duration recorded
 - Project vital-signs record current (keys by name, migration head, drill date)
+
+## Administração do banco (backup provado, migração segura, índice com motivo)
+
+Banco é onde o dado mora; administrar é garantir que ele sobrevive ao pior dia, não que funciona no dia normal.
+
+**Backup e restore:**
+1. Backup sem restore testado é uma crença, não um backup. Rotina: backup agendado + restore de prova periódico em ambiente separado, com contagem de tabelas/linhas conferida.
+2. Todo backup registra: data/hora, origem, tamanho, e o resultado do último restore de prova. Backup cujo restore nunca foi tentado se reporta como NÃO VERIFICADO.
+3. Antes de qualquer operação destrutiva no banco (migração pesada, limpeza, mudança de esquema), backup fresco nomeado com o motivo — é o ponto de retorno declarado da operação.
+
+**Migrações:**
+1. Migração é código: versionada, revisável, com o par subir/descer (ou a declaração explícita de irreversível e o porquê).
+2. Aplicar primeiro fora de produção (ou em transação com rollback ensaiado); produção recebe migração já provada, nunca estreante.
+3. Migração que muda dados (backfill, transformação) roda em lotes com contagem antes/depois e janela de conferência — nunca um UPDATE infinito sem termômetro.
+4. Falha no meio: parar, registrar o estado exato (qual versão entrou, qual não) — "mais ou menos migrado" é o estado mais perigoso de um banco.
+
+**Índices e manutenção:**
+1. Índice novo nasce de uma query real lenta (medida), não de intuição: registrar a query, o tempo antes e depois.
+2. Índice tem custo (escrita e espaço): índice sem query que o usa é peso morto e entra na lista de remoção na revisão periódica.
+3. Revisão periódica: tamanho das tabelas, índices não usados, bloat/vacuum conforme o banco, e as 5 queries mais lentas do período.
+
+**Critério de aceitação:** existe restore de prova com data e contagem; nenhuma migração aplicada em produção sem ter sido aplicada antes em outro ambiente; todo índice rastreável a uma query medida.
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 74:** seção incorporada de `capacidades-100/melhorias/EMENDA-supabase-databases--cap74-gestao-de-banco-de-dados.md`, mescla aprovada pelo Felipe.

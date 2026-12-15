@@ -1,7 +1,7 @@
 # SKILL-HERMES-VIGIA-001 — VIGIA (jobs longos com vigia, CONTINUAR.md, portão e fila)
 
 - **ID:** SKILL-HERMES-VIGIA-001
-- **Versão:** 1.0.1 (2026-12-03)
+- **Versão:** 1.0.2 (2026-12-03)
 - **Status:** TESTED (2026-12-08 — programa miniatura completo executado sob esta skill do início ao fim: fila zerada, retomada sem perda após crash simulado, portão respeitado em teste negativo, relatório final entregue e rotina encerrada; evidência em ~/workspace/skill-testing/vigia-test/REPORT.md — ressalva registrada lá: a palavra final do Felipe sobre a entrega segue o protocolo do programa de testes)
 - **Fonte:** método **VIGIA** de **Nei Maldaner (@inema.tds)**, vídeo "VIGIA: seu agente não precisa esperar render" (2026-11-25), capturado na varredura INEMA de 2026-12-03 e adotado pelo Felipe como regra do Olympus no mesmo dia (AGENTS.md). Métricas demonstradas pelo autor: 179 jobs com espera mediana de 92 min (9–25/nov), 193 fluxos iniciados, 151 encerrados no portão.
 
@@ -68,6 +68,31 @@ E o **PORTÃO** — checkpoint humano obrigatório antes de qualquer passo que g
 - **Próximo passo:** a ação exata da próxima rodada.
 - **Travas:** o que nunca fazer; o que exige portão.
 ```
+
+## Replanejamento dinâmico (quando o plano encontra o mundo)
+
+Um plano é uma hipótese. Quando a execução devolve um fato que o plano não previa, o vigia NÃO insiste no plano original nem recomeça do zero: ele **replaneja a partir do estado verificado**.
+
+**Gatilhos de replanejamento (qualquer um dispara):**
+1. Etapa falhou 2× pela mesma causa, ou 1× por causa que invalida as etapas seguintes.
+2. Premissa do plano se mostrou falsa (arquivo, conta, preço, permissão ou fato externo diferente do assumido).
+3. Custo/tempo real ultrapassou 2× o estimado da etapa.
+4. O dono mudou a ordem, o escopo ou o prazo.
+
+**Procedimento:**
+1. **Congelar:** parar a etapa atual; registrar no CONTINUAR.md o fato novo, com evidência (não com impressão).
+2. **Preservar:** listar o que já está feito e VERIFICADO — isso não entra no replanejamento; é o novo ponto de partida.
+3. **Re-decompor só o restante:** gerar o plano novo apenas pras etapas não concluídas, mantendo numeração e dependências explícitas.
+4. **Diff de plano:** escrever no CONTINUAR.md, em 3 linhas no máximo: o que mudou, por quê (qual gatilho), o que continua igual.
+5. **Portão:** se o replanejamento muda custo, prazo ou escopo além do autorizado originalmente, parar e pedir a palavra do dono ANTES de executar o plano novo. Mudança interna de ordem/método, sem custo novo, segue sem portão.
+6. **Retomar** pelo novo plano, do estado salvo — nunca da memória da conversa.
+
+**Critérios de aceitação do replanejamento:**
+- Nenhuma etapa já verificada é refeita sem motivo registrado.
+- O CONTINUAR.md permite a um terceiro reconstruir: plano original → fato novo → plano novo.
+- Replanejar 2× pela mesma causa = escalar pro dono com diagnóstico, não tentar a terceira variação sozinho.
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 2:** seção incorporada de `capacidades-100/melhorias/EMENDA-vigia--cap02-planejamento-dinamico.md`, mescla aprovada pelo Felipe.
 
 ## Checklist de verificação (por rodada)
 - [ ] Fila e CONTINUAR.md atualizados ANTES de reportar (o relatório nunca está à frente do estado).

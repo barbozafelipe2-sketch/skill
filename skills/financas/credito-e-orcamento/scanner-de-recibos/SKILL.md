@@ -1,7 +1,7 @@
 # SKILL-HERMES-FIN-008 — Scanner de Recibos
 
 - **ID:** SKILL-HERMES-FIN-008
-- **Versão:** 1.0 (2026-12-12)
+- **Versão:** 1.1 (2026-12-12)
 - **Status:** DOCUMENTED (criada na Missão Faz Tudo — Frente F, 2026-12-12; ainda não testada em tarefa real — não é TESTED)
 - **Fonte da ideia:** post @alamin.8020ai, Threads, 2026-12-12 — ideia, não código. Nada foi copiado do post; esta skill foi escrita na casa, no padrão Olympus.
 
@@ -112,6 +112,27 @@ Categoria que não encaixa vai pra `outros` com a descrição preenchida — nun
 1. **Ideia:** post @alamin.8020ai, Threads, 2026-12-12 — ideia, não código (skills de Claude Code pra foto de recibo → despesa registrada). Procedimento, travas e formato escritos na casa.
 2. **Skills primas (fronteiras):** `espelho-de-gasto` (SKILL-HERMES-FIN-003 — agrega o hábito a partir de transações; esta registra a despesa a partir do recibo; categorias compartilhadas), `us-taxes-for-individuals` (SKILL-SL-085 — recibos contemporâneos como evidência e organização fiscal nos EUA; educação geral, sem aconselhamento), `freio-de-compra` (SKILL-HERMES-FIN-004 — decide antes; esta registra depois).
 3. **Padrão da casa:** modelo `dossie-de-decisao` (SKILL-HERMES-DEC-001) — estrutura, travas e estados de entrega.
+
+## OCR geral de documentos (além de recibos)
+
+Recibo é o caso fácil: curto, estruturado, números grandes. Documento geral exige o mesmo motor com outra disciplina — o risco muda de "valor errado" pra "texto plausível que não é o texto".
+
+**Antes de extrair:**
+1. **Avaliar a fonte:** resolução, inclinação, contraste, sombras/dobras. Foto ruim declarada = expectativa calibrada; OCR sobre fonte ruim sem aviso produz texto confiante e errado.
+2. **Preparar quando possível:** endireitar, recortar a área de texto, melhorar contraste — na CÓPIA; o original fica intacto.
+3. **Idioma e tipo declarados:** PT/EN/ES e o tipo de documento (contrato, formulário, carta) — o motor e a conferência dependem disso.
+
+**Extração e conferência:**
+1. Extrair preservando a ESTRUTURA (títulos, parágrafos, tabelas como tabelas) — texto corrido sem estrutura destrói formulário e contrato.
+2. **Conferência por amostragem obrigatória:** reler trechos do original contra o extraído (início, meio, fim + todos os trechos com números, datas e nomes próprios). Números e nomes são onde o OCR erra com mais custo.
+3. **Marcar o incerto:** trecho ilegível sai como [ilegível] ou [leitura incerta: X?] — nunca completado por plausibilidade. Um buraco declarado vale mais que um texto inventado com cara de original.
+4. Campos críticos (valores, prazos, CPF/CNPJ, assinaturas) conferidos caractere a caractere contra a imagem, um a um — é o padrão já usado nos recibos, estendido.
+
+**Saída:** texto estruturado + lista de trechos incertos/ilegíveis + declaração da qualidade da fonte. Documento que vai sustentar decisão (contrato, cobrança) exige conferência integral dos campos críticos, não amostragem.
+
+**Critério de aceitação:** nenhum trecho incerto entregue sem marca; 100% dos campos críticos conferidos contra a imagem; qualidade da fonte declarada na entrega.
+
+> **Emenda aplicada em 2026-12-14 — Programa 100 Capacidades, capacidade 61:** seção incorporada de `capacidades-100/melhorias/EMENDA-scanner-de-recibos--cap61-ocr-geral.md`, mescla aprovada pelo Felipe.
 
 ## Changelog
 - **v1.0 (2026-12-12):** criação da skill — Missão Faz Tudo, Frente F. Nasce DOCUMENTED.
