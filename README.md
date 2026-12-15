@@ -1,10 +1,10 @@
 # skill — Biblioteca Única de Skills do Olympus
 
-Repositório único e instalável com **todas as skills de Felipe Barboza Cavalcante (Olympus)**: **567 skills únicas**, deduplicadas e organizadas por categoria/subcategoria em `skills/<categoria>/<subcategoria>/<skill>/SKILL.md`.
+Repositório único e instalável com **as skills de Felipe Barboza Cavalcante (Olympus)**: **691 skills** em `skills/<categoria>/<subcategoria>/<skill>/SKILL.md` nesta árvore (692 arquivos SKILL.md, incluindo 1 template interno), **745 entradas no `catalogo.json`** (691 skills com pasta + 2 itens de knowledge em `knowledge/` + 52 candidatas externas retidas no portão de segurança, sem pasta), **136 com selo "aprovado"** (TESTED + scan SAFE 0 no pente-fino de 2026-12-15) e **469 pastas instaladas** em `~/workspace/custom-skills/`. Contagens verificadas em 2026-12-15 no pacote "aprova-tudo" (ver relatório de conversão).
 
 Fontes consolidadas: Skills Library (SL), Conhecimento Compartilhado (CC — séries Manual Olympus, Zeus Proxy, REF, KAIROS, pacotes ETAPA), Radar de Criadores (RAD), skills de sistema do Muse, skills customizadas Hermes e as skills públicas mais populares do GitHub (via auditoria Top-200 de 2026-11-20).
 
-**Status de todas: DOCUMENTED** — conhecimento documentado no Protocolo Olympus; skill só vira capacidade certificada após teste com evidência.
+**Status de evidência:** cada skill carrega seu estado no próprio SKILL.md e no `catalogo.json` — DOCUMENTED (conhecimento documentado no Protocolo Olympus), TESTED (testada com evidência) ou VERIFIED. Em 2026-12-15: 136 skills TESTED com scan SAFE 0 (selo "aprovado"); as demais seguem DOCUMENTED até passarem por teste real.
 
 **Selo APROVADO (Library):** toda skill presente neste catálogo carrega `library_status: "aprovado"` no `catalogo.json`. APROVADO significa apenas que a skill **está disponível na Skill Library** — passou pela Skill Factory, foi aceita e está na prateleira pra uso. O selo **não** substitui os estados de evidência (DOCUMENTED / TESTED / VERIFIED), que são registrados separadamente: uma skill pode estar APROVADA (disponível) e ainda DOCUMENTED (não testada).
 
@@ -28,17 +28,17 @@ Skills são arquivos Markdown (`SKILL.md`). Para usar em outra IA: (1) abra o `S
 
 | Categoria | Skills | Subcategorias |
 |---|---:|---|
-| Engenharia de Software (`engenharia-de-software`) | 79 | arquitetura-e-codebase (20), deployment-e-verificacao (1), git-prs-e-colaboracao (6), implementacao-e-refatoracao (17), performance-e-otimizacao (2), seguranca (10), spec-planejamento-e-tickets (11), testes-e-qualidade (12) |
-| Olympus & Projetos (`olympus-e-projetos`) | 67 | infraestrutura-de-skills (35), interfaces-e-agentes-pessoais (2), muse-e-produto (4), sistema-olympus (4), zeus-proxy (22) |
-| Marketing & Crescimento (`marketing-e-crescimento`) | 98 | ads-e-midia-paga (11), copywriting-e-conversao (15), email-e-retencao (7), pesquisa-e-estrategia (21), seo-e-conteudo (8), social-media-e-canais (36) |
-| Finanças (`financas`) | 50 | aviacao-e-carreira (4), credito-e-orcamento (14), investimentos-e-mercado (32) |
-| IA & Agentes (`ia-e-agentes`) | 55 | arquitetura-e-orquestracao (11), automacao-e-workflows (20), memoria-e-contexto (9), modelos-e-avaliacao (6), prompts-e-instrucoes (9) |
-| Negócios & Operações (`negocios-e-operacoes`) | 46 | ecommerce-e-marketplaces (7), modelos-e-validacao (8), operacoes-e-produtividade (16), servicos-locais-e-imoveis (4), vendas-e-receita (11) |
-| Vida, Viagens & Casa (`vida-viagens-e-casa`) | 46 | casa-e-dispositivos (4), compras-e-alimentacao (6), comunicacao-e-rotina (12), saude-e-fitness (16), viagens-e-hospedagem (8) |
-| Design & Visual (`design-e-visual`) | 52 | design-grafico-e-marca (11), diagramas-e-visualizacao (5), imagem-e-direcao-visual (4), modelagem-e-impressao-3d (10), ui-ux-e-frontend (22) |
+| Conhecimento & Pesquisa (`conhecimento-e-pesquisa`) | 64 | aprendizado-e-ensino (5), documentos-e-dados (18), pesquisa-e-investigacao (41) |
+| Design & Visual (`design-e-visual`) | 65 | design-grafico-e-marca (11), diagramas-e-visualizacao (5), imagem-e-direcao-visual (5), modelagem-e-impressao-3d (10), ui-ux-e-frontend (34) |
+| Engenharia de Software (`engenharia-de-software`) | 98 | arquitetura-e-codebase (20), deployment-e-verificacao (3), git-prs-e-colaboracao (8), implementacao-e-refatoracao (25), performance-e-otimizacao (2), seguranca (13), spec-planejamento-e-tickets (13), testes-e-qualidade (14) |
+| Finanças (`financas`) | 56 | aviacao-e-carreira (5), credito-e-orcamento (17), investimentos-e-mercado (34) |
+| IA & Agentes (`ia-e-agentes`) | 70 | arquitetura-e-orquestracao (15), automacao-e-workflows (27), memoria-e-contexto (10), modelos-e-avaliacao (8), prompts-e-instrucoes (10) |
 | Livros & Publicação (`livros-e-publicacao`) | 24 | escrita-e-storytelling (8), livros-infantis-e-educacao (9), publicacao-e-formatos (7) |
-| Vídeo, Áudio & Mídia (`video-audio-e-midia`) | 31 | animacao (2), video-e-edicao (22), voz-e-audio (7) |
-| Conhecimento & Pesquisa (`conhecimento-e-pesquisa`) | 19 | aprendizado-e-ensino (3), documentos-e-dados (9), pesquisa-e-investigacao (7) |
+| Marketing & Crescimento (`marketing-e-crescimento`) | 99 | ads-e-midia-paga (11), copywriting-e-conversao (15), email-e-retencao (7), pesquisa-e-estrategia (21), seo-e-conteudo (8), social-media-e-canais (37) |
+| Negócios & Operações (`negocios-e-operacoes`) | 65 | ecommerce-e-marketplaces (9), modelos-e-validacao (13), operacoes-e-produtividade (22), servicos-locais-e-imoveis (7), vendas-e-receita (14) |
+| Olympus & Projetos (`olympus-e-projetos`) | 69 | infraestrutura-de-skills (37), interfaces-e-agentes-pessoais (2), muse-e-produto (4), sistema-olympus (4), zeus-proxy (22) |
+| Vida, Viagens & Casa (`vida-viagens-e-casa`) | 46 | casa-e-dispositivos (4), compras-e-alimentacao (6), comunicacao-e-rotina (12), saude-e-fitness (16), viagens-e-hospedagem (8) |
+| Vídeo, Áudio & Mídia (`video-audio-e-midia`) | 35 | animacao (2), video-e-edicao (26), voz-e-audio (7) |
 
 ## Notas de curadoria
 
