@@ -2,7 +2,7 @@
 
 - **ID:** SKILL-HERMES-MKT-023
 - **Versão:** 1.0.1 (2026-11-29; auditoria 2026-12-03)
-- **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada; vira TESTED só após execução numa tarefa real com evidência registrada)
+- **Status:** TESTED (2026-12-09 — homologada no programa horário de testes do Felipe; evidência na seção Evidências e testes)
 - **Fonte:** prompt nº 23 de Chase Dimond, "30 Marketing ChatGPT Prompts" (Threads, 28/11/2026) — usado só como TEMA. Método construído por pesquisa própria (fontes citadas na seção Fontes).
 - **Origem:** encomenda do Felipe (2026-11-29) via Radar Skill Factory: transformar os 30 prompts em skills com método pesquisado.
 
@@ -229,9 +229,18 @@ plano de teste, não envia nada.
 
 ## Evidências e testes
 
-Nenhuma execução real ainda. Esta skill nasceu DOCUMENTED a partir da pesquisa
-citada em Fontes (páginas efetivamente abertas em 2026-11-29); só vira TESTED
-após gerar assuntos para um envio real, com o resultado do teste registrado aqui.
+TESTED em 2026-12-09 pelo programa horário — lote completo para um e-mail
+real deste programa (e-mail 1 da welcome series da amostra grátis do Livro 01
+"Zeus and the First Spark", Olympus Adventures): promessa em 1 frase prévia,
+20 assuntos 4×5 famílias com contagem/corte 35/preview pareado conferidos por
+script, personalização só comportamental (captura sem nome confiável —
+passo 8), 3 finalistas de famílias diferentes com hipótese e palavra decisiva
+nos primeiros 30 caracteres, plano A/B com variável única, janela fixa de 24h,
+métrica primária de clique e conta de amostra da skill refeita (n=6.507 ≈
+6.510 declarados), 7 rejeitados com motivo; QC script 31/31. Nenhum envio
+feito — métrica real de abertura/clique segue pendente do disparo, que é ato
+externo. Relatório: ~/workspace/skill-testing/write-subject-lines-test/REPORT.md
++ SUBJECTS.md. Sem espelho em skill-repo (verificado).
 
 ## Changelog da auditoria (2026-12-03)
 - 2026-12-03 — Auto-auditoria lote 12 (1.0.0 → 1.0.1): ficha já era completa (ID, fontes FTC/Google/Litmus/TextKit, Quando usar/NÃO usar, Entradas, Saídas, Procedimento com critérios por passo, Limites, Critérios, Evidências); adicionada a única seção do SKILL MODE que faltava (Ferramentas e permissões). Nenhuma promoção a TESTED.
