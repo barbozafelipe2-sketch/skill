@@ -1,8 +1,9 @@
 ---
 name: archify-tuning
-description: Improve Archify diagram accuracy, visual quality and complete authoring speed with fewer repairs. Use for generation experiments or evaluating changes to layout, routing, diagnostics, authoring instructions and acceptance rules against actual diagrams and agent traces.
+description: Tune Archify for better diagram accuracy, visual quality, and faster complete authoring with fewer repairs. Use for experiments on layout, routing, diagnostics, instructions, or acceptance rules against real diagrams and traces. Triggers: improve Archify quality, tune Archify, Archify experiment, reduce repairs.
 metadata:
   internal: true
+  version: "1.0.2"
 ---
 
 # Archify Tuning
@@ -70,11 +71,19 @@ Run from the repository root; these tools supply evidence for the selected exper
 
 The collector does not establish semantic correctness or complete elapsed time; supplement it with source review and timing records. Preserve failure logs and unknown outcomes. Diagnostics should name the affected element and a verified repair, or explain why no repair was found. Keep authoring guidance concise and reachable in required reads; avoid accumulating advice that has no observed benefit.
 
+## Verification checklist
+
+- [ ] Experiment bounded in journal (problem, hypothesis, evidence, budget) before running.
+- [ ] Previous verified artifact preserved separately from unsuccessful experiments.
+- [ ] Each pass/fail change investigated and explained with evidence.
+- [ ] Limits on quality/speed/generalization claims declared.
+- [ ] Tuning home never committed; no push/PR authority claimed.
+
 ---
 
 ## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
 
-- **ID:** archify-tuning · **Versão:** 1.0.1 · **Status:** TESTED (homologada em 2026-12-08 — ver evidência abaixo).
+- **ID:** archify-tuning · **Versão:** 1.0.2 · **Status:** TESTED (homologada em 2026-12-08 — ver evidência abaixo).
 - **Entradas:** problema visível ao usuário em diagramas Archify, hipótese, evidência que a apoiaria/refutaria, orçamento de tempo/tentativas e tipos de diagrama escolhidos.
 - **Saídas:** registro no journal do tuning home (fora do repositório), artefatos de replay/round preservados e uma disposição final por experimento (problema confirmado, correção local verificada, candidato experimental, abordagem rejeitada ou candidato pronto para revisão independente).
 - **Quando NÃO usar:** para gerar um diagrama comum (isso é a skill `archify`), nem para otimizar por métrica isolada (bends/crossings) piorando o diagrama inteiro.
@@ -83,6 +92,7 @@ The collector does not establish semantic correctness or complete elapsed time; 
 - **Critérios de aceite:** experimento delimitado no journal antes de rodar; artefato verificado anterior preservado separado de experimento malsucedido; cada mudança de pass/fail investigada e explicada com evidência; limites das alegações de qualidade/velocidade/generalização declarados.
 
 ### Changelog
+- 2026-12-15 — Poseidon daily: strengthened description with triggers, added Verification checklist. Version 1.0.2.
 - 2026-12-03 — Auto-auditoria lote 2: adicionadas Entradas/Saídas, Quando NÃO usar, Ferramentas/permissões, Limites, Critérios de aceite, Versão e Status; referência `../../../CONTRIBUTING.md` sinalizada como inexistente localmente. Versão registrada 1.0.1.
 
 ### Evidência de homologação (2026-12-08)
