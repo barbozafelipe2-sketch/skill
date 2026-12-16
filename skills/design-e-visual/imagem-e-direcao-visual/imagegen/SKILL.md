@@ -1,8 +1,13 @@
+---
+name: imagegen
+description: "Generate images from scene description, references and constraints, then compare and review for consistency and rights before delivery. Use only when image generation is essential and host tools are available. Documented status only — not certified capability. Triggers: generate image, create illustration from brief, imagegen, scene to image."
+---
+
 # SKILL-CC-015 — imagegen
 
 - **ID:** SKILL-CC-015
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_015 — imagegen — Manual Olympus`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -47,6 +52,13 @@ Gerar imagens a partir da descrição de cena, referências e restrições, comp
 - Positivo: imagem corresponde ao briefing com os elementos obrigatórios, de forma reproduzível.
 - Negativo: ausência de gerador ou referência sem permissão => não simular resultado; caso negativo sem ferramentas/permissões também registrado.
 - Saída rastreável, critério de sucesso explícito e registro de ferramenta, versão, ambiente, custos e falhas.
+
+## Checklist de verificação
+- [ ] Fontes e licenças verificadas antes de gerar
+- [ ] Direitos das referências confirmados
+- [ ] Inspeção de anatomia, texto e aderência ao brief
+- [ ] Caso negativo registrado se ferramentas/permissões ausentes
+- [ ] Evidências e limitações documentadas
 
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
