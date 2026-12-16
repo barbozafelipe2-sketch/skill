@@ -1,8 +1,13 @@
+---
+name: analise-de-imagens
+description: "Analyze images (photos, screenshots, generated images, photographed documents) with structured method: objective inventory of visible elements, answer to the question, defects with location, separating observed from inferred or indeterminate. Use for 'what's in this photo', quality checks, verifying generated images against specs, or when image is evidence. Triggers: analyze image, describe photo, check this image, visual inspection, what's in the picture."
+---
+
 # SKILL-CAP-062 — Análise de Imagens (inspeção visual com procedimento)
 
 - **Fonte:** Programa 100 Capacidades (lista do Felipe, 2026-12-14) — capacidade 62; a plataforma enxerga imagens, mas não havia SKILL com procedimento próprio de análise (as existentes são de direção/geração)
 - **Modo:** SKILL MODE (procedimento executável)
-- **Versão:** 1.0 · **Estado:** TESTED (homologada em 2026-12-15 pelo programa horário de testes — ver Evidências)
+- **Versão:** 1.0.1 · **Estado:** TESTED (homologada em 2026-12-15 pelo programa horário de testes — ver Evidências)
 - **Classificação interna:** DOCUMENTED
 - **Scan SkillSpector (2026-12-14, --no-llm, pós-criação):** SAFE — score 0, 0 issue(s). Relatório: `scans/cap62-analise-de-imagens.json`
 
@@ -36,6 +41,13 @@ Pedido de "o que tem nessa foto", "descreve essa imagem", "tem algum problema ne
 - Nenhum texto "lido" que não esteja legível na imagem; nenhuma identificação de pessoa real por rosto.
 - Contagens e posições críticas via grounding, não estimativa.
 - Observado, inferido e indeterminado separados na entrega.
+
+## Checklist de verificação
+- [ ] Inventário objetivo feito antes de qualquer interpretação
+- [ ] Textos visíveis transcritos literalmente (ilegível declarado como tal)
+- [ ] Observado / inferido / indeterminado separados
+- [ ] Defeitos com localização na imagem
+- [ ] Limites da imagem declarados
 
 ## Testes
 - **Positivo:** print de app com um erro visível → a análise transcreve a mensagem de erro literal e localiza o componente.
