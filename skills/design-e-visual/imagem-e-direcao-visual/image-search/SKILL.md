@@ -1,3 +1,8 @@
+---
+name: image-search
+description: "Search for public images by text query using the bundled CLI. Returns structured locators (prefer media_url). Use to find reference images, illustrations or photos by description for artifacts or feeds. Not for reverse image search or identifying unknown people. Triggers: find image of, search images, image of X, public image search."
+---
+
 # Image Search
 
 Use the bundled CLI to find public images by text query:
@@ -73,6 +78,17 @@ substitute an unrelated local image when a fetch fails.
 
 This is text-to-image search, not reverse-image identification. Do not use it
 to identify an unknown person from a supplied photograph.
+
+## Quando NÃO usar
+- Reverse image search or identifying people from a photo.
+- When a durable local copy is required without going through Artifact media-ingestion path.
+
+## Checklist de verificação
+- [ ] CLI called with appropriate query and max-results
+- [ ] Prefer media_url over thumbnail_cdn_url
+- [ ] Preflight + fetch for Artifact durable copies
+- [ ] Ignore results without renderable URLs
+- [ ] Retain page_url for provenance
 
 ## Available connectors
 
