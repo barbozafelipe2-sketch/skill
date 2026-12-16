@@ -1,8 +1,13 @@
+---
+name: ai-image-direction-character-consistency
+description: "Specify, anchor and audit AI-generated images so a cast and world remain identical across dozens of generations, tools and sessions. Treat approved model sheets as canon. Use when starting serial production, generating scenes with recurring Olympus Adventures or Blue Blood characters, fixing consistency failures, or switching generators. Triggers: character consistency, model sheets, canon list, series production, image QC, recurring characters."
+---
+
 # SKILL-SL-005 — AI Image Direction & Character Consistency
 
 - **ID:** SKILL-SL-005
 - **Fonte:** Skills Library (Hermes) — manual local `AI Image Direction & Character Consistency`
-- **Versão:** 1.0.1
+- **Versão:** 1.0.2
 - **Status:** TESTED (homologada em 2026-12-08 — teste real completo com entregável e QC, ver Evidências)
 
 ## Propósito
@@ -89,6 +94,14 @@ Ferramentas de geração/edição de imagem citadas nas fontes do manual (Midjou
 - Vencedor arquivado com nome padrão, versão do prompt e conjunto de âncoras
 - Rejeitos fora do conjunto aprovado
 - Novos modos de falha registrados de volta no template do prompt
+
+## Checklist de verificação
+- [ ] Folhas de modelo aprovadas e legíveis antes de qualquer cena
+- [ ] Lista de cânone mensurável extraída e colada verbatim por personagem
+- [ ] Identidade e situação em blocos separados
+- [ ] Âncoras anexadas e especificação negativa atualizada
+- [ ] QC de duas passagens executado
+- [ ] Arquivamento disciplinado (aprovados vs alternates)
 
 ## Evidências e testes
 - TESTED em 2026-12-08: personagem fictício Nilo (aprendiz de faroleiro) — folha de modelo gerada e aprovada com 7 detalhes de cânone legíveis; lista de cânone mensurável extraída da folha; brief de cena em blocos separados (identidade com cânone verbatim / situação) com folha anexada como âncora e especificação negativa; 2 candidatas geradas; QC linha a linha + conjunto: vencedora 7/7 cânone e situação aprovada, arquivada com nome padrão em approved/; 1 rejeito em alternates/ (lanterna abaixada em vez de erguida — desvio de situação), com o modo de falha realimentado pras notas da cena. Relatório: ~/workspace/skill-testing/ai-image-direction-test/REPORT.md
