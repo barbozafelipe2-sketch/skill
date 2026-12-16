@@ -1,3 +1,8 @@
+---
+name: smb-product-shots
+description: "Create or touch up product photos for listings and social posts (items only — not people, selfies, pets or animals). Guide photo selection, touch-ups, captions and posting to Instagram/Facebook. Use for marketplace or social product shots. Triggers: product photo, listing photo, Instagram product post, touch up product shot."
+---
+
 # Product shots
 
 Only for photos of items, including items a person wears or holds to sell. If
@@ -30,6 +35,19 @@ With two or more photos, ask "Together" or "Separately".
 Instagram: `post-feed` with the chosen files unchanged, including carousel
   items that differ in shape or size; don't pad, crop, resize or re-save them.
   Use the Facebook connector's `references/pages.md` for Page posts.
+
+## Quando NÃO usar
+- Subject is a person, selfie, pet or other animal.
+- Listing is for a person or animal.
+- Automatic posting without explicit confirmation.
+
+## Checklist de verificação
+- [ ] Confirmed subject is an item (not person/pet)
+- [ ] AI-edited photos labeled in previews
+- [ ] User choice between touch-up and save as-is respected
+- [ ] Captions based on supplied facts only
+- [ ] Instagram/Facebook connector steps followed; no auto-post
+- [ ] Files posted unchanged (no pad/crop/resize)
 
 ## Available connectors
 
