@@ -1,8 +1,15 @@
+---
+name: auditoria-de-imprimibilidade
+description: "Audita se um modelo 3D é imprimível no processo alvo (FDM ou resina) antes de gastar material e tempo de máquina. Entrega veredito claro (imprimível / imprimível com ajustes / não imprimível) com achados itemizados de integridade, escala, espessura de parede, detalhe mínimo, overhangs, pontes e ilhas/sucção. Use quando um modelo novo vai para a fila, uma impressão falhou e é preciso isolar geometria, ou antes de prometer prazo/custo. Não use para diagnosticar falha de processo já ocorrida ou para reparar a malha."
+type: workflow
+lifecycle: active
+---
+
 # SKILL-HERMES-3D-004 — Auditoria de Imprimibilidade
 
 - **ID:** SKILL-HERMES-3D-004
 - **Fonte:** Proposta Athena nº 24 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Status:** TESTED (2026-12-08 — auditoria FDM real com trimesh de malha defeituosa plantada e controle bom; QC 11/11; evidência em ~/workspace/skill-testing/auditoria-de-imprimibilidade-test/REPORT.md)
 
 ## Objetivo
@@ -52,9 +59,19 @@ Auditoria geométrica completa exige ferramenta de análise de malha conectada (
 - Escala/unidade e encaixe no volume da máquina conferidos explicitamente.
 - Cada achado tem correção acionável ou encaminhamento para a skill dona da correção.
 
+## Checklist de verificação
+- [ ] Veredito emitido e coerente (sem bloqueantes abertos em "imprimível").
+- [ ] Integridade, escala/unidade e volume da máquina explicitamente conferidos.
+- [ ] Toda espessura abaixo do mínimo listada com medida ou marcada não medida.
+- [ ] Overhangs/pontes/ilhas/sucção avaliados para o processo alvo.
+- [ ] Orientação recomendada com trade-offs declarados.
+- [ ] Cada achado tem severidade + correção ou encaminhamento.
+- [ ] Medições não executadas declaradas como não verificadas.
+
 ---
 
 ### Changelog
+- 2026-12-17 — Daily audit Poseidon: adicionado frontmatter YAML padrão (name + description forte com triggers), Checklist de verificação explícito, versão 1.1 → 1.2. Estrutura e evidências preservadas.
 - 2026-12-03 — Auto-auditoria lote 2: adicionada a seção Quando NÃO usar (única lacuna SKILL MODE); demais seções conferidas e íntegras; **defeito pré-existente corrigido** — o skill.yaml tinha a description sem aspas com ": " no meio e era YAML inválido; aspas adicionadas com o texto preservado e YAML revalidado. Versão 1.0 → 1.1. Status segue DOCUMENTED.
 
 ## Evidências de teste
