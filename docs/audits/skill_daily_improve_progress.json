@@ -1,8 +1,8 @@
 {
-  "last_run": "2026-12-16T15:17:33Z",
+  "last_run": "2026-12-17T15:26:22Z",
   "total_skills": 567,
-  "processed_count": 40,
-  "remaining": 527,
+  "processed_count": 45,
+  "remaining": 522,
   "cycle_complete": false,
   "processed": [
     {"name": "share-ideas", "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/share-ideas", "processed_at": "2026-12-09T15:16:17Z", "improvements": "Added YAML frontmatter with strong description and triggers. Structured into When to use / NOT to use, numbered Procedure, Safety rules, Verification checklist. Made body more imperative and dense while preserving original Muse-specific logic and privacy rules.", "score_before": 6, "score_after": 9},
@@ -44,8 +44,13 @@
     {"name": "analise-de-imagens", "path": "skills/design-e-visual/imagem-e-direcao-visual/analise-de-imagens", "processed_at": "2026-12-16T15:16:53Z", "improvements": "Added YAML frontmatter with strong description and triggers. Bumped to 1.0.1. Added Checklist de verificação. Preserved inventory-first method, observed/inferred separation and TESTED evidence.", "score_before": 8, "score_after": 9.5},
     {"name": "image-search", "path": "skills/design-e-visual/imagem-e-direcao-visual/image-search", "processed_at": "2026-12-16T15:17:08Z", "improvements": "Added YAML frontmatter with strong description and triggers. Added Quando NÃO usar and Checklist de verificação. Preserved CLI usage, URL interpretation and Artifact preflight rules.", "score_before": 7, "score_after": 9},
     {"name": "imagegen", "path": "skills/design-e-visual/imagem-e-direcao-visual/imagegen", "processed_at": "2026-12-16T15:17:23Z", "improvements": "Added YAML frontmatter with strong description and triggers. Bumped to 1.0.2. Added Checklist de verificação. Preserved DOCUMENTED status, rights checks and negative-case rules.", "score_before": 7.5, "score_after": 9},
-    {"name": "smb-product-shots", "path": "skills/design-e-visual/imagem-e-direcao-visual/smb-product-shots", "processed_at": "2026-12-16T15:17:33Z", "improvements": "Added YAML frontmatter with strong description and triggers. Added Quando NÃO usar and Checklist de verificação. Preserved item-only restriction, connector flow and no-auto-post rules.", "score_before": 7, "score_after": 9}
+    {"name": "smb-product-shots", "path": "skills/design-e-visual/imagem-e-direcao-visual/smb-product-shots", "processed_at": "2026-12-16T15:17:33Z", "improvements": "Added YAML frontmatter with strong description and triggers. Added Quando NÃO usar and Checklist de verificação. Preserved item-only restriction, connector flow and no-auto-post rules.", "score_before": 7, "score_after": 9},
+    {"name": "auditoria-de-imprimibilidade", "path": "skills/design-e-visual/modelagem-e-impressao-3d/auditoria-de-imprimibilidade", "processed_at": "2026-12-17T15:23:38Z", "improvements": "Adicionado frontmatter YAML padrão com description forte e triggers claros. Adicionado Checklist de verificação explícito. Versão 1.1 → 1.2. Estrutura, procedimento, limites e evidências TESTED preservados integralmente.", "score_before": 8.5, "score_after": 9.5},
+    {"name": "cad-parametrico", "path": "skills/design-e-visual/modelagem-e-impressao-3d/cad-parametrico", "processed_at": "2026-12-17T15:24:09Z", "improvements": "Adicionado frontmatter YAML padrão com description forte e triggers. Adicionado Checklist de verificação explícito. Versão 1.1 → 1.2. Procedimento paramétrico, testes de regeneração e evidências QC 25/25 preservados.", "score_before": 8.5, "score_after": 9.5},
+    {"name": "conversao-de-formatos-3d", "path": "skills/design-e-visual/modelagem-e-impressao-3d/conversao-de-formatos-3d", "processed_at": "2026-12-17T15:24:31Z", "improvements": "Adicionado frontmatter YAML padrão com description forte e triggers. Adicionado Checklist de verificação explícito. Versão 1.0.1 → 1.1. Regras de unidade/escala, tessitura e perdas de formato preservadas com evidências de 4 conversões reais.", "score_before": 8.5, "score_after": 9.5},
+    {"name": "diagnostico-de-falhas-de-impressao", "path": "skills/design-e-visual/modelagem-e-impressao-3d/diagnostico-de-falhas-de-impressao", "processed_at": "2026-12-17T15:25:02Z", "improvements": "Adicionado frontmatter YAML padrão com description forte e triggers. Adicionado Checklist de verificação explícito. Versão 1.0.1 → 1.1. Árvore de sintomas FDM/resina, regra de uma variável e evidências de 7 casos preservadas.", "score_before": 8.5, "score_after": 9.5},
+    {"name": "geracao-procedural-3d", "path": "skills/design-e-visual/modelagem-e-impressao-3d/geracao-procedural-3d", "processed_at": "2026-12-17T15:25:21Z", "improvements": "Adicionado frontmatter YAML padrão com description forte e triggers. Adicionado Checklist de verificação explícito. Versão 1.0.1 → 1.1. Regras de determinismo, parâmetros no topo e evidências de OpenSCAD preservadas.", "score_before": 8, "score_after": 9.5}
   ],
-  "next_candidates": ["auditoria-de-imprimibilidade", "cad-parametrico", "conversao-de-formatos-3d", "diagnostico-de-falhas-de-impressao", "geracao-procedural-3d"],
+  "next_candidates": ["pecas-e-montagens-3d", "preparacao-fdm", "preparacao-resina", "reparo-de-malhas-3d", "tolerancias-e-ajustes-3d"],
   "notes": "Ordering by alphabetical path as stable fallback. Daily batch of 5 completed on main. All commits on main. Next batch continues in modelagem-e-impressao-3d."
 }
