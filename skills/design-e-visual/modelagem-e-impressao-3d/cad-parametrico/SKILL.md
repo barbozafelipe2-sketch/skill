@@ -1,8 +1,15 @@
+---
+name: cad-parametrico
+description: "Projeta peças mecânicas e objetos funcionais como modelos paramétricos editáveis: dimensões dirigidas por parâmetros nomeados, intenção de projeto explícita e árvore de features ordenada. Use quando pedir peça nova com medidas, alterar tamanho/encaixe de peça existente sem remodelar do zero, ou garantir interfaces de montagem. Entrega especificação executável (ou modelo + STEP/STL se CAD conectado). Não use para reparar malha, converter formatos ou auditar imprimibilidade."
+type: workflow
+lifecycle: active
+---
+
 # SKILL-HERMES-3D-001 — CAD Paramétrico
 
 - **ID:** SKILL-HERMES-3D-001
 - **Fonte:** Proposta Athena nº 21 (2026-11-20), verificada como lacuna real contra a coleção (grep `blender/openscad/mesh/stl/impressão 3d`: zero conteúdo 3D) e formada por Hermes
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Status:** TESTED (2026-12-08 — ver seção de evidências no fim deste arquivo)
 
 ## Objetivo
@@ -12,6 +19,9 @@ Projetar peças mecânicas e objetos funcionais como modelos paramétricos edit�
 - Felipe pede uma peça nova com medidas (suporte, caixa, adaptador, tampa, encaixe).
 - Uma peça existente precisa mudar de tamanho/encaixe sem remodelar do zero.
 - A peça tem interfaces de montagem (furos, eixos, encaixes) que precisam bater com outra peça ou hardware.
+
+## Quando NÃO usar
+- Para reparar malha existente (SKILL-HERMES-3D-003), converter formatos (SKILL-HERMES-3D-007), auditar imprimibilidade (SKILL-HERMES-3D-004) ou fazer simulação estrutural/FEA — esta skill projeta a especificação paramétrica; tolerância real do processo é a SKILL-HERMES-3D-008.
 
 ## Entradas
 - Função da peça e envelope máximo (comprimento × largura × altura, em mm).
@@ -48,14 +58,23 @@ Procedimento e especificação: nenhuma ferramenta externa. **Criar ou validar o
 - Toda interface tem folga/aperto declarado e compatível com o processo alvo.
 - Exportações conferidas: unidade mm, caixa envolvente igual à pretendida (±0,1 mm).
 
+## Checklist de verificação
+- [ ] Intenção de projeto declarada por interface.
+- [ ] Tabela de parâmetros nomeados completa (valor, unidade mm, origem).
+- [ ] Esboços restritos; nenhuma dimensão mágica fora da tabela.
+- [ ] Árvore de features na ordem correta (filetes/chanfros por último).
+- [ ] Espessuras e folgas compatíveis com processo alvo.
+- [ ] Teste de regeneração ±20% nos parâmetros-chave passou.
+- [ ] Exportações STEP + STL/3MF com unidade e bbox conferidas.
+
 ---
 
 ## Auditoria Olympus — estrutura SKILL MODE (Auto-auditoria 2026-12-03)
 
-- **ID:** SKILL-HERMES-3D-001 · **Versão:** 1.1 · **Status:** TESTED (promovida em 2026-12-08 pelo programa horário de testes; evidências abaixo).
-- **Quando NÃO usar:** para reparar malha existente (SKILL-HERMES-3D-003), converter formatos (SKILL-HERMES-3D-007), auditar imprimibilidade (SKILL-HERMES-3D-004) ou fazer simulação estrutural/FEA — esta skill projeta a especificação paramétrica; tolerância real do processo é a SKILL-HERMES-3D-008.
+- **ID:** SKILL-HERMES-3D-001 · **Versão:** 1.2 · **Status:** TESTED (promovida em 2026-12-08 pelo programa horário de testes; evidências abaixo).
 
 ### Changelog
+- 2026-12-17 — Daily audit Poseidon: adicionado frontmatter YAML padrão com description forte e triggers, Checklist de verificação explícito, versão 1.1 → 1.2. Estrutura, procedimento e evidências preservados.
 - 2026-12-03 — Auto-auditoria lote 3: adicionada a seção Quando NÃO usar (única lacuna); **defeito pré-existente corrigido** — skill.yaml com description sem aspas e ": " no meio era YAML inválido; aspas adicionadas com o texto preservado e YAML revalidado. Versão 1.0 → 1.1.
 - 2026-12-08 — Promovida a TESTED pelo programa horário de testes (evidências abaixo).
 
