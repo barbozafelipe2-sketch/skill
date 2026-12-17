@@ -24,6 +24,10 @@ Copie a pasta da skill para `~/workspace/custom-skills/` — ela passa a ser des
 ### ChatGPT, Gemini, Grok e outras IAs (Athena, Artemis, Poseidon, Hades)
 Skills são arquivos Markdown (`SKILL.md`). Para usar em outra IA: (1) abra o `SKILL.md` da skill desejada; (2) carregue o conteúdo como conhecimento/instrução da conversa ou do projeto (Projects no ChatGPT, Gems no Gemini, instruções do sistema onde houver); (3) uma skill por tarefa, para não misturar procedimentos. Arquivos auxiliares na mesma pasta (`references/`, `scripts/`) acompanham a skill quando existirem.
 
+## Atualização de 17/12/2026
+
+Foram registradas duas skills específicas do Hércules Hub: progresso/relatório mensal e revisão humana consentida. O catálogo passa a 747 entradas. As duas têm estado DOCUMENTED / RETIDA; não são aprovações nem claim de execução hospedada. As contagens acima e no índice abaixo preservam o levantamento de 15/12.
+
 ## Índice por categoria
 
 | Categoria | Skills | Subcategorias |
