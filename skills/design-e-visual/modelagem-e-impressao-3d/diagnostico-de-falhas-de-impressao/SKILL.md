@@ -1,8 +1,15 @@
+---
+name: diagnostico-de-falhas-de-impressao
+description: "Diagnostica a causa de uma impressão 3D falhada ou defeituosa (FDM ou resina) a partir do sintoma visível, separando geometria, preparação e máquina/material. Prescreve teste de uma variável por vez. Use quando a impressão parou, descolou, deformou ou saiu com defeito, ou o mesmo defeito se repete. Não use para peça ainda não impressa, calibração preventiva ou emergência com risco elétrico/mecânico."
+type: workflow
+lifecycle: active
+---
+
 # SKILL-HERMES-3D-010 — Diagnóstico de Falhas de Impressão 3D
 
 - **ID:** SKILL-HERMES-3D-010
 - **Fonte:** Proposta Athena nº 30 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.0.1
+- **Versão:** 1.1
 - **Status:** TESTED (2026-12-08 — bateria de 7 casos fictícios rotulados cobrindo toda a árvore FDM/resina + hardware/segurança + geometria, cada um com delta, hipóteses com confiança e teste de uma variável; QC 73/73; evidência em ~/workspace/skill-testing/diagnostico-de-falhas-test/REPORT.md)
 
 ## Objetivo
@@ -56,7 +63,18 @@ Nenhuma ferramenta externa; trabalha sobre fotos/descrições e folhas de config
 - Teste prescrito muda uma variável só e é menor que a peça que falhou.
 - Causa de hardware roteada para manutenção, não mascarada com parâmetro.
 
-**Changelog:** 2026-12-03 — auditoria estrutural (lote 5): adicionada a seção Quando NÃO usar (única lacuna contra o SKILL MODE); corrigido defeito pré-existente no skill.yaml (description sem aspas com ': ' no meio era YAML inválido — aspas adicionadas, texto preservado). Versão 1.0 → 1.0.1.
+## Checklist de verificação
+- [ ] Sintoma classificado na árvore correta (FDM adesão/forma/extrusão ou resina).
+- [ ] Delta desde a última impressão boa registrado (incluindo delta negativo).
+- [ ] Hipóteses ordenadas por probabilidade × custo, com confiança declarada <100% sem teste.
+- [ ] Teste prescrito muda exatamente uma variável e é menor que a peça falhada.
+- [ ] Causa de hardware roteada para manutenção, não mascarada.
+- [ ] Caso registrado (sintoma → causa → correção → teste).
+- [ ] Emergência com risco tratada com parada imediata, sem impressão de teste.
+
+**Changelog:** 
+- 2026-12-17 — Daily audit Poseidon: adicionado frontmatter YAML padrão com description forte e triggers, Checklist de verificação explícito, versão 1.0.1 → 1.1. Estrutura e evidências preservadas.
+- 2026-12-03 — auditoria estrutural (lote 5): adicionada a seção Quando NÃO usar (única lacuna contra o SKILL MODE); corrigido defeito pré-existente no skill.yaml (description sem aspas com ': ' no meio era YAML inválido — aspas adicionadas, texto preservado). Versão 1.0 → 1.0.1.
 
 ## Evidências de teste
 - 2026-12-08 (programa horário): bateria de 7 diagnósticos completos pelo procedimento da skill sobre casos fictícios rotulados — C1 warp/descolamento ABS (delta: mudança pra perto de janela/corrente de ar), C2 stringing+estalos (delta: carretel 3 semanas fora da caixa seca → umidade 60%), C3 layer shift em X a 42 mm roteado à manutenção (correia frouxa, sem mascarar com velocidade), C4 resina ponta ausente → ilha sem suporte, roteado à 006, C5 resina oca delaminada → sucção sem dreno, roteado à 006, C6 oscilação de temperatura + cheiro de queimado → NENHUM teste de impressão, inspeção desligada e manutenção, C7 quebra repetida em parede de 0,6 mm em 2 máquinas → geometria, roteado à 004. Cada caso: sintoma classificado na árvore, delta registrado (incl. delta negativo no C7), hipóteses ordenadas com confiança <100%, teste mínimo menor que a peça mudando uma variável só, correção prevista e registro do caso. QC por script 73/73 contra os 4 critérios de pronto da skill. Ressalva: casos fictícios — o procedimento de diagnóstico foi exercitado e conferido; nenhuma impressora real foi operada nesta VM. Entregável: ~/workspace/skill-testing/diagnostico-de-falhas-test/DIAGNOSES.md
