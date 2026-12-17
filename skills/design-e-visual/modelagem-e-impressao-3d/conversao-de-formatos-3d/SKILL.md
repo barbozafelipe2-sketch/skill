@@ -1,8 +1,15 @@
+---
+name: conversao-de-formatos-3d
+description: "Converte modelos entre formatos 3D (STL, OBJ, 3MF, STEP e vizinhos) preservando unidade, escala, orientação e fidelidade geométrica, registrando perdas de cada formato. Use quando o arquivo chegou num formato e o destino pede outro, a peça abriu com escala errada, ou é preciso sair de malha para CAD ou vice-versa. Entrega arquivo convertido + log da conversão (ou especificação se sem ferramenta). Não use para reparar malha quebrada ou remodelar do zero."
+type: workflow
+lifecycle: active
+---
+
 # SKILL-HERMES-3D-007 — Conversão de Formatos 3D (STL/OBJ/3MF/STEP)
 
 - **ID:** SKILL-HERMES-3D-007
 - **Fonte:** Proposta Athena nº 27 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.0.1
+- **Versão:** 1.1
 - **Status:** TESTED (2026-12-08 — ver seção de evidências no fim deste arquivo)
 
 ## Objetivo
@@ -56,7 +63,17 @@ Converter modelos entre formatos 3D (STL, OBJ, 3MF, STEP e vizinhos) sem perder 
 - Perdas do formato (unidade/cor/parametria) registradas no relatório da conversão.
 - Saída para impressão validada como malha fechada ou encaminhada ao reparo (003).
 
+## Checklist de verificação
+- [ ] Formato de origem e destino identificados com o que cada um carrega.
+- [ ] Unidade/escala inferida ou conhecida, fator declarado e bbox conferida (±0,1 mm).
+- [ ] Orientação (Z-up vs Y-up) confirmada no destino.
+- [ ] Tessitura (se CAD→malha) com tolerâncias registradas.
+- [ ] Perdas (unidade, cor, parametria, estrutura) explicitamente registradas.
+- [ ] Saída para impressão é malha fechada ou encaminhada a 003.
+- [ ] Arquivo original preservado (nunca sobrescrito).
+
 ## Changelog
+- 2026-12-17 — Daily audit Poseidon: adicionado frontmatter YAML padrão com description forte e triggers, Checklist de verificação explícito, versão 1.0.1 → 1.1. Estrutura e evidências preservadas.
 - 2026-12-03 — auditoria estrutural (lote 4): adicionada a seção Quando NÃO usar (única lacuna contra o SKILL MODE); corrigido o skill.yaml, que era YAML inválido (description sem aspas com ": " no meio) — aspas adicionadas com o texto preservado. Versão 1.0 → 1.0.1.
 
 ## Evidências de homologação (2026-12-08)
