@@ -1,8 +1,13 @@
+---
+name: pecas-e-montagens-3d
+description: "Divide objetos grandes ou complexos em peças imprimíveis e projeta as juntas (alinhamento mecânico, fixação, ordem de montagem e cadeia de tolerâncias). Use quando o objeto excede o volume da impressora, tem orientações incompatíveis, partes móveis ou substituíveis. Gatilhos: dividir peça 3D, montagem de peças impressas, juntas para impressão, BOM de montagem, peça não cabe no volume."
+---
+
 # SKILL-HERMES-3D-009 — Peças e Montagens 3D
 
 - **ID:** SKILL-HERMES-3D-009
 - **Fonte:** Proposta Athena nº 29 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.0.1
+- **Versão:** 1.1
 - **Status:** TESTED (2026-12-09 — bandeja de 470 mm dividida em 3 peças com juntas lap/pinos/parafuso, cadeia de tolerâncias com junta de absorção ranhurada e montagem a seco digital sem interpenetração; QC 17/17; evidência em ~/workspace/skill-testing/pecas-e-montagens-3d-test/REPORT.md)
 
 ## Objetivo
@@ -55,9 +60,21 @@ Planejamento e especificação sem ferramenta externa. **Dividir o arquivo e ger
 - Cadeia de tolerâncias calculada com junta de absorção identificada.
 - Sequência de montagem passa no teste de possibilidade passo a passo; BOM completa com medidas reais.
 
+## Checklist de verificação
+- [ ] Frontmatter YAML válido (name = pasta, description com triggers).
+- [ ] Cortes justificados por função, não grade cega.
+- [ ] Margem ≥ 5 mm por eixo na orientação de impressão.
+- [ ] Toda junta com ≥2 referências de alinhamento mecânico.
+- [ ] Cadeia de tolerâncias com junta de absorção identificada.
+- [ ] Sequência de montagem fisicamente possível verificada.
+- [ ] BOM completa com medidas reais de hardware.
+- [ ] Teste de montagem a seco planejado.
+
 ---
 
 **Changelog — auditoria 2026-12-03 (v1.0.1):** adicionada seção Quando NÃO usar; skill.yaml teve a description posta entre aspas (YAML era inválido por ": " sem aspas, texto preservado); método preservado sem alteração.
+
+**Changelog — auditoria Poseidon 2026-12-18 (v1.1):** adicionado frontmatter YAML padrão com description forte e triggers. Adicionado Checklist de verificação. Versão 1.0.1 → 1.1. Conteúdo, evidências TESTED e procedimento preservados.
 
 ---
 
