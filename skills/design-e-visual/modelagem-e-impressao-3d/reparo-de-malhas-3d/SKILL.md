@@ -1,8 +1,13 @@
+---
+name: reparo-de-malhas-3d
+description: "Diagnostica e repara defeitos de malha que impedem impressão: furos, arestas não-manifold, normais invertidas, autointerseções, faces degeneradas e geometria interna. Trabalha em cópia, repara do barato ao invasivo, revalida a zero defeitos. Use quando fatiador acusa erro, modelo de scan/download não validado ou auditoria reprovou malha. Gatilhos: reparo de malha, STL com furo, não-manifold, watertight, MeshLab, Blender reparo 3D."
+---
+
 # SKILL-HERMES-3D-003 — Reparo de Malhas 3D
 
 - **ID:** SKILL-HERMES-3D-003
 - **Fonte:** Proposta Athena nº 23 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.0
+- **Versão:** 1.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Objetivo
@@ -52,5 +57,16 @@ Diagnosticar e corrigir os defeitos de malha que impedem ou estragam uma impress
 - Arquivo original intacto; reparo entregue como cópia identificada.
 - Nenhuma operação invasiva (remesh voxel, reconstrução) aplicada sem estar declarada no relatório.
 
+## Checklist de verificação
+- [ ] Frontmatter YAML válido.
+- [ ] Diagnóstico com contagens antes de qualquer reparo.
+- [ ] Trabalho sempre em cópia; original intacto.
+- [ ] Ordem do barato ao invasivo respeitada.
+- [ ] Voxel remesh só como último recurso declarado.
+- [ ] Revalidação a zero não-manifold / zero furos / volume >0.
+- [ ] Desvio de forma dentro da tolerância declarada.
+
 ## Changelog da auditoria (2026-12-03)
 - 2026-12-03 — Auto-auditoria lote 9: adicionada a seção Quando NÃO usar (imprimibilidade de malha íntegra → 3D-004; reconstrução de scan inviável → 3D-001/002; conversão de formato → 3D-007; tolerância → 3D-008). Versão **Versão:** 1.0 → **Versão:** 1.0.1. Nenhuma promoção a TESTED (auditar o texto não é usar a skill).
+
+**Changelog — auditoria Poseidon 2026-12-18 (v1.1):** adicionado frontmatter YAML padrão com description forte e triggers. Adicionado Checklist de verificação. Versão 1.0.1 → 1.1. Conteúdo, procedimento e limites preservados.
