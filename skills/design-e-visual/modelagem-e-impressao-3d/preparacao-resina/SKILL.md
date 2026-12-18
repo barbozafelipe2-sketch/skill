@@ -1,8 +1,13 @@
+---
+name: preparacao-resina
+description: "Prepara modelos para impressão em resina (MSLA/DLP): orientação anti-sucção, esvaziamento com drenos, suportes por classe, exposição de partida e pós-impressão (lavagem/cura). Segurança (EPI) é o primeiro passo. Use para miniatura, joia, protótipo visual ou peça oca em resina. Gatilhos: preparação resina, MSLA, esvaziamento, drenos, ilhas, exposição resina, lavagem e cura."
+---
+
 # SKILL-HERMES-3D-006 — Preparação para Impressão em Resina
 
 - **ID:** SKILL-HERMES-3D-006
 - **Fonte:** Proposta Athena nº 26 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.0
+- **Versão:** 1.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Objetivo
@@ -52,5 +57,16 @@ Preparar modelos para impressão em resina (MSLA/LCD/DLP): orientação anti-suc
 - Ilhas: zero sem suporte (verificado em ferramenta ou declarado como não verificado).
 - Exposição marcada como "partida — calibrar" e plano de calibração indicado.
 
+## Checklist de verificação
+- [ ] Frontmatter YAML válido.
+- [ ] Segurança (EPI/ventilação) no início do procedimento.
+- [ ] Orientação 10–30° sem face plana grande paralela à tela.
+- [ ] Peça oca com ≥2 furos ≥3 mm justificados.
+- [ ] Ilhas tratadas ou declaradas não verificadas.
+- [ ] Exposição marcada como ponto de partida com plano de calibração.
+- [ ] Sequência de lavagem/cura completa.
+
 ## Changelog da auditoria (2026-12-03)
 - 2026-12-03 — Auto-auditoria lote 9: adicionada a seção Quando NÃO usar (FDM → 3D-005; malha defeituosa → 3D-003; diagnóstico de falha já impressa → 3D-010, referência conferida e existente). Versão **Versão:** 1.0 → **Versão:** 1.0.1. Nenhuma promoção a TESTED (auditar o texto não é usar a skill).
+
+**Changelog — auditoria Poseidon 2026-12-18 (v1.1):** adicionado frontmatter YAML padrão com description forte e triggers. Adicionado Checklist de verificação. Versão 1.0.1 → 1.1. Conteúdo, procedimento e limites preservados.
