@@ -1,11 +1,20 @@
 ---
 name: 3d-high-poly-models
-description: Create or integrate highly detailed 3D models with smooth silhouettes, shaped surfaces, believable bevels, and close-up geometry, then prepare suitable runtime LODs and loading. Use when a user requests high polygon counts, ultra-realistic models, detailed architectural assets, or removal of visibly faceted geometry.
+description: "Create or integrate highly detailed 3D models with smooth silhouettes, shaped surfaces, believable bevels, and close-up geometry, then prepare suitable runtime LODs and loading. Use when a user requests high polygon counts, ultra-realistic models, detailed architectural assets, removal of visibly faceted geometry, or hero close-ups in Three.js/glTF pipelines. NOT for intentional low-poly stylized assets or distant-only props."
 ---
 
 # 3D High-Poly Models
 
 Build the requested close-up detail into the model, then make it practical to render. Judge realism through silhouette, proportions, material response, and lighting as well as polygon count.
+
+## When to use
+- Requests for high polygon counts, ultra-realistic models, detailed architectural assets, or removal of visibly faceted geometry.
+- Hero close-ups, orbit inspection, or architectural assets where silhouette and bevels are visible.
+
+## When NOT to use
+- Intentional low-poly or stylized assets where faceting is a design choice.
+- Props that remain distant and never reveal silhouette or edge detail.
+- Pure microdetail that materials can handle without geometry.
 
 ## Establish what the camera needs
 
@@ -45,12 +54,12 @@ Load visible hero geometry first and defer optional interiors or distant detail.
 
 For selection and collision, use suitable proxies or a spatial acceleration structure. Repeated full-resolution triangle scans during pointer movement can make a visually smooth scene feel unresponsive.
 
-## Verify
+## Checklist de verificação
 
-- Compare the master and runtime mesh at the closest camera distance under neutral and final lighting.
-- Inspect silhouette, bevel highlights, seams, contacts, shadow shape, and wireframe density.
-- Walk across LOD thresholds and confirm there are no visible holes or distracting jumps.
-- Measure startup, first interaction, full-frame draw calls/triangles, and frame time on desktop and mobile.
-- Claim ultra-realistic appearance only when the rendered result supports it; record the measured geometry count separately.
+- [ ] Master and runtime mesh compared at closest camera distance under neutral and final lighting.
+- [ ] Silhouette, bevel highlights, seams, contacts, shadow shape, and wireframe density inspected.
+- [ ] LOD thresholds walked; no visible holes or distracting jumps.
+- [ ] Startup, first interaction, draw calls/triangles, and frame time measured on desktop and mobile.
+- [ ] Ultra-realistic claim supported by rendered result; measured geometry count recorded separately.
 
 Read [REFERENCES.md](REFERENCES.md) for source and APIs. Seijaku combines detailed swept trunks and scanned rock geometry with inexpensive instanced leaf cards. Do not interpret its appearance as evidence that every object needs a dense mesh.
