@@ -1,11 +1,20 @@
 ---
 name: 3d-virtual-tour
-description: Build guided and interactive virtual tours through a 3D environment with authored camera paths, room and floor-plan navigation, orbit inspection, smooth mode handoffs, and progressive loading. Use for architectural walkthroughs, real-estate tours, museums, showrooms, and explorable spaces built with Three.js or a similar renderer.
+description: "Build guided and interactive virtual tours through a 3D environment with authored camera paths, room and floor-plan navigation, orbit inspection, smooth mode handoffs, and progressive loading. Use for architectural walkthroughs, real-estate tours, museums, showrooms, and explorable spaces built with Three.js or a similar renderer. NOT for pure panoramic image sets without navigable geometry or simple static viewers."
 ---
 
 # 3D Virtual Tour
 
 Help the viewer understand a place through movement, landmarks, and direct navigation. Keep the route, camera, room labels, and controls in agreement.
+
+## When to use
+- Architectural walkthroughs, real-estate tours, museums, showrooms, or explorable spaces.
+- Need for guided routes, room navigation, orbit inspection, or progressive loading in Three.js-like renderers.
+
+## When NOT to use
+- Pure sets of panoramic images without navigable geometric depth (use linked viewpoints instead).
+- Simple static model viewers with only orbit controls and no tour structure.
+- When free walking with full collision is required but not yet implemented or requested.
 
 ## Establish the tour model
 
@@ -68,14 +77,14 @@ Use frame-time-based interpolation and reset the time base after hiding the page
 
 Keep one render loop, reuse scratch objects, and avoid layout reads or large allocations inside pointer handlers. Prepare the opening room first and spread expensive scene generation, texture uploads, and shader preparation across appropriate stages. Resize camera framing and render targets together; tune narrow-view compositions without moving the camera into geometry. Remove listeners, release capture, and dispose owned resources when the tour unmounts.
 
-## Verify
+## Checklist de verificação
 
-- Complete the route forward and backward; inspect every opening, elevation change, and interior/exterior transition.
-- Choose every room from both the list and floor plan; labels, doors, assets, and camera destination must agree.
-- Enter inspection from the start, an interior, and the end; drag/zoom, then return to the exact saved stop and playback state.
-- Interrupt a transition with another destination, Escape, a resize, or a hidden-tab interval; confirm one active camera owner and no stuck scroll lock.
-- Test keyboard navigation, touch scrolling, pointer cancellation, reduced motion, and failed asset loading.
-- Check desktop and portrait layouts, shader/console errors, opening load, destination loading, and interaction frame time.
+- [ ] Route completed forward and backward; every opening, elevation change, and interior/exterior transition inspected.
+- [ ] Every room chosen from list and floor plan; labels, doors, assets, and camera destination agree.
+- [ ] Inspection entered from start, interior, and end; drag/zoom then return to exact saved stop and playback state.
+- [ ] Transition interrupted with another destination, Escape, resize, or hidden-tab; one active camera owner, no stuck scroll lock.
+- [ ] Keyboard navigation, touch scrolling, pointer cancellation, reduced motion, and failed asset loading tested.
+- [ ] Desktop and portrait layouts, shader/console errors, opening load, destination loading, and interaction frame time checked.
 
 ## Reference
 
