@@ -1,11 +1,20 @@
 ---
 name: 3d-high-resolution-textures
-description: Build sharp, physically coherent high-resolution materials for 3D rendering with appropriate PBR maps, texel density, UV direction, mipmaps, anisotropic filtering, and progressive asset delivery. Use for detailed wood, stone, fabric, foliage, and architectural close-ups without excessive download or GPU memory costs.
+description: "Build sharp, physically coherent high-resolution materials for 3D rendering with appropriate PBR maps, texel density, UV direction, mipmaps, anisotropic filtering, and progressive asset delivery. Use for detailed wood, stone, fabric, foliage, and architectural close-ups without excessive download or GPU memory costs. NOT for low-res stylized materials or distant surfaces where detail is invisible."
 ---
 
 # 3D High-Resolution Textures
 
 Make materials hold up at the closest intended camera view. Specify visible surface detail, mapping scale, and delivery cost together.
+
+## When to use
+- Detailed wood, stone, fabric, foliage, or architectural close-ups that must remain sharp.
+- Requests for high-res PBR maps, correct texel density, or progressive texture delivery in Three.js/glTF.
+
+## When NOT to use
+- Stylized or intentionally low-resolution materials.
+- Surfaces that remain distant and never reveal texture detail.
+- When download size or GPU memory is strictly constrained and lower resolution is sufficient.
 
 ## Choose resolution from the view
 
@@ -45,8 +54,11 @@ A 4096² RGBA8 texture with a full mip chain is approximately 85.3 MiB in GPU st
 
 For procedural maps, bake stable assets ahead of time where useful. Cache shared noise/height fields, process large work in bounded batches or workers, and avoid millions of canvas drawing calls during startup. Yielding around one huge synchronous operation does not divide its stall.
 
-## Verify
+## Checklist de verificação
 
-Inspect close-up and grazing-angle views at the intended display resolution, then compare the same material farther away. Check seams, grain direction, alpha rims, normal orientation, and color under neutral and final lighting. Record opening bytes separately from total assets, requested dimensions, estimated GPU memory, texture promotion hitches, and missing assets on mobile.
+- [ ] Close-up and grazing-angle views inspected at intended display resolution; same material compared farther away.
+- [ ] Seams, grain direction, alpha rims, normal orientation, and color checked under neutral and final lighting.
+- [ ] Opening bytes recorded separately from total assets, requested dimensions, estimated GPU memory, texture promotion hitches, and missing assets on mobile.
+- [ ] Progressive loading verified: placeholder usable, promotion does not alter UV scale or material identity.
 
 Read [REFERENCES.md](REFERENCES.md). In Seijaku, inspect `barUV`, `assetTex`, the leaf mip/bleed preparation, shared procedural fields, and chapter-based texture scheduling. Those patterns explain its material detail better than source dimensions alone.
