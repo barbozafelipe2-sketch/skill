@@ -1,11 +1,20 @@
 ---
 name: 3d-sky-background
-description: Create a camera-correct sky background for a 3D scene with a procedural atmosphere or panorama, horizon haze, aligned sunlight, and coherent environment lighting. Use for architectural skies, outdoor 3D backgrounds, golden hour, and day-to-night sky transitions.
+description: "Create a camera-correct sky background for a 3D scene with a procedural atmosphere or panorama, horizon haze, aligned sunlight, and coherent environment lighting. Use for architectural skies, outdoor 3D backgrounds, golden hour, and day-to-night sky transitions. NOT for indoor-only scenes or when a simple color/fog background suffices."
 ---
 
 # 3D Sky Background
 
 Build a sky that surrounds the world, with a readable horizon and lighting that belongs to the same atmosphere.
+
+## When to use
+- Architectural skies, outdoor 3D backgrounds, golden hour, or day-to-night sky transitions.
+- Need for procedural atmosphere, panorama alignment, or coherent sun + environment lighting.
+
+## When NOT to use
+- Purely indoor scenes with no visible sky.
+- When a simple solid color, gradient, or fog is sufficient and lighting is handled separately.
+- Restricted cameras that never orbit or look vertically.
 
 ## Choose the representation
 
@@ -40,12 +49,12 @@ Generate a prefiltered environment when needed and reuse it. During a day/night 
 
 Use continuous weights for horizon/zenith colors, sun glow, fog tint, exposure, moon, and stars. Fade stars after the sky darkens. Preserve enough ambient illumination to read materials at night. Animate cloud movement slowly, pause when hidden, and retain a designed still sky for reduced motion.
 
-## Verify
+## Checklist de verificação
 
-- A full orbit and vertical look reveal no seam, stretched clouds, dome edge, or camera translation parallax.
-- Sun direction, shadows, rays, and reflections agree at the intended hero view.
-- Day/dusk/night changes avoid flashes, double tone mapping, and mismatched fog.
-- The sky remains useful before its image loads and when that image fails.
-- Mobile and 2× rendering preserve the horizon and avoid unexpected environment rebuilds.
+- [ ] Full orbit and vertical look reveal no seam, stretched clouds, dome edge, or camera translation parallax.
+- [ ] Sun direction, shadows, rays, and reflections agree at the intended hero view.
+- [ ] Day/dusk/night changes avoid flashes, double tone mapping, and mismatched fog.
+- [ ] Sky remains useful before its image loads and when that image fails.
+- [ ] Mobile and 2× rendering preserve the horizon and avoid unexpected environment rebuilds.
 
 Read [REFERENCES.md](REFERENCES.md) for source inspection and official APIs. Seijaku's relevant functions are `makeSky`, `makeHills`, `makeStars`, and its environment update path.
