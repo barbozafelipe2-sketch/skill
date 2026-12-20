@@ -7,7 +7,7 @@ description: "Diagnostica e repara defeitos de malha que impedem impressão: fur
 
 - **ID:** SKILL-HERMES-3D-003
 - **Fonte:** Proposta Athena nº 23 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Objetivo
@@ -51,6 +51,11 @@ Diagnosticar e corrigir os defeitos de malha que impedem ou estragam uma impress
 - Watertight ≠ imprimível: malha fechada ainda pode ter parede fina demais ou overhang impossível (quem decide é a SKILL-HERMES-3D-004).
 - STL não guarda unidade: confirme mm antes de medir qualquer coisa (ver SKILL-HERMES-3D-007).
 
+## Edge cases comuns
+- Malha com milhares de componentes soltos: priorizar remoção de soltos pequenos antes de fechar furos.
+- Scan orgânico com muitos furos grandes: considerar remesh controlado em vez de fechar um a um.
+- Arquivo muito grande: trabalhar em regiões separadas se a ferramenta permitir, depois unir.
+
 ## Critério de pronto/teste
 - Relatório antes/depois com contagens de defeitos; depois = zero não-manifold, zero furos, volume > 0.
 - Caixa envolvente e dimensões-chave dentro da tolerância declarada vs. original.
@@ -65,8 +70,11 @@ Diagnosticar e corrigir os defeitos de malha que impedem ou estragam uma impress
 - [ ] Voxel remesh só como último recurso declarado.
 - [ ] Revalidação a zero não-manifold / zero furos / volume >0.
 - [ ] Desvio de forma dentro da tolerância declarada.
+- [ ] Edge cases relevantes considerados.
 
 ## Changelog da auditoria (2026-12-03)
 - 2026-12-03 — Auto-auditoria lote 9: adicionada a seção Quando NÃO usar (imprimibilidade de malha íntegra → 3D-004; reconstrução de scan inviável → 3D-001/002; conversão de formato → 3D-007; tolerância → 3D-008). Versão **Versão:** 1.0 → **Versão:** 1.0.1. Nenhuma promoção a TESTED (auditar o texto não é usar a skill).
 
 **Changelog — auditoria Poseidon 2026-12-18 (v1.1):** adicionado frontmatter YAML padrão com description forte e triggers. Adicionado Checklist de verificação. Versão 1.0.1 → 1.1. Conteúdo, procedimento e limites preservados.
+
+**Changelog — auditoria Poseidon 2026-12-20 (v1.2):** adicionada seção Edge cases comuns. Reforçado checklist. Versão 1.1 → 1.2.
