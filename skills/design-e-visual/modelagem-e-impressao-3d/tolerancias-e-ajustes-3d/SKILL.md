@@ -7,7 +7,7 @@ description: "Define tolerâncias e ajustes para peças impressas encaixarem de 
 
 - **ID:** SKILL-HERMES-3D-008
 - **Fonte:** Proposta Athena nº 28 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.2
+- **Versão:** 1.3
 - **Status:** TESTED (2026-12-09 — ver evidências no fim deste arquivo)
 
 ## Objetivo
@@ -50,6 +50,11 @@ Nenhuma ferramenta externa para especificar. **Validar ajuste exige imprimir e m
 - Encolhimento percentual pune peça grande: acima de ~80 mm, a compensação percentual domina a folga fixa.
 - Medida de hardware "de catálogo" sem paquímetro invalida o passo 4 — rolamento e ímã variam por lote.
 
+## Edge cases comuns
+- Interface em múltiplos eixos (ex.: tampa que encaixa em X e Y): calcular tolerância composta.
+- Material com alto encolhimento (ABS) em peça grande: compensar percentual antes de aplicar folga fixa.
+- Hardware de lote diferente do esperado: sempre revalidar cupom com o hardware real do lote atual.
+
 ## Critério de pronto/teste
 - Toda interface tem classe e valor por lado declarados — nenhuma "folga padrão" genérica.
 - Efeitos (pé-de-elefante, encolhimento, costura) considerados ou declarados irrelevantes com motivo.
@@ -64,11 +69,14 @@ Nenhuma ferramenta externa para especificar. **Validar ajuste exige imprimir e m
 - [ ] Hardware medido com paquímetro ou datasheet.
 - [ ] Cupom de teste especificado para interfaces críticas.
 - [ ] Número congelado com contexto (data/material/máquina/orientação).
+- [ ] Edge cases relevantes considerados.
 
 ## Changelog da auditoria (2026-12-03)
 - 2026-12-03 — Auto-auditoria lote 11 (1.0 → 1.0.1): adicionada a seção Quando NÃO usar que faltava na ficha; corrigido o `skill.yaml`, que era YAML inválido (a descrição sem aspas continha ": " e quebrava o parser) — descrição agora entre aspas, conteúdo idêntico. Referência à SKILL-HERMES-3D-001 conferida (cad-parametrico, instalada). Nenhuma promoção a TESTED.
 
 **Changelog — auditoria Poseidon 2026-12-18 (v1.2):** adicionado frontmatter YAML padrão com description forte e triggers. Adicionado Checklist de verificação. Versão 1.0.1 → 1.2. Conteúdo, evidências TESTED e procedimento preservados.
+
+**Changelog — auditoria Poseidon 2026-12-20 (v1.3):** adicionada seção Edge cases comuns. Reforçado checklist. Versão 1.2 → 1.3.
 
 ## Homologação (2026-12-09, programa horário de testes)
 - **TESTED:** projeto fictício completo "Atlas Box" (FDM/PLA, 6 interfaces): tabela com classe única e valor por lado por interface, decomposição folga × compensação de furo conferida por recomputação independente (eixo Ø8,80; rolamento 608 Ø22,20; ímã Ø6,51; tampa 56,24×56,00; inserto M3 Ø4,60 de datasheet sem comp. extra declarada), efeitos tratados (pé-de-elefante, encolhimento 0,2% aplicado em 100→100,20 mm e declarado irrelevante onde cancela, costura fora do encaixe), cupom em degraus modelado/exportado (7 furos Ø8,20–8,80, STL watertight, volume × analítico). QC por script 13/13.
