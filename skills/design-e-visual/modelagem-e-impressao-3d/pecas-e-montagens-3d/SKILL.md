@@ -7,7 +7,7 @@ description: "Divide objetos grandes ou complexos em peças imprimíveis e proje
 
 - **ID:** SKILL-HERMES-3D-009
 - **Fonte:** Proposta Athena nº 29 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Status:** TESTED (2026-12-09 — bandeja de 470 mm dividida em 3 peças com juntas lap/pinos/parafuso, cadeia de tolerâncias com junta de absorção ranhurada e montagem a seco digital sem interpenetração; QC 17/17; evidência em ~/workspace/skill-testing/pecas-e-montagens-3d-test/REPORT.md)
 
 ## Objetivo
@@ -54,6 +54,11 @@ Planejamento e especificação sem ferramenta externa. **Dividir o arquivo e ger
 - Ímã sem polaridade registrada no projeto monta invertido metade das vezes — não é azar, é falta de especificação.
 - Cola estrutural em PLA/PETG tem limite baixo; junta sob carga pede fixação mecânica, não adesivo e esperança.
 
+## Edge cases comuns
+- Peça com curvas orgânicas: preferir corte em seção plana para facilitar alinhamento.
+- Múltiplos materiais: planejar juntas que permitam troca sem desmontar o conjunto inteiro.
+- Hardware longo (parafuso atravessante): verificar acesso da ferramenta em todas as etapas da montagem.
+
 ## Critério de pronto/teste
 - Toda peça cabe no volume útil na sua orientação de impressão, com margem declarada.
 - Toda junta tem alinhamento mecânico (≥ 2 referências) e fixação definida — nenhuma junta "cola e alinha no olho".
@@ -69,12 +74,15 @@ Planejamento e especificação sem ferramenta externa. **Dividir o arquivo e ger
 - [ ] Sequência de montagem fisicamente possível verificada.
 - [ ] BOM completa com medidas reais de hardware.
 - [ ] Teste de montagem a seco planejado.
+- [ ] Edge cases relevantes considerados.
 
 ---
 
 **Changelog — auditoria 2026-12-03 (v1.0.1):** adicionada seção Quando NÃO usar; skill.yaml teve a description posta entre aspas (YAML era inválido por ": " sem aspas, texto preservado); método preservado sem alteração.
 
 **Changelog — auditoria Poseidon 2026-12-18 (v1.1):** adicionado frontmatter YAML padrão com description forte e triggers. Adicionado Checklist de verificação. Versão 1.0.1 → 1.1. Conteúdo, evidências TESTED e procedimento preservados.
+
+**Changelog — auditoria Poseidon 2026-12-20 (v1.2):** adicionada seção Edge cases comuns. Reforçado checklist. Versão 1.1 → 1.2.
 
 ---
 
