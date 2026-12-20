@@ -7,7 +7,7 @@ description: "Prepara modelos para impressão em resina (MSLA/DLP): orientação
 
 - **ID:** SKILL-HERMES-3D-006
 - **Fonte:** Proposta Athena nº 26 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Objetivo
@@ -51,6 +51,11 @@ Preparar modelos para impressão em resina (MSLA/LCD/DLP): orientação anti-suc
 - Peça oca mal drenada pode rachar dias depois (resina líquida presa) — dreno não é opcional nem cosmético.
 - Nada aqui substitui a ficha de segurança (SDS) da resina específica.
 
+## Edge cases comuns
+- Peça muito fina ou detalhada: reduzir densidade de suportes e usar pontas menores para minimizar marcas.
+- Resina lavável em água: seguir protocolo específico de lavagem para evitar resíduos.
+- Peça oca grande: verificar que os drenos não ficam bloqueados pela orientação de impressão.
+
 ## Critério de pronto/teste
 - EPI e ventilação declarados no início da folha, não no fim.
 - Peça oca tem ≥ 2 furos (Ø ≥ 3 mm) com posição justificada.
@@ -65,8 +70,11 @@ Preparar modelos para impressão em resina (MSLA/LCD/DLP): orientação anti-suc
 - [ ] Ilhas tratadas ou declaradas não verificadas.
 - [ ] Exposição marcada como ponto de partida com plano de calibração.
 - [ ] Sequência de lavagem/cura completa.
+- [ ] Edge cases relevantes considerados.
 
 ## Changelog da auditoria (2026-12-03)
 - 2026-12-03 — Auto-auditoria lote 9: adicionada a seção Quando NÃO usar (FDM → 3D-005; malha defeituosa → 3D-003; diagnóstico de falha já impressa → 3D-010, referência conferida e existente). Versão **Versão:** 1.0 → **Versão:** 1.0.1. Nenhuma promoção a TESTED (auditar o texto não é usar a skill).
 
 **Changelog — auditoria Poseidon 2026-12-18 (v1.1):** adicionado frontmatter YAML padrão com description forte e triggers. Adicionado Checklist de verificação. Versão 1.0.1 → 1.1. Conteúdo, procedimento e limites preservados.
+
+**Changelog — auditoria Poseidon 2026-12-20 (v1.2):** adicionada seção Edge cases comuns. Reforçado checklist. Versão 1.1 → 1.2.
