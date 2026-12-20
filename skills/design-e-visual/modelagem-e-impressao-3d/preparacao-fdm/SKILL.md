@@ -7,7 +7,7 @@ description: "Transforma modelo aprovado na auditoria em especificação complet
 
 - **ID:** SKILL-HERMES-3D-005
 - **Fonte:** Proposta Athena nº 25 (2026-11-20), verificada como lacuna real contra a coleção (zero conteúdo 3D na árvore) e formada por Hermes
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Status:** TESTED (2026-12-09, programa horário de testes: folha de configuração completa pra peça real aprovada — suporte de parede da rodada cad-parametrico, PETG/funcional leve — com orientação decidida por medição de overhang em trimesh (11,92% de área pra baixo × 18,27%/20,33% das alternativas), os 9 blocos preenchidos sem campo vazio, única face funcional com suporte como exceção justificada com mitigação, estimativas marcadas como estimativa e nenhum G-code alegado (sem fatiador na VM — a folha executável é a saída prevista); QC 18/18; evidência em ~/workspace/skill-testing/preparacao-fdm-test/REPORT.md + SHEET.md)
 
 ## Objetivo
@@ -52,6 +52,11 @@ Transformar um modelo aprovado na auditoria (SKILL-HERMES-3D-004) numa especific
 - Estimativas de tempo/peso do fatiador variam ±10% na prática.
 - Gabinete e ventilação para ABS/ASA não são opcionais em peça grande: sem gabinete, o veredito honesto é trocar de material ou dividir a peça.
 
+## Edge cases comuns
+- Peça muito alta e fina: brim obrigatório + velocidade de impressão reduzida nas camadas superiores.
+- Material híbrido ou multicor: planejar purga e ordem de troca de filamento.
+- Peça com furos funcionais: orientar para que o eixo do furo fique no plano XY quando possível para melhor circularidade.
+
 ## Critério de pronto/teste
 - Folha cobre todos os itens (orientação → checklist) sem campo vazio.
 - Toda face funcional está livre de suporte ou com a exceção justificada.
@@ -67,6 +72,7 @@ Transformar um modelo aprovado na auditoria (SKILL-HERMES-3D-004) numa especific
 - [ ] Folha sem campos vazios.
 - [ ] Estimativas marcadas como estimativa.
 - [ ] Material × gabinete coerente (ABS/ASA com gabinete).
+- [ ] Edge cases relevantes considerados.
 
 ## Evidências de homologação
 - **2026-12-09 — TESTED:** folha completa executada sobre peça real do programa (suporte de parede, STL watertight 55,0 × 36,7 × 50,0 mm, 19,74 cm³), impressora declarada classe Ender-3 (bico 0,4, gabinete aberto), PETG funcional leve. Orientação escolhida por medição, não por palpite: área voltada pra baixo 11,92% (como modelada) × 18,27% (rot. X ±90°) × 20,33% (rot. Y 90°), carga ao longo das linhas das paredes. Critério de pronto conferido item a item por script (18/18): folha sem campo vazio, face funcional com suporte só como exceção justificada (teto do slot, folga Z 0,20 + bloqueadores nas demais faces), material × temperatura × gabinete coerentes (PETG 240/80 como ponto de partida declarado), estimativas presentes e marcadas (≈23 g, ≈50–70 min, sem fatiador). Relatório: ~/workspace/skill-testing/preparacao-fdm-test/REPORT.md. Sem espelho em ~/workspace/skill-repo/ — verificado nesta rodada.
@@ -75,3 +81,5 @@ Transformar um modelo aprovado na auditoria (SKILL-HERMES-3D-004) numa especific
 - 2026-12-03 — Auto-auditoria lote 9: adicionada a seção Quando NÃO usar (resina → 3D-006; malha defeituosa → 3D-003; imprimibilidade → 3D-004; tolerância isolada → 3D-008). Versão **Versão:** 1.0 → **Versão:** 1.0.1. Nenhuma promoção a TESTED (auditar o texto não é usar a skill).
 
 **Changelog — auditoria Poseidon 2026-12-18 (v1.1):** adicionado frontmatter YAML padrão com description forte e triggers. Adicionado Checklist de verificação. Versão 1.0.1 → 1.1. Conteúdo, evidências TESTED e procedimento preservados.
+
+**Changelog — auditoria Poseidon 2026-12-20 (v1.2):** adicionada seção Edge cases comuns. Reforçado checklist. Versão 1.1 → 1.2.
