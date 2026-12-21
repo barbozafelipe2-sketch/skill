@@ -7,7 +7,7 @@ description: "Monta apresentação one-pager de decisão de DESIGN que se susten
 
 Montar a apresentação de uma decisão de DESIGN em **uma página** (one-pager) que se sustenta sem o apresentador do lado: o problema, as opções que existiram (incluindo as descartadas e o custo de cada descarte), a escolhida e o porquê dela — com a evidência (medida, auditoria, regra de marca) citada por afirmação. Quem lê deve conseguir aprovar, reprovar ou pedir UMA coisa específica — nunca apenas "gostei/não gostei".
 
-**Versão:** 1.4 (2026-12-19)  
+**Versão:** 1.5 (2026-12-21)  
 **Status:** TESTED  
 **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09.
 
@@ -57,6 +57,12 @@ Montar a apresentação de uma decisão de DESIGN em **uma página** (one-pager)
 ## Limites
 - One-pager defende decisão, não a ressuscita: se a reconstrução mostrar que a escolha não se sustenta, a skill manda reabrir a decisão em vez de maquiar a apresentação — e diz isso ao Felipe.
 - Decisão ainda em aberto vira peça de APROVAÇÃO (com o pedido explícito), nunca texto que finge que já foi decidido.
+
+## Edge cases comuns
+- Opção descartada "boa demais": não edite; sinalize que a decisão precisa ser reexaminada.
+- Evidência fraca ou ausente: declare explicitamente que o problema é opinião e não force um one-pager.
+- Aprovação com múltiplos stakeholders: nomeie quem decide e o que reabre a discussão.
+- Decisão em aberto: produza peça de APROVAÇÃO com pedido claro, não texto que finge decisão já tomada.
 
 ## Checklist de verificação
 - [ ] One-pager cabe em uma página com decisão na primeira frase.
