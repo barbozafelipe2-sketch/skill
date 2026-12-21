@@ -77,6 +77,12 @@ Use frame-time-based interpolation and reset the time base after hiding the page
 
 Keep one render loop, reuse scratch objects, and avoid layout reads or large allocations inside pointer handlers. Prepare the opening room first and spread expensive scene generation, texture uploads, and shader preparation across appropriate stages. Resize camera framing and render targets together; tune narrow-view compositions without moving the camera into geometry. Remove listeners, release capture, and dispose owned resources when the tour unmounts.
 
+## Edge cases comuns
+- Interrupted transitions (Escape, resize, tab hide): ensure only one camera owner remains and scroll lock is released.
+- Seeking backward past doors or events: derive state from route coordinate, not timers, so doors open correctly.
+- Touch + scroll pages: do not steal gestures until interaction mode is entered; handle pointer cancel.
+- Free walk not requested: do not imply collision-based walking if only orbit is implemented.
+
 ## Checklist de verificação
 
 - [ ] Route completed forward and backward; every opening, elevation change, and interior/exterior transition inspected.
