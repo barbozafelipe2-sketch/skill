@@ -54,6 +54,12 @@ A 4096² RGBA8 texture with a full mip chain is approximately 85.3 MiB in GPU st
 
 For procedural maps, bake stable assets ahead of time where useful. Cache shared noise/height fields, process large work in bounded batches or workers, and avoid millions of canvas drawing calls during startup. Yielding around one huge synchronous operation does not divide its stall.
 
+## Edge cases comuns
+- Extreme grazing angles on floors or roofs: anisotropic filtering helps, but source resolution and UV scale still dominate; verify with the actual camera.
+- Shared textures across different material scales: re-UV or use separate maps rather than stretching one texture.
+- Mobile GPU memory limits: promote textures only when the camera approaches; dispose previous variants promptly.
+- Normal maps with incorrect handedness: test under a moving light early; flip if seams or lighting reverse.
+
 ## Checklist de verificação
 
 - [ ] Close-up and grazing-angle views inspected at intended display resolution; same material compared farther away.
