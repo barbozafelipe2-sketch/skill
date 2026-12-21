@@ -54,6 +54,12 @@ Load visible hero geometry first and defer optional interiors or distant detail.
 
 For selection and collision, use suitable proxies or a spatial acceleration structure. Repeated full-resolution triangle scans during pointer movement can make a visually smooth scene feel unresponsive.
 
+## Edge cases comuns
+- Extreme close-ups that resolve microdetail: switch microdetail to geometry only if the camera actually approaches that distance; otherwise keep it in maps.
+- Mobile target hardware with strict triangle budgets: prioritize silhouette and bevels over dense surface form; profile early.
+- Scanned assets with baked lighting or incorrect scale: re-normalize proportions and strip baked lighting before adding new detail.
+- Displacement that causes cracks at UV seams: increase seam padding or use vertex displacement carefully.
+
 ## Checklist de verificação
 
 - [ ] Master and runtime mesh compared at closest camera distance under neutral and final lighting.
