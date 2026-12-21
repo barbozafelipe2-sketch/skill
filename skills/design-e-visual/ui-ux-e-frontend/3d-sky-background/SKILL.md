@@ -49,6 +49,12 @@ Generate a prefiltered environment when needed and reuse it. During a day/night 
 
 Use continuous weights for horizon/zenith colors, sun glow, fog tint, exposure, moon, and stars. Fade stars after the sky darkens. Preserve enough ambient illumination to read materials at night. Animate cloud movement slowly, pause when hidden, and retain a designed still sky for reduced motion.
 
+## Edge cases comuns
+- Camera looking straight up or down: ensure zenith and nadir have no seams or hard edges; test extreme pitch.
+- Day-to-night transitions with dynamic exposure: avoid flashes by interpolating environments at discrete steps rather than continuously.
+- Partial panoramas on full-orbit cameras: accept or mitigate repeated patterns; document the limitation.
+- Failed sky asset load: always fall back to the procedural gradient without blocking interaction.
+
 ## Checklist de verificação
 
 - [ ] Full orbit and vertical look reveal no seam, stretched clouds, dome edge, or camera translation parallax.
