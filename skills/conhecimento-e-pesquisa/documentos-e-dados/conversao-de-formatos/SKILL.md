@@ -1,16 +1,26 @@
+---
+name: conversao-de-formatos
+description: "Converte arquivos entre formatos de dados e documentos (CSV↔JSON, JSON↔planilha, HTML→Markdown, Markdown→PDF/DOCX, DOCX↔PDF, XML↔JSON, codificações) provando fidelidade por contagens, amostragem e validação no destino. Use para 'converte isso pra…', migração de base ou preparação de arquivo para outra ferramenta. Gatilhos: conversão de formatos, CSV para JSON, HTML para Markdown, planilha para JSON, fidelidade de conversão."
+---
+
 # SKILL-CAP-078 — Conversão de Formatos de Dados e Documentos (com verificação de fidelidade)
 
 - **Fonte:** Programa 100 Capacidades (lista do Felipe, 2026-12-14) — capacidade 78; cobertura prévia só de nicho (conversao-de-formatos-3d, ffmpeg, arquivos-zip)
 - **Modo:** SKILL MODE (procedimento executável)
-- **Versão:** 1.0 · **Estado:** DOCUMENTED (nasce documentada; homologação só com uso real)
+- **Versão:** 1.1 · **Estado:** DOCUMENTED (nasce documentada; homologação só com uso real)
 - **Classificação interna:** DOCUMENTED
 - **Scan SkillSpector (2026-12-14, --no-llm, pós-criação):** SAFE — score 0, 0 issue(s). Relatório: `scans/cap78-conversao-de-formatos.json`
 
 ## Objetivo
 Converter arquivos entre formatos de dados e documentos (CSV↔JSON, JSON↔planilha, HTML→Markdown, Markdown→PDF/DOCX, DOCX↔PDF, XML↔JSON, codificações de texto) provando que a conversão preservou o conteúdo — converter é fácil; converter sem perder nem inventar é o trabalho.
 
-## Ativação
+## Quando usar
 Pedido de "converte isso pra…", "passa essa planilha pra JSON", "transforma o HTML em Markdown", migração de base entre formatos, ou preparação de arquivo pro formato que outra ferramenta exige.
+
+## Quando NÃO usar
+- PDF escaneado como origem (é extração/OCR, não conversão direta).
+- Formatos proprietários sem biblioteca no ambiente — declarar limitação em vez de improvisar.
+- Conversão com perda zero prometida entre formatos de riqueza diferente.
 
 ## Entradas
 - Arquivo(s) de origem com formato identificado (pela assinatura/extensão conferida, não presumida).
@@ -49,6 +59,14 @@ Pedido de "converte isso pra…", "passa essa planilha pra JSON", "transforma o 
 ## Tratamento de erros
 - Erro de codificação no meio do arquivo (caracteres trocados) → parar, identificar a codificação real e reconverter do original; nunca "corrigir" o arquivo já convertido.
 - Parser do destino rejeita → o erro aponta a linha/campo; corrigir a causa na conversão, não editar o destino à mão.
+
+## Checklist de verificação
+- [ ] Formatos de origem e destino identificados de verdade (codificação, delimitador, limitações).
+- [ ] Perdas mapeadas e declaradas antes da conversão.
+- [ ] Conversão em cópia com escolhas registradas.
+- [ ] Fidelidade verificada por contagens + amostragem (incluindo acentos, aspas, vazios).
+- [ ] Arquivo de destino validado por abertura/parser.
+- [ ] Original preservado; relatório de fidelidade entregue.
 
 ## Evidências de execução
 Nenhuma ainda — item DOCUMENTED. A primeira execução real (com saída conferida) é o teste de homologação.
