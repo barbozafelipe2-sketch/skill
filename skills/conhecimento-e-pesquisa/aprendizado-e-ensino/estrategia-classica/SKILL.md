@@ -1,7 +1,12 @@
+---
+name: estrategia-classica
+description: "Analisa disputas, negociações ou posições competitivas com método clássico verificável (Sun Tzu + Maquiavel): cálculo sun-tzuniano de custo e viabilidade antes de agir, opção de vencer sem confronto direto, auditoria maquiaveliana de dependências de manutenção. Use quando Felipe enfrentar concorrência, negociação dura ou disputa por posição e quiser análise estratégica fundamentada nos textos do Gutenberg, não palpite motivacional. Gatilhos: análise estratégica, Sun Tzu, Maquiavel, custo de disputa prolongada, dependência de terceiros, decisão disputar/evitar/adiar/consolidar."
+---
+
 # SKILL-HERMES-EST-001 — Estratégia Clássica (Sun Tzu + Maquiavel)
 
 - **ID:** SKILL-HERMES-EST-001
-- **Versão:** 1.0 (2026-12-14)
+- **Versão:** 1.1 (2026-12-22)
 - **Status:** DOCUMENTED (nascida na Skill Factory Gutenberg/OpenCulture, 2026-12-14; ainda não testada em tarefa real — não é TESTED)
 - **Fontes primárias:** Project Gutenberg — *The Art of War*, Sun Tzu (Sunzi, ativo séc. VI a.C.), tradução de Lionel Giles (1910): eBook #17405 (texto puro, sem comentário) e #132 (com comentário de Giles); e *The Prince*, Niccolò Machiavelli (escrito em 1513), tradução de W. K. Marriott: eBook #1232. Os dois textos foram conferidos diretamente no Gutenberg nesta formação (capítulos e passagens citados abaixo vêm deles, não de resumos de terceiros).
 - **Potencial (Etapa 5 da Factory):** 3 — frente direta de estratégia/estudos do Felipe + aplicação em concorrência e negociação nas frentes Miami/Olympus (posicionamento, custo de disputa prolongada, dependência de terceiros) + repertório pra escrita (Blue Blood). Um tema = uma skill: as duas obras entram fundidas, cada uma citada, porque tratam do mesmo problema por ângulos complementares — Sun Tzu: vencer com o menor custo, antes e fora da batalha; Maquiavel: adquirir, manter e não perder uma posição de poder já conquistada.
@@ -62,6 +67,14 @@ Analisar uma disputa, negociação ou posição competitiva com método clássic
 ## Critério de pronto/teste
 - **Pra sair de DOCUMENTED:** aplicar o procedimento a uma disputa/negociação real trazida pelo Felipe, passando pelos passos 1–8 e fechando no formato do passo 9, e conferir com ele se a análise mudou ou confirmou a decisão com base nos textos, não em frases soltas.
 - **Teste de qualidade:** um agente que nunca leu as obras consegue, só com esta ficha, montar o cálculo dos cinco fatores e a auditoria de dependências de um caso novo, citando o capítulo-fonte de cada passo e sem apresentar citação apócrifa como literal.
+
+## Checklist de verificação
+- [ ] Frontmatter YAML válido (name = pasta, description forte com gatilhos, sem caracteres proibidos).
+- [ ] Decisão final declara fator decisivo, custo aceito e condição de revisão.
+- [ ] Fatos classificados VERIFICADO / ALEGADO / HIPÓTESE; citações só dos textos Gutenberg conferidos.
+- [ ] Opção "sem confronto direto" examinada antes de qualquer recomendação de disputa.
+- [ ] Dependências de terceiros nomeadas com plano B quando relevante.
+- [ ] Nenhum conteúdo antiético ou ilícito apresentado como instrução.
 
 ## Fontes
 - Project Gutenberg — *The Art of War*, Sun Tzu, trad. Lionel Giles (1910), texto puro: https://www.gutenberg.org/ebooks/17405
