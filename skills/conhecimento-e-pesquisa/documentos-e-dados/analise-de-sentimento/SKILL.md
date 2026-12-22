@@ -1,16 +1,26 @@
+---
+name: analise-de-sentimento
+description: "Classifica conjuntos de textos (comentários, avaliações, menções) em positivo/negativo/neutro (e por aspecto quando útil) com amostra de calibração manual, taxa de erro medida e tipos de erro declarados. Use para monitoramento de reputação com número, triagem de feedback em volume ou 'o que estão achando de X'. Gatilhos: análise de sentimento, classificar comentários, sentimento das avaliações, reputação com métrica."
+---
+
 # SKILL-CAP-036 — Análise de Sentimento em Escala (classificar textos com métrica)
 
 - **Fonte:** Programa 100 Capacidades (lista do Felipe, 2026-12-14) — capacidade 36, sem cobertura prévia no catálogo (635) nem nas instaladas (349)
 - **Modo:** SKILL MODE (procedimento executável)
-- **Versão:** 1.0 · **Estado:** TESTED (homologada em 2026-12-15 — ver Evidências)
+- **Versão:** 1.1 · **Estado:** TESTED (homologada em 2026-12-15 — ver Evidências)
 - **Classificação interna:** TESTED
 - **Scan SkillSpector (2026-12-14, --no-llm, pós-criação):** SAFE — score 0, 0 issue(s). Relatório: `scans/cap36-analise-de-sentimento.json`
 
 ## Objetivo
 Classificar conjuntos de textos (comentários, avaliações, mensagens, menções) em positivo / negativo / neutro — e, quando útil, por aspecto (preço, atendimento, produto) — com amostra conferida à mão e taxa de erro declarada. Sentimento sem métrica é horóscopo: o entregável inclui quanto a classificação erra.
 
-## Ativação
+## Quando usar
 Pedido de "o que estão achando de X", "classifica esses comentários", "o sentimento das avaliações", monitoramento de reputação com número, ou triagem de feedback em volume.
+
+## Quando NÃO usar
+- Classificar indivíduos (perfil psicológico de pessoa) — o objeto é o conjunto e o tema, não a pessoa.
+- Volume pequeno (<30 textos) — ler tudo manualmente e entregar leitura, não porcentagem falsa.
+- Textos sem origem declarada ou com viés de coleta não informado.
 
 ## Entradas
 - Conjunto de textos com origem declarada (plataforma, período, como foi coletado).
@@ -48,6 +58,14 @@ Pedido de "o que estão achando de X", "classifica esses comentários", "o senti
 ## Tratamento de erros
 - Concordância baixa na conferência → o problema é o critério, não a amostra: reescrever o critério com os casos que divergiram e reclassificar.
 - Volume pequeno (<30 textos) → ler tudo manualmente e entregar leitura, não "análise de sentimento" com porcentagem falsa.
+
+## Checklist de verificação
+- [ ] Classes definidas e critérios escritos antes do volume.
+- [ ] Amostra de calibração ~30 textos com casos difíceis.
+- [ ] Taxa de erro medida em amostra aleatória (≥30 ou 5%) e declarada.
+- [ ] Concordância ≥85% ou critérios revisados.
+- [ ] Origem e viés provável da coleta declarados.
+- [ ] Exemplos reais por classe e tipos de erro dominantes listados.
 
 ## Evidências de execução
 - TESTED em 2026-12-15 pelo programa horário de testes: corpus de 100 avaliações (35 pos / 35 neg com 10 de ironia / 15 neutros factuais / 15 mistos, 4 aspectos) com verdade-terreno separada; critérios congelados com sha256 antes do volume após calibração manual de 30; classificação por regras PT-BR implementando os critérios; concordância global 94% e conferência de amostra 30 = 93% (≥85%); ironia 10/10 como negativo, 0 como elogio; erro dominante declarado (negação de termo negativo — "sem nenhum arranhão" — gerando falsos-mistos). QC 9/9. Entregável: ~/workspace/skill-testing/analise-de-sentimento-test/ANALYSIS.md; relatório: ~/workspace/skill-testing/analise-de-sentimento-test/REPORT.md
