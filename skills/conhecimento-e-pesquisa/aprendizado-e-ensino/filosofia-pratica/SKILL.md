@@ -1,7 +1,12 @@
+---
+name: filosofia-pratica
+description: "Enquadra dilemas morais concretos e aplica as lentes clássicas do curso Justice de Michael Sandel (utilitarismo, direitos/liberdade, Kant, Rawls, Aristóteles, comunidade/lealdade), enfrentando a objeção mais forte de cada uma e fechando com decisão fundamentada, custo moral e condição de revisão. Use quando Felipe trouxer dilema de justiça/fairness (preço, contratação, distribuição, lealdade × regra) ou para estruturar debate/decisão onde eficiente e justo divergem. Gatilhos: dilema moral, justiça, Sandel, o que é a coisa certa, utilitarismo, Kant, Rawls, Aristóteles."
+---
+
 # SKILL-HERMES-FIL-001 — Filosofia Prática (Justice, Sandel, Harvard)
 
 - **ID:** SKILL-HERMES-FIL-001
-- **Versão:** 1.0 (2026-12-13)
+- **Versão:** 1.1 (2026-12-22)
 - **Status:** DOCUMENTED (nascida na Skill Factory Gutenberg/OpenCulture, 2026-12-13; ainda não testada em tarefa real — não é TESTED)
 - **Fonte primária:** Harvard Online / HarvardX, *Justice* — Michael J. Sandel (Anne T. and Robert M. Bass Professor of Government, Harvard); e o site oficial do curso filmado, justiceharvard.org, com as 24 aulas e suas sinopses. Listado no OpenCulture (1,700 Free Online Courses) como "Justice: What's the Right Thing to Do? — Michael Sandel, Harvard".
 - **Leituras principais declaradas por Harvard:** Aristóteles, John Locke, Immanuel Kant, John Stuart Mill e John Rawls; mais filósofos contemporâneos, casos judiciais e artigos sobre controvérsias políticas. As aulas trazem ainda Jeremy Bentham (utilitarismo clássico) e a posição libertária sobre tributação redistributiva.
@@ -63,6 +68,14 @@ Responder "qual é a coisa certa a fazer?" com método, não com palpite: enquad
 ## Critério de pronto/teste
 - **Pra sair de DOCUMENTED:** aplicar o procedimento a um dilema real trazido pelo Felipe (decisão ou aula), passando pelas lentes dos passos 2–8 e fechando no formato do passo 9, e conferir com ele se a análise iluminou a decisão sem empurrar uma ideologia.
 - **Teste de qualidade:** um agente que nunca viu o curso consegue, só com esta ficha, montar a tabela de lentes de um dilema novo citando a aula-fonte de cada lente e declarar a objeção mais forte de cada uma.
+
+## Checklist de verificação
+- [ ] Frontmatter YAML válido (name = pasta, description forte com gatilhos).
+- [ ] Dilema enquadrado sem adjetivos carregados; alternativas reais listadas (incluindo não fazer nada).
+- [ ] Todas as lentes principais aplicadas com a objeção mais forte de cada uma declarada.
+- [ ] Decisão fundamentada com lente dominante, custo moral e condição de revisão — ou mapa sem forçar decisão.
+- [ ] Fatos classificados VERIFICADO / ALEGADO / HIPÓTESE.
+- [ ] Nenhum módulo futuro da fila citado como já incorporado.
 
 ## Fontes
 - OpenCulture — 1,700 Free Online Courses from Top Universities (listagem "Justice: What's the Right Thing to Do? — Michael Sandel, Harvard"): https://www.openculture.com/freeonlinecourses
