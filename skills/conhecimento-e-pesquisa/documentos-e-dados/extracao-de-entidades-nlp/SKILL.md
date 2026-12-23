@@ -1,16 +1,26 @@
+---
+name: extracao-de-entidades-nlp
+description: "Extrai entidades nomeadas, datas, valores e relações de textos não estruturados (e-mails, contratos, notícias) em dados estruturados auditáveis com trecho-fonte. Use quando pedir para extrair nomes/datas/valores, estruturar textos ou preparar base a partir de documentos. NÃO use para inventar informação ausente ou resolver ambiguidades em silêncio."
+---
+
 # SKILL-CAP-040 — Mineração de Texto: Extração de Entidades e Estrutura (NLP)
 
 - **Fonte:** Programa 100 Capacidades (lista do Felipe, 2026-12-14) — capacidade 40, sem cobertura prévia no catálogo (635) nem nas instaladas (349)
 - **Modo:** SKILL MODE (procedimento executável)
-- **Versão:** 1.0 · **Estado:** DOCUMENTED (nasce documentada; homologação só com uso real)
+- **Versão:** 1.1 · **Estado:** DOCUMENTED (nasce documentada; homologação só com uso real)
 - **Classificação interna:** DOCUMENTED
 - **Scan SkillSpector (2026-12-14, --no-llm, pós-criação):** SAFE — score 0, 0 issue(s). Relatório: `scans/cap40-extracao-de-entidades-nlp.json`
 
 ## Objetivo
 Transformar texto não estruturado (e-mails, contratos, notícias, transcrições, avaliações) em dados estruturados: entidades nomeadas (pessoas, organizações, locais), datas e prazos, valores monetários, e relações simples entre elas — com cada extração rastreável ao trecho de origem. Texto entra, tabela sai, e a tabela pode ser auditada linha a linha.
 
-## Ativação
-Pedido de "extrai nomes/datas/valores disso", "estrutura esses textos", "quem são as pessoas e prazos neste documento", preparação de base a partir de documentos, ou triagem de volume textual por entidade.
+## Quando usar
+- Pedido de "extrai nomes/datas/valores disso", "estrutura esses textos", "quem são as pessoas e prazos neste documento", preparação de base a partir de documentos, ou triagem de volume textual por entidade.
+
+## Quando NÃO usar
+- Para inventar datas, valores ou entidades que não estão no texto (sinalize ausência).
+- Para resolver ambiguidades sem contexto suficiente — marque como ambíguo.
+- Em textos com dados sensíveis sem tratamento de privacidade adequado (ver capacidade 81).
 
 ## Entradas
 - Texto(s) com origem declarada e o esquema de saída desejado: quais tipos de entidade importam (pessoa, organização, local, data, valor, produto…) e em que formato (tabela, JSON, lista).
@@ -37,6 +47,13 @@ Pedido de "extrai nomes/datas/valores disso", "estrutura esses textos", "quem s�
 - 100% das entidades com trecho-fonte rastreável.
 - Normalizações (datas, valores, nomes canônicos) com regra declarada.
 - Ambiguidades sinalizadas; nenhuma resolvida por chute silencioso.
+
+## Checklist de verificação
+- [ ] Esquema de entidades e normalização definido antes da extração
+- [ ] 100% das entidades com trecho-fonte literal
+- [ ] Datas relativas e valores com regra de referência declarada
+- [ ] Ambiguidades sinalizadas (nunca resolvidas em silêncio)
+- [ ] Relatório de cobertura e amostragem de conferência incluídos
 
 ## Testes
 - **Positivo:** ata de reunião → tabela com pessoas, organizações, datas ISO e valores, cada linha conferível no trecho original.
