@@ -1,16 +1,26 @@
+---
+name: deteccao-de-anomalias
+description: "Detecta anomalias estatísticas em séries, logs e métricas (picos, quedas, valores impossíveis) usando métodos robustos (IQR, z-score robusto, baseline contextual). Use quando o usuário pedir para identificar pontos estranhos, picos anormais, auditar série antes de confiar, ou vigiar métrica com critério declarado. NÃO use para decidir incidentes sozinho ou em séries sem histórico."
+---
+
 # SKILL-CAP-037 — Detecção de Anomalias em Dados, Logs e Métricas
 
 - **Fonte:** Programa 100 Capacidades (lista do Felipe, 2026-12-14) — capacidade 37; cobertura prévia só em guardiões de domínio (caixa, regressão), sem método geral
 - **Modo:** SKILL MODE (procedimento executável)
-- **Versão:** 1.0 · **Estado:** DOCUMENTED (nasce documentada; homologação só com uso real)
+- **Versão:** 1.1 · **Estado:** DOCUMENTED (nasce documentada; homologação só com uso real)
 - **Classificação interna:** DOCUMENTED
 - **Scan SkillSpector (2026-12-14, --no-llm, pós-criação):** SAFE — score 0, 0 issue(s). Relatório: `scans/cap37-deteccao-de-anomalias.json`
 
 ## Objetivo
 Identificar pontos, períodos e padrões que fogem do comportamento normal de uma série ou conjunto — picos, quedas, valores impossíveis, sequências estranhas em logs — separando anomalia estatística (fato matemático) de incidente (juízo que exige contexto). Esta skill entrega a primeira; a segunda ela alimenta, não decide sozinha.
 
-## Ativação
-Pedido de "tem algo estranho nesses dados/logs", "identifica os picos anormais", auditoria de série antes de confiar nela, ou vigia de métrica que precise de critério em vez de olhômetro.
+## Quando usar
+- Pedido de "tem algo estranho nesses dados/logs", "identifica os picos anormais", auditoria de série antes de confiar nela, ou vigia de métrica que precise de critério em vez de olhômetro.
+
+## Quando NÃO usar
+- Para decidir sozinho se uma anomalia é incidente real (exige triagem humana e contexto externo).
+- Em séries muito curtas ou sem histórico suficiente — declare a fragilidade em vez de forçar limiar.
+- Para "corrigir" ou remover dados; esta skill é somente leitura.
 
 ## Entradas
 - Série/conjunto com timestamps quando houver, e o contexto mínimo: o que é normal aqui (sazonalidade, faixa esperada, eventos conhecidos).
@@ -38,6 +48,13 @@ Pedido de "tem algo estranho nesses dados/logs", "identifica os picos anormais",
 - Método e limiar declarados; contagem de marcadas registrada.
 - Série temporal comparada contra contexto equivalente (nunca média global cega).
 - Nenhuma anomalia apresentada como incidente confirmado sem a triagem do passo 4.
+
+## Checklist de verificação
+- [ ] Modelo de normal e limiar declarados explicitamente
+- [ ] Contagem de pontos marcados registrada
+- [ ] Comparação contextual para séries temporais (nunca baseline global cega)
+- [ ] Triagem humana aplicada; nenhuma candidata apresentada como incidente confirmado
+- [ ] Dados originais intocados
 
 ## Testes
 - **Positivo:** série de acessos com um pico injetado de 10× numa terça às 3h → o método o marca, e a comparação por contexto (terças às 3h) o mantém marcado.
