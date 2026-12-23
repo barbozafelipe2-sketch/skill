@@ -1,7 +1,12 @@
+---
+name: documentacao-imigratoria-us
+description: "Organiza documentos, checklists administrativos e acompanhamento de status/prazos de processos imigratórios USCIS (recibos I-797C, Case Status Online, processing times). Use para pastas de processo, checklists de formulários oficiais e rotina de consulta de status. NÃO use para aconselhamento jurídico, elegibilidade, estratégia, preenchimento de formulários ou decisões com consequência imigratória — encaminhe a advogado."
+---
+
 # SKILL-HERMES-PESQ-005 — Documentação Imigratória EUA — Organização e Acompanhamento Documental
 
 - **ID:** SKILL-HERMES-PESQ-005
-- **Versão:** 1.0 (2026-12-12)
+- **Versão:** 1.1 (2026-12-23)
 - **Status:** DOCUMENTED (criada na Missão Faz Tudo — Frente E, 2026-12-12; ainda não testada em tarefa real — não é TESTED)
 - **Fonte primária:** U.S. Citizenship and Immigration Services (USCIS), uscis.gov — Case Status Online, Check Case Processing Times e avisos de recebimento (Form I-797/I-797C); USA.gov, página oficial de consulta de status de caso imigratório. Categoria escolhida: conhecimento-e-pesquisa/documentos-e-dados — justificativa na seção Categoria.
 
@@ -67,6 +72,13 @@ Nenhum prazo, recibo ou documento de um processo imigratório do próprio usuár
 - [ ] Toda questão da Etapa 5 registrada como `pergunta pro advogado`, nunca respondida pela skill
 - [ ] Número de recibo e dados pessoais fora de qualquer relatório ou mensagem a terceiros
 
+## Checklist de verificação
+- [ ] Pasta por processo com subpastas fixas e índice datado
+- [ ] Recibos registrados com 13 caracteres, received date, formulário e escritório
+- [ ] Checklist derivado exclusivamente das instruções oficiais (edition date registrada)
+- [ ] Status e processing times registrados literalmente com data da consulta
+- [ ] Fronteira jurídica respeitada: nenhuma decisão de elegibilidade ou estratégia
+
 ## Limites
 - Informação administrativa pública muda (taxas, edições de formulário, tempos): reconferir em uscis.gov a cada uso; nada aqui é valor ou prazo permanente.
 - Status online pode atrasar em relação ao andamento interno do caso — a skill registra o que a ferramenta oficial mostra, com a data.
@@ -80,3 +92,4 @@ Nenhum prazo, recibo ou documento de um processo imigratório do próprio usuár
 
 ## Changelog
 - **v1.0 (2026-12-12):** criação — Missão Faz Tudo, Frente E. Nasce DOCUMENTED.
+- **v1.1 (2026-12-23):** frontmatter YAML com description forte e triggers; checklist de verificação reforçado. Conteúdo original e travas jurídicas preservados.
