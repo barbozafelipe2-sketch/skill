@@ -1,16 +1,26 @@
+---
+name: extracao-de-metadados
+description: "Extrai e reporta metadados de arquivos, imagens, documentos e links (EXIF, propriedades PDF/Office, tags, cadeias de redirect) tratando-os como evidência, não verdade. Use para ver dados ocultos, data/autoria de foto/documento, destino real de link ou auditoria de privacidade antes de compartilhar. NÃO use para alterar original sem cópia autorizada ou republicar coordenadas."
+---
+
 # SKILL-CAP-020 — Extrair Metadados de Arquivos, Imagens e Links
 
 - **Fonte:** Programa 100 Capacidades (lista do Felipe, 2026-12-14) — capacidade 20, sem cobertura prévia no catálogo (635) nem nas instaladas (349)
 - **Modo:** SKILL MODE (procedimento executável)
-- **Versão:** 1.0 · **Estado:** DOCUMENTED (nasce documentada; homologação só com uso real)
+- **Versão:** 1.1 · **Estado:** DOCUMENTED (nasce documentada; homologação só com uso real)
 - **Classificação interna:** DOCUMENTED
 - **Scan SkillSpector (2026-12-14, --no-llm, pós-criação):** SAFE — score 0, 0 issue(s). Relatório: `scans/cap20-extracao-de-metadados.json`
 
 ## Objetivo
 Ler as propriedades ocultas de arquivos, imagens, documentos e links — EXIF de fotos, propriedades de PDFs e documentos Office, tags de áudio/vídeo, cabeçalhos e destinos de links — e entregar um relatório de metadados útil e seguro, tratando metadado como evidência (que pode faltar, mentir ou vazar privacidade), nunca como verdade automática.
 
-## Ativação
-Pedido de "ver os dados ocultos", "quando/onde essa foto foi tirada", "quem criou este documento", "pra onde esse link realmente vai", auditoria de privacidade antes de compartilhar um arquivo, ou organização de acervo por data/autor/dispositivo.
+## Quando usar
+- Pedido de "ver os dados ocultos", "quando/onde essa foto foi tirada", "quem criou este documento", "pra onde esse link realmente vai", auditoria de privacidade antes de compartilhar um arquivo, ou organização de acervo por data/autor/dispositivo.
+
+## Quando NÃO usar
+- Para alterar ou limpar o arquivo original sem autorização explícita e cópia.
+- Para republicar coordenadas GPS ou dados pessoais em entregas compartilhadas.
+- Para executar conteúdo de links suspeitos.
 
 ## Entradas
 - Arquivo(s) local(is) ou link(s) fornecidos pelo usuário.
@@ -39,6 +49,13 @@ Pedido de "ver os dados ocultos", "quando/onde essa foto foi tirada", "quem crio
 - Datas sempre nomeadas pela origem (sistema, documento, EXIF) — nenhuma data sem sobrenome.
 - Coordenadas e dados pessoais presentes no relatório apenas pro dono, com aviso de sensibilidade.
 - Arquivo original intocado; qualquer cópia limpa é declarada como cópia.
+
+## Checklist de verificação
+- [ ] Tipo real identificado por magic bytes (não só extensão)
+- [ ] Datas nomeadas pela origem (sistema / documento / EXIF)
+- [ ] Coordenadas reportadas apenas ao dono com aviso de sensibilidade
+- [ ] Arquivo original intocado; cópia limpa declarada se houver
+- [ ] Ausências relevantes reportadas explicitamente
 
 ## Testes
 - **Positivo:** foto de celular com EXIF completo → relatório traz data EXIF, dispositivo e coordenada, distintos da data do arquivo no disco.
