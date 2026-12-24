@@ -1,10 +1,15 @@
 {
-  "last_run": "2026-12-23T15:19:45Z",
+  "last_run": "2026-12-24T15:18:00Z",
   "total_skills": 567,
-  "processed_count": 63,
-  "remaining": 504,
+  "processed_count": 68,
+  "remaining": 499,
   "cycle_complete": false,
   "processed": [
-    {"name": "share-ideas", "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/share-ideas", "processed_at": "2026-12-09T15:16:17Z", "improvements": "Added YAML frontmatter with strong description and triggers. Structured into When to use / NOT to use, numbered Procedure, Safety rules, Verification checklist. Made body more imperative and dense while preserving original Muse-specific logic and privacy rules.", "score_before": 6, "score_after": 9}
+    {"name": "share-ideas", "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/share-ideas", "processed_at": "2026-12-09T15:16:17Z", "improvements": "Added YAML frontmatter with strong description and triggers. Structured into When to use / NOT to use, numbered Procedure, Safety rules, Verification checklist. Made body more imperative and dense while preserving original Muse-specific logic and privacy rules.", "score_before": 6, "score_after": 9},
+    {"name": "data-analysis", "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/data-analysis", "processed_at": "2026-12-24T15:17:29Z", "improvements": "Added missing YAML frontmatter (name, strong description with triggers, type, lifecycle). Densified body into imperative numbered steps. Strengthened cleaning section with acceptance criteria. Added explicit When to use / NOT to use and verification checklist. Preserved original provenance, metric-freeze and sensitivity logic.", "score_before": 4, "score_after": 9},
+    {"name": "documents", "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/documents", "processed_at": "2026-12-24T15:17:40Z", "improvements": "Tightened description. Made body more imperative and removed fluff. Clarified evidence-reading rules and format choice. Kept verification checklist and connector guidance. Improved progressive disclosure.", "score_before": 7, "score_after": 9},
+    {"name": "file-hosting", "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/file-hosting", "processed_at": "2026-12-24T15:17:52Z", "improvements": "Strengthened description with triggers. Made selection rules more imperative and explicit. Reinforced anti-anonymous-host policy. Improved verification checklist and edge-case handling for confidential VMs and no-account scenarios.", "score_before": 7, "score_after": 9},
+    {"name": "knowledge-organization", "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/knowledge-organization", "processed_at": "2026-12-24T15:17:58Z", "improvements": "Added triggers to description. Clarified 'search first, never second copy' rule. Made organization steps more imperative. Strengthened deletion confirmation and verification checklist.", "score_before": 7, "score_after": 9},
+    {"name": "media-library", "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/media-library", "processed_at": "2026-12-24T15:18:07Z", "improvements": "Added triggers to description. Densified device-photo workflow and CLI rules into clearer imperative steps. Reinforced 'confirm with metadata, not filename' and uncertainty reporting. Improved verification checklist.", "score_before": 7, "score_after": 9}
   ]
 }
