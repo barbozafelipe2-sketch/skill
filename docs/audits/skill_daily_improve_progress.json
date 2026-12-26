@@ -1,8 +1,8 @@
 {
-  "last_run": "2026-12-25T15:15:17Z",
+  "last_run": "2026-12-26T15:15:00Z",
   "total_skills": 747,
-  "processed_count": 73,
-  "remaining": 674,
+  "processed_count": 78,
+  "remaining": 669,
   "cycle_complete": false,
   "processed": [
     {"name": "share-ideas", "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/share-ideas", "processed_at": "2026-12-09T15:16:17Z", "improvements": "Added YAML frontmatter with strong description and triggers. Structured into When to use / NOT to use, numbered Procedure, Safety rules, Verification checklist. Made body more imperative and dense while preserving original Muse-specific logic and privacy rules.", "score_before": 6, "score_after": 9},
@@ -15,6 +15,11 @@
     {"name": "estrategia-classica", "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/estrategia-classica", "processed_at": "2026-12-25T15:14:30Z", "improvements": "Densified procedure steps, tightened maps and limits. Reinforced ethical boundaries and verification checklist. Updated version to 1.2 while preserving Gutenberg source fidelity.", "score_before": 8, "score_after": 9},
     {"name": "filosofia-pratica", "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/filosofia-pratica", "processed_at": "2026-12-25T15:14:51Z", "improvements": "Densified procedure and course map. Strengthened When NOT to use and verification checklist. Updated version to 1.2. Preserved Sandel course structure and non-ideological stance.", "score_before": 8, "score_after": 9},
     {"name": "study_sessions_from_source_material", "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/study_sessions_from_source_material", "processed_at": "2026-12-25T15:15:02Z", "improvements": "Added strong YAML frontmatter with triggers. Restructured into clear numbered Procedure, When to use/NOT, checklist and acceptance criteria. Densified while preserving core rule: real source material only.", "score_before": 6, "score_after": 9},
-    {"name": "analise-de-sentimento", "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/analise-de-sentimento", "processed_at": "2026-12-25T15:15:17Z", "improvements": "Densified body, reinforced calibration, error-rate and mixed-class rules. Strengthened checklist and limits. Updated version to 1.2 while preserving TESTED evidence and SkillSpector SAFE status.", "score_before": 8, "score_after": 9}
+    {"name": "analise-de-sentimento", "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/analise-de-sentimento", "processed_at": "2026-12-25T15:15:17Z", "improvements": "Densified body, reinforced calibration, error-rate and mixed-class rules. Strengthened checklist and limits. Updated version to 1.2 while preserving TESTED evidence and SkillSpector SAFE status.", "score_before": 8, "score_after": 9},
+    {"name": "arquivos-zip", "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/arquivos-zip", "processed_at": "2026-12-26T15:15:00Z", "improvements": "Densified body into imperative numbered procedure. Strengthened frontmatter with type and lifecycle. Reinforced verification rules (unzip -t/-l) and zip-slip checks. Updated version to 1.1 while preserving Hermes evidence and safety rules.", "score_before": 8, "score_after": 9},
+    {"name": "conversao-de-formatos", "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/conversao-de-formatos", "processed_at": "2026-12-26T15:15:00Z", "improvements": "Densified procedure and fidelity rules. Added type and lifecycle. Strengthened acceptance criteria and checklist. Updated version to 1.2 while preserving fidelity-first logic and PT-BR encoding notes.", "score_before": 7, "score_after": 9},
+    {"name": "deteccao-de-anomalias", "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/deteccao-de-anomalias", "processed_at": "2026-12-26T15:15:00Z", "improvements": "Densified procedure and method selection. Added type and lifecycle. Reinforced contextual baseline and human triage rules. Updated version to 1.2 while preserving statistical vs incident separation.", "score_before": 7, "score_after": 9},
+    {"name": "extracao-de-metadados", "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/extracao-de-metadados", "processed_at": "2026-12-26T15:15:00Z", "improvements": "Densified procedure and clock separation rules. Added type and lifecycle. Strengthened privacy and absence-as-data rules. Updated version to 1.2 while preserving evidence-not-truth stance.", "score_before": 7, "score_after": 9},
+    {"name": "muse-db", "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/muse-db", "processed_at": "2026-12-26T15:15:00Z", "improvements": "Strengthened description with triggers. Densified core rules. Added explicit triggers. Preserved read-only, single-SELECT and redaction constraints.", "score_before": 8, "score_after": 9}
   ]
 }
