@@ -55,6 +55,12 @@ Nenhuma necessária para a sessão em si. Não buscar conectores para ensinar.
 - Checks oficiais aplicados quando existirem.
 - Retomada no ponto exato da sessão anterior.
 
+## Common pitfalls
+- Usar outline ou títulos como se fossem o material da lição.
+- Improvisar exemplos ou quizzes sem rotular como próprios.
+- Avançar sem pausa para perguntas do usuário.
+
 ## Changelog
 - v1.0.1 (2026-12-03): ficha SKILL MODE adicionada.
 - v1.1 (2026-12-25): frontmatter reforçado, corpo densificado em procedimento numerado, checklist e critérios de aceite explicitados. Poseidon daily audit.
+- v1.2 (2026-12-28): adição de Common pitfalls. Poseidon daily audit.
