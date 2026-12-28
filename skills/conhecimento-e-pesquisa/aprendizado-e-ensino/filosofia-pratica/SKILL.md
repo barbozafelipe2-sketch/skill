@@ -1,12 +1,14 @@
 ---
 name: filosofia-pratica
 description: "Enquadra dilemas morais concretos e aplica as lentes clássicas do curso Justice de Michael Sandel (utilitarismo, direitos/liberdade, Kant, Rawls, Aristóteles, comunidade/lealdade), enfrentando a objeção mais forte de cada uma e fechando com decisão fundamentada, custo moral e condição de revisão. Use quando Felipe trouxer dilema de justiça/fairness (preço, contratação, distribuição, lealdade × regra) ou para estruturar debate/decisão onde eficiente e justo divergem. Gatilhos: dilema moral, justiça, Sandel, o que é a coisa certa, utilitarismo, Kant, Rawls, Aristóteles."
+type: knowledge
+lifecycle: active
 ---
 
 # SKILL-HERMES-FIL-001 — Filosofia Prática (Justice, Sandel, Harvard)
 
 - **ID:** SKILL-HERMES-FIL-001
-- **Versão:** 1.2 (2026-12-25)
+- **Versão:** 1.3 (2026-12-28)
 - **Status:** DOCUMENTED (nascida na Skill Factory Gutenberg/OpenCulture, 2026-12-13; ainda não testada em tarefa real)
 - **Fonte primária:** Harvard Online / HarvardX, *Justice* — Michael J. Sandel; site oficial justiceharvard.org com 24 aulas e sinopses. Listado no OpenCulture.
 
@@ -73,3 +75,7 @@ Aplicar a um dilema real do Felipe, passar pelas lentes dos passos 2–8 e fecha
 - OpenCulture — listagem "Justice: What's the Right Thing to Do? — Michael Sandel, Harvard".
 - Harvard Online — Justice.
 - Harvard Justice — site oficial do curso filmado (justiceharvard.org).
+
+## Changelog
+- v1.0–v1.2: criação e densificação inicial.
+- v1.3 (2026-12-28): frontmatter completo (type/lifecycle), alinhamento ao padrão. Poseidon daily audit.
