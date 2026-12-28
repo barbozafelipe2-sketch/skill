@@ -8,7 +8,7 @@ lifecycle: active
 # SKILL-HERMES-APR-001 — Autópsia de Erro
 
 - **ID:** SKILL-HERMES-APR-001
-- **Versão:** 1.4 (2026-12-25)
+- **Versão:** 1.5 (2026-12-28)
 - **Status:** TESTED (2026-12-09 — pipeline completo; teste real da remada-baixa v1 com regra do frame de 0,2s confirmada na puxada v2)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09 — "sem isso o agente erra o mesmo erro em outro projeto com outro nome".
 
@@ -86,6 +86,11 @@ Autópsia com: (1) tentado; (2) onde quebrou + evidência; (3) causa-raiz × sin
 - Promover regra para cada micro-erro incha checklists; classificação da Etapa 2 decide o que merece regra.
 - Regra promovida que atrapalha sem impedir falha sai pela mesma porta.
 
+## Common pitfalls
+- Confundir sintoma com causa-raiz (ex: "o modelo errou" sem cadeia).
+- Promover regra vaga que não é verificável na próxima execução.
+- Editar o registro original da falha em vez de acrescentar a autópsia.
+
 ## Teste de homologação
 Passa quando autópsia real completa roda sobre falha real documentada (cadeia + causa classificada + regra promovida) com veredito do Felipe.
 
@@ -98,6 +103,7 @@ Passa quando autópsia real completa roda sobre falha real documentada (cadeia +
 - v1.0 (2026-12-09): criação.
 - v1.1–v1.3: auditorias e frontmatter.
 - v1.4 (2026-12-25): densificação, remoção de fluff residual, reforço de travas e checklist. Poseidon daily audit.
+- v1.5 (2026-12-28): adição de Common pitfalls para reduzir erros de aplicação. Poseidon daily audit.
 
 ## Evidências de homologação
 - 2026-12-09: TESTED — autópsia real da remada-baixa v1. Cadeia completa, causa classificada (verificação insuficiente), regra do frame de 0,2s confirmada na puxada v2. Entregável: ~/workspace/hades-10-skills/testes/autopsia-de-erro/REPORT.md.
