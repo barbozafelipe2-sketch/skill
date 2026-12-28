@@ -1,7 +1,8 @@
 ---
 name: share-ideas
-description: >
-  Publish a reusable native Muse Idea only when the user explicitly asks to share or publish an Idea or requests a muse.ai/ideas?id=... link. Never offer this format unprompted. Prepares safe, generalized content (title, summary, how_it_works, instructions), enforces privacy rules, handles publication holds, and embeds the native widget on success. Triggers: "share this idea", "publish as Muse Idea", "give me a muse.ai/ideas link".
+description: "Publish a reusable native Muse Idea only when the user explicitly asks to share or publish an Idea or requests a muse.ai/ideas?id=... link. Never offer this format unprompted. Prepares safe, generalized content (title, summary, how_it_works, instructions), enforces privacy rules, handles publication holds, and embeds the native widget on success. Triggers: \"share this idea\", \"publish as Muse Idea\", \"give me a muse.ai/ideas link\"."
+type: workflow
+lifecycle: active
 ---
 
 # Share ideas
@@ -44,3 +45,7 @@ Publish a reusable native Muse Idea only when the user explicitly asks to share 
 - [ ] Instructions are self-contained and generalized.
 - [ ] On success: widget token or link included exactly as specified.
 - [ ] On hold: stopped and reported, no auto-repair.
+
+## Changelog
+- v1.0: original Muse skill.
+- v1.1 (2026-12-28): frontmatter padronizado (type/lifecycle), description quoted. Poseidon daily audit.
