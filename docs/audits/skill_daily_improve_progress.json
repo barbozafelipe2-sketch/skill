@@ -1,1 +1,58 @@
-PLACEHOLDER6
+{
+  "last_updated": "2026-12-28T15:45:00Z",
+  "cycle_started": "2026-12-28",
+  "total_skills_estimated": 691,
+  "total_processed": 5,
+  "total_remaining": 686,
+  "ordering": "alphabetical by path (fallback; first-commit dates not queried this run)",
+  "processed": [
+    {
+      "name": "autopsia-de-erro",
+      "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/autopsia-de-erro",
+      "date": "2026-12-28",
+      "improvements": "Adicionada seção Common pitfalls; versão 1.5; changelog atualizado. Frontmatter já sólido.",
+      "score_before": 8.5,
+      "score_after": 9.0
+    },
+    {
+      "name": "estrategia-classica",
+      "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/estrategia-classica",
+      "date": "2026-12-28",
+      "improvements": "Frontmatter completo (type: knowledge, lifecycle: active); versão 1.3; changelog. Estrutura alinhada ao skill-creator.",
+      "score_before": 7.5,
+      "score_after": 8.5
+    },
+    {
+      "name": "filosofia-pratica",
+      "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/filosofia-pratica",
+      "date": "2026-12-28",
+      "improvements": "Frontmatter completo (type/lifecycle); versão 1.3; changelog. Description e procedimento já densos.",
+      "score_before": 7.5,
+      "score_after": 8.5
+    },
+    {
+      "name": "share-ideas",
+      "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/share-ideas",
+      "date": "2026-12-28",
+      "improvements": "Frontmatter padronizado (type/lifecycle); description quoted; changelog adicionado. Procedimento e checklist preservados.",
+      "score_before": 8.0,
+      "score_after": 8.5
+    },
+    {
+      "name": "study_sessions_from_source_material",
+      "path": "skills/conhecimento-e-pesquisa/aprendizado-e-ensino/study_sessions_from_source_material",
+      "date": "2026-12-28",
+      "improvements": "Adicionada seção Common pitfalls; versão 1.2; changelog. Frontmatter já completo.",
+      "score_before": 8.5,
+      "score_after": 9.0
+    }
+  ],
+  "next_candidates": [
+    "analise-de-sentimento",
+    "arquivos-zip",
+    "calculo-simbolico-e-numerico",
+    "conversao-de-formatos",
+    "data-analysis"
+  ],
+  "notes": "Progress file inicializado a partir de PLACEHOLDER. Ordenação alfabética por path como proxy estável. Próximas em documentos-e-dados."
+}
