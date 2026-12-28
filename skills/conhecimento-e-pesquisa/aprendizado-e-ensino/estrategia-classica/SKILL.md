@@ -1,12 +1,14 @@
 ---
 name: estrategia-classica
 description: "Analisa disputas, negociações ou posições competitivas com método clássico verificável (Sun Tzu + Maquiavel): cálculo sun-tzuniano de custo e viabilidade antes de agir, opção de vencer sem confronto direto, auditoria maquiaveliana de dependências de manutenção. Use quando Felipe enfrentar concorrência, negociação dura ou disputa por posição e quiser análise estratégica fundamentada nos textos do Gutenberg, não palpite motivacional. Gatilhos: análise estratégica, Sun Tzu, Maquiavel, custo de disputa prolongada, dependência de terceiros, decisão disputar/evitar/adiar/consolidar."
+type: knowledge
+lifecycle: active
 ---
 
 # SKILL-HERMES-EST-001 — Estratégia Clássica (Sun Tzu + Maquiavel)
 
 - **ID:** SKILL-HERMES-EST-001
-- **Versão:** 1.2 (2026-12-25)
+- **Versão:** 1.3 (2026-12-28)
 - **Status:** DOCUMENTED (nascida na Skill Factory Gutenberg/OpenCulture, 2026-12-14; ainda não testada em tarefa real)
 - **Fontes primárias:** Project Gutenberg — *The Art of War*, Sun Tzu, trad. Lionel Giles (1910): eBook #17405 e #132; *The Prince*, Machiavelli, trad. W. K. Marriott: eBook #1232. Textos conferidos diretamente.
 
@@ -32,7 +34,7 @@ Analisar disputa, negociação ou posição competitiva com método clássico ve
 
 ## Procedimento
 1. **Enquadrar e calcular antes de agir (Sun Tzu cap. I).** Pontuar os cinco fatores constantes (Moral Law, Heaven, Earth, The Commander, Method and discipline) e responder às sete comparações do cap. I. Quem faz muitos cálculos antes vence.
-2. **Teste do custo da disputa prolongada (cap. II).** Estimar custo por período. "Não há exemplo de país que tenha se beneficiado de guerra prolongada". Se o custo corrói o objetivo, encurtar, negociar ou sair.
+2. **Teste do custo da disputa prolongada (cap. II).** Estimar custo por período. "Não há exemplo de país que tenha se beneficiado de guerra prolongada". Se o custo corroi o objetivo, encurtar, negociar ou sair.
 3. **Vencer sem confronto direto primeiro (cap. III).** Excelência suprema é quebrar resistência sem lutar. Melhor frustrar planos, depois impedir alianças, depois enfrentar no campo. Traduzir para mudar condições, terreno ou incentivos de modo legal/ético.
 4. **Conhecer os dois lados e escolher o terreno (caps. IV–XI).** Tornar-se invencível primeiro (defesa sob controle), depois esperar vulnerabilidade do outro. Atacar onde o outro está despreparado no sentido legítimo de segmento, momento e canal.
 5. **Informação antes de movimento (cap. XIII).** Conhecimento prévio vem de informação verificada. Pesquisa primária em fontes públicas; classificar cada dado como VERIFICADO / ALEGADO / HIPÓTESE. Espionagem ilícita fora.
@@ -74,3 +76,7 @@ Aplicar a uma disputa real do Felipe, passar pelos passos 1–8 e fechar no form
 - Project Gutenberg — *The Art of War* #17405 e #132.
 - Project Gutenberg — *The Prince* #1232.
 - Fila da Factory: `~/workspace/skill-intake/fila-gutenberg-openculture.md` (Dia 6).
+
+## Changelog
+- v1.0–v1.2: criação e densificação inicial.
+- v1.3 (2026-12-28): frontmatter completo (type/lifecycle), estrutura alinhada ao padrão skill-creator. Poseidon daily audit.
