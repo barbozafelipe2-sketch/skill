@@ -1,9 +1,9 @@
 {
-  "last_updated": "2026-12-28T15:45:00Z",
+  "last_updated": "2026-12-29T15:20:00Z",
   "cycle_started": "2026-12-28",
-  "total_skills_estimated": 691,
-  "total_processed": 5,
-  "total_remaining": 686,
+  "total_skills_estimated": 747,
+  "total_processed": 10,
+  "total_remaining": 737,
   "ordering": "alphabetical by path (fallback; first-commit dates not queried this run)",
   "processed": [
     {
@@ -45,14 +45,54 @@
       "improvements": "Adicionada seção Common pitfalls; versão 1.2; changelog. Frontmatter já completo.",
       "score_before": 8.5,
       "score_after": 9.0
+    },
+    {
+      "name": "analise-de-sentimento",
+      "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/analise-de-sentimento",
+      "date": "2026-12-29",
+      "improvements": "Seção Armadilhas comuns adicionada; versão 1.3; changelog. Frontmatter e estrutura já sólidos.",
+      "score_before": 8.5,
+      "score_after": 9.0
+    },
+    {
+      "name": "arquivos-zip",
+      "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/arquivos-zip",
+      "date": "2026-12-29",
+      "improvements": "Description normalizada para string única; seção Armadilhas comuns; versão 1.2; changelog. Checklist preservado.",
+      "score_before": 8.0,
+      "score_after": 8.5
+    },
+    {
+      "name": "calculo-simbolico-e-numerico",
+      "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/calculo-simbolico-e-numerico",
+      "date": "2026-12-29",
+      "improvements": "Seção Armadilhas comuns adicionada; versão 1.3; changelog. Evidências e procedimento densos preservados.",
+      "score_before": 8.5,
+      "score_after": 9.0
+    },
+    {
+      "name": "conversao-de-formatos",
+      "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/conversao-de-formatos",
+      "date": "2026-12-29",
+      "improvements": "Seção Armadilhas comuns adicionada; versão 1.3; changelog. Foco em fidelidade mantido.",
+      "score_before": 8.0,
+      "score_after": 8.5
+    },
+    {
+      "name": "data-analysis",
+      "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/data-analysis",
+      "date": "2026-12-29",
+      "improvements": "Seção Armadilhas comuns adicionada; versão 1.1; changelog. Procedimento de limpeza e proveniência já excelentes.",
+      "score_before": 9.0,
+      "score_after": 9.2
     }
   ],
   "next_candidates": [
-    "analise-de-sentimento",
-    "arquivos-zip",
-    "calculo-simbolico-e-numerico",
-    "conversao-de-formatos",
-    "data-analysis"
+    "deteccao-de-anomalias",
+    "documentacao-imigratoria-us",
+    "documents",
+    "extracao-de-entidades-nlp",
+    "extracao-de-metadados"
   ],
-  "notes": "Progress file inicializado a partir de PLACEHOLDER. Ordenação alfabética por path como proxy estável. Próximas em documentos-e-dados."
+  "notes": "Progresso diário 2026-12-29: 5 skills de documentos-e-dados processadas. Ordenação alfabética por path. Total processado: 10 / ~747."
 }
