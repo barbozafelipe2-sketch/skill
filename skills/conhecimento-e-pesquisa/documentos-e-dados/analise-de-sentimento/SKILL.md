@@ -8,7 +8,7 @@ lifecycle: active
 # SKILL-CAP-036 — Análise de Sentimento em Escala
 
 - **Fonte:** Programa 100 Capacidades (lista do Felipe, 2026-12-14) — capacidade 36
-- **Versão:** 1.2 · **Estado:** TESTED (homologada em 2026-12-15)
+- **Versão:** 1.3 · **Estado:** TESTED (homologada em 2026-12-15)
 - **Scan SkillSpector (2026-12-14):** SAFE — score 0
 
 ## Objetivo
@@ -54,6 +54,12 @@ Classificação pelo modelo de linguagem em lotes registrados ou biblioteca de N
 - Concordância baixa na conferência → problema é o critério: reescrever com os casos que divergiram e reclassificar.
 - Volume pequeno (<30) → leitura manual, não "análise de sentimento" com porcentagem falsa.
 
+## Armadilhas comuns
+- Calibrar só em casos fáceis e falhar em ironia/negação no volume.
+- Usar critérios diferentes entre períodos e chamar de "evolução".
+- Entregar porcentagem sem taxa de erro medida.
+- Ignorar viés de coleta e tratar a distribuição como verdade da base.
+
 ## Checklist de verificação
 - [ ] Classes definidas e critérios escritos antes do volume.
 - [ ] Amostra de calibração ~30 textos com casos difíceis.
@@ -68,3 +74,4 @@ Classificação pelo modelo de linguagem em lotes registrados ou biblioteca de N
 ## Changelog
 - v1.1 (2026-12-15): TESTED com evidências.
 - v1.2 (2026-12-25): densificação do corpo, reforço de travas e checklist. Poseidon daily audit.
+- v1.3 (2026-12-29): seção Armadilhas comuns adicionada; versão bump. Poseidon daily audit.
