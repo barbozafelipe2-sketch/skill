@@ -1,7 +1,6 @@
 ---
 name: arquivos-zip
-description: >
-  Create, list, verify and extract .zip files reliably. Always run unzip -t (integrity) and unzip -l (listing) before delivery. Extract unknown zips only after zip-slip and symlink checks into a fresh folder. Use when packaging files for download, send or archive, or opening an existing zip. Triggers: "make a zip", "zip this folder", "extract the zip", "package for download".
+description: "Cria, lista, verifica e extrai arquivos .zip de forma confiável. Sempre execute unzip -t (integridade) e unzip -l (listagem) antes da entrega. Extraia zips desconhecidos somente após checagens de zip-slip e symlink em pasta nova. Use ao empacotar arquivos para download, envio ou arquivo, ou ao abrir um zip existente. Gatilhos: make a zip, zip this folder, extract the zip, package for download, compactar, descompactar."
 type: workflow
 lifecycle: active
 ---
@@ -9,7 +8,7 @@ lifecycle: active
 # SKILL-HERMES-ARQ-001 — Arquivos ZIP
 
 - **ID:** SKILL-HERMES-ARQ-001
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Status:** TESTED
 
 ## Ideia central
@@ -58,6 +57,12 @@ Compactar e descompactar .zip de forma verificada: todo zip entregue passou em u
 ## Evidências
 - 2026-12-08: olympus-residence-site-2026-12-08.zip criado e verificado.
 
+## Armadilhas comuns
+- Entregar zip sem rodar unzip -t / unzip -l.
+- Extrair zip desconhecido diretamente na pasta de trabalho (risco de zip-slip).
+- Incluir .git, node_modules ou secrets por default sem declarar.
+- Assumir que zip preserva permissões Unix como tar.
+
 ## Checklist de verificação
 - [ ] Origem conferida com ls
 - [ ] unzip -t passou
@@ -65,3 +70,7 @@ Compactar e descompactar .zip de forma verificada: todo zip entregue passou em u
 - [ ] Exclusões declaradas
 - [ ] Extração em pasta nova + checagem zip-slip
 - [ ] Nenhum secret incluído
+
+## Changelog
+- v1.1: versão anterior com checklist e regras de segurança.
+- v1.2 (2026-12-29): description normalizada para string única; seção Armadilhas comuns adicionada; versão bump. Poseidon daily audit.
