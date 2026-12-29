@@ -9,7 +9,7 @@ lifecycle: active
 
 - **Fonte:** Programa 100 Capacidades (lista do Felipe, 2026-12-14) — capacidade 33; cobertura prévia só em finanças (financial-modeling, valuation), sem skill de matemática geral
 - **Modo:** SKILL MODE (procedimento executável)
-- **Versão:** 1.2 · **Estado:** TESTED (homologada em 2026-12-15 — ver Evidências de execução)
+- **Versão:** 1.3 · **Estado:** TESTED (homologada em 2026-12-15 — ver Evidências de execução)
 - **Classificação interna:** TESTED
 - **Scan SkillSpector (2026-12-14, --no-llm, pós-criação):** SAFE — score 0, 0 issue(s). Relatório: `scans/cap33-calculo-simbolico-e-numerico.json`
 
@@ -61,6 +61,13 @@ Pedido de "resolve essa equação", "calcula a integral/derivada", "quantas comb
 - Ferramenta devolve forma inesperada → simplificar/fatorar e comparar numericamente em pontos de teste antes de declarar divergência.
 - Verificação falha → o resultado está errado até prova em contrário: voltar à formulação (passo 1), não "ajustar" a verificação.
 
+## Armadilhas comuns
+- Calcular de cabeça ou com calculadora simples em problemas que exigem ferramenta.
+- Verificar usando o mesmo método do cálculo principal.
+- Entregar número sem formalização e sem código registrado.
+- Forçar resposta única em problema mal-posto (infinitas soluções, nenhuma, dados insuficientes).
+- Declarar mais casas decimais do que a precisão real do método.
+
 ## Checklist de verificação
 - [ ] Problema formalizado em notação explícita antes de calcular.
 - [ ] Caminho (simbólico/numérico) declarado com justificativa.
@@ -71,3 +78,7 @@ Pedido de "resolve essa equação", "calcula a integral/derivada", "quantas comb
 
 ## Evidências de execução
 - TESTED em 2026-12-15 pelo programa horário — testes definidos na própria skill executados com SymPy 1.12/NumPy 1.26.4/SciPy 1.11.4: positivo sistema 3×3 exato x=2, y=3, z=−1 com resíduos de substituição 0/0/0 e NumPy LU diff 4,44e−16; integral simbólica ∫t·eᵗ=(t−1)eᵗ verificada por derivação (diferença 0); integral numérica ∫₀¹e^(−x²)dx quad 0,7468241328124271 × Simpson 200k diff 1,11e−16 < tolerância declarada 1e−9; negativo trapézio N=4 de ∫₀^π sin x dx = 1,8961 com erro 0,10388 exposto pela verificação contra o valor conhecido 2 (tolerância 1e−3), correção quad = 2,0 — QC 3/3 critérios de aceite; falhas só do harness (np.trapezoid ausente no NumPy 1.26 → np.trapz) corrigidas com regressão — ~/workspace/skill-testing/calculo-simbolico-e-numerico-test/REPORT.md + CALCULOS.md + solve.py + results.json
+
+## Changelog
+- v1.2 (anterior): corpo denso, testes e evidências completas.
+- v1.3 (2026-12-29): seção Armadilhas comuns adicionada; versão bump. Poseidon daily audit.
