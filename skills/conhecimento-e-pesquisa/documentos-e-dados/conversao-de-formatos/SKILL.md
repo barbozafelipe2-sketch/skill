@@ -8,7 +8,7 @@ lifecycle: active
 # SKILL-CAP-078 — Conversão de Formatos (com verificação de fidelidade)
 
 - **Fonte:** Programa 100 Capacidades — capacidade 78
-- **Versão:** 1.2
+- **Versão:** 1.3
 - **Estado:** DOCUMENTED
 
 ## Objetivo
@@ -56,6 +56,13 @@ Pedido de "converte isso pra…", migração de base ou preparação de arquivo 
 - Erro de codificação: parar, identificar real, reconverter do original.
 - Parser rejeita: corrigir causa na conversão, não editar destino à mão.
 
+## Armadilhas comuns
+- Assumir UTF-8 sem verificar codificação real (Latin-1 comum em PT-BR).
+- Converter JSON aninhado para CSV sem declarar achatamento.
+- Entregar arquivo gerado sem validação de parser no destino.
+- Prometer fidelidade total entre formatos de riqueza diferente.
+- Editar o destino à mão quando o parser rejeita em vez de corrigir a conversão.
+
 ## Checklist
 - [ ] Formatos e codificação identificados
 - [ ] Perdas mapeadas e declaradas antes
@@ -63,3 +70,7 @@ Pedido de "converte isso pra…", migração de base ou preparação de arquivo 
 - [ ] Fidelidade por contagens + amostragem
 - [ ] Destino validado por abertura/parser
 - [ ] Original preservado; relatório entregue
+
+## Changelog
+- v1.2 (anterior): procedimento e checklist densos.
+- v1.3 (2026-12-29): seção Armadilhas comuns adicionada; versão bump. Poseidon daily audit.
