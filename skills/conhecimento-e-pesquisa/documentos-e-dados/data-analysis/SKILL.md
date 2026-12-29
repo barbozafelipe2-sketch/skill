@@ -71,6 +71,14 @@ Raw data is an allegation. Clean on a copy; never touch the original.
 - Every figure carries a provenance line and confidence label.
 - Differences from prior numbers explained.
 
+## Armadilhas comuns / Common pitfalls
+- Limpar o original em vez de uma cópia.
+- Preencher nulls silenciosamente sem registrar a decisão.
+- Usar nome de exibição como chave de duplicidade.
+- Congelar métricas depois de já ter calculado.
+- Reportar apenas médias e ignorar distribuições e sensibilidade.
+- Transformar correlação temporal em causalidade sem grupo de comparação.
+
 ## Verification checklist
 - [ ] Decision written in one sentence
 - [ ] Raw portrait and quality report produced
@@ -78,3 +86,7 @@ Raw data is an allegation. Clean on a copy; never touch the original.
 - [ ] Sensitivity checks performed
 - [ ] Provenance line on every reported figure
 - [ ] Original extract left untouched
+
+## Changelog
+- v1.0 (anterior): procedimento completo de análise reprodutível.
+- v1.1 (2026-12-29): seção Armadilhas comuns adicionada; versão bump. Poseidon daily audit.
