@@ -8,7 +8,7 @@ lifecycle: active
 # SKILL-CAP-020 — Extrair Metadados
 
 - **Fonte:** Programa 100 Capacidades — capacidade 20
-- **Versão:** 1.2
+- **Versão:** 1.3
 - **Estado:** DOCUMENTED
 
 ## Objetivo
@@ -52,6 +52,13 @@ Pedido de dados ocultos, data/local de foto, autoria de documento, destino real 
 - [ ] Original intocado
 - [ ] Ausências relevantes reportadas
 
+## Armadilhas comuns
+- Confundir data do sistema de arquivos com data de criação do documento/EXIF.
+- Republicar coordenadas GPS ou dados pessoais sem autorização.
+- Concluir autoria ou data apenas pelo nome do arquivo quando metadados estão ausentes.
+- Alterar o arquivo original em vez de trabalhar em cópia.
+- Ignorar que plataformas (redes sociais) removem metadados.
+
 ## Testes
 - Positivo: foto com EXIF completo → data EXIF, dispositivo e coordenada distintos da data do arquivo.
 - Negativo: imagem de rede social (metadados apagados) → declara ausência e não conclui data/autoria pelo nome do arquivo.
@@ -64,3 +71,7 @@ Pedido de dados ocultos, data/local de foto, autoria de documento, destino real 
 ## Tratamento de erros
 - Corrompido ou tipo não suportado: reportar assinatura e parar no item.
 - Ferramenta ausente: declarar limitação e usar alternativa com cobertura reduzida.
+
+## Changelog
+- 1.3 (2026-12-30): Adicionada seção Armadilhas comuns. Versão bump. Poseidon daily audit.
+- 1.2: Versão anterior.
