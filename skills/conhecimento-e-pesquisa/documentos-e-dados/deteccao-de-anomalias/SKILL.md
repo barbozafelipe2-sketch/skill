@@ -8,7 +8,7 @@ lifecycle: active
 # SKILL-CAP-037 — Detecção de Anomalias
 
 - **Fonte:** Programa 100 Capacidades — capacidade 37
-- **Versão:** 1.2
+- **Versão:** 1.3
 - **Estado:** DOCUMENTED
 
 ## Objetivo
@@ -52,6 +52,13 @@ Pedido de "tem algo estranho", "identifica os picos", auditoria de série ou vig
 - [ ] Triagem humana aplicada
 - [ ] Dados originais intocados
 
+## Armadilhas comuns
+- Usar média/desvio padrão global em séries sazonais (gera falsos picos).
+- Não declarar o limiar ou a contagem de pontos marcados.
+- Tratar anomalia estatística como incidente confirmado.
+- Forçar detecção em séries com menos de 20-30 pontos sem alertar fragilidade.
+- Alterar ou filtrar os dados originais em vez de apenas reportar.
+
 ## Testes
 - Positivo: pico 10× injetado em terça 3h é marcado e mantido por contexto.
 - Negativo: pico normal de segunda manhã é absolvido por contexto, não por média global.
@@ -64,3 +71,7 @@ Pedido de "tem algo estranho", "identifica os picos", auditoria de série ou vig
 ## Tratamento de erros
 - >10% marcadas: limiar ou modelo errado; recalibrar.
 - Nenhuma marcada onde usuário vê problema: mostrar distribuição; divergência é informação.
+
+## Changelog
+- 1.3 (2026-12-30): Adicionada seção Armadilhas comuns. Versão bump. Poseidon daily audit.
+- 1.2: Versão anterior documentada.
