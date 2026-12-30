@@ -49,3 +49,13 @@ Find existing files first. Choose the format the reader will actually use. Tie e
 - [ ] Editable source preserved
 - [ ] Output verified (numbers, layout, links)
 - [ ] Delivery via artifact tools completed
+
+## Common pitfalls
+- Creating a new file when an existing one should be edited.
+- Losing comments, track changes or collaboration features by converting formats unnecessarily.
+- Making claims without tying them to specific source locations (page, cell, slide).
+- Delivering only a rendered PDF when the user needs an editable source.
+- Ignoring layout or visual issues in rendered documents.
+
+## Changelog
+- 1.1 (2026-12-30): Added Common pitfalls section. Poseidon daily audit.
