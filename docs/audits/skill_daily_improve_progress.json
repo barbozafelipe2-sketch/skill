@@ -1,9 +1,9 @@
 {
-  "last_updated": "2026-12-30T15:15:00Z",
+  "last_updated": "2026-12-31T15:20:00Z",
   "cycle_started": "2026-12-28",
   "total_skills_estimated": 747,
-  "total_processed": 15,
-  "total_remaining": 732,
+  "total_processed": 20,
+  "total_remaining": 727,
   "ordering": "alphabetical by path (fallback; first-commit dates not queried this run)",
   "processed": [
     {
@@ -125,14 +125,53 @@
       "improvements": "Seção Armadilhas comuns adicionada; versão 1.3; changelog. Tratamento de evidência e privacidade preservados.",
       "score_before": 8.5,
       "score_after": 9.0
+    },
+    {
+      "name": "file-hosting",
+      "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/file-hosting",
+      "date": "2026-12-31",
+      "improvements": "Seção Armadilhas comuns adicionada; version 1.2; triggers expandidos; changelog. Procedimento e checklist de segurança preservados.",
+      "score_before": 8.5,
+      "score_after": 9.0
+    },
+    {
+      "name": "knowledge-organization",
+      "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/knowledge-organization",
+      "date": "2026-12-31",
+      "improvements": "Seção Armadilhas comuns adicionada; version 1.2; triggers expandidos; changelog. Regras de não-duplicação e busca preservadas.",
+      "score_before": 8.5,
+      "score_after": 9.0
+    },
+    {
+      "name": "leitura-de-qr-e-codigos-de-barras",
+      "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/leitura-de-qr-e-codigos-de-barras",
+      "date": "2026-12-31",
+      "improvements": "Placeholder expandido em SKILL.md completo. Frontmatter, procedimento de decodificação segura, checklist e armadilhas (phishing, tratamento como dado).",
+      "score_before": 1.0,
+      "score_after": 8.0
+    },
+    {
+      "name": "media-library",
+      "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/media-library",
+      "date": "2026-12-31",
+      "improvements": "Seção Armadilhas comuns adicionada; version 1.2; triggers expandidos; changelog. Workflow CLI e regras de confirmação preservados.",
+      "score_before": 8.5,
+      "score_after": 9.0
+    },
+    {
+      "name": "muse-db",
+      "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/muse-db",
+      "date": "2026-12-31",
+      "improvements": "Seção Armadilhas comuns adicionada; version 1.2; triggers expandidos; changelog. Regras de read-only e progressive disclosure via schema.md preservadas.",
+      "score_before": 8.5,
+      "score_after": 9.0
     }
   ],
   "next_candidates": [
-    "file-hosting",
-    "knowledge-organization",
-    "leitura-de-qr-e-codigos-de-barras",
-    "media-library",
-    "muse-db"
+    "previsao-de-series-temporais",
+    "spreadsheets-dashboards",
+    "xlsx",
+    "(próxima categoria após documentos-e-dados)"
   ],
-  "notes": "Progresso diário 2026-12-30: 5 skills de documentos-e-dados processadas (incluindo expansão de 2 placeholders). Ordenação alfabética por path. Total processado: 15 / ~747."
+  "notes": "Progresso diário 2026-12-31: 5 skills de documentos-e-dados processadas (1 placeholder expandido). Ordenação alfabética por path. Total processado: 20 / ~747."
 }
