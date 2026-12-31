@@ -1,8 +1,9 @@
 ---
 name: knowledge-organization
-description: "Find, update, create and organize the user's notes across Notion, Evernote, Google Docs, Drive, Dropbox, Box or local files. Use when the user mentions a notebook, note, document or asks to organize, search or add to their knowledge base. Triggers: 'find my note', 'add to the notebook', 'organize these notes', 'search my knowledge base'."
+description: "Find, update, create and organize the user's notes across Notion, Evernote, Google Docs, Drive, Dropbox, Box or local files. Use when the user mentions a notebook, note, document or asks to organize, search or add to their knowledge base. Triggers: 'find my note', 'add to the notebook', 'organize these notes', 'search my knowledge base', 'update the note'."
 type: workflow
 lifecycle: active
+version: 1.2
 ---
 
 # Knowledge Organization / Notes
@@ -44,3 +45,14 @@ Search existing locations first. Update the note the user named. Never create a 
 - [ ] New note has title, date, summary and source links
 - [ ] No unintended second copies or broken links/sharing
 - [ ] Organization proposal shown for large changes; deletions confirmed
+
+## Armadilhas comuns
+- Criar nota nova em vez de atualizar a existente nomeada pelo usuário.
+- Não buscar em múltiplos locais antes de declarar que não existe.
+- Reorganizar coleção grande sem mostrar proposta primeiro.
+- Confundir mover/copiar/lixo com exclusão permanente.
+- Misturar citações com palavras do usuário sem separação clara.
+
+## Changelog
+- 1.2 (2026-12-31): Adicionada seção Armadilhas comuns; version e triggers expandidos. Procedimento e checklist preservados.
+- 1.1: Estrutura inicial sólida com when/when not e regras de não-duplicação.
