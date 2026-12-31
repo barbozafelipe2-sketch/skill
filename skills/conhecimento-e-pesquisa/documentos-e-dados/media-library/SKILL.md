@@ -1,8 +1,9 @@
 ---
 name: media-library
-description: "Find, search and retrieve the user's photos from the Jarvis uploaded library or connected device galleries using the media-library CLI and device photo tools. Use when the user asks to find, show, identify, date or locate a personal photo. Triggers: 'find my photo of', 'show the picture from', 'when was this photo taken', 'locate the image'."
+description: "Find, search and retrieve the user's photos from the Jarvis uploaded library or connected device galleries using the media-library CLI and device photo tools. Use when the user asks to find, show, identify, date or locate a personal photo. Triggers: 'find my photo of', 'show the picture from', 'when was this photo taken', 'locate the image', 'search my gallery'."
 type: workflow
 lifecycle: active
+version: 1.2
 ---
 
 # Media Library
@@ -52,3 +53,14 @@ Paths are relative to the home directory.
 - [ ] Matches confirmed with metadata/GPS/date, not assumed by filename
 - [ ] Uncertainty reported rather than guessed paths
 - [ ] Image read only when description insufficient or user requests view
+
+## Armadilhas comuns
+- Assumir identidade de foto apenas por nome de arquivo ou recência.
+- Não reportar cobertura incompleta em buscas de dispositivo.
+- Ler imagem desnecessariamente quando metadados/descrição bastam.
+- Ignorar permissão negada ou biblioteca vazia.
+- Usar nomes de pessoas em vez de descrições físicas.
+
+## Changelog
+- 1.2 (2026-12-31): Adicionada seção Armadilhas comuns; version e triggers expandidos. Procedimento e checklist preservados.
+- 1.1: Estrutura inicial sólida com regras de confirmação e workflow CLI.
