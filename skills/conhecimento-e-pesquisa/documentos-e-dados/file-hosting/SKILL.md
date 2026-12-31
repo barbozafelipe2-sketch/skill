@@ -1,8 +1,9 @@
 ---
 name: file-hosting
-description: "Choose the right file hosting or transfer method based on audience, duration, sensitivity, size and edit needs. Use when sharing a file, creating a public or private link, uploading to Drive/Dropbox/Box/OneDrive, or deciding between temporary Muse storage and lasting accounts. Triggers: 'share this file', 'create a link', 'upload to Drive', 'send a large file'."
+description: "Choose the right file hosting or transfer method based on audience, duration, sensitivity, size and edit needs. Use when sharing a file, creating a public or private link, uploading to Drive/Dropbox/Box/OneDrive, or deciding between temporary Muse storage and lasting accounts. Triggers: 'share this file', 'create a link', 'upload to Drive', 'send a large file', 'host this'."
 type: workflow
 lifecycle: active
+version: 1.2
 ---
 
 # File Hosting
@@ -54,3 +55,14 @@ Select the destination that matches who needs the file, for how long, whether th
 - [ ] Permissions and expiry match request; link tested if possible
 - [ ] User informed of who can access and when it expires
 - [ ] No anonymous or risky hosts used
+
+## Armadilhas comuns
+- Assumir que link público é seguro porque o usuário não mencionou sensibilidade.
+- Tentar host anônimo após falha de um serviço estabelecido.
+- Não informar expiração ou quem pode acessar.
+- Re-tentar upload sem verificar se o arquivo já chegou (risco de duplicata).
+- Sugerir alternativa quando o usuário já escolheu serviço/conta.
+
+## Changelog
+- 1.2 (2026-12-31): Adicionada seção Armadilhas comuns; version e triggers expandidos. Procedimento e checklist preservados.
+- 1.1: Estrutura inicial sólida com when/when not, checklist e regras de segurança.
