@@ -1,13 +1,15 @@
 ---
 name: fonte-viva
-description: >
-  Re-verify existing citations and links in reports, dossiers, or decisions by reopening the source today and comparing it to the original claim. Classify as VIVA, MUDOU, MORTA, or VENCIDA and apply declared corrections. Use before reusing old citations for new decisions. Triggers: "check if this source is still valid", "re-verify citations", "fonte viva", "is this link still good".
+description: "Re-verify existing citations and links in reports, dossiers, or decisions by reopening the source today and comparing it to the original claim. Classify as VIVA, MUDOU, MORTA, or VENCIDA and apply declared corrections. Use before reusing old citations for new decisions. Triggers: 'check if this source is still valid', 're-verify citations', 'fonte viva', 'is this link still good'."
+type: workflow
+lifecycle: active
+version: 1.4
 ---
 
 # SKILL-HERMES-PESQ-004 — Fonte Viva
 
 - **ID:** SKILL-HERMES-PESQ-004
-- **Versão:** 1.3 (2026-12-11)
+- **Versão:** 1.4 (2026-01-01)
 - **Status:** TESTED (2026-12-09 — pipeline completo; re-verificação de 5 citações reais: 2 VIVA, 3 MUDOU com providência declarada)
 - **Fonte:** proposta do Hades (Meta AI) ao Felipe em 2026-12-09.
 
@@ -66,8 +68,15 @@ Veredito vale na data da checagem. Fonte atrás de login = NÃO VERIFICÁVEL NES
 ## Evidências de homologação
 2026-12-09: TESTED — 5 citações reais, 2 VIVA, 3 MUDOU. Entregável em ~/workspace/hades-10-skills/testes/fonte-viva/REPORT.md.
 
+## Armadilhas comuns
+- Confiar em snippet ou cache em vez de reabrir a fonte.
+- Marcar VIVA sem comparar o trecho citado.
+- Esquecer de registrar a data da checagem.
+- Deixar MORTA/VENCIDA circulando sem providência declarada.
+
 ## Changelog
 - v1.0 (2026-12-09): criação.
 - v1.1 (2026-12-09): auditoria Fase 2.
 - v1.2 (2026-12-10): poda de descrição, lições do teste.
 - v1.3 (2026-12-11): frontmatter YAML, estrutura densificada, checklist reforçado (daily audit Poseidon).
+- v1.4 (2026-01-01): seção Armadilhas comuns; description normalizada (daily audit Poseidon).
