@@ -1,13 +1,15 @@
 ---
 name: mesa-de-pesquisa-cientifica
-description: >
-  Answer "what does the science actually say about X?" via literature funnel: consensus first, field map, broad scan, always ending in primary sources read beyond abstract. Output a claim sheet with permitted/forbidden statements. Use for health, training, nutrition, longevity, or technical scientific claims. Triggers: "what does the research say", "scientific consensus on", "ficha de claim", "literature on".
+description: "Answer 'what does the science actually say about X?' via literature funnel: consensus first, field map, broad scan, always ending in primary sources read beyond abstract. Output a claim sheet with permitted/forbidden statements. Use for health, training, nutrition, longevity, or technical scientific claims. Triggers: 'what does the research say', 'scientific consensus on', 'ficha de claim', 'literature on'."
+type: workflow
+lifecycle: active
+version: 1.2
 ---
 
 # SKILL-HERMES-PESQ-001 — Mesa de Pesquisa Científica (consenso · mapa · fonte primária)
 
 - **ID:** SKILL-HERMES-PESQ-001
-- **Versão:** 1.1 (2026-12-11)
+- **Versão:** 1.2 (2026-01-01)
 - **Status:** TESTED (2026-12-08 — funil completo em claim real de creatina + treino; ficha entregue, 2 primárias lidas, QC 19/19)
 - **Fonte:** ferramentas Elicit, Consensus, Semantic Scholar, Connected Papers, SciSpace sob disciplina Olympus de fonte primária.
 
@@ -69,7 +71,14 @@ Melhor indexação em inglês e biomédico. Cotas gratuitas. Classifica evidênc
 ## Evidências de homologação
 2026-12-08: TESTED — claim creatina + treino de resistência; CONSENSO FORTE; primárias Kreider 2017 e Chilibeck 2017 lidas; QC 19/19. Entregáveis em ~/workspace/skill-testing/mesa-de-pesquisa-cientifica-test/.
 
+## Armadilhas comuns
+- Citar abstract ou resumo de IA como prova.
+- Ignorar COI ou retração.
+- Classificar consenso sem consultar Consensus ou equivalente.
+- Ler menos de 2 primárias além do abstract em claim relevante.
+
 ## Changelog
 - v1.0 (2026-12-04): criação.
 - 2026-12-08: promovida a TESTED.
 - v1.1 (2026-12-11): frontmatter YAML, estrutura densificada (daily audit Poseidon).
+- v1.2 (2026-01-01): seção Armadilhas comuns; description normalizada (daily audit Poseidon).
