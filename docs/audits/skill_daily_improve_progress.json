@@ -1,9 +1,9 @@
 {
-  "last_updated": "2026-12-31T15:20:00Z",
+  "last_updated": "2026-01-01T15:25:00Z",
   "cycle_started": "2026-12-28",
   "total_skills_estimated": 747,
-  "total_processed": 20,
-  "total_remaining": 727,
+  "total_processed": 25,
+  "total_remaining": 722,
   "ordering": "alphabetical by path (fallback; first-commit dates not queried this run)",
   "processed": [
     {
@@ -165,13 +165,54 @@
       "improvements": "Seção Armadilhas comuns adicionada; version 1.2; triggers expandidos; changelog. Regras de read-only e progressive disclosure via schema.md preservadas.",
       "score_before": 8.5,
       "score_after": 9.0
+    },
+    {
+      "name": "previsao-de-series-temporais",
+      "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/previsao-de-series-temporais",
+      "date": "2026-01-01",
+      "improvements": "Placeholder expandido em SKILL.md completo: frontmatter, procedimento de forecast verificável, checklist, armadilhas, limites e changelog.",
+      "score_before": 1.0,
+      "score_after": 8.0
+    },
+    {
+      "name": "spreadsheets-dashboards",
+      "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/spreadsheets-dashboards",
+      "date": "2026-01-01",
+      "improvements": "Seção Armadilhas comuns adicionada; triggers na description; version 1.1; changelog.",
+      "score_before": 8.5,
+      "score_after": 9.0
+    },
+    {
+      "name": "xlsx",
+      "path": "skills/conhecimento-e-pesquisa/documentos-e-dados/xlsx",
+      "date": "2026-01-01",
+      "improvements": "Description normalizada; seção Armadilhas comuns; version 1.1; changelog.",
+      "score_before": 8.0,
+      "score_after": 8.5
+    },
+    {
+      "name": "fonte-viva",
+      "path": "skills/conhecimento-e-pesquisa/pesquisa-e-investigacao/fonte-viva",
+      "date": "2026-01-01",
+      "improvements": "Seção Armadilhas comuns; description normalizada; version 1.4; changelog.",
+      "score_before": 9.0,
+      "score_after": 9.2
+    },
+    {
+      "name": "mesa-de-pesquisa-cientifica",
+      "path": "skills/conhecimento-e-pesquisa/pesquisa-e-investigacao/mesa-de-pesquisa-cientifica",
+      "date": "2026-01-01",
+      "improvements": "Seção Armadilhas comuns; description normalizada; version 1.2; changelog.",
+      "score_before": 9.0,
+      "score_after": 9.2
     }
   ],
   "next_candidates": [
-    "previsao-de-series-temporais",
-    "spreadsheets-dashboards",
-    "xlsx",
-    "(próxima categoria após documentos-e-dados)"
+    "pesquisa-profunda",
+    "pesquisa-rapida",
+    "source-verification-fact-checking",
+    "wide-research",
+    "yeknal-research-analysis"
   ],
-  "notes": "Progresso diário 2026-12-31: 5 skills de documentos-e-dados processadas (1 placeholder expandido). Ordenação alfabética por path. Total processado: 20 / ~747."
+  "notes": "Progresso diário 2026-01-01: 5 skills processadas (1 placeholder expandido, 4 com armadilhas + version). Ordenação alfabética por path. Total processado: 25 / ~747."
 }
