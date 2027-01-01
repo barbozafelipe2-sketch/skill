@@ -1,15 +1,16 @@
 ---
 name: spreadsheets-dashboards
-description: "Build honest, auditable spreadsheets and dashboards with dated/sourced inputs, traceable formulas, labeled estimates, and a single decision-focused view. Use when creating trackers, what-if analyses, or any number that must survive cross-checking for decisions."
+description: "Build honest, auditable spreadsheets and dashboards with dated/sourced inputs, traceable formulas, labeled estimates, and a single decision-focused view. Use when creating trackers, what-if analyses, or any number that must survive cross-checking for decisions. Triggers: 'build a tracker', 'what-if analysis', 'dashboard for decision', 'auditable spreadsheet'."
 type: workflow
 lifecycle: active
+version: 1.1
 ---
 
 # Spreadsheets & Dashboards
 
 - **ID:** SKILL-SL-073
 - **Fonte:** Skills Library (Hermes) — manual local `Spreadsheets & Dashboards`
-- **Versão:** 1.0.2
+- **Versão:** 1.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## When to use
@@ -82,3 +83,14 @@ Build spreadsheets and dashboards that stay honest and auditable — inputs date
 - [ ] Formulas cross-checked; test-value probe passed
 - [ ] Dashboard limited to decision numbers with dates/sources
 - [ ] Update rhythm and decision snapshot defined
+
+## Armadilhas comuns
+- Hardcoded values disguised as formulas.
+- Scenario by workbook copy instead of named inputs.
+- Undated or unsourced numbers presented as facts.
+- Dashboard overloaded with non-decision numbers.
+- Missing test-value probe that would reveal broken dependencies.
+
+## Changelog
+- v1.0.2: versão original documentada.
+- v1.1 (2026-01-01): seção Armadilhas comuns adicionada; triggers na description; version bump (daily audit Poseidon).
