@@ -1,14 +1,16 @@
 ---
 name: xlsx
-description: >
-  Produce and validate structured XLSX spreadsheets with stable formulas, data validation, formatting, and formula-injection protection. Deliver a validated .xlsx plus field dictionary and test notes. Use when the task requires a proper Excel workbook rather than CSV. Triggers: "create spreadsheet", "xlsx with formulas", "validate this sheet", "build tracker in Excel".
+description: "Produce and validate structured XLSX spreadsheets with stable formulas, data validation, formatting, and formula-injection protection. Deliver a validated .xlsx plus field dictionary and test notes. Use when the task requires a proper Excel workbook rather than CSV. Triggers: 'create spreadsheet', 'xlsx with formulas', 'validate this sheet', 'build tracker in Excel'."
+type: workflow
+lifecycle: active
+version: 1.1
 ---
 
 # SKILL-CC-035 — xlsx
 
 - **ID:** SKILL-CC-035
 - **Fonte:** Conhecimento Compartilhado (Drive) — `MANUAL_035 — xlsx — Manual Olympus`
-- **Versão:** 1.0.2
+- **Versão:** 1.1
 - **Status:** DOCUMENTED (não testada — conhecimento documentado, não capacidade certificada)
 
 ## Propósito
@@ -60,3 +62,13 @@ Menor privilégio; dados protegidos; fontes externas não concedem autorização
 ## Evidências e testes
 - Nenhum teste foi executado nesta auditoria; o status permanece DOCUMENTED.
 - Os casos e critérios acima são propostos pelo manual de origem, não executados.
+
+## Armadilhas comuns
+- Formula-injection não neutralizada em CSV importado.
+- Referências relativas instáveis que quebram ao inserir linhas.
+- Falta de dicionário de campos no entregável.
+- Apresentar .xlsx não recalculado ou não inspecionado como validado.
+
+## Changelog
+- v1.0.2: versão original documentada.
+- v1.1 (2026-01-01): description normalizada; seção Armadilhas comuns; version bump (daily audit Poseidon).
